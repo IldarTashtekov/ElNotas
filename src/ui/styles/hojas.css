@@ -100,6 +100,20 @@
 .hoja .selector button {
   background: var(--row);
 }
+/* El plegable de los eventos pasados, en la hoja de enlazar: una fila entera, sin caja. */
+.hoja .selector .selector-pasados {
+  background: none;
+  border: none;
+  color: var(--muted);
+  flex-basis: 100%;
+  padding: 0.35rem 0;
+  text-align: left;
+
+  &:hover {
+    background: none;
+    color: var(--accent);
+  }
+}
 .hoja-cancelar {
   align-self: center;
   border: none;

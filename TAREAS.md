@@ -67,6 +67,23 @@ resumen, en `TERMINADAS.md`.
 - **El recorrido conjunto de las listas**, `test/ui/VERIFICACION-SENTADA.md` (Fase 5): quedó para
   la próxima vez que se pasen las del lienzo.
 
+### Tanda sin fase — Retoques tras usar la app — EN CURSO
+
+**Pedida por el usuario el 2026-11-15**, tras usar la app. Rama `retoques-de-uso`.
+
+- [ ] **2. La columna de hoy, más clara en la tabla de rutinas** *(mecánica)*: un fondo suave en la
+      cabecera y en la casilla de hoy de cada fila, distinto en la fila tocada.
+      **Se cierra cuando** su paso queda anotado en la lista del calendario.
+- [ ] **3. Pegar casillas con el «Pegar» del menú del móvil** *(pensar)*: entran como texto
+      `- [ ] …`. Causa sin confirmar: en el panel no se reproduce. Una segunda red, que lea lo que
+      el navegador inserta «por pegado» aunque no llegue el `paste`.
+      **Se cierra cuando** el usuario lo pasa en el móvil y queda anotado en la lista del editor.
+- [ ] **4. Los días de las rutinas, deslizables hacia atrás** *(pensar)*: día a día, sólo
+      deslizando, con tope en hoy; raya entre domingo y lunes; la cuenta, siempre la de la semana
+      de hoy; sin mes en la cabecera; no se guarda. *Decidido por el usuario el 2026-11-15.*
+      **Se cierra cuando** lo que decide tiene sus pruebas y su rotura, y sus pasos quedan anotados
+      en la lista del calendario.
+
 ### Fase 13 — Aspecto de grimorio medieval, y lo que no tenía fase — PLANIFICADA, la siguiente
 
 **Pedida por el usuario el 2026-11-04.** **Qué es:** cambiar el aspecto de terminal de fósforo por

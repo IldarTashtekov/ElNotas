@@ -341,6 +341,12 @@ diagrama.
   (`[a\*b](#id)`) y se ve `a*b`.
 - **P14.** *(Móvil.)* La hoja **se desplaza** si la lista es larga, y el **teclado no sale solo**
   al abrirla.
+- **P15.** Con un evento **de hoy o futuro** y otro **pasado**: en la hoja, bajo **«Eventos»** sale
+  sólo el primero, y debajo una fila **«▸ Eventos pasados (1)»**, **cerrada**. Pulsarla la abre
+  (**▾**) y enseña el pasado, con su día; pulsarla otra vez lo esconde. Elegir el pasado **enlaza**
+  como cualquier otro. Cerrar la hoja y volver a abrirla: **cerrada** otra vez. Sin eventos pasados,
+  la fila **no sale**; con **sólo** pasados, el rótulo **«Eventos»** sale igual, con la fila debajo.
+  En la hoja de enlazar del **lienzo**, igual.
 
 ## Q. Capas en cadena y el atrás
 
@@ -866,3 +872,21 @@ Notas: ningún texto en español a la vista con la app en inglés (pantallas, ho
 | G2 | ✅ |
 
 Notas: sin errores en la consola.
+
+
+### Pasada 15 — escritorio, P15: los eventos pasados, plegados (2026-11-15)
+
+| | |
+|---|---|
+| Fecha | 2026-11-15 |
+| Navegador y versión | el navegador del panel (Linux), Chrome 156, a 800×600 |
+| Quién | el verificador, en el panel, en dos vueltas con el revisor |
+| Commit | `547ab30`, con el cambio sin comitear |
+| Origen | `localhost:8001/?depurar`, en inglés, con los eventos creados desde la consola |
+
+| Paso | Resultado |
+|---|---|
+| P15 | ✅ bajo «Events» sólo el de hoy; «▸ Past events (1)» cerrada, sin caja y en su renglón; se abre (▾) y se cierra; elegir el pasado enlaza; al reabrir la hoja, cerrada; sin pasados, no sale; con sólo pasados, el rótulo sale una vez con la fila debajo. A igual día y hora, por título. En la hoja del lienzo, igual (sin repetir «sin pasados») |
+
+Notas: un `corrupt` en la consola, de una nota que el verificador creó sin nombre desde la consola.
+Sin probar: crear el evento pasado desde la interfaz, y el móvil.

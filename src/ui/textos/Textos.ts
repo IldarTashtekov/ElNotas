@@ -89,6 +89,8 @@ export interface Textos {
     readonly grupoNotas: string
     readonly grupoDiagramas: string
     readonly grupoEventos: string
+    /** El plegable de los eventos ya pasados, con cuántos son. */
+    readonly eventosPasados: (n: number) => string
     readonly grupoRutinas: string
     readonly abrir: string
     readonly cambiar: string

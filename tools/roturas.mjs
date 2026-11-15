@@ -294,6 +294,14 @@ export const ROTURAS = [
     prueba: "resolveLink: los nombres de las propiedades de un objeto no son ids",
   },
   {
+    nombre: "enlaces: los eventos pasados van aparte, del más reciente atrás",
+    fichero: "src/ui/linkActions.ts",
+    buscar: "pastEvents: [...eventos.past].reverse().map(eventoElegible)",
+    poner: "pastEvents: eventos.past.map(eventoElegible)",
+    caza: "pruebas",
+    prueba: "linkChoices: eventos con su día al lado",
+  },
+  {
     nombre: "enlaces: un evento enlazado se resuelve",
     fichero: "src/ui/linkActions.ts",
     buscar: "tiene(state.events, id)",
@@ -1990,8 +1998,7 @@ export const ROTURAS = [
     buscar: "detail: e.time === undefined ? dayTitle(e.day)",
     poner: "detail: e.time === undefined ? e.day",
     caza: "pruebas",
-    prueba:
-      "linkChoices: eventos con su día al lado (próximos, con los de todo el día primero, y luego pasados) y rutinas",
+    prueba: "linkChoices: eventos con su día al lado",
   },
   {
     nombre: "fechas: la semana empieza en domingo",

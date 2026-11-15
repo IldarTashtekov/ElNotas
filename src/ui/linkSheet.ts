@@ -1,7 +1,7 @@
 /**
  * La hoja de elegir a qué enlazar: arriba el texto que llevará el enlace, luego
  * un campo para pegar una dirección web y, debajo, las notas, los diagramas, los
- * eventos y las rutinas que se pueden enlazar. La usan «Enlazar…» y «Cambiar»; qué se hace con lo elegido
+ * eventos (los pasados, plegados) y las rutinas que se pueden enlazar. La usan «Enlazar…» y «Cambiar»; qué se hace con lo elegido
  * (y con el texto, que puede ir en blanco) lo decide quien la abre.
  */
 
@@ -95,7 +95,26 @@ export const openLinkSheet = (
   }
   grupo(textos.enlaces.grupoNotas, "note", choices.notes)
   grupo(textos.enlaces.grupoDiagramas, "diagram", choices.diagrams)
+  /* Con sólo eventos pasados, el rótulo sale igual: el plegable va siempre bajo «Eventos». */
+  if (choices.events.length === 0 && choices.pastEvents.length > 0) lista.append(rotulo(textos.enlaces.grupoEventos))
   grupo(textos.enlaces.grupoEventos, "event", choices.events)
+  /* Los pasados, plegados: con el tiempo serían casi toda la lista. Cerrados cada vez que se abre la hoja. */
+  if (choices.pastEvents.length > 0) {
+    const pasados: ReadonlyArray<HTMLElement> = choices.pastEvents.map((c: LinkChoice<string>): HTMLElement =>
+      fila("event", c),
+    )
+    const plegar: HTMLButtonElement = elemento("button")
+    plegar.type = "button"
+    plegar.className = "selector-pasados"
+    const pintarPlegado = (abiertos: boolean): void => {
+      plegar.textContent = `${abiertos ? "▾" : "▸"} ${textos.enlaces.eventosPasados(pasados.length)}`
+      plegar.setAttribute("aria-expanded", abiertos ? "true" : "false")
+      for (const p of pasados) p.hidden = !abiertos
+    }
+    plegar.addEventListener("click", (): void => pintarPlegado(plegar.getAttribute("aria-expanded") !== "true"))
+    pintarPlegado(false)
+    lista.append(plegar, ...pasados)
+  }
   grupo(textos.enlaces.grupoRutinas, "routine", choices.routines)
   sheet.open(title, [texto, pegar, lista])
 }

@@ -234,7 +234,13 @@ test("linkChoices: el orden ignora tildes y mayúsculas; sin nada que enlazar, l
     (n: { readonly name: string }): string => n.name,
   )
   assert.strictEqual(nombres[2], "b")
-  assert.deepEqual(linkChoices(emptyAppState(), nota.id, null), { notes: [], diagrams: [], events: [], routines: [] })
+  assert.deepEqual(linkChoices(emptyAppState(), nota.id, null), {
+    notes: [],
+    diagrams: [],
+    events: [],
+    pastEvents: [],
+    routines: [],
+  })
 })
 
 test("linkChoices: desde un diagrama, sin nota que quitar, salen todas", (): void => {
@@ -376,21 +382,30 @@ test("resolveLink: un evento y una rutina; borrados, rotos", (): void => {
   assert.strictEqual(resolveLink(store.getState(), rutina.id), null)
 })
 
-test("linkChoices: eventos con su día al lado (próximos, con los de todo el día primero, y luego pasados) y rutinas", (): void => {
+test("linkChoices: eventos con su día al lado (próximos, con los de todo el día primero; los pasados, aparte y del más reciente atrás) y rutinas", (): void => {
   const { store, useCases, nota }: ReturnType<typeof conCalendario> = conCalendario()
   useCases.createEvent("2026-10-01" as Day, "09:00" as Time, "Pasado")
+  useCases.createEvent("2026-10-29" as Day, null, "Ayer")
   useCases.createEvent("2026-11-05" as Day, null, "Lejano")
   useCases.createEvent(DIA, "08:30" as Time, "Temprano")
   const r: LinkChoices = linkChoices(store.getState(), nota.id, DIA)
   assert.deepEqual(
     r.events.map((e: { readonly name: string; readonly detail?: string }): string => `${e.detail} ${e.name}`),
-    [
-      "30 de octubre de 2026 Dentista",
-      "30 de octubre de 2026 08:30 Temprano",
-      "5 de noviembre de 2026 Lejano",
-      "1 de octubre de 2026 09:00 Pasado",
-    ],
+    ["30 de octubre de 2026 Dentista", "30 de octubre de 2026 08:30 Temprano", "5 de noviembre de 2026 Lejano"],
   )
+  assert.deepEqual(
+    r.pastEvents.map((e: { readonly name: string; readonly detail?: string }): string => `${e.detail} ${e.name}`),
+    ["29 de octubre de 2026 Ayer", "1 de octubre de 2026 09:00 Pasado"],
+  )
+  /* Sin «hoy», nada es pasado: van todos juntos, por tiempo. */
+  const sinHoy: LinkChoices = linkChoices(store.getState(), nota.id, null)
+  assert.strictEqual(sinHoy.pastEvents.length, 0)
+  assert.strictEqual(sinHoy.events[0]?.name, "Pasado")
+  /* Con todo ya pasado, ninguno queda arriba. */
+  const despues: LinkChoices = linkChoices(store.getState(), nota.id, "2026-12-01" as Day)
+  assert.strictEqual(despues.events.length, 0)
+  assert.strictEqual(despues.pastEvents[0]?.name, "Lejano")
+  assert.strictEqual(despues.pastEvents.length, 5)
   assert.deepEqual(
     r.routines.map((x: { readonly name: string }): string => x.name),
     ["Leer"],

@@ -19,6 +19,7 @@ import type {
 } from "#core/index"
 import { buildLink, diagramId, eventId, noteId, routineId } from "#core/index"
 import { dayTitle } from "./calendarMonth.js"
+import { eventsByTime, splitPast } from "./eventList.js"
 import type { FormattedLine, LineLink, LineSpan } from "./markdownLine.js"
 import { textos } from "./textos/idioma.js"
 
@@ -126,48 +127,46 @@ export interface LinkChoice<Id extends string> {
 export interface LinkChoices {
   readonly notes: ReadonlyArray<LinkChoice<NoteId>>
   readonly diagrams: ReadonlyArray<LinkChoice<DiagramId>>
+  /** Los de hoy en adelante, del más próximo al más lejano. */
   readonly events: ReadonlyArray<LinkChoice<EventId>>
+  /** Los ya pasados, del más reciente atrás: la hoja los pliega aparte. */
+  readonly pastEvents: ReadonlyArray<LinkChoice<EventId>>
   readonly routines: ReadonlyArray<LinkChoice<RoutineId>>
 }
 
 const porNombre = (a: { readonly name: string }, b: { readonly name: string }): number =>
   a.name.localeCompare(b.name, "es", { sensitivity: "base" })
 
-/** Los eventos de hoy en adelante, del más próximo al más lejano, y luego los pasados, del más reciente atrás. */
-const eventosParaEnlazar = (eventos: ReadonlyArray<CalendarEvent>, hoy: Day | null): ReadonlyArray<CalendarEvent> => {
-  const orden = (a: CalendarEvent, b: CalendarEvent): number =>
-    a.day === b.day ? (a.time ?? "").localeCompare(b.time ?? "") : a.day.localeCompare(b.day)
-  const todos: ReadonlyArray<CalendarEvent> = [...eventos].sort(orden)
-  if (hoy === null) return todos
-  const futuros: ReadonlyArray<CalendarEvent> = todos.filter((e: CalendarEvent): boolean => e.day >= hoy)
-  const pasados: ReadonlyArray<CalendarEvent> = todos.filter((e: CalendarEvent): boolean => e.day < hoy).reverse()
-  return [...futuros, ...pasados]
-}
+/** Un evento como algo que se elige, con su día y su hora al lado. */
+const eventoElegible = (e: CalendarEvent): LinkChoice<EventId> => ({
+  id: e.id,
+  name: e.title,
+  detail: e.time === undefined ? dayTitle(e.day) : `${dayTitle(e.day)} ${e.time}`,
+})
 
 /**
  * A qué se puede enlazar desde la nota `excluding` (o desde un diagrama, con
  * `null`): las demás notas, los diagramas, los eventos (con su día y su hora al
- * lado) y las rutinas. Los contextos, por ahora, no.
+ * lado; los pasados, aparte) y las rutinas. Los contextos, por ahora, no.
  */
-export const linkChoices = (state: AppState, excluding: NoteId | null, today: Day | null): LinkChoices => ({
-  notes: Object.values(state.notes)
-    .filter((n: Note): boolean => n.id !== excluding)
-    .map((n: Note): LinkChoice<NoteId> => ({ id: n.id, name: n.name }))
-    .sort(porNombre),
-  diagrams: Object.values(state.diagrams)
-    .map((d: Diagram): LinkChoice<DiagramId> => ({ id: d.id, name: d.name }))
-    .sort(porNombre),
-  events: eventosParaEnlazar(Object.values<CalendarEvent>(state.events), today).map(
-    (e: CalendarEvent): LinkChoice<EventId> => ({
-      id: e.id,
-      name: e.title,
-      detail: e.time === undefined ? dayTitle(e.day) : `${dayTitle(e.day)} ${e.time}`,
-    }),
-  ),
-  routines: Object.values<Routine>(state.routines)
-    .map((r: Routine): LinkChoice<RoutineId> => ({ id: r.id, name: r.name }))
-    .sort(porNombre),
-})
+export const linkChoices = (state: AppState, excluding: NoteId | null, today: Day | null): LinkChoices => {
+  /* En el mismo orden que la lista de eventos del calendario. */
+  const eventos: ReturnType<typeof splitPast> = splitPast(eventsByTime(state), today)
+  return {
+    notes: Object.values(state.notes)
+      .filter((n: Note): boolean => n.id !== excluding)
+      .map((n: Note): LinkChoice<NoteId> => ({ id: n.id, name: n.name }))
+      .sort(porNombre),
+    diagrams: Object.values(state.diagrams)
+      .map((d: Diagram): LinkChoice<DiagramId> => ({ id: d.id, name: d.name }))
+      .sort(porNombre),
+    events: eventos.upcoming.map(eventoElegible),
+    pastEvents: [...eventos.past].reverse().map(eventoElegible),
+    routines: Object.values<Routine>(state.routines)
+      .map((r: Routine): LinkChoice<RoutineId> => ({ id: r.id, name: r.name }))
+      .sort(porNombre),
+  }
+}
 
 /**
  * El texto que lleva un enlace nuevo si nadie escribe otro. Una web, su host sin
