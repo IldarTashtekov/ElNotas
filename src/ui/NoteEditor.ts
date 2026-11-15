@@ -42,7 +42,8 @@ import {
   toggleCheckbox,
   toggleChecked,
 } from "./editor.js"
-import { isInlinePaste, pastedLines } from "./pastedLines.js"
+import type { StrayPaste } from "./pastedLines.js"
+import { hasLineBreak, isInlinePaste, pastedLines, strayPaste } from "./pastedLines.js"
 import type { LinkBubble } from "./linkBubble.js"
 import { createLinkBubble } from "./linkBubble.js"
 import type { LinkKind, ResolvedLink } from "./linkActions.js"
@@ -154,6 +155,24 @@ const crudoDelCampo = (raiz: Node): string => {
   let crudo: string = ""
   for (const nodo of raiz.childNodes) crudo += crudoDeNodo(nodo)
   return crudo
+}
+
+/**
+ * La cadena cruda del campo contando como salto lo que el navegador pone al
+ * meter varios renglones por su cuenta: un `<br>` que no sea el del final (el de
+ * una línea vacía) y cada bloque (`div`, `p`) tras el primero. Sólo la lee la red
+ * del pegado: para todo lo demás, una línea no lleva saltos.
+ */
+const crudoConSaltos = (raiz: Node): string => {
+  const hijos: ReadonlyArray<Node> = [...raiz.childNodes]
+  return hijos
+    .map((nodo: Node, i: number): string => {
+      if (!(nodo instanceof Element)) return crudoDeNodo(nodo)
+      if (nodo.tagName === "BR") return i === hijos.length - 1 ? "" : "\n"
+      if (nodo.tagName === "DIV" || nodo.tagName === "P") return `${i === 0 ? "" : "\n"}${crudoConSaltos(nodo)}`
+      return crudoDeNodo(nodo)
+    })
+    .join("")
 }
 
 /** Si el campo lleva algún `span` (palabras con formato, marcas o bloques): sólo la activa con énfasis o enlaces. */
@@ -1216,16 +1235,41 @@ export const createNoteEditor = ({
     } else if (evento.inputType === "insertText" && evento.data !== null) escribirJuntoABloque(evento, evento.data)
   })
 
+  /**
+   * La red del pegado: si el navegador metió líneas dentro de ésta sin que el
+   * `paste` las viera, la línea vuelve a lo que era (`previo`, menos lo que
+   * sustituyeran) y entran como líneas, igual que al pegarlas. Dice si actuó.
+   */
+  const recogerColado = (id: ContentId, campo: HTMLElement, previo: string, porPegado: boolean): boolean => {
+    const leido: string = crudoConSaltos(campo)
+    /* El cursor se cuenta sin esos saltos: si los hay, no vale y el sitio se deduce. */
+    const cursor: number | null = leido === crudoDelCampo(campo) ? leerCursor(campo) : null
+    const colado: StrayPaste | null = strayPaste(previo, leido, cursor, porPegado)
+    if (colado === null) return false
+    escribirLinea(id, previo.slice(0, colado.at) + previo.slice(colado.until), colado.at)
+    ordenar((): EditResult => pasteLines(deps, { line: id, offset: colado.at }, colado.lines, modo))
+    actualizarBurbuja()
+    return true
+  }
+
+  /* Lo que decía la línea al empezar a componer: en plena composición la red no actúa, y al acabar compara con esto. */
+  let antesDeComponer: { readonly id: ContentId; readonly texto: string } | null = null
+
   lineas.addEventListener("input", (evento: Event): void => {
     const id: ContentId | null = idDe(evento.target)
     const campo: HTMLElement | null = id === null ? null : campoDe(id)
     if (id === null || campo === null) return
+    /* En plena composición no se repinta nunca: el teclado del móvil se rompería. */
+    const componiendoAhora: boolean = componiendo || (evento instanceof InputEvent && evento.isComposing)
+    const previo: string | undefined = textoDe(id)
+    const porPegado: boolean = evento instanceof InputEvent && evento.inputType === "insertFromPaste"
+    if (campo === activa && !componiendoAhora && previo !== undefined && recogerColado(id, campo, previo, porPegado)) {
+      return
+    }
     /* Cada tecla va al estado: el guardado diferido ya agrupa lo que va al disco. */
     useCases.setText(noteId, id, crudoDelCampo(campo))
     /* Teclear suelta el enlace elegido, y con él su burbuja. */
     enlaceElegido = null
-    /* En plena composición no se repinta nunca: el teclado del móvil se rompería. */
-    const componiendoAhora: boolean = componiendo || (evento instanceof InputEvent && evento.isComposing)
     if (campo === activa && !componiendoAhora) sincronizarActiva(campo)
     actualizarBurbuja()
   })
@@ -1233,9 +1277,18 @@ export const createNoteEditor = ({
   /* Acabada la composición se hace lo que se aplazó: repintar si la estructura cambió. */
   lineas.addEventListener("compositionstart", (): void => {
     componiendo = true
+    const id: ContentId | null = activa === null ? null : idDe(activa)
+    const texto: string | undefined = id === null ? undefined : textoDe(id)
+    antesDeComponer = id === null || texto === undefined ? null : { id, texto }
   })
   lineas.addEventListener("compositionend", (): void => {
     componiendo = false
+    /* Hay teclados que pegan de su portapapeles componiendo, sin `paste`: se recoge al acabar. */
+    const antes: { readonly id: ContentId; readonly texto: string } | null = antesDeComponer
+    antesDeComponer = null
+    if (antes !== null && activa !== null && idDe(activa) === antes.id) {
+      if (recogerColado(antes.id, activa, antes.texto, false)) return
+    }
     if (activa !== null) sincronizarActiva(activa)
     actualizarBurbuja()
   })
@@ -1336,7 +1389,7 @@ export const createNoteEditor = ({
     const [unica] = pegadas
     if (isInlinePaste(pegadas) && unica !== undefined && !seleccionFueraDeLaActiva()) {
       /* Con `plaintext-only` y en un renglón, pega el navegador; si no, traería formato o saltos. */
-      if (textoPlano && !texto.includes("\n")) return
+      if (textoPlano && !hasLineBreak(texto)) return
       evento.preventDefault()
       document.execCommand("insertText", false, unica.text)
       return

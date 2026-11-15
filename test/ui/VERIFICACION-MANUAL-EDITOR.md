@@ -222,6 +222,17 @@ copiado de una línea a otra va **como se guarda**: casillas con su marca, forma
 - **M10.** Pegar **una sola palabra** (copiada de dentro de una línea): entra **dentro de la línea**,
   donde el cursor, como siempre. Pegar una lista de fuera con `- [ ] uno` y `- [x] dos`: salen
   **casillas**, la segunda marcada.
+- **M10b.** *(Móvil, la PWA en Chrome.)* ⚠️ Seleccionar con las asas del sistema de una casilla a
+  otra (alguna **marcada** y alguna **con hija**), **Copiar** en su menú, tocar el final de otra
+  línea, mantener pulsado y **Pegar**: entran **casillas**, con su marca y su anidado, no líneas de
+  texto que empiezan por `- [ ]`.
+- **M10c.** *(La red, simulada desde la consola.)* Con el cursor **en medio** de un texto
+  (`hola mundo`, tras `hola `), lanzar
+  `document.execCommand("insertText", false, "- [x] uno\n  - [ ] hija\n- [ ] dos")`: el navegador lo
+  mete en la línea sin pasar por `paste`, y aun así la línea queda **partida** en `hola ` y `mundo`
+  con las **casillas** entre las dos mitades (`uno` marcada, con su hija), como en M8. En una línea
+  **vacía**, ocupan su sitio. Recargar: siguen ahí, y ninguna línea guarda un salto dentro. Escribir
+  normal, y pegar una palabra, **no** parten nada.
 - **M11.** *(Escritorio.)* ⚠️ Seleccionar desde la mitad del primer texto hasta la mitad de la
   **segunda hija** y pulsar **Supr**: se va sólo lo seleccionado, como en un editor de texto. El
   primer texto se queda con lo de antes y se le une lo que queda de la hija; la vacía, la casilla y
@@ -890,3 +901,25 @@ Notas: sin errores en la consola.
 
 Notas: un `corrupt` en la consola, de una nota que el verificador creó sin nombre desde la consola.
 Sin probar: crear el evento pasado desde la interfaz, y el móvil.
+
+
+### Pasada 16 — escritorio, M7, M8, M10 y M10c: el pegado y su red (2026-11-15)
+
+| | |
+|---|---|
+| Fecha | 2026-11-15 |
+| Navegador y versión | el navegador del panel (Linux), Chrome 156 |
+| Quién | el verificador, en el panel, en tres vueltas con el revisor |
+| Commit | `775d48d`, con el cambio sin comitear |
+| Origen | `localhost:8001/?depurar`, con notas creadas desde la consola |
+
+| Paso | Resultado |
+|---|---|
+| M7 | ✅ con un `paste` lanzado a mano (el panel no deja leer el portapapeles): la casilla marcada y sus dos hijas, debajo, y el cursor al final de la última; tras recargar, igual |
+| M8 | ✅ (igual) en medio, entre las dos mitades; al principio, encima; en la vacía, en su sitio |
+| M10 | ✅ (igual) una palabra entra dentro de la línea; `- [ ] uno` y `- [x] dos`, dos casillas, la segunda marcada |
+| M10c | ✅ en medio de un texto, al final, en una línea vacía y en una hija (entran como hermanas): casillas de verdad en el modelo y ningún `text` con salto; tras recargar, igual. También con los saltos como `<br>` y un `input` de `insertFromPaste`, y con lo colado en plena composición (se recoge en el `compositionend`). Escribir, Intro, Retroceso, Tabulador, una palabra insertada y una composición normal (`á`) no parten nada |
+| M10b | ⏭ móvil, el usuario |
+
+Notas: lo colado en una composición como `x` + salto + casilla deja `x` en una línea de texto propia,
+como al pegarlo. Sin errores nuevos en la consola.

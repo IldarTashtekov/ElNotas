@@ -71,10 +71,15 @@ resumen, en `TERMINADAS.md`.
 
 **Pedida por el usuario el 2026-11-15**, tras usar la app. Rama `retoques-de-uso`.
 
-- [ ] **3. Pegar casillas con el «Pegar» del menú del móvil** *(pensar)*: entran como texto
-      `- [ ] …`. Causa sin confirmar: en el panel no se reproduce. Una segunda red, que lea lo que
-      el navegador inserta «por pegado» aunque no llegue el `paste`.
-      **Se cierra cuando** el usuario lo pasa en el móvil y queda anotado en la lista del editor.
+- [ ] **3. Pegar casillas con el «Pegar» del menú del móvil** *(pensar)*: en la PWA en Chrome de
+      Android, copiadas de una línea a otra, entran como texto `- [ ] …`. **Causa sin confirmar**
+      (en el panel no se reproduce), con dos caminos posibles y los dos cubiertos el 2026-11-15:
+      que el `paste` no reciba el texto y pegue el navegador (queda **una** línea con saltos
+      dentro: ahora la recoge `strayPaste` en el `input`, y en el `compositionend`), o que
+      `pastedLines` no reconozca los renglones (ahora acepta espacios duros, marcas invisibles y
+      cualquier salto). Pasados M7, M8, M10 y M10c en el panel. Si sigue fallando, mirar las letras
+      exactas de una línea mal pegada en una copia de seguridad exportada.
+      **Se cierra cuando** el usuario pasa M10b en el móvil y queda anotado en la lista del editor.
 - [ ] **4. Los días de las rutinas, deslizables hacia atrás** *(pensar)*: día a día, sólo
       deslizando, con tope en hoy; raya entre domingo y lunes; la cuenta, siempre la de la semana
       de hoy; sin mes en la cabecera; no se guarda. *Decidido por el usuario el 2026-11-15.*
