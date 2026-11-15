@@ -329,6 +329,11 @@
   grid-template-columns: minmax(0, 1fr) repeat(7, 8.5%) 2.8rem;
   padding: 0 0.3rem;
 }
+/* El borde que llevan las filas, sin verse: sin él sus columnas no caen justo encima de las de ellas. */
+.rutinas-cabecera {
+  border: solid transparent;
+  border-width: 0 1px;
+}
 .rutinas-cabecera span {
   color: var(--muted);
   font-size: 0.7rem;
@@ -337,6 +342,7 @@
   white-space: pre;
 }
 .rutinas-cabecera .hoy {
+  background: var(--accent-soft);
   color: var(--accent);
 }
 /* Encima de la cuenta: % lleva a la gráfica y ▦, de vuelta al mes. */
@@ -389,6 +395,19 @@
 }
 .rutina-dia.marcado {
   color: var(--accent);
+}
+/* La columna de hoy, más clara de arriba abajo; en la fila tocada o levantada, que ya llevan ese fondo, un tono más. */
+.rutina-dia.hoy {
+  background: var(--accent-soft);
+}
+.rutina-fila.tocada .rutina-dia.hoy,
+.rutina-fila.levantada .rutina-dia.hoy {
+  background: var(--line);
+}
+/* Sobre ese tono, el «·» apagado no se leería. */
+.rutina-fila.tocada .rutina-dia.hoy:not(.marcado),
+.rutina-fila.levantada .rutina-dia.hoy:not(.marcado) {
+  color: var(--muted);
 }
 .rutina-dia:disabled {
   cursor: default;

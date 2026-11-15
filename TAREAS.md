@@ -71,9 +71,6 @@ resumen, en `TERMINADAS.md`.
 
 **Pedida por el usuario el 2026-11-15**, tras usar la app. Rama `retoques-de-uso`.
 
-- [ ] **2. La columna de hoy, más clara en la tabla de rutinas** *(mecánica)*: un fondo suave en la
-      cabecera y en la casilla de hoy de cada fila, distinto en la fila tocada.
-      **Se cierra cuando** su paso queda anotado en la lista del calendario.
 - [ ] **3. Pegar casillas con el «Pegar» del menú del móvil** *(pensar)*: entran como texto
       `- [ ] …`. Causa sin confirmar: en el panel no se reproduce. Una segunda red, que lea lo que
       el navegador inserta «por pegado» aunque no llegue el `paste`.

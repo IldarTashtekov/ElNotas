@@ -117,6 +117,11 @@ y otra sin ella; hoy es miércoles 28 de octubre de 2026.
   elegida. La de rutinas lleva **+ Rutina** y, con rutinas, una **tabla**: una cabecera con L M X J V
   S D y el número de cada día (hoy resaltado) y una fila por rutina con su nombre, siete casillas y
   «n/meta» (o «n» sin meta). Sin redondas, sin ⋮ y sin desplegables.
+- **E1b.** **La columna de hoy se ve de arriba abajo:** su cabecera y su casilla en **cada fila**
+  llevan un fondo más claro que las demás. En la **fila tocada**, que ya lleva ese fondo, la casilla
+  de hoy sigue distinguiéndose (un tono más) y su **«·» sin marcar se lee**; lo mismo en una fila
+  **levantada** para reordenar. La columna cae **justo debajo** de su cabecera (misma x y mismo
+  ancho). En los **tres fósforos**.
 - **E2.** **+ Rutina** pide un nombre y una meta (**Sin meta** o de 1 a 7 días a la semana); con el
   nombre vacío no hace nada, y **Crear** la añade con la meta elegida.
 - **E3.** La fila enseña **sólo** la semana de hoy; no hay semanas anteriores ni «Ver más».
@@ -502,4 +507,23 @@ A9  ✅ — sin la ficha, `elnotas:windows` no lleva «calendar» y ▦ sigue ab
 Notas: los clics se hicieron por JavaScript y el estado se leyó del DOM y de `localStorage`; hay
 capturas del A1 y del A6 (el panel las entrega con un paso de retraso). Falta pasarla a 375 px y
 en el móvil cuando haya contenido (7g).
+```
+
+```
+Fecha:        2026-11-15
+Navegador:    el navegador del panel (Linux), Chrome 156
+Quién:        el verificador, en el panel, en dos vueltas con el revisor; la medida final, Claude
+Commit:       56116ca, con el cambio sin comitear
+Origen:       localhost:8001/?depurar, en inglés, con tres rutinas creadas desde la consola
+
+E1b ✅ — cabecera y casilla de hoy de cada fila con el fondo suave (verde rgb(11,58,24), ámbar
+    rgb(58,40,5), magenta rgb(69,0,77)); en la fila tocada, un tono más (rgb(21,92,40),
+    rgb(90,66,16), rgb(102,0,90)), con el «·» sin marcar en el color apagado claro y la X en el de
+    acento. La fila levantada, igual, medida añadiendo la clase a mano. Las siete columnas, en la
+    misma x y con el mismo ancho que su cabecera, a 1024 px y a 375 px; la cabecera, del mismo
+    alto que antes (32,09 px)
+
+Notas: la primera vuelta dio ❌ en la alineación (a la cabecera le faltaba el borde lateral de las
+filas: hasta 0,9 px de desfase) y la segunda, 2 px de más de alto; arreglados. Hoy es domingo: las
+casillas futuras apagadas no se pudieron mirar. Sin pasar en el móvil.
 ```

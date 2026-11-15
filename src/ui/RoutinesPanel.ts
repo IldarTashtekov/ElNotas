@@ -150,6 +150,8 @@ export const createRoutinesPanel = ({
       )
       b.disabled = c.future && !c.marked
       b.classList.toggle("marcado", c.marked)
+      /* La columna de hoy se ve de arriba abajo, no sólo en la cabecera. */
+      b.classList.toggle("hoy", c.day === hoy)
       b.setAttribute("aria-pressed", c.marked ? "true" : "false")
       b.setAttribute("aria-label", `${r.name}, ${dayTitle(c.day)}`)
       return b

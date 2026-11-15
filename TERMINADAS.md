@@ -392,6 +392,9 @@ atrás), `5b0095e` («Compartir»), `c3de6e7` y `3433866` (el icono), `6abcdda` 
 - **Retoques de uso, 1: los eventos pasados, plegados en la hoja de enlazar** (2026-11-15, rama `retoques-de-uso`):
   `linkChoices` da `pastEvents` aparte, y la hoja los pone bajo «▸ Eventos pasados (N)», cerrada cada vez que se
   abre; en la nota y en el lienzo. El orden, el de la lista de eventos del calendario. P15 de la lista del editor.
+- **Retoques de uso, 2: la columna de hoy, más clara en la tabla de rutinas** (2026-11-15): fondo suave en la
+  cabecera y en la casilla de hoy de cada fila, un tono más en la fila tocada o levantada; de paso, la cabecera
+  lleva el borde lateral de las filas y sus columnas caen justo encima. E1b de la lista del calendario.
 - **G1: ↑ ↓ por la columna que se ve** (2026-11-10, tras cerrar la Fase 11, deuda que sacó su pasada): el salto
   entre líneas mide en pantalla en vez de contar letras; ↑ hacia una línea larga cae en su última fila. Sin
   medida, como antes. Sin prueba en Node: el paso G1 de la lista del editor, ampliado. Donde una fila se
