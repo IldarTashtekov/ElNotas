@@ -167,7 +167,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 **Dominio**
 - Estado normalizado con `ItemRef`. `Versioned` con `revision` opaca. En un contexto, `hidden` ⊆ `items`.
 - Calendario: `Day`/`Time` son texto; eventos y rutinas en el core, **sin grupos**; semanas de lunes a domingo;
-  «hoy» lo da la plataforma; su orden, fuera del core. Evento: `*` en el día, **sin estado de hecho**; rutina tocada: sus días, con borde brillante.
+  «hoy» lo da la plataforma; su orden, fuera del core. Evento: `*` en el día, **sin estado de hecho**; rutina tocada: sus días, con borde brillante; su tabla se desliza día a día hacia atrás, sin pasar de la semana de hoy, que es siempre la de la cuenta.
 - `Position`: `root-end`, `after`, `before`, `last-child-of`, para `insert` y `move`. ⚠️ No la justifiques por la barra.
 - Nueve operaciones; **ni `indent`/`outdent`**. ⚠️ Anidar NO es `indent`: actúa en la siguiente. `move`: varias, juntas,
   con sus hijas; con un texto, a la raíz. «⠿ Ordenar»: tocar elige, se arrastra por el `⠿`, el dedo da la profundidad.

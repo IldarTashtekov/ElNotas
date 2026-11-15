@@ -334,6 +334,17 @@
   border: solid transparent;
   border-width: 0 1px;
 }
+/* Sobre los días se desliza de lado: el dedo no debe mover la página antes. */
+.rutinas-cabecera {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* La raya entre el domingo de una semana y el lunes de la siguiente, al deslizar. */
+.rutinas-dia.lunes,
+.rutina-dia.lunes {
+  border-left: 1px solid var(--muted);
+}
 .rutinas-cabecera span {
   color: var(--muted);
   font-size: 0.7rem;
@@ -409,7 +420,7 @@
 .rutina-fila.levantada .rutina-dia.hoy:not(.marcado) {
   color: var(--muted);
 }
-.rutina-dia:disabled {
+.rutina-dia[aria-disabled="true"] {
   cursor: default;
   opacity: 0.4;
 }

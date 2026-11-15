@@ -96,6 +96,8 @@ export interface CalendarPanel {
   readonly element: HTMLElement
   /** Lleva el calendario a eso: el evento, con su hoja de edición, o la rutina, tocada. */
   readonly show: (target: CalendarTarget) => void
+  /** El calendario deja de verse: lo que se deslizó vuelve a su sitio. */
+  readonly rewind: () => void
   readonly destroy: () => void
 }
 
@@ -406,6 +408,8 @@ export const createCalendarPanel = ({
   pestanas.setAttribute("role", "tablist")
   const elegirPestana = (cual: CalendarTab): void => {
     tabs.set(cual)
+    /* Al cambiar de pestaña, la tabla de rutinas vuelve a la semana de hoy. */
+    rutinas.rewind()
     pintarMes()
     ponerModo()
     eventos.element.hidden = cual !== "events"
@@ -459,6 +463,7 @@ export const createCalendarPanel = ({
       pintarMes()
       abrirEvento(evento)
     },
+    rewind: (): void => rutinas.rewind(),
     destroy: (): void => {
       alCambiar()
       rutinas.destroy()

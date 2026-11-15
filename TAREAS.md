@@ -80,11 +80,9 @@ resumen, en `TERMINADAS.md`.
       cualquier salto). Pasados M7, M8, M10 y M10c en el panel. Si sigue fallando, mirar las letras
       exactas de una línea mal pegada en una copia de seguridad exportada.
       **Se cierra cuando** el usuario pasa M10b en el móvil y queda anotado en la lista del editor.
-- [ ] **4. Los días de las rutinas, deslizables hacia atrás** *(pensar)*: día a día, sólo
-      deslizando, con tope en hoy; raya entre domingo y lunes; la cuenta, siempre la de la semana
-      de hoy; sin mes en la cabecera; no se guarda. *Decidido por el usuario el 2026-11-15.*
-      **Se cierra cuando** lo que decide tiene sus pruebas y su rotura, y sus pasos quedan anotados
-      en la lista del calendario.
+- [ ] **4. Deslizar los días de las rutinas, con el dedo** *(lo del móvil)*: hecho y pasado en el
+      panel el 2026-11-15 (E3 a E3e de la lista del calendario); falta el dedo de verdad.
+      **Se cierra cuando** el usuario pasa E3b y E3e en el móvil y queda anotado en esa lista.
 
 ### Fase 13 — Aspecto de grimorio medieval, y lo que no tenía fase — PLANIFICADA, la siguiente
 

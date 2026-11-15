@@ -1,6 +1,7 @@
 /**
  * La lista de rutinas bajo el mes, como una tabla: una fila por rutina con los
- * siete días de la semana de hoy, que se marcan pulsándolos. Tocar una fila la
+ * siete días de la semana de hoy, que se marcan pulsándolos; deslizando sobre
+ * ellos se va día a día hacia atrás, para corregir los pasados. Tocar una fila la
  * deja «tocada» y sólo ella pinta sus días en el mes. Pulsarla dos veces, fuera
  * de los días, abre la hoja con renombrar, meta, archivar y borrar; las
  * archivadas van en una vista aparte. Mantener pulsada una fila la mueve. Un
@@ -11,6 +12,7 @@
  */
 
 import type { Day, Logger, Routine, RoutineId, Store, UseCases } from "#core/index"
+import { parseDay } from "#core/index"
 import type { BackStack } from "./backStack.js"
 import type { CalendarOrder, CalendarOrderPersistence } from "./calendarOrder.js"
 import { dayTitle } from "./calendarMonth.js"
@@ -21,10 +23,12 @@ import type { Tap } from "./gestures.js"
 import type { RoutineChartView } from "./routineCharts.js"
 import type { RoutineList, RoutineRow, RowTap, WeekCell, WeekHeading, WeekRow } from "./routineList.js"
 import {
-  currentWeek,
+  draggedBack,
+  isDaySwipe,
   movedOrder,
   routineList,
   rowTap,
+  shownWeek,
   touchedRoutineIds,
   weekHeadings,
   weekSummary,
@@ -59,6 +63,8 @@ export interface RoutinesPanel {
   readonly touch: (id: RoutineId) => void
   /** Si hay tabla, con su cabecera y el botón de la gráfica: sin rutinas o sin «hoy», no. */
   readonly hasTable: () => boolean
+  /** Deja la tabla en la semana de hoy, si se había deslizado hacia atrás. Lo llama quien esconde el panel. */
+  readonly rewind: () => void
   readonly destroy: () => void
 }
 
@@ -107,7 +113,17 @@ export const createRoutinesPanel = ({
   }
   const filas = (): RoutineList => routineList(store.getState(), leerOrden(), today())
 
-  /* ── La tabla: una fila por rutina, con los siete días de esta semana ── */
+  /* ── La tabla: una fila por rutina, con siete días: los de esta semana, o corridos hacia atrás ── */
+
+  /** Cuántos días atrás está corrida la tabla. No se guarda: al volver, la semana de hoy. */
+  let atras: number = 0
+
+  /** Pone en una columna de la cabecera lo que le toca; al deslizar se reescribe la misma. */
+  const ponerColumna = (col: HTMLElement, h: WeekHeading): void => {
+    col.textContent = `${h.initial}\n${h.number}`
+    col.classList.toggle("hoy", h.today)
+    col.classList.toggle("lunes", h.weekBreak)
+  }
 
   const cabecera = (semanaDeEjemplo: WeekRow, hoy: Day): HTMLElement => {
     const fila: HTMLElement = elemento("div")
@@ -115,8 +131,9 @@ export const createRoutinesPanel = ({
     fila.append(elemento("span"))
     fila.append(
       ...weekHeadings(semanaDeEjemplo, hoy).map((h: WeekHeading): HTMLElement => {
-        const col: HTMLElement = elemento("span", `${h.initial}\n${h.number}`)
-        col.classList.toggle("hoy", h.today)
+        const col: HTMLElement = elemento("span")
+        col.className = "rutinas-dia"
+        ponerColumna(col, h)
         return col
       }),
     )
@@ -135,27 +152,68 @@ export const createRoutinesPanel = ({
     return fila
   }
 
+  /** Pone en una casilla el día que le toca; al deslizar se reescribe la misma, sin cambiarla por otra. */
+  const ponerCelda = (b: HTMLButtonElement, r: Routine, c: WeekCell, hoy: Day): void => {
+    b.textContent = c.marked ? "X" : "·"
+    b.dataset["day"] = c.day
+    /* Un día por llegar no se marca. No va con `disabled`: hay navegadores que a un botón
+       desactivado no le mandan el puntero, y sobre él no se podría empezar a deslizar. */
+    b.setAttribute("aria-disabled", c.future && !c.marked ? "true" : "false")
+    b.classList.toggle("marcado", c.marked)
+    /* La columna de hoy se ve de arriba abajo, no sólo en la cabecera. */
+    b.classList.toggle("hoy", c.day === hoy)
+    b.classList.toggle("lunes", c.weekBreak)
+    b.setAttribute("aria-pressed", c.marked ? "true" : "false")
+    b.setAttribute("aria-label", `${r.name}, ${dayTitle(c.day)}`)
+  }
+
   const celdas = (r: Routine, s: WeekRow, hoy: Day): ReadonlyArray<HTMLButtonElement> =>
     s.cells.map((c: WeekCell): HTMLButtonElement => {
       const b: HTMLButtonElement = boton(
-        c.marked ? "X" : "·",
+        "",
         (): void => {
+          /* El día se lee de la casilla al pulsarla: deslizando, la misma casilla pasa a ser otro día. */
+          const dia: Day | null = parseDay(b.dataset["day"] ?? "")
+          if (dia === null || b.getAttribute("aria-disabled") === "true") return
           /* Marcar un día también toca la rutina: el mes pasa a enseñar la suya. */
           tocada = r.id
-          void useCases.setRoutineDay(r.id, c.day, !c.marked, hoy)
+          void useCases.setRoutineDay(r.id, dia, !b.classList.contains("marcado"), hoy)
           pintar()
           onTouched()
         },
         "rutina-dia",
       )
-      b.disabled = c.future && !c.marked
-      b.classList.toggle("marcado", c.marked)
-      /* La columna de hoy se ve de arriba abajo, no sólo en la cabecera. */
-      b.classList.toggle("hoy", c.day === hoy)
-      b.setAttribute("aria-pressed", c.marked ? "true" : "false")
-      b.setAttribute("aria-label", `${r.name}, ${dayTitle(c.day)}`)
+      ponerCelda(b, r, c, hoy)
       return b
     })
+
+  /**
+   * Deslizando: las casillas y la cabecera que ya hay pasan a ser otros días. No
+   * se cambian por otras, que el dedo está encima de una y soltarla lo cortaría.
+   */
+  const pintarDias = (): void => {
+    const hoy: Day | null = today()
+    if (hoy === null) return
+    let cabeceraPuesta: boolean = false
+    for (const li of lista.querySelectorAll<HTMLLIElement>("li.rutina-fila")) {
+      const rutina: Routine | undefined = store.getState().routines[(li.dataset["id"] ?? "") as RoutineId]
+      const semana: WeekRow | null = rutina === undefined ? null : shownWeek(rutina, hoy, atras)
+      if (rutina === undefined || semana === null) continue
+      const botones: ReadonlyArray<HTMLButtonElement> = [...li.querySelectorAll<HTMLButtonElement>(".rutina-dia")]
+      semana.cells.forEach((c: WeekCell, i: number): void => {
+        const b: HTMLButtonElement | undefined = botones[i]
+        if (b !== undefined) ponerCelda(b, rutina, c, hoy)
+      })
+      /* La cabecera, una vez: los días son los mismos en todas las filas. */
+      if (cabeceraPuesta) continue
+      cabeceraPuesta = true
+      const columnas: ReadonlyArray<HTMLElement> = [...cabeza.querySelectorAll<HTMLElement>(".rutinas-dia")]
+      weekHeadings(semana, hoy).forEach((h: WeekHeading, i: number): void => {
+        const col: HTMLElement | undefined = columnas[i]
+        if (col !== undefined) ponerColumna(col, h)
+      })
+    }
+  }
 
   const fila = (f: RoutineRow, hoy: Day | null): HTMLLIElement => {
     const li: HTMLLIElement = elemento("li")
@@ -174,7 +232,7 @@ export const createRoutinesPanel = ({
     })
     const rutina: Routine | undefined = store.getState().routines[f.id as RoutineId]
     /* Las archivadas llegan sin «hoy»: sólo el nombre. */
-    const semana: WeekRow | null = hoy === null || rutina === undefined ? null : currentWeek(rutina, hoy)
+    const semana: WeekRow | null = hoy === null || rutina === undefined ? null : shownWeek(rutina, hoy, atras)
     if (rutina !== undefined && hoy !== null && semana !== null) {
       li.append(...celdas(rutina, semana, hoy))
       const cuenta: HTMLElement = elemento("span", weekSummary(f.done, f.goal, f.met))
@@ -209,7 +267,7 @@ export const createRoutinesPanel = ({
     const primera: RoutineRow | undefined = todas.visible[0]
     const rutina: Routine | undefined =
       primera === undefined ? undefined : store.getState().routines[primera.id as RoutineId]
-    const semana: WeekRow | null = hoy === null || rutina === undefined ? null : currentWeek(rutina, hoy)
+    const semana: WeekRow | null = hoy === null || rutina === undefined ? null : shownWeek(rutina, hoy, atras)
     lista.replaceChildren(...todas.visible.map((f: RoutineRow): HTMLLIElement => fila(f, hoy)))
     cabeza.replaceChildren(...(hoy === null || semana === null ? [] : [cabecera(semana, hoy)]))
     archivadas.replaceChildren(...todas.archived.map((f: RoutineRow): HTMLLIElement => fila(f, null)))
@@ -229,6 +287,96 @@ export const createRoutinesPanel = ({
     }
     pie.replaceChildren(...botones)
   }
+
+  /* ── Deslizar los días hacia atrás ── */
+
+  /** El arrastre sobre los días: dónde bajó el dedo, lo que estaba corrida la tabla y el ancho de una columna. */
+  let arrastre: {
+    readonly puntero: number
+    readonly x: number
+    readonly y: number
+    readonly inicio: number
+    readonly columna: number
+    deslizando: boolean
+  } | null = null
+  /** Tras deslizar, el `click` que manda el navegador al soltar no marca nada ni toca la fila. */
+  let tragarClick: boolean = false
+
+  /** De una columna a la siguiente, en píxeles; 0 si no hay tabla. */
+  const anchoDeColumna = (): number => {
+    const [a, b] = [...cabeza.querySelectorAll<HTMLElement>(".rutinas-dia")]
+    return a === undefined || b === undefined ? 0 : b.getBoundingClientRect().left - a.getBoundingClientRect().left
+  }
+
+  raiz.addEventListener("pointerdown", (e: PointerEvent): void => {
+    /* Un segundo dedo no corta ni reinicia lo que desliza el primero. */
+    if (arrastre !== null && arrastre.puntero !== e.pointerId) return
+    tragarClick = false
+    arrastre = null
+    if (e.pointerType === "mouse" && e.button !== 0) return
+    /* Sólo sobre los días: en la cabecera o en las casillas de una fila visible. */
+    const enDias: boolean = e.target instanceof Element && e.target.closest(".rutinas-dia, .rutina-dia") !== null
+    if (!enDias) return
+    arrastre = {
+      puntero: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      inicio: atras,
+      columna: anchoDeColumna(),
+      deslizando: false,
+    }
+  })
+
+  /* En la ventana: con el ratón se puede salir de la tabla arrastrando. */
+  const alMover = (e: PointerEvent): void => {
+    const a: typeof arrastre = arrastre
+    const hoy: Day | null = today()
+    if (a === null || a.puntero !== e.pointerId || hoy === null) return
+    const dx: number = e.clientX - a.x
+    if (!a.deslizando && !isDaySwipe(dx, e.clientY - a.y)) return
+    a.deslizando = true
+    const nuevo: number = draggedBack(a.inicio, dx, a.columna, hoy)
+    if (nuevo === atras) return
+    atras = nuevo
+    pintarDias()
+  }
+  const alSoltar = (e: PointerEvent): void => {
+    if (arrastre === null || arrastre.puntero !== e.pointerId) return
+    tragarClick = arrastre.deslizando
+    arrastre = null
+    /* El `click` llega enseguida o no llega (con el dedo, o soltando fuera): que no se trague uno de después. */
+    setTimeout((): void => {
+      tragarClick = false
+    }, 0)
+  }
+  window.addEventListener("pointermove", alMover)
+  window.addEventListener("pointerup", alSoltar)
+  window.addEventListener("pointercancel", alSoltar)
+  /* En la captura: antes de que la casilla o la fila lo vean. */
+  raiz.addEventListener(
+    "click",
+    (e: MouseEvent): void => {
+      if (!tragarClick) return
+      tragarClick = false
+      e.stopPropagation()
+      e.preventDefault()
+    },
+    true,
+  )
+
+  /** La tabla vuelve a la semana de hoy: lo corrido no se guarda. */
+  const volverAHoy = (): void => {
+    if (atras === 0) return
+    atras = 0
+    pintar()
+  }
+  /* Quien esconde el panel (otra pestaña, otra ventana) lo dice con `rewind`. Esto es la red
+     para lo demás que lo tape: escondido no mide nada, y eso es lo que avisa, cuando el
+     navegador vuelve a medir. */
+  const alEsconderse: ResizeObserver = new ResizeObserver((): void => {
+    if (raiz.getClientRects().length === 0) volverAHoy()
+  })
+  alEsconderse.observe(raiz)
 
   /* ── Mover una fila ── */
 
@@ -387,6 +535,13 @@ export const createRoutinesPanel = ({
       raiz.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest" })
     },
     hasTable: (): boolean => today() !== null && filas().visible.length > 0,
-    destroy: soltarArrastre,
+    rewind: volverAHoy,
+    destroy: (): void => {
+      soltarArrastre()
+      alEsconderse.disconnect()
+      window.removeEventListener("pointermove", alMover)
+      window.removeEventListener("pointerup", alSoltar)
+      window.removeEventListener("pointercancel", alSoltar)
+    },
   }
 }

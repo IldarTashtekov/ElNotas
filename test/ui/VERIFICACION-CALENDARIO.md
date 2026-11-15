@@ -124,7 +124,26 @@ y otra sin ella; hoy es miércoles 28 de octubre de 2026.
   ancho). En los **tres fósforos**.
 - **E2.** **+ Rutina** pide un nombre y una meta (**Sin meta** o de 1 a 7 días a la semana); con el
   nombre vacío no hace nada, y **Crear** la añade con la meta elegida.
-- **E3.** La fila enseña **sólo** la semana de hoy; no hay semanas anteriores ni «Ver más».
+- **E3.** Al abrir, la fila enseña la **semana de hoy**, de lunes a domingo; no hay «Ver más».
+- **E3b.** **Deslizar los días hacia atrás.** Arrastrar **a la derecha** sobre las casillas de los
+  días (o sobre su cabecera), con el dedo o con el ratón: la tabla corre **día a día** hacia el
+  pasado, **todas las filas y la cabecera a la vez**, una columna por cada ancho de columna
+  arrastrado, **de golpe** y sin inercia. La cabecera dice la **inicial y el número del día que se
+  ve**. Arrastrar **a la izquierda** vuelve hacia hoy y **se para en la semana de hoy**: no enseña
+  días futuros más allá de ella.
+- **E3c.** Corrida, entre el **domingo** de una semana y el **lunes** de la siguiente hay una
+  **raya** vertical, en la cabecera y en cada fila; en la semana de hoy sin correr, ninguna. La
+  **columna de hoy** (E1b) se mueve con su día y desaparece cuando hoy deja de verse.
+- **E3d.** Corrida, pulsar un día **pasado** lo marca o lo desmarca, y el **mes** lo enseña con el
+  borde si esa rutina es la tocada. La **cuenta** («n/meta») es **siempre la de la semana de hoy**:
+  marcar un día de otra semana no la cambia; uno de la de hoy, sí.
+- **E3e.** **Soltar tras deslizar no marca nada** ni toca o suelta la fila. Un toque sin arrastrar
+  sigue marcando. Mover el dedo **de arriba abajo** sobre los días no desliza, y **mantener
+  pulsada** la fila por el nombre la sigue moviendo (F). Salir del calendario y volver, pasar a
+  **Eventos** y volver a **Rutinas**, o cambiar de **ventana** y volver (también **deprisa**): la
+  tabla sale otra vez en la **semana de hoy**. Marcar un día, o un cambio en otra rutina, **no** la
+  devuelven. Tras deslizar con el dedo, la siguiente pulsación con el **teclado**
+  (Espacio en una casilla) marca: no se pierde.
 - **E4.** Pulsar un día de esa semana lo **marca** (X) o lo **desmarca** (·); los días que aún no
   han llegado salen apagados y **no se pueden marcar**. Al llegar a la meta la cuenta lleva **✓**.
 - **E5.** **Tocar** una fila (en cualquier parte: su **nombre**, su cuenta, el hueco entre ellos, o marcando un día) la resalta:
@@ -526,4 +545,36 @@ E1b ✅ — cabecera y casilla de hoy de cada fila con el fondo suave (verde rgb
 Notas: la primera vuelta dio ❌ en la alineación (a la cabecera le faltaba el borde lateral de las
 filas: hasta 0,9 px de desfase) y la segunda, 2 px de más de alto; arreglados. Hoy es domingo: las
 casillas futuras apagadas no se pudieron mirar. Sin pasar en el móvil.
+```
+
+```
+Fecha:        2026-11-15
+Navegador:    el navegador del panel (Linux), Chrome 156, a 1024 px y a 375 px
+Quién:        el verificador, en el panel, en tres vueltas con el revisor
+Commit:       4c1cea6, con el cambio sin comitear
+Origen:       localhost:8001/?depurar, en inglés, con tres rutinas (Leer 4, Correr sin meta, Agua 7)
+
+E1b ✅ — la columna de hoy, en los tres fósforos, como en la pasada anterior
+E3  ✅ — al abrir, M9..S15, sin raya y con la columna de hoy
+E3b ✅ — con el ratón real y con toques lanzados a mano: 3,2 columnas a la derecha, 3 días atrás
+    (F6..T12), las tres filas y la cabecera a la vez; también arrastrando sobre la cabecera; de
+    golpe; a la izquierda se para en M9..S15. Tres semanas atrás, cruzando a octubre, las
+    iniciales siguen siendo las de cada fecha
+E3c ✅ — la raya, entre domingo y lunes, en la misma x en la cabecera y en las filas; con el lunes
+    en la primera columna, ninguna; con raya, las columnas no cambian de ancho ni de sitio. La
+    columna de hoy sólo sale sin correr (hoy es domingo: corrida un día, el 15 ya no se ve)
+E3d ✅ — corrida, marcar un día de otra semana lo guarda con su fecha y no cambia la cuenta; uno
+    de la semana de hoy, sí; la tabla sigue corrida, y el mes lo enseña con el borde
+E3e ✅ — soltar tras deslizar no marca ni toca la fila (ratón, y toque con su `click`); sin
+    `click` detrás, la siguiente pulsación (Espacio en una casilla) marca; de arriba abajo no
+    desliza; mantener pulsado el nombre levanta la fila (simulado); un segundo dedo no corta al
+    primero. Vuelve a la semana de hoy con ✕ y ▦, con Eventos → Rutinas y con General →
+    Calendario, también en la misma llamada; marcar un día o crear y borrar otra rutina no la
+    devuelven. A 375 px, igual y sin barra horizontal
+E4  ⏭ — hoy es domingo y no hay días por llegar. Con `aria-disabled="true"` puesto a mano en una
+    casilla: apagada (opacidad 0,4), un clic no la marca, y desde ella se puede deslizar
+
+Notas: en la segunda vuelta, cambiar de ventana y volver en menos de ~0,6 s dejaba la tabla corrida
+(dependía de un `ResizeObserver`); ahora quien esconde el panel se lo dice. Con una capa encima de
+la ventana del calendario (⚙) también vuelve a hoy. Sin pasar en el móvil: el dedo de verdad.
 ```

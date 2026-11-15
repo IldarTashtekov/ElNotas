@@ -394,6 +394,7 @@ export const mountWindowsView = (
       notas.update(null, [], [])
       soltarEditor()
       soltarLienzo()
+      if (!zonaCalendario.hidden) panelCalendario.rewind()
       zonaCalendario.hidden = true
       sinVentanas.hidden = false
       return
@@ -405,6 +406,8 @@ export const mountWindowsView = (
     titulo.show(vista.title, vista.renames !== null || vista.editsNote !== null || vista.editsDiagram !== null)
 
     const nota: Note | undefined = vista.editsNote === null ? undefined : estado.notes[vista.editsNote]
+    /* Al dejar la ventana del calendario, su tabla de rutinas vuelve a la semana de hoy. */
+    if (!vista.showsCalendar && !zonaCalendario.hidden) panelCalendario.rewind()
     zonaCalendario.hidden = !vista.showsCalendar
     if (vista.showsCalendar) {
       notas.element.hidden = true

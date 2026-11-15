@@ -4,10 +4,12 @@ import type { AppState, Day, Routine, RoutineId } from "#core/index"
 import { revision } from "#core/domain/Ids"
 import { NO_ORDER } from "#ui/calendarOrder"
 import {
-  currentWeek,
+  draggedBack,
+  isDaySwipe,
   movedOrder,
   rowTap,
   routineList,
+  shownWeek,
   touchedRoutineIds,
   weekHeadings,
   weekSummary,
@@ -80,7 +82,7 @@ describe("touchedRoutineIds", (): void => {
 
 describe("weekHeadings", (): void => {
   it("inicial y número de cada día, con hoy señalado", (): void => {
-    const w: WeekRow | null = currentWeek(rutina("a", []), HOY)
+    const w: WeekRow | null = shownWeek(rutina("a", []), HOY, 0)
     if (w === null) assert.fail("la semana tenía que existir")
     const h: ReadonlyArray<WeekHeading> = weekHeadings(w, HOY)
     assert.deepEqual(
@@ -94,10 +96,10 @@ describe("weekHeadings", (): void => {
   })
 })
 
-describe("currentWeek", (): void => {
+describe("shownWeek", (): void => {
   it("la semana de hoy con sus siete días y los futuros", (): void => {
     const r: Routine = rutina("a", ["2026-06-30", "2026-06-23"], { weeklyGoal: 1 })
-    const w: WeekRow | null = currentWeek(r, HOY)
+    const w: WeekRow | null = shownWeek(r, HOY, 0)
     assert.deepEqual([w?.done, w?.met, w?.goal], [1, true, 1])
     assert.deepEqual(w?.cells.map((c: WeekCell): string => c.day).slice(0, 2), ["2026-06-29", "2026-06-30"])
     assert.deepEqual(
@@ -111,7 +113,93 @@ describe("currentWeek", (): void => {
   })
 
   it("null donde el calendario se acaba", (): void => {
-    assert.equal(currentWeek(rutina("a", []), d("9999-12-31")), null)
+    assert.equal(shownWeek(rutina("a", []), d("9999-12-31"), 0), null)
+    assert.equal(shownWeek(rutina("a", []), d("0001-01-10"), 30), null)
+  })
+
+  it("corrida hacia atrás: otros siete días, con sus marcas, y la cuenta sigue siendo la de la semana de hoy", (): void => {
+    const r: Routine = rutina("a", ["2026-06-30", "2026-06-26", "2026-06-23"], { weeklyGoal: 1 })
+    const w: WeekRow | null = shownWeek(r, HOY, 4)
+    assert.deepEqual(
+      w?.cells.map((c: WeekCell): string => c.day),
+      ["2026-06-25", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01"],
+    )
+    assert.deepEqual(
+      w?.cells.map((c: WeekCell): boolean => c.marked),
+      [false, true, false, false, false, true, false],
+    )
+    /* Sólo el 30 de junio es de la semana de hoy: la cuenta no mira lo que se ve. */
+    assert.deepEqual([w?.done, w?.met, w?.goal], [1, true, 1])
+    /* Corrida, ya no se ve ningún día por llegar. */
+    assert.deepEqual(
+      w?.cells.some((c: WeekCell): boolean => c.future),
+      false,
+    )
+  })
+
+  it("hacia delante no se corre: un número negativo es la semana de hoy", (): void => {
+    const dias = (atras: number): ReadonlyArray<string> =>
+      shownWeek(rutina("a", []), HOY, atras)?.cells.map((c: WeekCell): string => c.day) ?? []
+    assert.deepEqual(dias(-7), dias(0))
+    assert.deepEqual(dias(2.4), dias(2))
+  })
+
+  it("la raya va en el lunes que no es la primera columna; sin correr, en ninguna", (): void => {
+    const raya = (atras: number): ReadonlyArray<boolean> =>
+      shownWeek(rutina("a", []), HOY, atras)?.cells.map((c: WeekCell): boolean => c.weekBreak) ?? []
+    assert.deepEqual(raya(0), [false, false, false, false, false, false, false])
+    assert.deepEqual(raya(4), [false, false, false, false, true, false, false])
+    assert.deepEqual(raya(7), [false, false, false, false, false, false, false])
+  })
+})
+
+describe("weekHeadings, corrida", (): void => {
+  it("la inicial es la del día que se ve, no la de su columna, y lleva la raya de su casilla", (): void => {
+    const w: WeekRow | null = shownWeek(rutina("a", []), HOY, 4)
+    if (w === null) assert.fail("los días tenían que existir")
+    const h: ReadonlyArray<WeekHeading> = weekHeadings(w, HOY)
+    assert.deepEqual(
+      h.map((x: WeekHeading): string => `${x.initial}${x.number}`),
+      ["J25", "V26", "S27", "D28", "L29", "M30", "X1"],
+    )
+    assert.deepEqual(
+      h.map((x: WeekHeading): boolean => x.weekBreak),
+      [false, false, false, false, true, false, false],
+    )
+    /* Hoy (el 2) ya no se ve. */
+    assert.deepEqual(
+      h.some((x: WeekHeading): boolean => x.today),
+      false,
+    )
+  })
+})
+
+describe("deslizar los días", (): void => {
+  it("isDaySwipe: de lado, más de lo que tiembla el dedo y más que de arriba abajo", (): void => {
+    assert.equal(isDaySwipe(11, 0), true)
+    assert.equal(isDaySwipe(-30, 12), true)
+    assert.equal(isDaySwipe(10, 0), false)
+    assert.equal(isDaySwipe(20, 25), false)
+    assert.equal(isDaySwipe(0, 40), false)
+  })
+
+  it("draggedBack: una columna a la derecha, un día atrás; a la izquierda, de vuelta, sin pasar de hoy", (): void => {
+    assert.equal(draggedBack(0, 30, 30, HOY), 1)
+    assert.equal(draggedBack(0, 44, 30, HOY), 1)
+    assert.equal(draggedBack(0, 46, 30, HOY), 2)
+    assert.equal(draggedBack(3, -60, 30, HOY), 1)
+    assert.equal(draggedBack(3, 300, 30, HOY), 13)
+    /* A la izquierda desde la semana de hoy no hay nada: el futuro no se enseña. */
+    assert.equal(draggedBack(0, -90, 30, HOY), 0)
+    assert.equal(draggedBack(2, -500, 30, HOY), 0)
+  })
+
+  it("draggedBack: sin medida de columna o más allá del principio del calendario, se queda donde estaba", (): void => {
+    assert.equal(draggedBack(2, 100, 0, HOY), 2)
+    assert.equal(draggedBack(2, -100, 0, HOY), 2)
+    assert.equal(draggedBack(2, Number.NaN, 30, HOY), 2)
+    assert.equal(draggedBack(0, 30 * 400, 30, d("0001-06-15")), 0)
+    assert.equal(draggedBack(0, 30, 30, d("0001-06-15")), 1)
   })
 })
 
