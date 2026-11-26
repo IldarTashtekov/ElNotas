@@ -67,23 +67,6 @@ resumen, en `TERMINADAS.md`.
 - **El recorrido conjunto de las listas**, `test/ui/VERIFICACION-SENTADA.md` (Fase 5): quedó para
   la próxima vez que se pasen las del lienzo.
 
-### Tanda sin fase — Retoques tras usar la app — EN CURSO
-
-**Pedida por el usuario el 2026-11-15**, tras usar la app. Rama `retoques-de-uso`.
-
-- [ ] **3. Pegar casillas con el «Pegar» del menú del móvil** *(pensar)*: en la PWA en Chrome de
-      Android, copiadas de una línea a otra, entran como texto `- [ ] …`. **Causa sin confirmar**
-      (en el panel no se reproduce), con dos caminos posibles y los dos cubiertos el 2026-11-15:
-      que el `paste` no reciba el texto y pegue el navegador (queda **una** línea con saltos
-      dentro: ahora la recoge `strayPaste` en el `input`, y en el `compositionend`), o que
-      `pastedLines` no reconozca los renglones (ahora acepta espacios duros, marcas invisibles y
-      cualquier salto). Pasados M7, M8, M10 y M10c en el panel. Si sigue fallando, mirar las letras
-      exactas de una línea mal pegada en una copia de seguridad exportada.
-      **Se cierra cuando** el usuario pasa M10b en el móvil y queda anotado en la lista del editor.
-- [ ] **4. Deslizar los días de las rutinas, con el dedo** *(lo del móvil)*: hecho y pasado en el
-      panel el 2026-11-15 (E3 a E3e de la lista del calendario); falta el dedo de verdad.
-      **Se cierra cuando** el usuario pasa E3b y E3e en el móvil y queda anotado en esa lista.
-
 ### Fase 13 — Aspecto de grimorio medieval, y lo que no tenía fase — PLANIFICADA, la siguiente
 
 **Pedida por el usuario el 2026-11-04.** **Qué es:** cambiar el aspecto de terminal de fósforo por

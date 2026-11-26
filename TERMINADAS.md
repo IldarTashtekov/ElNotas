@@ -395,10 +395,14 @@ atrás), `5b0095e` («Compartir»), `c3de6e7` y `3433866` (el icono), `6abcdda` 
 - **Retoques de uso, 2: la columna de hoy, más clara en la tabla de rutinas** (2026-11-15): fondo suave en la
   cabecera y en la casilla de hoy de cada fila, un tono más en la fila tocada o levantada; de paso, la cabecera
   lleva el borde lateral de las filas y sus columnas caen justo encima. E1b de la lista del calendario.
-- **Retoques de uso, 4: los días de las rutinas, deslizables hacia atrás** (2026-11-15): arrastrando de lado sobre
+- **Retoques de uso, 3: pegar casillas con el «Pegar» del menú del móvil** (`4c1cea6`; cerrada el 2026-11-26):
+  si el `paste` no le da el texto al editor, `strayPaste` recoge la línea con saltos en el `input` y en el
+  `compositionend`; `pastedLines` acepta espacios duros, marcas invisibles y cualquier salto. M10b, en el móvil.
+- **Retoques de uso, 4: los días de las rutinas, deslizables hacia atrás** (`4af0b04`; cerrada el 2026-11-26): arrastrando de lado sobre
   los días la tabla corre día a día hacia el pasado, con tope en la semana de hoy; raya entre domingo y lunes; la
   cuenta, siempre la de la semana de hoy; sin mes en la cabecera; no se guarda, y vuelve a hoy al dejar de verse
-  (`shownWeek`, `draggedBack`, `isDaySwipe`). El dominio no cambia. *Decidido por el usuario.* E3 a E3e.
+  (`shownWeek`, `draggedBack`, `isDaySwipe`). El dominio no cambia. *Decidido por el usuario.* E3 a E3e; E3b y
+  E3e, también con el dedo.
 - **G1: ↑ ↓ por la columna que se ve** (2026-11-10, tras cerrar la Fase 11, deuda que sacó su pasada): el salto
   entre líneas mide en pantalla en vez de contar letras; ↑ hacia una línea larga cae en su última fila. Sin
   medida, como antes. Sin prueba en Node: el paso G1 de la lista del editor, ampliado. Donde una fila se

@@ -919,7 +919,7 @@ Sin probar: crear el evento pasado desde la interfaz, y el móvil.
 | M8 | ✅ (igual) en medio, entre las dos mitades; al principio, encima; en la vacía, en su sitio |
 | M10 | ✅ (igual) una palabra entra dentro de la línea; `- [ ] uno` y `- [x] dos`, dos casillas, la segunda marcada |
 | M10c | ✅ en medio de un texto, al final, en una línea vacía y en una hija (entran como hermanas): casillas de verdad en el modelo y ningún `text` con salto; tras recargar, igual. También con los saltos como `<br>` y un `input` de `insertFromPaste`, y con lo colado en plena composición (se recoge en el `compositionend`). Escribir, Intro, Retroceso, Tabulador, una palabra insertada y una composición normal (`á`) no parten nada |
-| M10b | ⏭ móvil, el usuario |
+| M10b | ✅ en el móvil, el usuario, el 2026-11-26, con el código de `4c1cea6` publicado |
 
 Notas: lo colado en una composición como `x` + salto + casilla deja `x` en una línea de texto propia,
 como al pegarlo. Sin errores nuevos en la consola.

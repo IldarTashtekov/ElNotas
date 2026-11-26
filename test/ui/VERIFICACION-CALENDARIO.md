@@ -576,5 +576,6 @@ E4  ⏭ — hoy es domingo y no hay días por llegar. Con `aria-disabled="true"`
 
 Notas: en la segunda vuelta, cambiar de ventana y volver en menos de ~0,6 s dejaba la tabla corrida
 (dependía de un `ResizeObserver`); ahora quien esconde el panel se lo dice. Con una capa encima de
-la ventana del calendario (⚙) también vuelve a hoy. Sin pasar en el móvil: el dedo de verdad.
+la ventana del calendario (⚙) también vuelve a hoy. El dedo de verdad: E3b y E3e ✅ en el móvil,
+el usuario, el 2026-11-26, con `4af0b04` publicado.
 ```
