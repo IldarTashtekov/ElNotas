@@ -10,12 +10,12 @@ import type { AppState, Context, Diagram, ItemRef, Note } from "#core/index"
 import { contextId, diagramId, diagramRef, noteId, noteRef } from "#core/index"
 import { emptyAppState } from "#core/domain/AppState"
 import { revision } from "#core/domain/Ids"
-import type { ListItem, WindowTab, WindowView } from "#ui/windowView"
+import type { ListItem, RibbonTint, WindowTab, WindowView } from "#ui/windowView"
 import type { WindowRef } from "#ui/windows"
 import type { WindowsLayout } from "#ui/windows"
 import { CALENDAR, GENERAL } from "#ui/windows"
 import { textos } from "#ui/textos/idioma"
-import { windowTabs, windowView } from "#ui/windowView"
+import { ribbonTint, windowTabs, windowView } from "#ui/windowView"
 
 const nota = (id: string, name: string): Note => ({
   id: noteId(id),
@@ -64,23 +64,72 @@ test("sin ventana activa, la pantalla vacía", (): void => {
 })
 
 const pestanas = (tabs: ReadonlyArray<WindowTab>): ReadonlyArray<string> =>
-  tabs.map((t: WindowTab): string => `${t.index}:${t.symbol} ${t.title}${t.active ? " *" : ""}`)
+  tabs.map((t: WindowTab): string => `${t.index}:${t.title}${t.active ? " *" : ""}`)
 
-test("las pestañas: todas iguales, el General y el calendario también, cada una con su puesto, su símbolo y cuál es la activa", (): void => {
+const tintes = (tabs: ReadonlyArray<WindowTab>): ReadonlyArray<string> =>
+  tabs.map((t: WindowTab): string => `${t.title}=${t.tint}`)
+
+test("las pestañas: todas iguales, el General y el calendario también, cada una con su puesto, su tinte y cuál es la activa", (): void => {
   const deNota: WindowRef = { kind: "note", id: LECHE.id }
   const tabs: ReadonlyArray<WindowTab> = windowTabs(
     { windows: [CALENDAR, COMPRA, GENERAL, deNota], active: COMPRA },
     ESTADO,
   )
-  assert.deepEqual(pestanas(tabs), ["0:▦ Calendario", "1:▤ Compra *", "2:≡ General", "3:¶ Leche"])
+  assert.deepEqual(pestanas(tabs), ["0:Calendario", "1:Compra *", "2:General", "3:Leche"])
+  assert.deepEqual(
+    tabs.map((t: WindowTab): RibbonTint => t.tint),
+    [CALENDAR, COMPRA, GENERAL, deNota].map((r: WindowRef): RibbonTint => ribbonTint(r)),
+  )
 })
 
 test("sin ventanas, ninguna pestaña", (): void => {
   assert.deepEqual(pestanas(windowTabs({ windows: [COMPRA, TRABAJO], active: TRABAJO }, ESTADO)), [
-    "0:▤ Compra",
-    "1:▤ Trabajo *",
+    "0:Compra",
+    "1:Trabajo *",
   ])
   assert.deepEqual(windowTabs({ windows: [], active: null }, ESTADO), [])
+})
+
+test("el General y el calendario llevan su tinte fijo, fuera de la rueda", (): void => {
+  assert.equal(ribbonTint(GENERAL), "general")
+  assert.equal(ribbonTint(CALENDAR), "calendar")
+})
+
+test("el tinte de una ventana es siempre el mismo: sale de su referencia", (): void => {
+  assert.equal(ribbonTint(COMPRA), ribbonTint({ kind: "context", id: contextId("compra") }))
+})
+
+test("el tinte de una nota, un contexto o un diagrama está en la rueda, del 1 al 6", (): void => {
+  const refs: ReadonlyArray<WindowRef> = [
+    COMPRA,
+    TRABAJO,
+    { kind: "note", id: LECHE.id },
+    { kind: "note", id: noteId("") },
+    { kind: "diagram", id: diagramId("plano") },
+  ]
+  for (const r of refs) assert.ok([1, 2, 3, 4, 5, 6].includes(ribbonTint(r) as number), `${r.kind}: ${ribbonTint(r)}`)
+})
+
+test("el tinte de una ventana no cambia al moverla ni al cerrar otra", (): void => {
+  const deNota: WindowRef = { kind: "note", id: LECHE.id }
+  const antes: ReadonlyArray<string> = tintes(
+    windowTabs({ windows: [GENERAL, COMPRA, TRABAJO, deNota], active: GENERAL }, ESTADO),
+  )
+  const movidas: ReadonlyArray<string> = tintes(
+    windowTabs({ windows: [deNota, TRABAJO, GENERAL, COMPRA], active: GENERAL }, ESTADO),
+  )
+  const sinUna: ReadonlyArray<string> = tintes(windowTabs({ windows: [TRABAJO, deNota], active: TRABAJO }, ESTADO))
+  assert.deepEqual([...movidas].sort(), [...antes].sort())
+  for (const t of sinUna) assert.ok(antes.includes(t), t)
+})
+
+test("dos ventanas distintas no tienen por qué compartir tinte: la rueda las reparte", (): void => {
+  const refs: ReadonlyArray<WindowRef> = ["a", "b", "c", "d", "e", "f", "g", "h"].map((id: string): WindowRef => ({
+    kind: "context",
+    id: contextId(id),
+  }))
+  const distintos: ReadonlySet<RibbonTint> = new Set<RibbonTint>(refs.map((r: WindowRef): RibbonTint => ribbonTint(r)))
+  assert.ok(distintos.size >= 4, `sólo ${distintos.size} tintes para ocho contextos`)
 })
 
 test("un contexto se titula con su nombre y se renombra", (): void => {

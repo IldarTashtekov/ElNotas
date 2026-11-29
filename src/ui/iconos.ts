@@ -1,6 +1,7 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el
- * engranaje de la configuración y los que vayan llegando. Ninguno es un
+ * engranaje de la configuración, la cruz de añadir, el arco del calendario y
+ * los que vayan llegando. Ninguno es un
  * carácter, porque Android pinta muchos como emojis de colores.
  *
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
@@ -47,6 +48,99 @@ const basto = (giro: number): SVGGElement => {
 
 /** Cerrar: dos bastos en aspa, de madera lisa. */
 export const bastos = (): SVGSVGElement => lienzo("bastos", "0 0 100 100", basto(-45), basto(45))
+
+/** Un círculo con su clase. */
+const disco = (cx: number, cy: number, r: number, clase: string): SVGCircleElement => {
+  const c: SVGCircleElement = svg("circle")
+  c.setAttribute("cx", String(cx))
+  c.setAttribute("cy", String(cy))
+  c.setAttribute("r", String(r))
+  c.setAttribute("class", clase)
+  return c
+}
+
+/** Una raya recta con su clase y su grosor. */
+const raya = (x1: number, y1: number, x2: number, y2: number, grosor: number, clase: string): SVGLineElement => {
+  const l: SVGLineElement = svg("line")
+  for (const [nombre, valor] of [
+    ["x1", x1],
+    ["y1", y1],
+    ["x2", x2],
+    ["y2", y2],
+    ["stroke-width", grosor],
+  ] as const)
+    l.setAttribute(nombre, String(Math.round(valor * 100) / 100))
+  l.setAttribute("class", clase)
+  return l
+}
+
+/** Añadir: la cruz trebolada, cuatro brazos que acaban en tres lóbulos. */
+export const cruzTrebolada = (): SVGSVGElement =>
+  lienzo(
+    "cruz",
+    "0 0 100 100",
+    ...[0, 90, 180, 270].map((giro: number): SVGGElement => {
+      const brazo: SVGGElement = svg("g")
+      brazo.setAttribute("transform", `rotate(${giro} 50 50)`)
+      const palo: SVGRectElement = svg("rect")
+      palo.setAttribute("x", "45")
+      palo.setAttribute("y", "22")
+      palo.setAttribute("width", "10")
+      palo.setAttribute("height", "28")
+      palo.setAttribute("class", "lobulo")
+      brazo.append(palo, disco(50, 12, 8, "lobulo"), disco(40.5, 21, 7, "lobulo"), disco(59.5, 21, 7, "lobulo"))
+      return brazo
+    }),
+  )
+
+/** Medio anillo sobre la raya de abajo, de radio exterior `R` e interior `r`. */
+const media = (R: number, r: number, clase: string): SVGPathElement =>
+  trazo(`M${50 - R} 56 A${R} ${R} 0 0 1 ${50 + R} 56 L${50 + r} 56 A${r} ${r} 0 0 0 ${50 - r} 56 Z`, clase)
+
+/** Los rayos de medio círculo, de `desde` a `hasta`, repartidos en `tramos`. */
+const rayos = (
+  cy: number,
+  desde: number,
+  hasta: number,
+  tramos: number,
+  bordes: boolean,
+  grosor: number,
+): ReadonlyArray<SVGLineElement> =>
+  Array.from({ length: bordes ? tramos + 1 : tramos - 1 }, (_: unknown, i: number): SVGLineElement => {
+    const a: number = Math.PI + ((bordes ? i : i + 1) / tramos) * Math.PI
+    return raya(
+      50 + desde * Math.cos(a),
+      cy + desde * Math.sin(a),
+      50 + hasta * Math.cos(a),
+      cy + hasta * Math.sin(a),
+      grosor,
+      "oro",
+    )
+  })
+
+/**
+ * El calendario: el arco de las «Très Riches Heures», iluminado. Banda de papel
+ * con filete y radios de oro, cielo de lapislázuli y el sol de oro saliendo.
+ */
+export const arcoIluminado = (): SVGSVGElement =>
+  lienzo(
+    "arco",
+    "0 4 100 56",
+    media(48, 38, "banda"),
+    ...rayos(56, 38, 48, 8, false, 3),
+    media(38, 0.1, "cielo"),
+    ...[
+      [24, 40],
+      [32, 28],
+      [70, 30],
+      [78, 42],
+      [44, 24],
+      [60, 22],
+    ].map(([x, y]: ReadonlyArray<number>): SVGCircleElement => disco(x ?? 0, y ?? 0, 2, "estrella")),
+    disco(50, 50, 9, "sol"),
+    ...rayos(50, 11, 19, 8, true, 2.6),
+    raya(0, 56, 100, 56, 4, "oro"),
+  )
 
 /** La configuración: un engranaje de ocho dientes, hueco en el centro. */
 export const engranaje = (): SVGSVGElement => {

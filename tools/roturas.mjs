@@ -949,6 +949,14 @@ export const ROTURAS = [
     prueba: "la ventana del calendario: se titula «Calendario», no se renombra, no lleva lista y lo dice",
   },
   {
+    nombre: "ventanas: el tinte de la cinta sale de su puesto, no de su referencia",
+    fichero: "src/ui/windowView.ts",
+    buscar: "    tint: ribbonTint(ref),",
+    poner: "    tint: RUEDA[index % RUEDA.length] ?? 1,",
+    caza: "pruebas",
+    prueba: "el tinte de una ventana no cambia al moverla ni al cerrar otra",
+  },
+  {
     nombre: "calendario: reconcileOrder copia siempre",
     fichero: "src/ui/calendarOrder.ts",
     buscar: "if (vivos.length === guardado.length && nuevos.length === 0) return guardado",

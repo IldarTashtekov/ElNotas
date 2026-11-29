@@ -57,6 +57,16 @@
     /* La madera de los bastos de cerrar, con su contorno. */
     --madera: #d39a4e;
     --madera-oscura: #4a2a10;
+    /* Las cintas de las ventanas: el General granate, el calendario lapislázuli,
+       y las demás, una tinta apagada de la rueda de seis. */
+    --cinta-general: #7a1a16;
+    --cinta-calendario: var(--lapislazuli);
+    --cinta-1: #1f4a3a;
+    --cinta-2: #6b4a12;
+    --cinta-3: #4b2a52;
+    --cinta-4: #4a4f55;
+    --cinta-5: #8a3f1f;
+    --cinta-6: #4f5a22;
     /* Lo que oscurece la página bajo una hoja. */
     --velo: rgb(43 29 14 / 0.45);
     /* Los puntos del lienzo. */
@@ -116,6 +126,33 @@
     stroke: var(--madera-oscura);
     stroke-linejoin: round;
     stroke-width: 2.5;
+  }
+  .dibujo-cruz .lobulo {
+    fill: var(--verde);
+  }
+  /* El arco es medio círculo: más ancho que alto, centrado en la altura de los demás. */
+  .dibujo-arco {
+    height: 0.78em;
+    vertical-align: 0;
+    width: 1.5em;
+
+    & .banda {
+      fill: var(--papel);
+      stroke: var(--oro);
+      stroke-width: 3.5;
+    }
+    & .cielo {
+      fill: var(--lapislazuli);
+    }
+    & .sol {
+      fill: var(--oro);
+    }
+    & .estrella {
+      fill: var(--oro-suave);
+    }
+    & .oro {
+      stroke: var(--oro);
+    }
   }
   .dibujo-engranaje {
     & .aro {

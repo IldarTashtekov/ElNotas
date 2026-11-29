@@ -1,6 +1,6 @@
 /**
- * Qué enseña la vista ventanas ahora mismo: la fila de pestañas, cada una con su
- * símbolo, y de la ventana activa, su título, si
+ * Qué enseña la vista ventanas ahora mismo: la fila de cintas, cada una con su
+ * color, y de la ventana activa, su título, si
  * se puede renombrar y sus notas y diagramas —o la nota o el diagrama que enseña,
  * si es una ventana de nota o de diagrama—.
  *
@@ -46,7 +46,7 @@ export interface WindowTab {
   /** Su puesto en la lista de ventanas: es lo que se cierra o se mueve. */
   readonly index: number
   readonly title: string
-  readonly symbol: string
+  readonly tint: RibbonTint
   readonly active: boolean
 }
 
@@ -68,20 +68,21 @@ export const windowTitle = (ref: WindowRef, state: AppState): string => {
   }
 }
 
-/** El símbolo de cada tipo, delante del nombre: caracteres del fósforo, nunca emojis. */
-export const windowSymbol = (ref: WindowRef): string => {
-  switch (ref.kind) {
-    case "general":
-      return "≡"
-    case "calendar":
-      return "▦"
-    case "context":
-      return "▤"
-    case "note":
-      return "¶"
-    case "diagram":
-      return "◇"
-  }
+/** El color de la cinta de una ventana: el del General, el del calendario o uno de la rueda de seis. */
+export type RibbonTint = "general" | "calendar" | 1 | 2 | 3 | 4 | 5 | 6
+
+const RUEDA: ReadonlyArray<RibbonTint> = [1, 2, 3, 4, 5, 6]
+
+/**
+ * El General y el calendario tienen su color; las demás, uno de la rueda, sacado
+ * de su referencia y no de su puesto: moverla o cerrar otra no se lo cambia, y no
+ * hay que guardarlo.
+ */
+export const ribbonTint = (ref: WindowRef): RibbonTint => {
+  if (ref.kind === "general" || ref.kind === "calendar") return ref.kind
+  const clave: string = `${ref.kind}:${ref.id}`
+  const suma: number = [...clave].reduce((total: number, letra: string): number => total + letra.charCodeAt(0), 0)
+  return RUEDA[suma % RUEDA.length] ?? 1
 }
 
 export const windowTabs = (layout: WindowsLayout, state: AppState): ReadonlyArray<WindowTab> =>
@@ -89,7 +90,7 @@ export const windowTabs = (layout: WindowsLayout, state: AppState): ReadonlyArra
     ref,
     index,
     title: windowTitle(ref, state),
-    symbol: windowSymbol(ref),
+    tint: ribbonTint(ref),
     active: layout.active !== null && sameWindow(ref, layout.active),
   }))
 

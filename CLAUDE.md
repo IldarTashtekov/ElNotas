@@ -201,8 +201,8 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
   guardado, el General. Una ventana repetida, no: añadirla la activa. Un fallo al guardar no avisa.
 - Al recargar, vuelve lo abierto encima: la nota, el diagrama o ⚙ (`elnotas:capas`, en `localStorage`, no
   `sessionStorage`), también en cadena (nota → nota por un enlace). Lo que ya no está se corta, y lo de encima con ello.
-- Ventanas en pestañas, todas iguales (también el General y el calendario): ✕ sólo en la activa, sin
-  confirmar. Se deslizan y se reordena con pulsación larga. Su «+», al final: contexto, nota o diagrama (los dos últimos, sin contexto). ⚙, sólo contextos.
+- Ventanas en cintas que cuelgan, todas iguales (también el General y el calendario), de color estable por ventana: los bastos sólo
+  en la activa, sin confirmar. Se deslizan y se reordena con pulsación larga. Su «+» (la cruz), al final: contexto, nota o diagrama (los dos últimos, sin contexto). ⚙, sólo contextos.
 - La papelera del General borra; la de un contexto, sólo quita. Confirmar, con hoja, no `window.confirm`.
 - Selección por pulsación larga. «Mover a…» mueve y no confirma. Reordenar, con el `⠿` de la selección, no en el General.
 - Texto: subconjunto de Markdown; **sólo la línea activa se edita en crudo**. El enlace `[texto](#id)` (nota, diagrama,

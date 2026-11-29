@@ -81,23 +81,25 @@ y recargar. En el móvil, borrar los datos del sitio desde los ajustes del naveg
 
 ## A. Arranque y la rebanada
 
-- **A1.** Recién limpio, al abrir se ve **una ventana: el General**, vacía: arriba, la fila de
-  pestañas con sólo **≡ General** (en vídeo inverso) y el **+**; debajo, el título, ▦ y ⚙.
+- **A1.** Recién limpio, al abrir se ve **una ventana: el General**, vacía: arriba, colgando del
+  borde, sólo la **cinta granate del General** (activa: más larga, con los bastos abajo) y la **cruz
+  trebolada verde**; debajo, el título, el arco del calendario y el engranaje.
 - **A2.** ⚙ → *Contextos* → crear «Compra». Vuelve a la ventana: **Compra no tiene ventana
   todavía** (crear un contexto no se la da).
-- **A3.** El **+** de las pestañas → *Compra*: aparece la pestaña **▤ Compra**, al final y activa.
+- **A3.** La cruz de las cintas → *Compra*: aparece la cinta **Compra**, al final y activa, sin
+  símbolo delante del nombre.
 - **A4.** **Recargar** estando en Compra: vuelve a Compra, con sus ventanas intactas.
 
 ## B. La vista ventanas
 
-- **B1.** Tocar una pestaña lleva a su ventana y la pone en vídeo inverso; sólo la activa lleva
-  **✕**. Tocar la activa no hace nada.
+- **B1.** Tocar una cinta lleva a su ventana y la alarga; sólo la activa lleva los **bastos**.
+  Tocar la activa no hace nada.
 - **B2.** Tocar el título de un contexto lo convierte en un campo. **Intro** guarda; **Escape**
   cancela; **tocar fuera** guarda. El nombre nuevo sobrevive a recargar.
 - **B3.** Tocar el título del **General no hace nada**.
 - **B4.** Un contexto sin notas dice «Esta ventana no tiene notas ni diagramas.».
-- **B5.** Cerrar todas las ventanas con su ✕: sale «No hay ninguna ventana» **con el ⚙**, que
-  sigue funcionando, y la fila de pestañas con su **+**.
+- **B5.** Cerrar todas las ventanas con sus bastos: sale «No hay ninguna ventana» **con el
+  engranaje**, que sigue funcionando, y la cruz de las cintas.
 
 ## C. La vista configuración
 
@@ -106,7 +108,7 @@ y recargar. En el móvil, borrar los datos del sitio desde los ajustes del naveg
   sistema**. Tiene que salir de la configuración, **no de la app**.
 - **C3.** En la ventana principal (sin nada encima), el atrás no hace nada propio de la app.
 - **C4.** La configuración **no tiene sección de ventanas**: sólo *Contextos*, *Pantalla* y
-  *Datos*. Las ventanas se gestionan desde sus pestañas (secciones D e I).
+  *Datos*. Las ventanas se gestionan desde sus cintas (secciones D e I).
 - **C5.** *Borrar* un contexto **pregunta** («¿Borrar «X»? Sus notas seguirán en General.»).
   La pregunta es una **hoja desde abajo** con un botón rojo «Borrar», no un diálogo del
   navegador. Con *Cancelar*, Escape o el atrás, no pasa nada y **se sigue en la configuración**.
@@ -119,24 +121,29 @@ y recargar. En el móvil, borrar los datos del sitio desde los ajustes del naveg
   «Borrar todo», la página **se recarga en blanco**: sin notas, sin diagramas, sin contextos y
   con el General como única ventana. **Recargar otra vez**: sigue en blanco.
 
-## D. Las pestañas: reordenar y cerrar
+## D. Las cintas: reordenar y cerrar
 
 Con el General, el calendario y tres o cuatro contextos de ventana:
 
-- **D1.** **Mantener pulsada** una pestaña del carril medio segundo la **levanta** (se resalta
-  con el borde del fósforo). Con el ratón, igual: mantener el botón.
+- **D1.** **Mantener pulsada** una cinta del carril medio segundo la **levanta** (se aclara).
+  Con el ratón, igual: mantener el botón.
 - **D2.** Arrastrándola, las demás **se corren** para hacerle hueco; al soltar, **queda en ese
   puesto**. Sobrevive a recargar.
 - **D3.** Soltarla en su sitio no cambia nada.
-- **D4.** Con más pestañas de las que caben: **deslizar** el carril con el dedo lo mueve **sin
+- **D4.** Con más cintas de las que caben: **deslizar** el carril con el dedo lo mueve **sin
   levantar ninguna**; arrastrando una levantada cerca del borde, se desliza solo. La activa
-  queda siempre a la vista, y un nombre largo se corta con «…». A 375 px caben **tres**
-  pestañas enteras.
+  queda siempre a la vista, y un nombre largo, de arriba abajo, se corta con «…». A 375 px caben
+  **siete** cintas enteras con la cruz.
 - **D5.** En el móvil, la pulsación larga **no** selecciona texto ni saca el menú del sistema.
-- **D6.** El **General** y el **calendario** son pestañas como las demás: con su nombre, en el
-  carril, y se arrastran a cualquier puesto.
-  Pulsar la **✕** de la activa la cierra **sin preguntar** y pasa a la de su derecha (o a la
+- **D6.** El **General** y el **calendario** son cintas como las demás: en el carril, y se
+  arrastran a cualquier puesto. El General, granate y con su nombre; el calendario, lapislázuli y
+  con el **arco** en vez del nombre.
+  Pulsar los **bastos** de la activa la cierra **sin preguntar** y pasa a la de su derecha (o a la
   de su izquierda si era la última); cerrar el General también vale.
+- **D7.** **Con diez contextos de nombre largo** («Contexto con un nombre larguísimo número
+  1»…), cada uno en su cinta, en un móvil de 375 px: las cintas se deslizan, cada nombre se corta
+  con «…», la página **no se desliza de lado** y la cruz sigue a la vista. El color de cada cinta
+  **no cambia** al reordenarlas, al cerrar otra ni al recargar.
 
 ## E. La lista de un contexto
 
@@ -154,7 +161,7 @@ Con dos o tres notas en Compra (el botón **+** grande, varias veces):
   (Tab), **Espacio** entra o alterna.
 - **E6.** Se sale con **Escape** y con **atrás** (en Android, el del sistema), sin salir de la
   app.
-- **E7.** Durante la selección: abajo la barra con la cuenta, la papelera, *Mover a…* y, en un contexto, *Ocultar*; **el botón + desaparece**; **las pestañas, su +, ▦ y ⚙ se apagan** y no responden.
+- **E7.** Durante la selección: abajo la barra con la cuenta, la papelera, *Mover a…* y, en un contexto, *Ocultar*; **el botón + desaparece**; **las cintas (con sus bastos), la cruz, el arco y el engranaje se desvaen** y no responden.
 - **E8.** En un contexto la papelera dice **«Quitar»**, **no pregunta**, y las notas **siguen en el
   General**.
 - **E9.** En el General dice **«Borrar»** y **pregunta** con la hoja de abajo. Con *Cancelar*,
@@ -186,19 +193,19 @@ el navegador **resalta en color los nodos que cambian**.
 - **G2.** Quitarla (`localStorage.removeItem("elnotas:blob:notes/rota.json")`) y recargar: el
   aviso desaparece.
 
-## I. El «+» de las pestañas
+## I. La cruz de las cintas
 
-- **I1.** Al final de la fila de pestañas hay un **+** en vídeo inverso, en cualquier ventana.
+- **I1.** Al final de las cintas hay una **cruz trebolada verde**, en cualquier ventana.
 - **I2.** Tocarlo sube una **hoja desde abajo** con tres botones en vídeo inverso, uno bajo otro —«+ Contexto
   nuevo», «+ Nota nueva» y «+ Diagrama nuevo»— y, debajo, **sólo lo que no tiene ventana** (el
   General no sale si ya es ventana; las notas, tras «Notas:»).
-- **I3.** Elegir un contexto o una nota lo añade **al final** y **se va a él**: su pestaña,
+- **I3.** Elegir un contexto o una nota lo añade **al final** y **se va a él**: su cinta,
   activa. El General y el calendario, también al final.
 - **I4.** «+ Contexto nuevo» crea uno y llega a él **con el título ya en edición**: escribir y
   Intro le pone el nombre.
 - **I5.** La hoja se cierra **sin cambiar nada** con *Cancelar*, con **Escape**, **tocando fuera**
   y con el **atrás** (en Android, el del sistema), y en ningún caso se sale de la app.
-- **I6.** Durante el modo selección, el + se apaga como las pestañas, ▦ y ⚙.
+- **I6.** Durante el modo selección, la cruz se desvae como las cintas, el arco y el engranaje.
 - **I7.** «+ Nota nueva» crea una «Nueva Nota» y llega a ella **con el título ya en edición**, como
   I4; «+ Diagrama nuevo», lo mismo con «Nuevo diagrama» y su lienzo. Los dos nacen **sin
   contexto**: salen en el General y en ningún contexto. Sobreviven a recargar, en su ventana.

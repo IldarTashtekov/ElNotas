@@ -1,7 +1,7 @@
 /**
- * La vista ventanas, la principal: arriba, las pestañas —en una fila que se
- * desliza y se reordena manteniendo pulsada una, la ✕ en la activa y un «+» al
- * final—; debajo, el
+ * La vista ventanas, la principal: arriba, las cintas —en una fila que se
+ * desliza y se reordena manteniendo pulsada una, los bastos de cerrar en la
+ * activa y la cruz de añadir al final—; debajo, el
  * título de la activa —que se renombra tocándolo, salvo en el General—, sus
  * notas y el ⚙ de la configuración. Una ventana de nota enseña el mismo editor
  * que la vista nota, con su barra y sin exit; una de diagrama, el mismo lienzo
@@ -35,7 +35,7 @@ import { createDiagramCanvas } from "./DiagramCanvas.js"
 import { attachDragReorder } from "./dragReorder.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { corruptNotice, elemento } from "./dom.js"
-import { bastos, engranaje } from "./iconos.js"
+import { arcoIluminado, bastos, cruzTrebolada, engranaje } from "./iconos.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
 import type { NoteEditor } from "./NoteEditor.js"
@@ -116,7 +116,8 @@ export const mountWindowsView = (
   /* La fila de pestañas: todas en su carril, que se desliza, y el «+». */
   const carril: HTMLOListElement = elemento("ol")
   carril.className = "pestanas-carril"
-  const agregar: HTMLButtonElement = flecha("+", textos.ventanas.anadir)
+  const agregar: HTMLButtonElement = flecha("", textos.ventanas.anadir)
+  agregar.append(cruzTrebolada())
   agregar.classList.add("agregar")
   const pestanas: HTMLElement = elemento("nav")
   pestanas.className = "pestanas"
@@ -138,7 +139,8 @@ export const mountWindowsView = (
     return boton
   }
   const ajustes: HTMLButtonElement = botonAjustes()
-  const calendario: HTMLButtonElement = flecha("▦", textos.ventanas.calendario)
+  const calendario: HTMLButtonElement = flecha("", textos.ventanas.calendario)
+  calendario.append(arcoIluminado())
   calendario.classList.add("icono-calendario")
   calendario.addEventListener("click", onOpenCalendar)
   cabecera.append(titulo.element, calendario, ajustes)
@@ -279,23 +281,23 @@ export const mountWindowsView = (
     li.className = "pestana-ventana"
     li.dataset["key"] = claveDe(tab)
     li.setAttribute("role", "tab")
-    const simbolo: HTMLSpanElement = elemento("span", tab.symbol)
-    simbolo.className = "simbolo"
-    simbolo.setAttribute("aria-hidden", "true")
-    const nombre: HTMLSpanElement = elemento("span")
-    nombre.className = "nombre"
+    /* La del calendario lleva el arco en vez del nombre; el nombre sigue en su
+       etiqueta. La clave incluye el tipo, así que una cinta no cambia de tipo. */
+    const nombre: Element = tab.ref.kind === "calendar" ? arcoIluminado() : elemento("span")
+    nombre.classList.add("nombre")
     const cerrar: HTMLButtonElement = elemento("button")
     cerrar.append(bastos())
     cerrar.type = "button"
     cerrar.className = "cerrar"
-    li.append(simbolo, nombre, cerrar)
+    li.append(nombre, cerrar)
     return li
   }
 
   const ponerPestana = (li: Element, tab: WindowTab): void => {
     pintadas.set(li, tab)
-    const nombre: Element | null = li.querySelector(".nombre")
+    const nombre: Element | null = li.querySelector("span.nombre")
     if (nombre !== null) setTextIfChanged(nombre, tab.title)
+    setAttrIfChanged(li, "data-tinte", String(tab.tint))
     setAttrIfChanged(li, "title", tab.title)
     setAttrIfChanged(li, "aria-label", tab.title)
     setAttrIfChanged(li, "aria-selected", tab.active ? "true" : "false")

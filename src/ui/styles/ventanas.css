@@ -1,20 +1,20 @@
 /*
- * La vista ventanas: las pestañas, la cabecera con el título, ▦ y ⚙, las notas
+ * La vista ventanas: las cintas, la cabecera con el título, el arco y el engranaje, las notas
  * como tarjetas, el modo selección, y los vacíos y los avisos de arriba.
  */
 
-/* ── Las pestañas: el carril que se desliza y el «+» ── */
+/* ── Las cintas: cuelgan del borde de arriba, en un carril que se desliza, y la cruz de añadir ── */
 .pestanas {
-  align-items: stretch;
-  border-bottom: 1px solid var(--filete-suave);
+  align-items: flex-start;
   display: flex;
   margin: 0 -1rem;
-  padding: 0.35rem 0.5rem 0;
+  padding: 0 0.5rem 0 0.75rem;
 
   & > ol {
+    align-items: flex-start;
     display: flex;
     flex: none;
-    gap: 0.25rem;
+    gap: 0.4rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -26,61 +26,106 @@
     scrollbar-width: none;
   }
   & > .agregar {
-    align-self: center;
     flex: none;
+    font-size: 1.35rem;
+
+    &:hover:not(:disabled) {
+      background: var(--papel-hondo);
+    }
   }
-  /* Seleccionando en la lista no se cambia de ventana. */
+  /* Seleccionando en la lista no se cambia de ventana: las cintas, desvaídas,
+     con sus bastos, que no siguen al color. */
   &.apagadas .pestana-ventana {
-    color: var(--apagado);
     cursor: default;
+    opacity: 0.4;
   }
 }
 .pestana-ventana {
   align-items: center;
-  border: 1px solid var(--filete-suave);
-  border-bottom: none;
-  color: var(--tinta-suave);
+  background: var(--cinta-1);
+  /* La punta en V: el corte sube por el centro. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
+  color: var(--papel);
   cursor: pointer;
   display: flex;
   flex: none;
+  flex-direction: column;
   gap: 0.3rem;
-  /* Tres a la vista en un móvil de 375 px, con el «+». */
-  max-width: 6.25rem;
-  min-width: 4.5rem;
-  padding: 0.4rem 0.45rem;
+  height: 4.75rem;
+  opacity: 0.85;
+  padding: 0.4rem 0 0.8rem;
   transition: transform 0.15s ease;
+  width: 2.25rem;
   /* La pulsación larga arrastra: ni seleccionar texto ni el menú de iOS. */
   -webkit-touch-callout: none;
   user-select: none;
 
-  & .simbolo {
-    flex: none;
+  &[data-tinte="general"] {
+    background: var(--cinta-general);
   }
-  & .nombre {
+  &[data-tinte="calendar"] {
+    background: var(--cinta-calendario);
+  }
+  &[data-tinte="2"] {
+    background: var(--cinta-2);
+  }
+  &[data-tinte="3"] {
+    background: var(--cinta-3);
+  }
+  &[data-tinte="4"] {
+    background: var(--cinta-4);
+  }
+  &[data-tinte="5"] {
+    background: var(--cinta-5);
+  }
+  &[data-tinte="6"] {
+    background: var(--cinta-6);
+  }
+  /* El nombre, de arriba abajo, cortado con «…» si no cabe. */
+  & span.nombre {
     flex: 1;
-    min-width: 0;
+    font-size: 0.8rem;
+    line-height: 1;
+    min-height: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    writing-mode: vertical-rl;
   }
+  /* La del calendario, el arco en vez del nombre. */
+  & .dibujo-arco.nombre {
+    font-size: 1.1rem;
+  }
+  /* Los bastos, abajo, sobre la punta: pequeños y en crema. */
   & .cerrar {
     background: none;
     border: none;
     color: inherit;
     cursor: pointer;
+    display: grid;
     flex: none;
-    font: inherit;
+    font-size: 0.85rem;
     line-height: 1;
-    padding: 0 0.1rem;
+    padding: 0.1rem;
+    place-items: center;
+
+    & .madera {
+      fill: var(--papel);
+      stroke: none;
+    }
   }
-  /* La activa, en bloque de tinta. */
+  /* Sobre la tela oscura, el foco en oro. */
+  & :focus-visible {
+    outline-color: var(--oro);
+  }
+  /* La activa, más larga y del todo opaca. */
   &.activa {
-    background: var(--tinta);
-    border-color: var(--tinta);
-    color: var(--papel);
+    height: 6.5rem;
+    opacity: 1;
   }
+  /* La que se arrastra, más clara: el recorte de la punta taparía un borde. */
   &.levantada {
-    border-color: var(--tinta);
+    filter: brightness(1.3);
     position: relative;
     transition: none;
     z-index: 1;
@@ -113,13 +158,19 @@
     background: var(--papel-hondo);
   }
 }
-.apagado,
-/* El ▦ del calendario, un 20 % mayor que las demás flechas (1.15rem). */
+/* El arco del calendario, algo mayor que las demás flechas (1.15rem): es medio círculo. */
 .flecha.icono-calendario {
   font-size: 1.38rem;
 }
+.apagado,
 .flecha:disabled {
   color: var(--apagado) !important;
+
+  /* Los dibujos de color no siguen a `color`: se desvaen enteros. */
+  & .dibujo-cruz,
+  & .dibujo-arco {
+    opacity: 0.4;
+  }
 }
 /* Los títulos, en gótica, con la primera letra en bermellón y algo mayor, como una inicial. */
 .titulo {

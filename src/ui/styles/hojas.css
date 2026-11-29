@@ -1,28 +1,17 @@
 /*
  * Las hojas que suben desde abajo —añadir una ventana, las acciones de ⋮, la
- * pregunta antes de borrar— y el «+» de las pestañas, que abre una.
+ * pregunta antes de borrar— y la cruz de las cintas, que abre una.
  */
 
-/* ── El «+» de las pestañas, al final de la fila ── */
+/* ── La cruz de añadir, al final de las cintas ── */
 .flecha.agregar {
   align-items: center;
-  background: var(--tinta);
-  color: var(--papel);
   display: inline-flex;
-  font-size: 1.3rem;
-  height: 2rem;
+  height: 2.25rem;
   justify-content: center;
-  margin: 0 0.15rem;
+  margin: 0.3rem 0.15rem 0;
   padding: 0;
-  width: 2rem;
-
-  &:hover:not(:disabled) {
-    background: var(--tinta-suave);
-  }
-  &:disabled {
-    background: var(--apagado);
-    color: var(--papel) !important;
-  }
+  width: 2.25rem;
 }
 
 /* ── La hoja ── */
