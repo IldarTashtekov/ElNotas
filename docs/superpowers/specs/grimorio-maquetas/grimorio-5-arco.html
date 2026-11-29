@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio — el arco del calendario</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=UnifrakturMaguntia&display=swap">
+<style>
+  :root { --papel: #efe0bd; --crema: #f6eedb; --tinta: #2b1d0e; --tinta-suave: #6b5236; --rubrica: #8b1e1a; --mesa: #1c130c;
+          --lapis: #1b3a9c; --lapis-oscuro: #122a78; --oro: #c9a13b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 4px; border-top: 1px solid #4a3522; padding-top: 20px; }
+  .sub { color: #b9a582; max-width: 72ch; margin: 0 0 14px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .caja { background: var(--papel); color: var(--tinta); padding: 18px 22px; display: flex; align-items: flex-end; gap: 22px; }
+  .caja svg { display: block; }
+  .rotulo { font: 13px system-ui, sans-serif; color: #b9a582; margin-bottom: 6px; }
+  .cab { width: 320px; background: var(--papel); color: var(--tinta); display: flex; align-items: center; justify-content: center; position: relative; padding: 14px; border-bottom: 1px solid #c9a86b; }
+  .cab .t { font-family: "UnifrakturMaguntia", serif; font-size: 26px; } .cab .t::first-letter { color: var(--rubrica); }
+  .cab .iconos { position: absolute; right: 12px; display: flex; gap: 12px; align-items: center; font-size: 19px; color: var(--tinta-suave); }
+  .cinta { width: 38px; height: 74px; background: #2d3b6b; clip-path: polygon(0 0,100% 0,100% 100%,50% 84%,0 100%); display: flex; justify-content: center; padding-top: 10px; }
+  .telefono { width: 320px; background: #3b2416; padding: 10px; }
+  .pagina { background: var(--papel); color: var(--tinta); font-family: "IM Fell English", serif; position: relative; padding-bottom: 14px; }
+  .pagina.crema { background: var(--crema); }
+  .x { position: absolute; right: 12px; top: 8px; color: var(--tinta-suave); font-size: 18px; z-index: 2; }
+  .arco { display: block; width: 100%; }
+  .bajo { text-align: center; margin-top: -6px; }
+  .bajo .mes { font-family: "UnifrakturMaguntia", serif; font-size: 24px; } .bajo .mes::first-letter { color: var(--rubrica); }
+  .bajo .nav { display: flex; justify-content: space-between; padding: 0 16px; margin-top: -30px; font-size: 20px; }
+  .dias { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; padding: 6px 12px 0; font-size: 15px; }
+  .dias .i { color: var(--rubrica); font-size: 13px; }
+  .dias span { padding: 3px 0; border-top: 1px solid rgb(107 82 54 / .2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>El arco de las <i>Très Riches Heures</i>, para el calendario</h1>
+  <p class="sub">En el original, el arco corona cada mes: fuera, una banda de oro en casillas; luego el cielo azul
+    con estrellas y los dos signos del zodiaco del mes; dentro, el sol. Aquí, como icono pequeño y como cabecera del calendario.</p>
+
+  <h2>1 · Como icono</h2>
+  <p class="sub">A, a tinta: el arco y el sol sólo con trazo. B, iluminado: azul, estrellas y sol de oro. Al ser medio círculo,
+    queda más bajo que ⚙; se puede centrar o subir un poco.</p>
+  <div class="fila">
+    <div><div class="rotulo">A · A tinta</div><div class="caja" id="a"></div></div>
+    <div><div class="rotulo">B · Iluminado</div><div class="caja" id="b"></div></div>
+  </div>
+  <div class="fila" style="margin-top:18px">
+    <div><div class="rotulo">En la cabecera del General, A y B</div>
+      <div class="cab" style="margin-bottom:10px"><span class="t">General</span><span class="iconos"><span class="ia"></span>⚙</span></div>
+      <div class="cab"><span class="t">General</span><span class="iconos"><span class="ib"></span>⚙</span></div></div>
+    <div><div class="rotulo">En su cinta</div>
+      <div class="fila" style="gap:10px"><div class="cinta"><span class="ca"></span></div><div class="cinta"><span class="cb"></span></div></div></div>
+  </div>
+
+  <h2>2 · Como cabecera del calendario</h2>
+  <p class="sub">El arco encima del mes, con los dos signos del mes que se ve (noviembre: Escorpio y Sagitario) en oro sobre el
+    azul, como en el libro. Cambia al pasar de mes. A la izquierda sobre el pergamino de las maquetas; a la derecha, sobre el
+    papel crema de tus imágenes.</p>
+  <div class="fila">
+    <div class="telefono"><div class="pagina"><span class="x">✕</span><div class="h1"></div>
+      <div class="bajo"><div class="nav"><span>‹</span><span>›</span></div><div class="mes">Noviembre de 2026</div></div>
+      <div class="dias"><span class="i">L</span><span class="i">M</span><span class="i">X</span><span class="i">J</span><span class="i">V</span><span class="i">S</span><span class="i">D</span>
+        <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+        <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div></div></div>
+    <div class="telefono"><div class="pagina crema"><span class="x">✕</span><div class="h2"></div>
+      <div class="bajo"><div class="nav"><span>‹</span><span>›</span></div><div class="mes">Noviembre de 2026</div></div>
+      <div class="dias"><span class="i">L</span><span class="i">M</span><span class="i">X</span><span class="i">J</span><span class="i">V</span><span class="i">S</span><span class="i">D</span>
+        <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+        <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div></div></div>
+  </div>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg"
+  const nuevo = (padre, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); padre.append(e); return e }
+  const media = (R, r) => `M${50 - R} 56 A${R} ${R} 0 0 1 ${50 + R} 56 L${50 + r} 56 A${r} ${r} 0 0 0 ${50 - r} 56 Z`
+  const rayos = (s, cx, cy, r0, r1, n, color, sw) => { for (let i = 0; i <= n; i++) { const a = Math.PI + (i / n) * Math.PI; nuevo(s, "line", { x1: cx + r0 * Math.cos(a), y1: cy + r0 * Math.sin(a), x2: cx + r1 * Math.cos(a), y2: cy + r1 * Math.sin(a), stroke: color, "stroke-width": sw }) } }
+  const icono = (tam, color) => {
+    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 4 100 56"); s.setAttribute("width", tam); s.setAttribute("height", tam * 0.56)
+    const sw = Math.max(2.4, 140 / tam)
+    if (color) {
+      nuevo(s, "path", { d: media(48, 38), fill: "#f6eedb", stroke: "#c9a13b", "stroke-width": sw * 0.8 })
+      for (let i = 1; i < 8; i++) { const a = Math.PI + (i / 8) * Math.PI; nuevo(s, "line", { x1: 50 + 38 * Math.cos(a), y1: 56 + 38 * Math.sin(a), x2: 50 + 48 * Math.cos(a), y2: 56 + 48 * Math.sin(a), stroke: "#c9a13b", "stroke-width": sw * 0.6 }) }
+      nuevo(s, "path", { d: media(38, 0.1), fill: "#1b3a9c" })
+      if (tam >= 30) for (const [x, y] of [[24, 40], [32, 28], [70, 30], [78, 42], [44, 24], [60, 22]]) nuevo(s, "circle", { cx: x, cy: y, r: 1.6, fill: "#e8c862" })
+      nuevo(s, "circle", { cx: 50, cy: 50, r: 9, fill: "#c9a13b" })
+      rayos(s, 50, 50, 11, 19, 8, "#c9a13b", sw * 0.5)
+      nuevo(s, "line", { x1: 0, y1: 56, x2: 100, y2: 56, stroke: "#c9a13b", "stroke-width": sw * 0.8 })
+    } else {
+      nuevo(s, "path", { d: `M2 56 A48 48 0 0 1 98 56`, fill: "none", stroke: "currentColor", "stroke-width": sw })
+      nuevo(s, "path", { d: `M12 56 A38 38 0 0 1 88 56`, fill: "none", stroke: "currentColor", "stroke-width": sw * 0.7 })
+      nuevo(s, "line", { x1: 0, y1: 56, x2: 100, y2: 56, stroke: "currentColor", "stroke-width": sw })
+      nuevo(s, "circle", { cx: 50, cy: 50, r: 8, fill: "currentColor" })
+      rayos(s, 50, 50, 12, 22, 6, "currentColor", sw * 0.6)
+    }
+    return s
+  }
+  const cabecera = () => {
+    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 300 150"); s.setAttribute("class", "arco")
+    const C = [150, 150]
+    const banda = (R, r, fill) => nuevo(s, "path", { d: `M${C[0] - R} 150 A${R} ${R} 0 0 1 ${C[0] + R} 150 L${C[0] + r} 150 A${r} ${r} 0 0 0 ${C[0] - r} 150 Z`, fill, stroke: "#c9a13b", "stroke-width": 1.5 })
+    banda(140, 126, "#f6eedb")
+    for (let i = 1; i < 24; i++) { const a = Math.PI + (i / 24) * Math.PI; nuevo(s, "line", { x1: 150 + 126 * Math.cos(a), y1: 150 + 126 * Math.sin(a), x2: 150 + 140 * Math.cos(a), y2: 150 + 140 * Math.sin(a), stroke: "#c9a13b", "stroke-width": 1 }) }
+    banda(126, 74, "#1b3a9c")
+    banda(74, 60, "#f6eedb")
+    for (let i = 1; i < 14; i++) { const a = Math.PI + (i / 14) * Math.PI; nuevo(s, "line", { x1: 150 + 60 * Math.cos(a), y1: 150 + 60 * Math.sin(a), x2: 150 + 74 * Math.cos(a), y2: 150 + 74 * Math.sin(a), stroke: "#c9a13b", "stroke-width": 1 }) }
+    banda(60, 0.1, "#122a78")
+    let semilla = 7; const azar = () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280
+    for (let i = 0; i < 40; i++) { const a = Math.PI + 0.05 + azar() * (Math.PI - 0.1), r = 80 + azar() * 40; nuevo(s, "circle", { cx: 150 + r * Math.cos(a), cy: 150 + r * Math.sin(a), r: 0.9 + azar(), fill: "#e8c862" }) }
+    const signo = (txt, x, y) => { const t = nuevo(s, "text", { x, y, "text-anchor": "middle", "font-size": 26, fill: "#e8c862", "font-family": "serif" }); t.textContent = txt + "︎" }
+    signo("♏", 72, 112); signo("♐", 228, 112)
+    nuevo(s, "circle", { cx: 150, cy: 132, r: 14, fill: "#c9a13b" })
+    for (let i = 0; i <= 16; i++) { const a = Math.PI + (i / 16) * Math.PI; nuevo(s, "line", { x1: 150 + 17 * Math.cos(a), y1: 132 + 17 * Math.sin(a), x2: 150 + 44 * Math.cos(a), y2: 132 + 44 * Math.sin(a), stroke: "#c9a13b", "stroke-width": 0.8 }) }
+    return s
+  }
+  for (const [id, color] of [["a", false], ["b", true]]) for (const t of [22, 28, 40, 72, 150]) document.getElementById(id).append(icono(t, color))
+  for (const el of document.querySelectorAll(".ia")) el.append(icono(26, false))
+  for (const el of document.querySelectorAll(".ib")) el.append(icono(26, true))
+  const ca = document.querySelector(".ca"); ca.style.color = "#f6e7c8"; ca.append(icono(28, false))
+  document.querySelector(".cb").append(icono(28, true))
+  document.querySelector(".h1").append(cabecera()); document.querySelector(".h2").append(cabecera())
+</script>
+</body>
+</html>

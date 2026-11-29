@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio — nueva nota y nuevo diagrama</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=UnifrakturMaguntia&display=swap">
+<style>
+  :root { --papel: #efe0bd; --crema: #f6eedb; --tinta: #2b1d0e; --tinta-suave: #6b5236; --rubrica: #8b1e1a; --mesa: #1c130c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 4px; border-top: 1px solid #4a3522; padding-top: 20px; }
+  .sub { color: #b9a582; max-width: 72ch; margin: 0 0 14px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .caja { background: var(--crema); color: var(--tinta); padding: 18px 22px; display: flex; align-items: center; gap: 26px; }
+  .rotulo { font: 13px system-ui, sans-serif; color: #b9a582; margin-bottom: 6px; }
+  .rotulo-claro { font: 12px "IM Fell English", serif; color: var(--tinta-suave); text-align: center; margin-top: 4px; }
+  .telefono { width: 320px; height: 420px; background: #3b2416; padding: 10px; }
+  .pagina { position: relative; height: 100%; background: var(--crema); color: var(--tinta); font-family: "IM Fell English", serif; }
+  .cab { text-align: center; padding: 12px; border-bottom: 1px solid #c9a86b; font-family: "UnifrakturMaguntia", serif; font-size: 26px; }
+  .cab::first-letter { color: var(--rubrica); }
+  .entrada { display: flex; gap: 8px; padding: 7px 16px; border-bottom: 1px solid rgb(107 82 54 / .2); }
+  .entrada .m { color: var(--rubrica); }
+  .fab { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: flex-end; gap: 12px; }
+  .boton { display: grid; place-items: center; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nueva nota y nuevo diagrama: dos pergaminos</h1>
+  <p class="sub">Un rollo de pergamino con renglones escritos (nota) y otro con cartelas unidas por flechas (diagrama).
+    Hoy son dos «+» en bloque. Lo de abajo, sobre el papel crema de tus imágenes.</p>
+
+  <h2>1 · Los dos dibujos</h2>
+  <p class="sub">A, a tinta. B, iluminado como el arco del calendario: pergamino crema con borde de oro, renglones en tinta y la primera
+    letra en rojo; el diagrama, con una cartela lapislázuli. Con y sin un pequeño sello rojo con «+», que dice «nuevo».</p>
+  <div class="fila">
+    <div><div class="rotulo">A · A tinta</div><div class="caja" id="a"></div></div>
+    <div><div class="rotulo">B · Iluminado</div><div class="caja" id="b"></div></div>
+  </div>
+
+  <h2>2 · En el General</h2>
+  <p class="sub">Donde hoy están los dos «+», abajo a la derecha: la nota, grande; el diagrama, al lado y algo menor.</p>
+  <div class="fila">
+    <div><div class="rotulo">A · A tinta, con sello</div><div class="telefono"><div class="pagina" id="ga"></div></div></div>
+    <div><div class="rotulo">B · Iluminado, con sello</div><div class="telefono"><div class="pagina" id="gb"></div></div></div>
+  </div>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg"
+  const n = (p, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p.append(e); return e }
+  const ORO = "#c9a13b", LAPIS = "#1b3a9c", ROJO = "#8b1e1a", TINTA = "#2b1d0e", CREMA = "#f6eedb"
+  // Un rollo: hoja con un cilindro enrollado arriba y otro abajo.
+  const rollo = (tam, color, tipo, sello) => {
+    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 100 100"); s.setAttribute("width", tam); s.setAttribute("height", tam)
+    const sw = Math.max(2.2, 120 / tam)
+    const linea = color ? TINTA : "currentColor"
+    const hoja = color ? CREMA : "none"
+    // la hoja
+    n(s, "path", { d: "M22 20 L78 20 L78 82 L22 82 Z", fill: hoja, stroke: color ? ORO : linea, "stroke-width": sw })
+    // los dos cilindros
+    for (const y of [16, 82]) {
+      n(s, "rect", { x: 14, y: y - 5, width: 72, height: 10, fill: color ? "#e6d3a6" : (hoja === "none" ? "var(--fondo, transparent)" : hoja), stroke: color ? ORO : linea, "stroke-width": sw })
+      n(s, "ellipse", { cx: 14, cy: y, rx: 4, ry: 5, fill: color ? ORO : "none", stroke: color ? ORO : linea, "stroke-width": sw * 0.8 })
+      n(s, "ellipse", { cx: 86, cy: y, rx: 4, ry: 5, fill: color ? ORO : "none", stroke: color ? ORO : linea, "stroke-width": sw * 0.8 })
+    }
+    if (tipo === "nota") {
+      if (color) { const t = n(s, "text", { x: 30, y: 46, "font-size": 22, "font-family": "UnifrakturMaguntia, serif", fill: ROJO }); t.textContent = "A" }
+      const desde = color ? [[46, 32], [46, 41]] : [[30, 32], [30, 41]]
+      for (const [x, y] of desde) n(s, "line", { x1: x, y1: y, x2: 70, y2: y, stroke: linea, "stroke-width": sw * 0.7 })
+      for (const y of [51, 60, 69]) n(s, "line", { x1: 30, y1: y, x2: y === 69 ? 56 : 70, y2: y, stroke: linea, "stroke-width": sw * 0.7 })
+    } else {
+      const caja = (x, y, w, h, relleno) => n(s, "rect", { x, y, width: w, height: h, fill: relleno, stroke: linea, "stroke-width": sw * 0.7 })
+      n(s, "line", { x1: 50, y1: 40, x2: 36, y2: 58, stroke: color ? ROJO : linea, "stroke-width": sw * 0.7 })
+      n(s, "line", { x1: 50, y1: 40, x2: 64, y2: 58, stroke: color ? ROJO : linea, "stroke-width": sw * 0.7 })
+      caja(38, 28, 24, 12, color ? LAPIS : "none")
+      caja(26, 58, 20, 11, color ? CREMA : "none")
+      caja(54, 58, 20, 11, color ? CREMA : "none")
+    }
+    if (sello) {
+      n(s, "circle", { cx: 80, cy: 80, r: 15, fill: ROJO })
+      n(s, "path", { d: "M80 72 V88 M72 80 H88", stroke: CREMA, "stroke-width": 4 })
+    }
+    return s
+  }
+  const pon = (id, color) => {
+    const caja = document.getElementById(id)
+    for (const [tipo, sello] of [["nota", false], ["diagrama", false], ["nota", true], ["diagrama", true]]) {
+      const d = document.createElement("div")
+      d.append(rollo(64, color, tipo, sello))
+      const r = document.createElement("div"); r.className = "rotulo-claro"; r.textContent = tipo + (sello ? ", con sello" : ""); d.append(r)
+      caja.append(d)
+    }
+    for (const t of [28, 40]) for (const tipo of ["nota", "diagrama"]) caja.append(rollo(t, color, tipo, true))
+  }
+  pon("a", false); pon("b", true)
+  const general = (id, color) => {
+    const p = document.getElementById(id)
+    p.innerHTML = `<div class="cab">General</div>
+      <div class="entrada"><span class="m">❧</span>Recetario</div>
+      <div class="entrada"><span class="m">⌘</span>Plan del huerto</div>
+      <div class="entrada"><span class="m">❧</span>Lista de la compra</div>`
+    const fab = document.createElement("div"); fab.className = "fab"
+    const b1 = document.createElement("div"); b1.className = "boton"; b1.append(rollo(46, color, "diagrama", true))
+    const b2 = document.createElement("div"); b2.className = "boton"; b2.append(rollo(62, color, "nota", true))
+    fab.append(b1, b2); p.append(fab)
+  }
+  general("ga", false); general("gb", true)
+</script>
+</body>
+</html>

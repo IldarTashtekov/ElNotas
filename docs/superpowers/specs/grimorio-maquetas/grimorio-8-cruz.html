@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio — la cruz floral</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=UnifrakturMaguntia&display=swap">
+<style>
+  :root { --crema: #f6eedb; --tinta: #2b1d0e; --tinta-suave: #6b5236; --rubrica: #8b1e1a; --oro: #c9a13b; --mesa: #1c130c; --borde: #c9a86b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 4px; border-top: 1px solid #4a3522; padding-top: 20px; }
+  .sub { color: #b9a582; max-width: 72ch; margin: 0 0 14px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .rotulo { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .caja { background: var(--crema); color: var(--tinta); padding: 16px 22px; display: flex; align-items: center; gap: 26px; }
+  .telefono { width: 320px; height: 230px; background: #3b2416; padding: 10px; position: relative; overflow: hidden; }
+  .pagina { position: absolute; inset: 10px; background: var(--crema); color: var(--tinta); }
+  .cintas { position: absolute; top: 0; left: 22px; right: 10px; display: flex; gap: 8px; z-index: 2; align-items: flex-start; }
+  .cinta { width: 34px; height: 50px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); color: #f6e7c8; font: 12px/1 "IM Fell English", serif; writing-mode: vertical-rl; display: flex; align-items: center; padding-top: 6px; opacity: .85; }
+  .cinta.activa { height: 66px; opacity: 1; }
+  .c1 { background: #7a1a16; } .c2 { background: #1f4a3a; } .c3 { background: #1b3a9c; } .c4 { background: #6b4a12; }
+  .mas { margin-left: 4px; margin-top: 8px; color: var(--rubrica); }
+  .cab { position: absolute; top: 72px; left: 0; right: 0; text-align: center; font-family: "UnifrakturMaguntia", serif; font-size: 26px; border-bottom: 1px solid var(--borde); padding-bottom: 6px; }
+  .cab::first-letter { color: var(--rubrica); }
+</style>
+</head>
+<body>
+<main>
+  <h1>El «+» como cruz floral</h1>
+  <p class="sub">Dos cruces de los códices y la heráldica. Las dos se leen como «+» de un vistazo; cambian los remates de los brazos.
+    En verde, como en tus imágenes, y en tinta.</p>
+
+  <h2>Las dos cruces</h2>
+  <div class="fila">
+    <div><div class="rotulo">A · Flordelisada — cada brazo acaba en una flor de lis</div><div class="caja" id="a"></div></div>
+    <div><div class="rotulo">B · Trebolada — cada brazo acaba en tres pétalos redondos</div><div class="caja" id="b"></div></div>
+  </div>
+
+  <h2>Al final de las cintas</h2>
+  <div class="fila">
+    <div><div class="rotulo">A</div><div class="telefono" id="ta"></div></div>
+    <div><div class="rotulo">B</div><div class="telefono" id="tb"></div></div>
+  </div>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg"
+  const n = (p, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p.append(e); return e }
+  // Un brazo apuntando hacia arriba, desde el centro (50,50); se gira para los otros tres.
+  const brazoLis = (g, color) => {
+    n(g, "rect", { x: 46, y: 26, width: 8, height: 24, fill: color })
+    // la flor de lis: pétalo central y dos laterales que se curvan hacia fuera, con su atadura
+    n(g, "path", { d: "M50 4 C56 12 56 20 50 27 C44 20 44 12 50 4 Z", fill: color })
+    n(g, "path", { d: "M47 26 C40 26 34 20 36 13 C38 18 42 21 47 21 Z", fill: color })
+    n(g, "path", { d: "M53 26 C60 26 66 20 64 13 C62 18 58 21 53 21 Z", fill: color })
+    n(g, "rect", { x: 42, y: 25, width: 16, height: 4, fill: color })
+  }
+  const brazoTrebol = (g, color) => {
+    n(g, "rect", { x: 46, y: 22, width: 8, height: 28, fill: color })
+    n(g, "circle", { cx: 50, cy: 12, r: 7, fill: color })
+    n(g, "circle", { cx: 41.5, cy: 20, r: 6, fill: color })
+    n(g, "circle", { cx: 58.5, cy: 20, r: 6, fill: color })
+  }
+  const cruz = (tam, color, brazo) => {
+    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 100 100"); s.setAttribute("width", tam); s.setAttribute("height", tam)
+    for (const giro of [0, 90, 180, 270]) { const g = n(s, "g", { transform: `rotate(${giro} 50 50)` }); brazo(g, color) }
+    n(s, "rect", { x: 44, y: 44, width: 12, height: 12, fill: color, transform: "rotate(45 50 50)" })
+    return s
+  }
+  for (const [id, brazo] of [["a", brazoLis], ["b", brazoTrebol]]) {
+    const c = document.getElementById(id)
+    for (const t of [20, 28, 44, 90]) c.append(cruz(t, "#2f6b3a", brazo))
+    c.append(cruz(28, "#2b1d0e", brazo))
+  }
+  const tel = (id, brazo) => {
+    const t = document.getElementById(id)
+    t.innerHTML = `<div class="pagina"><div class="cab">Recetario</div></div>
+      <div class="cintas"><div class="cinta c1">General</div><div class="cinta c2 activa">Recetario</div><div class="cinta c3">Calendario</div><div class="cinta c4">Ideas</div><span class="mas"></span></div>`
+    t.querySelector(".mas").append(cruz(28, "#2f6b3a", brazo))
+  }
+  tel("ta", brazoLis); tel("tb", brazoTrebol)
+</script>
+</body>
+</html>

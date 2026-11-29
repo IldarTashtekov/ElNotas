@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio — el editor de notas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap">
+<style>
+  :root { --crema: #f6eedb; --crema-oscura: #ecdfc0; --tinta: #2b1d0e; --tinta-suave: #6b5236; --rubrica: #8b1e1a; --oro: #c9a13b; --mesa: #1c130c; --borde: #c9a86b; --cuero: #3b2416; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #b9a582; max-width: 74ch; margin: 0 0 14px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .rotulo { font-size: 15px; font-weight: 600; margin-bottom: 2px; } .desc { color: #b9a582; font-size: 14px; max-width: 320px; margin: 0 0 8px; min-height: 42px; }
+  .telefono { width: 320px; height: 600px; background: var(--cuero); position: relative; overflow: hidden; padding: 10px; }
+  .pagina { position: absolute; inset: 10px; background: var(--crema); color: var(--tinta); font: 18px/1.45 "IM Fell English", serif; }
+  .cintas { position: absolute; top: 0; left: 22px; right: 10px; display: flex; gap: 8px; z-index: 2; align-items: flex-start; }
+  .cinta { width: 34px; height: 50px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); color: #f6e7c8; font: 12px/1 "IM Fell English", serif; writing-mode: vertical-rl; display: flex; align-items: center; padding-top: 6px; opacity: .85; }
+  .cinta.activa { height: 66px; opacity: 1; }
+  .cinta.icono { writing-mode: horizontal-tb; justify-content: flex-start; flex-direction: column; padding-top: 8px; }
+  .c1 { background: #7a1a16; } .c2 { background: #1f4a3a; } .c3 { background: #1b3a9c; } .c4 { background: #6b4a12; }
+  .mas { margin-left: 2px; margin-top: 8px; }
+  .cab { position: absolute; top: 60px; left: 0; right: 0; text-align: center; font-family: "UnifrakturMaguntia", serif; font-size: 28px; border-bottom: 1px solid var(--borde); padding-bottom: 6px; }
+  .cab::first-letter { color: var(--rubrica); font-size: 1.25em; }
+  .lineas { position: absolute; top: 116px; left: 0; right: 0; padding: 0 16px; }
+  .l { padding: 3px 4px; display: flex; gap: 8px; align-items: baseline; }
+  .l.sangria { padding-left: 32px; }
+  .casilla { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid var(--tinta); font-size: 13px; line-height: 1; flex: none; transform: translateY(2px); }
+  .hecha .txt { color: var(--tinta-suave); text-decoration: line-through; text-decoration-color: var(--rubrica); }
+  .enlace { color: var(--rubrica); text-decoration: underline dotted; text-underline-offset: 3px; }
+  .crudo { font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: var(--tinta); }
+  .crudo .md { color: var(--tinta-suave); }
+  .cursor { display: inline-block; width: 1.5px; height: 1.05em; background: var(--rubrica); transform: translateY(3px); margin-left: 1px; }
+  /* la línea activa */
+  .a .activa-l { box-shadow: inset 0 -2px 0 var(--oro); }
+  .b .activa-l { background: var(--crema-oscura); }
+  /* las barras */
+  .barra { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 6px 12px 8px; }
+  .barra .b { display: grid; place-items: center; min-width: 36px; height: 38px; font-size: 20px; }
+  .barra .der { margin-left: auto; }
+  .a .barra { background: var(--crema); color: var(--tinta); border-top: 1px solid var(--borde); }
+  .b .barra { background: var(--cuero); color: var(--crema); border-top: 2px solid var(--oro); }
+  .b .barra .puesto { background: var(--crema); color: var(--tinta); }
+  .a .barra .puesto { background: var(--tinta); color: var(--crema); }
+</style>
+</head>
+<body>
+<main>
+  <h1>El editor de notas</h1>
+  <p class="sub">Una nota mientras escribes, con todo lo decidido: crema, cintas (la del calendario con el arco), cruz trebolada
+    para añadir ventana, gótica en el título y bastos para cerrar. La línea del cursor se ve en crudo: con los signos
+    de Markdown a la vista y en letra de máquina, como hoy. Son dos combinaciones; se pueden mezclar.</p>
+  <div class="fila">
+    <div class="a"><div class="rotulo">A · Barra clara + subrayado dorado</div><p class="desc">La barra, papel con una línea fina encima. La línea activa, con una pauta dorada debajo.</p><div class="telefono" id="ta"></div></div>
+    <div class="b"><div class="rotulo">B · Barra de cuero + fondo gastado</div><p class="desc">La barra, como el lomo del libro: cuero con filete de oro. La línea activa, sobre un papel algo más oscuro.</p><div class="telefono" id="tb"></div></div>
+  </div>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg"
+  const n = (p, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p.append(e); return e }
+  const svg = (vb, w, h) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", vb); s.setAttribute("width", w); s.setAttribute("height", h); return s }
+  const arco = (tam) => {
+    const s = svg("0 4 100 56", tam, tam * 0.56)
+    const media = (R, r) => `M${50 - R} 56 A${R} ${R} 0 0 1 ${50 + R} 56 L${50 + r} 56 A${r} ${r} 0 0 0 ${50 - r} 56 Z`
+    n(s, "path", { d: media(48, 38), fill: "#f6eedb", stroke: "#c9a13b", "stroke-width": 4 })
+    n(s, "path", { d: media(38, 0.1), fill: "#1b3a9c" })
+    n(s, "circle", { cx: 50, cy: 50, r: 10, fill: "#c9a13b" })
+    n(s, "line", { x1: 0, y1: 56, x2: 100, y2: 56, stroke: "#c9a13b", "stroke-width": 4 })
+    return s
+  }
+  const trebolada = (tam) => {
+    const s = svg("0 0 100 100", tam, tam)
+    for (const giro of [0, 90, 180, 270]) { const g = n(s, "g", { transform: `rotate(${giro} 50 50)` }); n(g, "rect", { x: 45, y: 22, width: 10, height: 28, fill: "#2f6b3a" }); n(g, "circle", { cx: 50, cy: 12, r: 8, fill: "#2f6b3a" }); n(g, "circle", { cx: 40.5, cy: 21, r: 7, fill: "#2f6b3a" }); n(g, "circle", { cx: 59.5, cy: 21, r: 7, fill: "#2f6b3a" }) }
+    return s
+  }
+  const bastos = (tam) => {
+    const s = svg("0 0 100 100", tam, tam)
+    for (const giro of [-45, 45]) {
+      const g = n(s, "g", { transform: `rotate(${giro} 50 50)` })
+      n(g, "path", { d: "M46.8 6 L53.2 3 L54.4 94 L45.6 97 Z", fill: "#d39a4e", stroke: "#4a2a10", "stroke-width": 2.4 })
+      for (const [y, lado] of [[22, -1], [46, 1], [70, -1]]) { const x = 50 + lado * 3.4; n(g, "path", { d: `M${x} ${y} L${x + lado * 8} ${y - 6} L${x + lado * 10} ${y - 3} L${x} ${y + 4} Z`, fill: "#d39a4e", stroke: "#4a2a10", "stroke-width": 2 }) }
+    }
+    return s
+  }
+  const romanos = (tam) => {
+    const s = svg("0 0 30 42", tam * 0.75, tam * 1.05)
+    const t = (txt, y) => { const e = n(s, "text", { x: 15, y, "text-anchor": "middle", "font-family": "IM Fell English, serif", "font-size": 15, "font-weight": 700, fill: "currentColor", stroke: "currentColor", "stroke-width": 0.5 }); e.textContent = txt }
+    t("I", 12); t("II", 26); t("III", 40)
+    return s
+  }
+  const eslabones = () => {
+    const s = svg("0 0 24 24", 22, 22)
+    const g = n(s, "g", { transform: "rotate(-45 12 12)", fill: "none", stroke: "currentColor", "stroke-width": 1.8 })
+    n(g, "rect", { x: 3, y: 9, width: 10, height: 6, rx: 3 }); n(g, "rect", { x: 11, y: 9, width: 10, height: 6, rx: 3 })
+    return s
+  }
+  const tel = (id) => {
+    const t = document.getElementById(id)
+    t.innerHTML = `<div class="pagina">
+        <div class="cab">Recetario</div>
+        <div class="lineas">
+          <div class="l"><span class="casilla"></span><span class="txt">Raíz de mandrágora</span></div>
+          <div class="l sangria"><span class="casilla"></span><span class="txt">Lavarla en agua de lluvia</span></div>
+          <div class="l hecha"><span class="casilla">✓</span><span class="txt">Tres plumas de grajo</span></div>
+          <div class="l activa-l"><span class="crudo">Ver <span class="md">[</span>Fases de la luna<span class="md">](#n-7f3a)</span><span class="cursor"></span></span></div>
+          <div class="l"><span class="txt">Hervir a fuego lento hasta la</span></div>
+          <div class="l"><span class="txt">luna nueva. Ver <span class="enlace">Calendario</span>.</span></div>
+        </div>
+        <div class="barra"><span class="b">☐</span><span class="b">↳</span><span class="b esl"></span><span class="b rom"></span><span class="b der ces"></span></div>
+      </div>
+      <div class="cintas"><div class="cinta c1">General</div><div class="cinta c2 activa">Recetario</div><div class="cinta c3 icono"></div><div class="cinta c4">Ideas</div><span class="mas"></span></div>`
+    t.querySelector(".c3").append(arco(26))
+    t.querySelector(".mas").append(trebolada(24))
+    t.querySelector(".esl").append(eslabones())
+    t.querySelector(".rom").append(romanos(30))
+    t.querySelector(".ces").append(bastos(26))
+  }
+  tel("ta"); tel("tb")
+</script>
+</body>
+</html>

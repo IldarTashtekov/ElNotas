@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio — bastos de Marsella</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=UnifrakturMaguntia&display=swap">
+<style>
+  :root { --crema: #f6eedb; --tinta: #2b1d0e; --rubrica: #8b1e1a; --mesa: #1c130c; --borde: #c9a86b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 4px; border-top: 1px solid #4a3522; padding-top: 20px; }
+  .sub { color: #b9a582; max-width: 72ch; margin: 0 0 14px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .rotulo { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .caja { background: var(--crema); color: var(--tinta); padding: 16px 22px; display: flex; align-items: center; gap: 24px; }
+  .telefono { width: 320px; background: #3b2416; padding: 10px; }
+  .pagina { background: var(--crema); color: var(--tinta); }
+  .cab { position: relative; text-align: center; padding: 12px; border-bottom: 1px solid var(--borde); font-family: "UnifrakturMaguntia", serif; font-size: 26px; }
+  .cab .t::first-letter { color: var(--rubrica); }
+  .cab .x { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: grid; }
+</style>
+</head>
+<body>
+<main>
+  <h1>✕ como dos bastos de Marsella</h1>
+  <p class="sub">Varas largas y finas, apenas más gruesas en un extremo, con los muñones de las ramas cortadas y los cabos
+    cortados en bisel, como en los bastos del Tarot de Marsella. A, en madera lisa; B, con las bandas de color de los naipes
+    de Marsella (amarillo, rojo y azul).</p>
+
+  <h2>Los dibujos</h2>
+  <div class="fila">
+    <div><div class="rotulo">A · Madera</div><div class="caja" id="a"></div></div>
+    <div><div class="rotulo">B · Con las bandas de Marsella</div><div class="caja" id="b"></div></div>
+  </div>
+
+  <h2>En la cabecera</h2>
+  <div class="fila">
+    <div><div class="rotulo">A</div><div class="telefono"><div class="pagina"><div class="cab"><span class="t">Calendario</span><span class="x" id="ca"></span></div></div></div></div>
+    <div><div class="rotulo">B</div><div class="telefono"><div class="pagina"><div class="cab"><span class="t">Calendario</span><span class="x" id="cb"></span></div></div></div></div>
+  </div>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg"
+  const n = (p, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p.append(e); return e }
+  const MADERA = "#d39a4e", LINEA = "#4a2a10", ROJO = "#b8322b", AZUL = "#2c4f9e", AMARILLO = "#e2b33c"
+  // Una vara vertical de (50,4) a (50,96): un poco más ancha abajo, cabos en bisel, tres muñones alternos.
+  const vara = (g, bandas, sw, detalle) => {
+    const cuerpo = "M47.6 6 L52.4 3 L53.6 94 L46.4 97 Z"
+    n(g, "path", { d: cuerpo, fill: MADERA, stroke: LINEA, "stroke-width": sw, "stroke-linejoin": "round" })
+    if (bandas) {
+      // franjas como en los naipes: amarilla, roja, azul, repetidas
+      const cols = [ROJO, AZUL, ROJO]
+      ;[[24, 30], [46, 52], [68, 74]].forEach(([y0, y1], i) => n(g, "path", { d: `M47.2 ${y0} L52.8 ${y0} L52.9 ${y1} L47.1 ${y1} Z`, fill: cols[i], stroke: LINEA, "stroke-width": sw * 0.6 }))
+    }
+    if (detalle) {
+      for (const [y, lado] of [[18, -1], [38, 1], [60, -1], [80, 1]]) {
+        const x = 50 + lado * 2.6
+        n(g, "path", { d: `M${x} ${y} L${x + lado * 6} ${y - 5} L${x + lado * 7.5} ${y - 2.6} L${x} ${y + 3.2} Z`, fill: bandas ? AMARILLO : MADERA, stroke: LINEA, "stroke-width": sw * 0.8, "stroke-linejoin": "round" })
+      }
+    }
+  }
+  const bastos = (tam, bandas) => {
+    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 100 100"); s.setAttribute("width", tam); s.setAttribute("height", tam)
+    const sw = Math.max(1.4, 50 / tam)
+    for (const giro of [-45, 45]) { const g = n(s, "g", { transform: `rotate(${giro} 50 50)` }); vara(g, bandas, sw, tam >= 22) }
+    return s
+  }
+  for (const [id, bandas] of [["a", false], ["b", true]]) { const c = document.getElementById(id); for (const t of [18, 22, 30, 50, 110]) c.append(bastos(t, bandas)) }
+  document.getElementById("ca").append(bastos(26, false)); document.getElementById("cb").append(bastos(26, true))
+</script>
+</body>
+</html>

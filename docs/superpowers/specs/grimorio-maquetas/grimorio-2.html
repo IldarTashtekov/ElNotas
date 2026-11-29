@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio — maqueta 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap">
+<style>
+  :root {
+    --papel: #efe0bd; --papel-oscuro: #e2cc9c; --papel-borde: #c9a86b;
+    --tinta: #2b1d0e; --tinta-suave: #6b5236; --rubrica: #8b1e1a; --oro: #a77b1f;
+    --cuero: #3b2416; --mesa: #1c130c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 4px; border-top: 1px solid #4a3522; padding-top: 24px; }
+  .sub { color: #b9a582; margin: 0 0 16px; max-width: 72ch; }
+  .telefonos { display: flex; flex-wrap: wrap; gap: 28px; }
+  .opcion { cursor: pointer; }
+  .opcion.selected .telefono { outline: 4px solid var(--oro); }
+  .opcion h3 { font-size: 16px; margin: 0 0 4px; }
+  .opcion .desc { color: #b9a582; font-size: 14px; max-width: 320px; margin: 0 0 10px; min-height: 63px; }
+  .telefono { width: 320px; height: 620px; background: var(--cuero); position: relative; overflow: hidden; padding: 10px; }
+  .pergamino {
+    background:
+      radial-gradient(ellipse at 50% 40%, transparent 55%, rgb(120 80 30 / 0.28) 100%),
+      radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.25), transparent 40%),
+      var(--papel);
+    color: var(--tinta);
+  }
+  .pagina { position: absolute; inset: 10px; font-family: "IM Fell English", serif; font-size: 17px; line-height: 1.4; overflow: hidden; }
+  .cab { display: flex; align-items: baseline; justify-content: center; position: relative; padding: 12px 14px 8px; border-bottom: 1px solid var(--papel-borde); }
+  .cab .t { font-family: "UnifrakturMaguntia", serif; font-size: 26px; line-height: 1.1; }
+  .cab .t::first-letter { color: var(--rubrica); font-size: 1.3em; }
+  .cab .x { position: absolute; right: 14px; top: 16px; font-size: 18px; color: var(--tinta-suave); }
+  .pie { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 18px; padding: 8px 14px 10px; border-top: 1px solid var(--papel-borde); font-size: 18px; background: inherit; }
+  .pie .der { margin-left: auto; font-size: 15px; }
+
+  /* ── Diagrama ── */
+  .lienzo { position: absolute; top: 52px; bottom: 44px; left: 0; right: 0; }
+  .lienzo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nodo { position: absolute; transform: translate(-50%, -50%); padding: 5px 12px; font-size: 17px; white-space: nowrap; }
+  /* A: cartelas de tinta, doble filete */
+  .cartela { background: var(--papel); border: 1px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: 2px; }
+  .cartela.hecho { color: var(--tinta-suave); text-decoration: line-through; text-decoration-color: var(--rubrica); }
+  /* B: papelitos sujetos con lacre */
+  .papelito { background: #f7ecd2; border: 1px solid var(--papel-borde); transform: translate(-50%, -50%) rotate(-2deg); padding: 9px 14px 6px; }
+  .papelito:nth-of-type(2n) { transform: translate(-50%, -50%) rotate(1.5deg); }
+  .papelito::before { content: ""; position: absolute; top: -7px; left: 50%; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b8322b, #6d1210); }
+  .papelito.hecho::after { content: "✓"; position: absolute; right: -10px; bottom: -12px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b8322b, #6d1210); color: #f3dcc0; font-size: 13px; display: grid; place-items: center; }
+  .rejilla { background-image: linear-gradient(rgb(107 82 54 / .12) 1px, transparent 1px), linear-gradient(90deg, rgb(107 82 54 / .12) 1px, transparent 1px); background-size: 28px 28px; }
+
+  /* ── Calendario ── */
+  .mes { padding: 8px 14px 0; }
+  .mes-barra { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  .mes-barra .titulo { font-family: "UnifrakturMaguntia", serif; font-size: 22px; }
+  .mes-barra .titulo::first-letter { color: var(--rubrica); }
+  .mes-barra .hoy { font-style: italic; color: var(--tinta-suave); font-size: 15px; }
+  .rejilla-mes { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .rejilla-mes .ini { font-size: 13px; color: var(--rubrica); padding-bottom: 2px; }
+  .rejilla-mes .d { position: relative; padding: 5px 0; font-size: 16px; border-top: 1px solid rgb(107 82 54 / .2); }
+  .rejilla-mes .fuera { color: rgb(107 82 54 / .5); }
+  .rejilla-mes .ev::after { content: "✠"; position: absolute; top: 0; right: 4px; font-size: 9px; color: var(--rubrica); }
+  /* hoy: A, un círculo de tinta roja trazado a mano; B, el número en rojo y subrayado */
+  .hoyA { color: var(--rubrica); }
+  .hoyA::before { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 26px; margin: -13px 0 0 -15px; border: 1.5px solid var(--rubrica); border-radius: 50% 45% 55% 48%; transform: rotate(-8deg); }
+  .hoyB { background: var(--rubrica); color: var(--papel); }
+  .pestanas { display: flex; justify-content: center; gap: 22px; margin: 10px 0 6px; font-size: 17px; }
+  .pestanas span { color: var(--tinta-suave); }
+  .pestanas .act { color: var(--tinta); border-bottom: 2px solid var(--rubrica); }
+  .rutinas { width: 100%; border-collapse: collapse; font-size: 16px; padding: 0 14px; }
+  .rutinas { margin: 0 14px; width: calc(100% - 28px); }
+  .rutinas th { font-weight: normal; font-size: 12px; color: var(--tinta-suave); line-height: 1.1; padding: 2px 0; }
+  .rutinas td { text-align: center; padding: 6px 0; border-top: 1px solid rgb(107 82 54 / .25); }
+  .rutinas td:first-child { text-align: left; }
+  .rutinas td:last-child { color: var(--tinta-suave); font-size: 14px; }
+  .rutinas .hcol { background: rgb(167 123 31 / .18); }
+  .x-tinta { font-size: 18px; color: var(--tinta); }
+  .punto { color: rgb(107 82 54 / .45); }
+  .anadir { padding: 8px 14px; font-style: italic; color: var(--rubrica); }
+  .lista-ev { padding: 0 14px; }
+  .lista-ev div { padding: 4px 0; border-top: 1px solid rgb(107 82 54 / .2); }
+  .lista-ev em { color: var(--rubrica); font-style: normal; }
+</style>
+</head>
+<body>
+<main>
+  <h1>El grimorio — maqueta 2: diagramas y calendario</h1>
+  <p class="sub">Las mismas letras y el mismo pergamino que eligiste. Son las vistas que se abren encima, a pantalla
+    completa, así que aquí no hay cintas. Los iconos (⌖, ⬚, ✕) siguen siendo de relleno. Cuéntame en el chat qué te convence.</p>
+
+  <h2>1 · El diagrama</h2>
+  <p class="sub">Hoy: cajas con borde verde sobre puntos, y flechas finas. Dos formas de llevarlo al libro.</p>
+  <div class="telefonos">
+    <div class="opcion" onclick="this.classList.toggle('selected')">
+      <h3>A · Cartelas de tinta</h3>
+      <p class="desc">Cada nodo, un recuadro de doble filete dibujado en la página, como las cartelas de un mapa antiguo. Sin rejilla: pergamino limpio. «Hecho», tachado en rojo.</p>
+      <div class="telefono"><div class="pagina pergamino">
+        <div class="cab"><span class="t">Plan del huerto</span></div>
+        <div class="lienzo">
+          <svg viewBox="0 0 300 524"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L10 5 L0 9" fill="none" stroke="#2b1d0e" stroke-width="1.4"/></marker></defs>
+            <path d="M150 230 Q 120 290 70 330" fill="none" stroke="#2b1d0e" stroke-width="1.3" marker-end="url(#fa)"/>
+            <path d="M160 230 Q 210 270 236 312" fill="none" stroke="#2b1d0e" stroke-width="1.3" marker-end="url(#fa)"/>
+            <text x="200" y="262" font-family="IM Fell English" font-style="italic" font-size="13" fill="#8b1e1a">cada tarde</text>
+          </svg>
+          <div class="nodo cartela" style="left:52%;top:40%">Tomates</div>
+          <div class="nodo cartela" style="left:26%;top:66%">Abono</div>
+          <div class="nodo cartela hecho" style="left:80%;top:64%">Riego</div>
+        </div>
+        <div class="pie"><span>⌖</span><span>⬚</span><span class="der">✕ Salir</span></div>
+      </div></div>
+    </div>
+
+    <div class="opcion" onclick="this.classList.toggle('selected')">
+      <h3>B · Papelitos con lacre</h3>
+      <p class="desc">Cada nodo, un trozo de papel sujeto con una gota de lacre, un poco torcido, sobre una cuadrícula muy tenue. «Hecho», un sello rojo con ✓.</p>
+      <div class="telefono"><div class="pagina pergamino rejilla">
+        <div class="cab pergamino"><span class="t">Plan del huerto</span></div>
+        <div class="lienzo">
+          <svg viewBox="0 0 300 524"><defs><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L10 5 L0 9" fill="none" stroke="#8b1e1a" stroke-width="1.4"/></marker></defs>
+            <path d="M150 232 Q 120 290 72 326" fill="none" stroke="#8b1e1a" stroke-width="1.3" stroke-dasharray="1 0" marker-end="url(#fb)"/>
+            <path d="M162 232 Q 210 270 234 306" fill="none" stroke="#8b1e1a" stroke-width="1.3" marker-end="url(#fb)"/>
+            <text x="200" y="262" font-family="IM Fell English" font-style="italic" font-size="13" fill="#8b1e1a">cada tarde</text>
+          </svg>
+          <div class="nodo papelito" style="left:52%;top:40%">Tomates</div>
+          <div class="nodo papelito" style="left:26%;top:66%">Abono</div>
+          <div class="nodo papelito hecho" style="left:80%;top:64%">Riego</div>
+        </div>
+        <div class="pie pergamino"><span>⌖</span><span>⬚</span><span class="der">✕ Salir</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <h2>2 · El calendario</h2>
+  <p class="sub">Hoy: rejilla de casillas verdes, el día de hoy en vídeo inverso, un asterisco en los días con evento,
+    y la tabla de rutinas con X y puntos. En el libro, un almanaque: sin casillas, días entre filetes finos, las
+    iniciales de los días en rojo y la marca de evento como una crucecita roja (✠). Cambia cómo se señala hoy.</p>
+  <div class="telefonos">
+    <div class="opcion" onclick="this.classList.toggle('selected')">
+      <h3>A · Hoy, rodeado a mano</h3>
+      <p class="desc">Un círculo de tinta roja, algo torcido, como si lo hubieras marcado con la pluma. Con la pestaña Eventos.</p>
+      <div class="telefono"><div class="pagina pergamino">
+        <div class="cab"><span class="t">Calendario</span><span class="x">✕</span></div>
+        <div class="mes">
+          <div class="mes-barra"><span>‹</span><span class="titulo">Noviembre de 2026</span><span>›</span></div>
+          <div class="rejilla-mes">
+            <span class="ini">L</span><span class="ini">M</span><span class="ini">X</span><span class="ini">J</span><span class="ini">V</span><span class="ini">S</span><span class="ini">D</span>
+            <span class="d fuera">26</span><span class="d fuera">27</span><span class="d fuera">28</span><span class="d fuera">29</span><span class="d fuera">30</span><span class="d fuera">31</span><span class="d">1</span>
+            <span class="d">2</span><span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span>
+            <span class="d">9</span><span class="d">10</span><span class="d">11</span><span class="d">12</span><span class="d">13</span><span class="d">14</span><span class="d">15</span>
+            <span class="d">16</span><span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d">20</span><span class="d">21</span><span class="d">22</span>
+            <span class="d">23</span><span class="d">24</span><span class="d">25</span><span class="d hoyA">26</span><span class="d">27</span><span class="d ev">28</span><span class="d">29</span>
+            <span class="d">30</span><span class="d fuera ev">1</span><span class="d fuera">2</span><span class="d fuera">3</span><span class="d fuera">4</span><span class="d fuera">5</span><span class="d fuera">6</span>
+          </div>
+        </div>
+        <div class="pestanas"><span class="act">Eventos</span><span>Rutinas</span></div>
+        <div class="lista-ev">
+          <div><em>28 nov · 18:00</em> Cena con Ana</div>
+          <div><em>2 dic</em> Mercado</div>
+        </div>
+        <div class="anadir">+ Evento</div>
+      </div></div>
+    </div>
+
+    <div class="opcion" onclick="this.classList.toggle('selected')">
+      <h3>B · Hoy, en un recuadro rojo</h3>
+      <p class="desc">El número de hoy en blanco sobre rojo, como una letra iluminada. Más fácil de ver de un vistazo. Con la pestaña Rutinas.</p>
+      <div class="telefono"><div class="pagina pergamino">
+        <div class="cab"><span class="t">Calendario</span><span class="x">✕</span></div>
+        <div class="mes">
+          <div class="mes-barra"><span>‹</span><span class="titulo">Noviembre de 2026</span><span>›</span></div>
+          <div class="rejilla-mes">
+            <span class="ini">L</span><span class="ini">M</span><span class="ini">X</span><span class="ini">J</span><span class="ini">V</span><span class="ini">S</span><span class="ini">D</span>
+            <span class="d fuera">26</span><span class="d fuera">27</span><span class="d fuera">28</span><span class="d fuera">29</span><span class="d fuera">30</span><span class="d fuera">31</span><span class="d">1</span>
+            <span class="d">2</span><span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span>
+            <span class="d">9</span><span class="d">10</span><span class="d">11</span><span class="d">12</span><span class="d">13</span><span class="d">14</span><span class="d">15</span>
+            <span class="d">16</span><span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d">20</span><span class="d">21</span><span class="d">22</span>
+            <span class="d">23</span><span class="d">24</span><span class="d">25</span><span class="d hoyB">26</span><span class="d">27</span><span class="d ev">28</span><span class="d">29</span>
+            <span class="d">30</span><span class="d fuera ev">1</span><span class="d fuera">2</span><span class="d fuera">3</span><span class="d fuera">4</span><span class="d fuera">5</span><span class="d fuera">6</span>
+          </div>
+        </div>
+        <div class="pestanas"><span>Eventos</span><span class="act">Rutinas</span></div>
+        <table class="rutinas">
+          <tr><th></th><th>L<br>23</th><th>M<br>24</th><th>X<br>25</th><th class="hcol">J<br>26</th><th>V<br>27</th><th>S<br>28</th><th>D<br>29</th><th></th></tr>
+          <tr><td>Leer</td><td class="x-tinta">✗</td><td class="x-tinta">✗</td><td class="punto">·</td><td class="hcol x-tinta">✗</td><td class="punto">·</td><td class="punto">·</td><td class="punto">·</td><td>3/4</td></tr>
+          <tr><td>Correr</td><td class="punto">·</td><td class="punto">·</td><td class="x-tinta">✗</td><td class="hcol punto">·</td><td class="punto">·</td><td class="punto">·</td><td class="punto">·</td><td>1</td></tr>
+        </table>
+        <div class="anadir">+ Rutina</div>
+      </div></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

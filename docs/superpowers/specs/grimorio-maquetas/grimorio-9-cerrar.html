@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio — cerrar y flechas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=UnifrakturMaguntia&display=swap">
+<style>
+  :root { --crema: #f6eedb; --tinta: #2b1d0e; --tinta-suave: #6b5236; --rubrica: #8b1e1a; --oro: #c9a13b; --mesa: #1c130c; --borde: #c9a86b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 4px; border-top: 1px solid #4a3522; padding-top: 20px; }
+  .sub { color: #b9a582; max-width: 72ch; margin: 0 0 14px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .rotulo { font-size: 15px; font-weight: 600; margin-bottom: 2px; } .desc { color: #b9a582; font-size: 14px; max-width: 320px; margin: 0 0 8px; min-height: 42px; }
+  .caja { background: var(--crema); color: var(--tinta); padding: 16px 22px; display: flex; align-items: center; gap: 24px; }
+  .telefono { width: 320px; background: #3b2416; padding: 10px; }
+  .pagina { position: relative; background: var(--crema); color: var(--tinta); font-family: "IM Fell English", serif; padding-bottom: 12px; }
+  .cab { position: relative; text-align: center; padding: 12px; border-bottom: 1px solid var(--borde); font-family: "UnifrakturMaguntia", serif; font-size: 26px; }
+  .cab .t::first-letter { color: var(--rubrica); }
+  .cab .x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--tinta); display: grid; }
+  .mesbarra { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 4px; }
+  .mesbarra .m { font-family: "UnifrakturMaguntia", serif; font-size: 22px; } .mesbarra .m::first-letter { color: var(--rubrica); }
+  .mesbarra .f { color: var(--tinta); display: grid; }
+  .dias { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; padding: 4px 12px 0; font-size: 15px; }
+  .dias .i { color: var(--rubrica); font-size: 13px; } .dias span { padding: 3px 0; border-top: 1px solid rgb(107 82 54 / .2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cerrar, y las manículas como flechas</h1>
+  <p class="sub">Arriba, dos ideas para ✕. Abajo, la cabecera del calendario con su ✕ y las manículas cambiando de mes.
+    El ✕ va en tinta, no en rojo: cerrar no borra nada.</p>
+
+  <h2>1 · Dos ideas para ✕</h2>
+  <div class="fila">
+    <div><div class="rotulo">A · Aspa de San Andrés</div><p class="desc">La cruz en aspa de la heráldica, con los extremos ensanchados. Es la misma «X» de siempre, con forma de escudo.</p><div class="caja" id="a"></div></div>
+    <div><div class="rotulo">B · Tachón a pluma</div><p class="desc">Dos trazos cruzados de pluma de punta ancha, uno grueso y otro fino, como un copista tachando. Más de manuscrito.</p><div class="caja" id="b"></div></div>
+  </div>
+
+  <h2>2 · En el calendario</h2>
+  <div class="fila">
+    <div><div class="rotulo">Con A</div><div class="telefono"><div class="pagina" id="ca"></div></div></div>
+    <div><div class="rotulo">Con B</div><div class="telefono"><div class="pagina" id="cb"></div></div></div>
+  </div>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg"
+  const n = (p, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p.append(e); return e }
+  const svg = (vb, w, h) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", vb); s.setAttribute("width", w); s.setAttribute("height", h); return s }
+  // A: aspa patada, cada brazo se ensancha hacia fuera.
+  const aspa = (tam) => {
+    const s = svg("0 0 100 100", tam, tam)
+    const brazo = "M50 50 L22 10 C30 6 36 6 40 8 Z M50 50 L10 22 C6 30 6 36 8 40 Z"
+    for (const giro of [0, 90, 180, 270]) n(s, "path", { d: "M50 50 L14 8 L8 14 Z", fill: "currentColor", transform: `rotate(${giro} 50 50)` })
+    for (const giro of [0, 90, 180, 270]) n(s, "path", { d: "M50 50 L4 18 L18 4 Z", fill: "currentColor", transform: `rotate(${giro} 50 50)` })
+    n(s, "circle", { cx: 50, cy: 50, r: 7, fill: "currentColor" })
+    return s
+  }
+  // B: dos trazos de pluma: el que baja, grueso; el que sube, fino. Remates en punta.
+  const tachon = (tam) => {
+    const s = svg("0 0 100 100", tam, tam)
+    n(s, "path", { d: "M16 14 C20 10 26 12 30 16 L86 80 C90 86 86 92 80 88 L18 24 C12 20 12 16 16 14 Z", fill: "currentColor" })
+    n(s, "path", { d: "M82 14 C85 13 87 16 85 19 L22 86 C19 89 15 87 17 83 Z", fill: "currentColor" })
+    return s
+  }
+  const manicula = (w, haciaIzquierda) => {
+    const s = svg("0 0 64 32", w, w / 2)
+    const at = { fill: "#f6eedb", stroke: "currentColor", "stroke-width": w < 40 ? 2.8 : 2, "stroke-linejoin": "round", "stroke-linecap": "round" }
+    const g = n(s, "g", haciaIzquierda ? { transform: "translate(64 0) scale(-1 1)" } : {})
+    n(g, "path", { ...at, d: "M3 9 L13 8 L13 25 L3 24 Z" })
+    n(g, "path", { ...at, fill: "none", d: "M7 9 L7 24 M10 8.5 L10 24.5" })
+    n(g, "path", { ...at, d: "M13 9 C17 7 22 7 26 9 L56 9 C60 9 60 15 56 15 L34 15 C36 17 36 19 34 20 C36 21 36 24 33 25 C34 27 33 29 30 29 L18 29 C15 29 13 27 13 25 Z" })
+    n(g, "path", { ...at, fill: "none", d: "M33 20 L24 20 M33 25 L24 25 M34 15 L26 15" })
+    n(g, "path", { ...at, fill: "none", d: "M18 9 C20 4 26 4 30 9" })
+    return s
+  }
+  for (const [id, f] of [["a", aspa], ["b", tachon]]) { const c = document.getElementById(id); for (const t of [16, 20, 28, 48, 90]) c.append(f(t)) }
+  const cal = (id, f) => {
+    const p = document.getElementById(id)
+    p.innerHTML = `<div class="cab"><span class="t">Calendario</span><span class="x"></span></div>
+      <div class="mesbarra"><span class="f izq"></span><span class="m">Noviembre de 2026</span><span class="f der"></span></div>
+      <div class="dias"><span class="i">L</span><span class="i">M</span><span class="i">X</span><span class="i">J</span><span class="i">V</span><span class="i">S</span><span class="i">D</span>
+      <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+      <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div>`
+    p.querySelector(".x").append(f(20))
+    p.querySelector(".izq").append(manicula(40, true))
+    p.querySelector(".der").append(manicula(40, false))
+  }
+  cal("ca", aspa); cal("cb", tachon)
+</script>
+</body>
+</html>
