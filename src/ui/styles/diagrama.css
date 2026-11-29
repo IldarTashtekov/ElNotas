@@ -1,6 +1,6 @@
 /*
- * El diagrama: el lienzo con su rejilla de puntos, que se mueve y se acerca con
- * los pósits encima, y la barra de abajo.
+ * El diagrama: el lienzo, pergamino limpio que se mueve y se acerca con las
+ * cartelas encima, y la barra de abajo.
  */
 
 .vista-diagrama {
@@ -35,7 +35,6 @@
   margin-bottom: -1rem;
 }
 .lienzo {
-  background-image: radial-gradient(circle, var(--rejilla) 1.25px, transparent 1.75px);
   cursor: grab;
   flex: 1;
   margin: 0 -1rem;
@@ -174,10 +173,10 @@
 .lienzo.seleccionando {
   cursor: crosshair;
 }
+/* El rectángulo que se dibuja al arrastrar: de trazos de tinta, sobre un oro muy claro. */
 .rectangulo {
-  background: var(--oro-suave);
+  background: color-mix(in srgb, var(--oro-suave) 30%, transparent);
   border: 1px dashed var(--tinta);
-  opacity: 0.6;
   pointer-events: none;
   position: absolute;
   z-index: 1;
@@ -194,13 +193,14 @@
   width: 1px;
 
   & marker path {
-    fill: var(--tinta-suave);
+    fill: var(--tinta);
   }
 }
+/* Las relaciones, en tinta; su texto, en cursiva bermellón. */
 .relacion {
   & .linea {
     fill: none;
-    stroke: var(--tinta-suave);
+    stroke: var(--tinta);
     stroke-width: 1.5;
   }
   /* El trazo que recibe el dedo: invisible y grueso, y el único de la capa que escucha. */
@@ -211,8 +211,9 @@
     stroke: transparent;
     stroke-width: 16;
   }
+  /* Con el ratón encima, un poco más gruesa; la punta crece con ella. */
   &:hover .linea {
-    stroke: var(--tinta);
+    stroke-width: 2;
   }
   & .guia {
     fill: none;
@@ -220,8 +221,8 @@
   }
   /* El texto, centrado sobre la línea y con un halo del fondo para leerse si cruza otra. */
   & .etiqueta {
-    fill: var(--tinta);
-    font: 500 0.8rem var(--letra-libro);
+    fill: var(--bermellon);
+    font: italic 0.85rem var(--letra-libro);
     paint-order: stroke;
     stroke: var(--papel);
     stroke-linejoin: round;
@@ -239,10 +240,10 @@
   z-index: 1;
 }
 
-/* ── Los pósits: su posición es su centro ── */
+/* ── Los pósits, cartelas de doble filete en tinta: su posición es su centro ── */
 .posit {
   background: var(--papel);
-  border: 1px solid var(--tinta-suave);
+  border: 3px double var(--tinta);
   cursor: default;
   font-size: 0.95rem;
   line-height: 1.35;
@@ -253,10 +254,10 @@
   white-space: pre-wrap;
   width: 8rem;
 
-  /* Un nodo-enlace, con la misma raya gruesa que un diagrama en la lista; roto,
+  /* Un nodo-enlace, con una raya gruesa a la izquierda, sobre el doble filete; roto,
      apagado, como un enlace roto en una nota. */
   &.enlace {
-    border-left: 4px solid var(--tinta);
+    border-left: 6px solid var(--tinta);
   }
   &.roto {
     border-left-color: var(--apagado);
@@ -264,23 +265,23 @@
       color: var(--apagado);
     }
   }
+  /* Hecho, como una casilla marcada: tinta suave, tachado en bermellón. */
   &.hecho .texto {
-    opacity: 0.55;
-    text-decoration: line-through;
+    color: var(--tinta-suave);
+    text-decoration: line-through var(--bermellon);
   }
   /* Marcado en el modo de seleccionar, como una fila elegida de la lista. */
   &.marcado {
     background: var(--oro-suave);
-    border-color: var(--tinta);
   }
+  /* Levantado para arrastrarlo, enmarcado en oro como el origen de una relación. */
   &.levantado {
-    border-color: var(--tinta);
     cursor: grabbing;
+    outline: 2px solid var(--oro);
   }
   /* El nodo del que sale la relación que se está tirando. */
   &.origen {
-    border-color: var(--tinta);
-    outline: 2px solid var(--oro-suave);
+    outline: 2px solid var(--oro);
   }
   & .texto:empty::before {
     color: var(--tinta-suave);

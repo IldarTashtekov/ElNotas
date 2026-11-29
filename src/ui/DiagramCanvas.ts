@@ -121,8 +121,6 @@ export interface DiagramCanvas {
   readonly destroy: () => void
 }
 
-/** La separación de los puntos del fondo, en unidades del corcho. */
-const REJILLA: number = 24
 /** Lo que se deja entre un pósit que se edita y el teclado del móvil. */
 const MARGEN_TECLADO_PX: number = 16
 /** El `target` de un toque en el fondo, para distinguirlo de uno en un pósit. */
@@ -237,9 +235,6 @@ export const createDiagramCanvas = ({
 
   const aplicar = (): void => {
     capa.style.transform = `translate(${vista.offsetX}px, ${vista.offsetY}px) scale(${vista.scale})`
-    const paso: number = REJILLA * vista.scale
-    lienzo.style.backgroundSize = `${paso}px ${paso}px`
-    lienzo.style.backgroundPosition = `${vista.offsetX}px ${vista.offsetY}px`
   }
 
   /** Aplica un encuadre nuevo, movido por quien usa el lienzo, y lo apunta. */

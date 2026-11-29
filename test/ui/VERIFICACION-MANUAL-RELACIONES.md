@@ -44,7 +44,7 @@ En escritorio, «doble toque» es doble clic, y el **clic derecho** abre los mis
 ## A. Conectar
 
 - **A1.** El menú de un pósit empieza por **Conectar** (también en el que enlaza a una nota). Al elegirlo,
-  arriba sale **«Toca el nodo de destino»** y el pósit de origen queda **marcado con el borde iluminado**.
+  arriba sale **«Toca el nodo de destino»** y el pósit de origen queda **enmarcado en oro**.
 - **A2.** Tocar otro pósit crea la línea **con flecha, del origen al destino**. El aviso y la
   marca se van.
 - **A3.** Conectando, tocar el **que enlaza a una nota** como destino lo une y **no entra** en la nota.
@@ -60,12 +60,12 @@ En escritorio, «doble toque» es doble clic, y el **clic derecho** abre los mis
   ve** entera, pegada al borde del destino.
 - **B2.** Una sola línea entre dos pósits va **recta**. Varias entre los mismos dos se abren
   **en abanico**, sin pisarse, **aunque vayan en sentidos contrarios**.
-- **B3.** Las líneas van **por debajo** de los pósits.
+- **B3.** Las líneas, **en tinta**, van **por debajo** de los pósits.
 - **B4.** **Mover un pósit**: sus líneas **lo siguen mientras se arrastra**, no sólo al soltar.
 - **B5.** Escribir en un pósit hasta que crezca: sus líneas siguen saliendo **del borde nuevo**.
 - **B6.** Al abrir el diagrama, las líneas ya salen del borde: **ninguna** empieza en el centro
   de un pósit.
-- **B7.** Con el ratón encima, la línea se **ilumina**.
+- **B7.** Con el ratón encima, la línea se **engruesa un poco**, y su punta con ella.
 
 ## C. El menú de la línea
 
@@ -83,7 +83,7 @@ En escritorio, «doble toque» es doble clic, y el **clic derecho** abre los mis
 ## D. El texto de la línea
 
 - **D1.** **Texto** pone un campo en el **medio de la línea**. Escribir e **Intro**: el texto
-  sale **a lo largo** de la línea, centrado y un poco por encima.
+  sale **a lo largo** de la línea, centrado y un poco por encima, **en cursiva bermellón**.
 - **D2.** ⚠️ En una línea que va **de derecha a izquierda**, el texto se lee **derecho**, no boca
   abajo.
 - **D3.** **Escape** descarta; tocar fuera guarda; **vaciar** el campo y guardar quita el texto.
@@ -148,3 +148,18 @@ siempre.
 | C1–C6 (**C1**) | |
 | D1–D6 (**D2**) | |
 | E1–E2 | |
+
+### Pasada 3 — escritorio, el aspecto del grimorio (Fase 13)
+
+| | |
+|---|---|
+| Fecha | 2026-11-29 |
+| Quién | el verificador, en el panel (Chrome 156) |
+| Commit | `588e882`, con el diagrama del grimorio sin comitear |
+
+| Paso | Resultado |
+|---|---|
+| A1 | ✅ — el origen, enmarcado en oro con «Toca el nodo de destino» |
+| B3 | ✅ — líneas de tinta de 1,5 px, bajo los pósits |
+| B7 | ✅ — al pasar por encima, 2 px y la punta algo mayor |
+| D1 | ✅ — el texto, en cursiva bermellón, a lo largo de la línea |

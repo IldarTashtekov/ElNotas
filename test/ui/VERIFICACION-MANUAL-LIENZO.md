@@ -65,7 +65,7 @@ directamente.
 
 - **B1.** Un diagrama **que nunca se ha movido** se abre con el origen **en el centro**: un pósit
   creado en el centro de la pantalla, al volver a abrir sin tocar el corcho, sigue en el centro.
-- **B2.** Arrastrar el fondo **mueve el corcho**, con los puntos de la rejilla.
+- **B2.** El fondo es **papel limpio, sin rejilla**. Arrastrarlo **mueve el corcho**: los pósits se desplazan con él.
 - **B3.** *(Escritorio.)* La **rueda** acerca y aleja **alrededor del puntero**: lo que hay debajo
   no se mueve. El **pellizco del trackpad** hace lo mismo. **La página no se desplaza** ni se
   acerca entera.
@@ -82,7 +82,7 @@ directamente.
 - **B8.** La **mira** (un círculo con cuatro marcas): en la vista diagrama, **en la barra de
   abajo, a la izquierda**, con «✕ Salir» a la derecha y sin otra encima del lienzo; en una
   **ventana** de diagrama, que no tiene barra, **flotando abajo a la derecha** del lienzo, en el
-  color del fósforo. Con el corcho movido y acercado, tocarla lo devuelve **al origen en el centro
+  trazo de tinta. Con el corcho movido y acercado, tocarla lo devuelve **al origen en el centro
   y a ×1**, como un diagrama nuevo, y así se recuerda (B7). La flotante **no arrastra** el corcho
   ni abre menús, tampoco con doble toque o *(escritorio)* clic derecho.
 
@@ -91,14 +91,15 @@ directamente.
 - **C1.** **Doble toque en el fondo** abre una hoja «Añadir al diagrama»: *Texto* y
   *Enlazar…*. *(Escritorio: el **clic derecho** abre la
   misma.)*
-- **C2.** **Texto** crea un pósit **donde se tocó**, vacío y con el cursor dentro.
+- **C2.** **Texto** crea un pósit **donde se tocó**, vacío y con el cursor dentro. Cada pósit es una
+  **cartela de doble filete** de tinta sobre el papel.
 - **C3.** Escribir; **Intro guarda**. **Mayúsculas+Intro** hace otra línea. **Escape** descarta
   lo escrito. Tocar fuera también guarda.
 - **C4.** Un pósit vacío **se queda**, y enseña «Sin texto» en tenue.
 - **C5.** **Doble toque en un pósit** abre su menú, con su texto de título: *Conectar · Editar ·
   Enlazar… · Marcar hecho · Borrar* (en un nodo-enlace, *Cambiar enlace* y *Quitar enlace* en vez de *Enlazar…*). *(Escritorio: también con clic derecho.)* *Conectar* se prueba en
   `VERIFICACION-MANUAL-RELACIONES.md`.
-- **C6.** **Marcar hecho** lo atenúa y lo tacha; el menú dice entonces **Desmarcar hecho**.
+- **C6.** **Marcar hecho** lo pone en **tinta suave, tachado en bermellón**; el menú dice entonces **Desmarcar hecho**.
 - **C7.** **Borrar** lo quita **sin preguntar**, y con él sus líneas.
 - **C8.** Un texto largo se parte en líneas y **el pósit crece hacia abajo**; el ancho no cambia.
 - **C9.** *(Con la consola.)* Borrar un pósit **deja de vigilarlo**: el lienzo no sigue
@@ -111,7 +112,7 @@ directamente.
 
 - **D1.** *(Escritorio.)* **Arrastrar un pósit lo mueve**; el corcho no se mueve.
 - **D2.** *(Móvil.)* ⚠️ **Arrastrar un pósit sin esperar mueve el corcho**, no el pósit.
-- **D3.** *(Móvil.)* ⚠️ **Mantenerlo pulsado medio segundo lo levanta** (se le ilumina el borde) y
+- **D3.** *(Móvil.)* ⚠️ **Mantenerlo pulsado medio segundo lo levanta** (se le enmarca en oro) y
   entonces el dedo lo arrastra. **Ni la página ni el corcho se mueven.** No sale el menú del
   sistema (copiar, seleccionar).
 - **D4.** Al soltar se queda ahí; **recargar** y volver a abrir: sigue ahí.
@@ -181,9 +182,9 @@ Con un diagrama de cuatro pósits o más y alguna línea entre ellos.
 
 - **I1.** El botón de **seleccionar** (un rectángulo de trazos) está **junto a la mira**: en la
   barra, en la vista diagrama; flotando a su izquierda, en una ventana. Pulsarlo lo pone en
-  **vídeo inverso**.
+  **bloque** (crema sobre la barra de tinta; en una ventana, tinta).
 - **I2.** En el modo, arrastrar sobre el fondo **dibuja un rectángulo de trazos**; al soltar
-  desaparece y quedan **marcados** (fondo del fósforo) **todos los pósits que toca**, aunque sea
+  desaparece y quedan **marcados** (fondo de oro) **todos los pósits que toca**, aunque sea
   con un borde. El corcho no se mueve.
 - **I3.** Otro rectángulo **sustituye** la selección. Empezarlo sobre un pósit **sin marcar**
   también dibuja el rectángulo, no mueve el pósit.
@@ -313,3 +314,23 @@ de I y J.**
 | J1, J2 | ✅ |
 
 Notas: el usuario las dio por buenas todas juntas («todo rula»), sin detalle paso a paso.
+
+### Pasada 5 — escritorio, el aspecto del grimorio (Fase 13)
+
+| | |
+|---|---|
+| Fecha | 2026-11-29 |
+| Quién | el verificador, en el panel (Chrome 156) |
+| Commit | `588e882`, con el diagrama del grimorio sin comitear |
+
+| Paso | Resultado |
+|---|---|
+| B2 | ✅ — papel crema limpio, sin rejilla; arrastrar el fondo mueve pósits y líneas |
+| B8 | ✅ — la mira, en tinta con filete de oro; vuelve al origen y a ×1 |
+| C2 | ✅ — el pósit nuevo, con doble filete de tinta |
+| C6 | ✅ — hecho: tinta suave tachada en bermellón; el menú dice «Desmarcar hecho» |
+| F1 | ✅ — sólo la raya: el nodo-enlace, con 6 px de tinta a la izquierda; se distingue también a ×0,45 |
+| I1 | ✅ — en la barra y flotando; puesto, en bloque |
+| I2 | ✅ — los marcados, con fondo de oro; el rectángulo, de trazos de tinta (visto con eventos de puntero desde la consola) |
+| I9 | ✅ |
+| D3 | ⏭ de móvil: lo pasa el usuario |

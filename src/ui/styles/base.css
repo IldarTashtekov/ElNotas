@@ -69,8 +69,6 @@
     --cinta-6: #4f5a22;
     /* Lo que oscurece la página bajo una hoja. */
     --velo: rgb(43 29 14 / 0.45);
-    /* Los puntos del lienzo. */
-    --rejilla: color-mix(in srgb, var(--apagado) 60%, transparent);
     --letra-libro: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
     --letra-gotica: "UnifrakturMaguntia", "IM Fell English", serif;
   }
