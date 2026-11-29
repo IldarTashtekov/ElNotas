@@ -230,6 +230,18 @@
       stroke: var(--oro);
     }
   }
+  /* La calavera: el cráneo del color del texto, las cuencas del bermellón del botón. */
+  .dibujo-calavera {
+    & .craneo {
+      fill: currentColor;
+    }
+    & .cuenca {
+      fill: var(--bermellon);
+    }
+    & .cuenca-raya {
+      stroke: var(--bermellon);
+    }
+  }
   .dibujo-engranaje {
     & .aro {
       fill: none;

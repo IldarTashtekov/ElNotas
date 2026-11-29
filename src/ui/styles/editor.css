@@ -197,6 +197,7 @@
 
     /* Lo que se pegó no es una dirección: sólo se marca, sin mensaje. */
     &.invalido {
+      background: color-mix(in srgb, var(--bermellon) 12%, transparent);
       border-color: var(--bermellon);
     }
   }

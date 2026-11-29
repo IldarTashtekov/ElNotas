@@ -24,29 +24,37 @@
   position: fixed;
   z-index: 10;
 }
+/* Papel crema con doble filete de tinta: uno grueso arriba y otro fino por dentro. */
 .hoja {
   animation: subir 0.18s ease-out;
   background: var(--papel);
-  border-top: 1px solid var(--filete);
+  border-top: 2px solid var(--tinta);
   display: flex;
   flex-direction: column;
   max-height: 80dvh;
   max-width: 40rem;
-  padding: 0.5rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  outline: 1px solid var(--tinta);
+  outline-offset: -6px;
+  padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom));
   width: 100%;
 
-  /* El asa de arriba. */
-  &::before {
-    align-self: center;
-    background: var(--filete);
-    content: "";
-    height: 4px;
-    margin-bottom: 0.6rem;
-    width: 2.5rem;
-  }
-  & h2 {
-    font-size: 1rem;
+  /* El título de la hoja, en gótica con la inicial en bermellón, como los de la
+     cabecera. Los demás `h2` de dentro (un día, una rutina) son rúbricas. */
+  & .hoja-titulo {
+    color: var(--tinta);
+    font-family: var(--letra-gotica);
+    font-size: 1.4rem;
+    font-variant: normal;
+    letter-spacing: 0;
+    line-height: 1.2;
     margin: 0 0 0.5rem;
+
+    &::first-letter {
+      color: var(--bermellon);
+    }
+    &::after {
+      content: none;
+    }
   }
 }
 .hoja-cuerpo {
@@ -82,8 +90,14 @@
   padding: 0.6rem 0.9rem;
   width: 100%;
 }
-.hoja .selector button {
+/* Lo que se elige en una hoja, con su ❧ roja delante. */
+.hoja .selector button:not(.selector-pasados) {
   background: var(--papel-hondo);
+
+  &::before {
+    color: var(--bermellon);
+    content: "❧ " / "";
+  }
 }
 /* El plegable de los eventos pasados, en la hoja de enlazar: una fila entera, sin caja. */
 .hoja .selector .selector-pasados {

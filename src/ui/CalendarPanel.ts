@@ -332,7 +332,8 @@ export const createCalendarPanel = ({
     )
     caja.replaceChildren(
       volver,
-      elemento("p", evento === undefined ? textos.eventos.eventoNuevo : textos.eventos.editar),
+      /* El rótulo del formulario, como el del día: una rúbrica. */
+      elemento("h2", evento === undefined ? textos.eventos.eventoNuevo : textos.eventos.editar),
       campo(textos.eventos.dia, dia),
       campo(textos.eventos.hora, hora),
       campo(textos.eventos.motivo, motivo),

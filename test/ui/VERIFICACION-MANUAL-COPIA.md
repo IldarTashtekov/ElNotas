@@ -126,7 +126,8 @@ location.reload()
 ## V. Cómo se ve
 
 - **V1.** En ⚙ → Datos: la explicación de la copia, **Exportar copia** e **Importar copia** como
-  botones **sin color** —ni vídeo inverso ni rojo—, y debajo «Borrar todo» en rojo, como antes.
+  botones **sin color** —ni vídeo inverso ni rojo—, y debajo «Borrar todo» en rojo, con su
+  calavera.
 - **V2.** *(Móvil, o el navegador a 375 px.)* Los dos botones caben en una fila y la página **no
   se desplaza de lado**.
 

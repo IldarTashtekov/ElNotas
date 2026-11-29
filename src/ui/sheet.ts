@@ -28,6 +28,7 @@ export const createSheet = (back: BackStack): Sheet => {
   hoja.setAttribute("role", "dialog")
   hoja.setAttribute("aria-modal", "true")
   const cabeza: HTMLHeadingElement = elemento("h2")
+  cabeza.className = "hoja-titulo"
   const cuerpo: HTMLDivElement = elemento("div")
   cuerpo.className = "hoja-cuerpo"
   const cancelar: HTMLButtonElement = elemento("button", textos.comun.cancelar)

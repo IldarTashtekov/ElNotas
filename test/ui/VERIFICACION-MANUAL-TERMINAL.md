@@ -67,6 +67,21 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
   «2026-11-08». Recargar: **sigue en inglés**. Volver a **Español**: recarga,
   **«noviembre de 2026»**, **L M X J V S D** y la gráfica en **día/mes** («2/11»). Pulsar el ya
   elegido **no recarga**.
+- **T12.** En ⚙, cada sección lleva su **rótulo en bermellón y versalitas** (Contextos, Idioma,
+  Datos) con un **filete rojo que se desvanece** hacia la derecha. El campo de «Nuevo contexto» es
+  **una línea** para escribir encima, sin caja, con el texto de ayuda en cursiva. **«Borrar todo»**,
+  en bermellón lleno, lleva a su izquierda una **calavera** dibujada en crema; ningún otro botón la
+  lleva.
+- **T13.** Las **hojas** que suben desde abajo (la cruz de las cintas, la pregunta antes de borrar,
+  el ⋮ de un nodo) son papel crema con **doble filete de tinta**: uno grueso arriba y otro fino por
+  dentro, sin el asa de antes. El título, si lo lleva (no la pregunta antes de borrar), va en
+  **gótica con la inicial en bermellón**; los demás rótulos de dentro (el día en el calendario, el
+  nombre de una rutina, «Evento nuevo» en su formulario), rúbricas rojas en versalitas. Las opciones
+  que se eligen llevan una **❧ roja** delante, y los rótulos de grupo («Notas:», «Diagramas:») son
+  rúbricas rojas pequeñas, **sin caja**. Un nombre larguísimo, con espacios o sin ellos, se corta
+  con «…» en una línea y la hoja **no se desliza de lado**. Los campos (también los del formulario
+  de un evento) son **una línea** de tinta, con un **fondo de oro claro** al escribir; en «Enlazar», una dirección que no
+  vale se marca en **bermellón**. Crear sigue en bloque de tinta y borrar en bermellón lleno.
 
 ## G. Que los toques sigan llegando
 

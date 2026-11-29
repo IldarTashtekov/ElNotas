@@ -10,7 +10,7 @@
 import type { AppState, Context, Logger, Unsubscribe, Store, UseCases } from "#core/index"
 import type { BackupActions, ExportResult, ImportPreparation } from "./backup.js"
 import { elemento } from "./dom.js"
-import { bastos } from "./iconos.js"
+import { bastos, calavera } from "./iconos.js"
 import type { Language, LanguageChoice, LanguageSetting } from "./language.js"
 import { languageChoices } from "./language.js"
 import type { Confirm } from "./sheet.js"
@@ -163,6 +163,7 @@ export const mountSettingsView = (
     },
     "borrar-todo",
   )
+  borrarTodo.prepend(calavera())
   const explicacion: HTMLParagraphElement = elemento("p", textos.ajustes.explicacionBorrarTodo)
   explicacion.className = "explicacion"
 

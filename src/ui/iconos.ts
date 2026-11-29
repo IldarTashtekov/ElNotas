@@ -1,7 +1,7 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el
  * engranaje de la configuración, la cruz de añadir, el arco del calendario, los
- * pergaminos de crear y de plegar, el ojo y la manícula. Ninguno es un
+ * pergaminos de crear y de plegar, el ojo, la manícula y la calavera de «Borrar todo». Ninguno es un
  * carácter, porque Android pinta muchos como emojis de colores.
  *
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
@@ -270,6 +270,22 @@ export const manicula = (hacia: "izquierda" | "derecha"): SVGSVGElement => {
   )
   return lienzo("manicula", "0 0 64 32", mano)
 }
+
+/**
+ * «Borrar todo»: una calavera, el cráneo en el color del texto y las cuencas
+ * huecas, del color del botón. Sólo ahí: es lo único que no tiene vuelta atrás.
+ */
+export const calavera = (): SVGSVGElement =>
+  lienzo(
+    "calavera",
+    "0 0 24 24",
+    trazo("M12 2.5c-5 0-8.5 3.4-8.5 8 0 2.7 1.3 4.6 3 5.6v2.4h11v-2.4c1.7-1 3-2.9 3-5.6 0-4.6-3.5-8-8.5-8z", "craneo"),
+    caja(8.5, 18, 7, 3.5, "craneo"),
+    disco(8.6, 11, 2.3, "cuenca"),
+    disco(15.4, 11, 2.3, "cuenca"),
+    trazo("M12 13.4 10.7 16h2.6z", "cuenca"),
+    ...[10.5, 12, 13.5].map((x: number): SVGLineElement => raya(x, 18.4, x, 21.5, 0.9, "cuenca-raya")),
+  )
 
 /** La configuración: un engranaje de ocho dientes, hueco en el centro. */
 export const engranaje = (): SVGSVGElement => {

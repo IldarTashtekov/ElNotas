@@ -3,14 +3,43 @@
  * contenido (también el del «+» de las pestañas) y las acciones de una hoja.
  */
 
+/* Los rótulos, como las rúbricas de un códice: bermellón y versalitas, con un
+   filete que se desvanece. */
 h2 {
-  color: var(--tinta-suave);
+  color: var(--bermellon);
   font-family: var(--letra-libro);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 1rem;
+  font-variant: small-caps;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   margin: 1.25rem 0 0.5rem;
-  text-transform: uppercase;
+
+  &::after {
+    background: linear-gradient(90deg, var(--bermellon), transparent);
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: 0.1rem;
+  }
+}
+/* Los campos de ⚙ y de las hojas: una línea para escribir encima. Con el foco,
+   el oro debajo; el bermellón queda para lo que no vale. */
+.vista-ajustes input,
+.hoja input,
+.hoja textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--tinta);
+  padding: 0.35rem 0.1rem;
+
+  &:focus {
+    background: color-mix(in srgb, var(--oro-suave) 35%, transparent);
+    outline: none;
+  }
+  &::placeholder {
+    color: var(--tinta-suave);
+    font-style: italic;
+  }
 }
 .crear {
   display: flex;
@@ -42,21 +71,33 @@ h2 {
     background: var(--papel);
     border: 1px solid var(--filete-suave);
     cursor: pointer;
+    /* Un nombre larguísimo se corta con «…»: la hoja no se desliza de lado. */
+    max-width: 100%;
+    overflow: hidden;
     padding: 0.4rem 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
     &:hover {
       background: var(--oro-suave);
       border-color: var(--tinta);
     }
   }
+  /* El rótulo de cada grupo, una rúbrica pequeña. Sin nada de `.grupo` del
+     calendario, que se llama igual. */
   & .grupo {
-    color: var(--tinta-suave);
+    background: none;
+    border: none;
+    touch-action: auto;
+    user-select: text;
+    -webkit-user-select: text;
+    color: var(--bermellon);
     flex-basis: 100%;
     font-family: var(--letra-libro);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
     padding-top: 0.25rem;
-    text-transform: uppercase;
   }
 }
 /* El idioma: un botón por cada uno, el elegido en bloque de tinta. */
@@ -133,32 +174,45 @@ ul.ajustes .secundario {
   font-size: 0.9rem;
   margin: 0 0 1.2rem;
 }
+/* En bermellón lleno, con la calavera en crema a la izquierda. */
 .borrar-todo {
+  align-items: center;
   background: var(--bermellon);
   border: 1px solid var(--bermellon);
   color: var(--papel);
   cursor: pointer;
+  display: inline-flex;
   font-weight: 600;
+  gap: 0.45rem;
   padding: 0.55rem 0.9rem;
 }
 
-/* Las acciones de una hoja, una bajo otra. */
+/* Las acciones de una hoja, una bajo otra, cada una con su ❧ roja. */
 .hoja-acciones {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
 
   & > button {
-    background: var(--papel-hondo);
-    border: 1px solid var(--filete-suave);
+    background: none;
+    border: none;
+    border-top: 1px solid var(--filete-suave);
     cursor: pointer;
-    padding: 0.6rem 0.9rem;
+    padding: 0.6rem 0.3rem;
     text-align: left;
 
+    &:not(.peligro)::before {
+      color: var(--bermellon);
+      content: "❧ " / "";
+    }
+    &:hover:not(.peligro) {
+      background: var(--papel-hondo);
+    }
     &.peligro {
       background: var(--bermellon);
       border-color: var(--bermellon);
       color: var(--papel);
+      margin-top: 0.4rem;
+      padding: 0.6rem 0.9rem;
     }
   }
 }

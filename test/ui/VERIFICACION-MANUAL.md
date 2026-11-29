@@ -107,7 +107,7 @@ y recargar. En el móvil, borrar los datos del sitio desde los ajustes del naveg
 - **C2.** Lo mismo con el **atrás del navegador**, y en Android con el **gesto o botón atrás del
   sistema**. Tiene que salir de la configuración, **no de la app**.
 - **C3.** En la ventana principal (sin nada encima), el atrás no hace nada propio de la app.
-- **C4.** La configuración **no tiene sección de ventanas**: sólo *Contextos*, *Pantalla* y
+- **C4.** La configuración **no tiene sección de ventanas**: sólo *Contextos*, *Idioma* y
   *Datos*. Las ventanas se gestionan desde sus cintas (secciones D e I).
 - **C5.** *Borrar* un contexto **pregunta** («¿Borrar «X»? Sus notas seguirán en General.»).
   La pregunta es una **hoja desde abajo** con un botón rojo «Borrar», no un diálogo del
@@ -202,7 +202,7 @@ el navegador **resalta en color los nodos que cambian**.
 ## I. La cruz de las cintas
 
 - **I1.** Al final de las cintas hay una **cruz trebolada verde**, en cualquier ventana.
-- **I2.** Tocarlo sube una **hoja desde abajo** con tres botones en vídeo inverso, uno bajo otro —«+ Contexto
+- **I2.** Tocarlo sube una **hoja desde abajo** con tres botones en bloque de tinta, uno bajo otro —«+ Contexto
   nuevo», «+ Nota nueva» y «+ Diagrama nuevo»— y, debajo, **sólo lo que no tiene ventana** (el
   General no sale si ya es ventana; las notas, tras «Notas:»).
 - **I3.** Elegir un contexto o una nota lo añade **al final** y **se va a él**: su cinta,

@@ -148,8 +148,8 @@ Con tres o cuatro ventanas, además del General:
 
 ### El «+» de las pestañas
 
-- **CTX-I1.** Al final de la fila de pestañas hay un **+** en vídeo inverso, sea cual sea la ventana activa.
-- **CTX-I2.** Tocarlo sube una **hoja desde abajo** con tres botones en vídeo inverso, uno bajo otro —«+
+- **CTX-I1.** Al final de la fila de pestañas hay una **cruz trebolada verde**, sea cual sea la ventana activa.
+- **CTX-I2.** Tocarlo sube una **hoja desde abajo** con tres botones en bloque de tinta, uno bajo otro —«+
   Contexto nuevo», «+ Nota nueva» y «+ Diagrama nuevo»— y, debajo, **sólo lo que no tiene
   ventana**: el General no sale si ya es ventana; las notas, tras «Notas:».
 - **CTX-I3.** Elegir un contexto o una nota lo añade **al final** y **se va a él**: su pestaña sale
