@@ -37,7 +37,7 @@ La misma que `VERIFICACION-MANUAL.md` (compilar con `npm run build:web`, servir,
 `localhost` o, en el móvil, por la IP). Las secciones J–L usan la consola y sólo se pasan en
 escritorio; J necesita abrir la app con **`?depurar`** al final de la dirección.
 
-Para cada sección, una nota nueva con el botón **+** grande vale: nace vacía y se entra en ella.
+Para cada sección, una nota nueva con el **pergamino grande** vale: nace vacía y se entra en ella.
 
 ---
 
@@ -353,8 +353,8 @@ diagrama.
 - **P14.** *(Móvil.)* La hoja **se desplaza** si la lista es larga, y el **teclado no sale solo**
   al abrirla.
 - **P15.** Con un evento **de hoy o futuro** y otro **pasado**: en la hoja, bajo **«Eventos»** sale
-  sólo el primero, y debajo una fila **«▸ Eventos pasados (1)»**, **cerrada**. Pulsarla la abre
-  (**▾**) y enseña el pasado, con su día; pulsarla otra vez lo esconde. Elegir el pasado **enlaza**
+  sólo el primero, y debajo una fila **«Eventos pasados (1)»**, **cerrada**, con un pergamino
+  enrollado delante. Pulsarla la abre (el pergamino, **desplegado**) y enseña el pasado, con su día; pulsarla otra vez lo esconde. Elegir el pasado **enlaza**
   como cualquier otro. Cerrar la hoja y volver a abrirla: **cerrada** otra vez. Sin eventos pasados,
   la fila **no sale**; con **sólo** pasados, el rótulo **«Eventos»** sale igual, con la fila debajo.
   En la hoja de enlazar del **lienzo**, igual.

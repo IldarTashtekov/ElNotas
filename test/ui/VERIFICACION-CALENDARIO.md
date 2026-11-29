@@ -83,7 +83,9 @@ Bajo el mes, en la pestaña **Eventos**. Hacen falta eventos pasados (antes de h
 
 - **C1.** Bajo la rejilla hay una lista con **todos** los eventos de hoy en adelante, «día hora
   motivo», **por día y hora**, y debajo **+ Evento**. Sin eventos dice «Sin eventos.»
-- **C2.** Los **pasados** quedan plegados en «▸ Pasados (n)», que los abre y los cierra.
+- **C2.** Los **pasados** quedan plegados en «Pasados (n)», con un **pergamino enrollado** delante,
+  que los abre y los cierra; abiertos, el pergamino está **desplegado**. Cambia de dibujo, sin
+  moverse.
 - **C3.** Pulsar un evento lo abre en la hoja para **editarlo**; al guardar o borrar, la lista se
   repinta.
 - **C4.** **+ Evento** abre la hoja con el formulario de un evento nuevo, con el día de hoy.
@@ -164,7 +166,8 @@ y otra sin ella; hoy es miércoles 28 de octubre de 2026.
   **apagado**, como los otros días de fuera, y **sin resplandor**, nítido.
 - **E7.** **Borrar** pide confirmar y dice cuántos días se pierden y que se puede **archivar**
   («¿Borrar la rutina «X»? Se pierden sus n días marcados…»); al aceptar, desaparece.
-- **E8.** **Archivar** la quita de la tabla y del mes y aparece **«▸ Archivadas (n)»**, con sólo el
+- **E8.** **Archivar** la quita de la tabla y del mes y aparece **«Archivadas (n)»**, con el pergamino
+  enrollado delante (desplegado al abrirla) y sólo el
   nombre; un clic no hace nada y el **doble clic** en la fila ofrece **Renombrar**, **Cambiar meta**, **Desarchivar** y **Borrar**.
   Desarchivar la devuelve.
 - **E9.** **Mantener pulsada** una fila la levanta y se arrastra; al soltar queda en su sitio y **no**

@@ -1,7 +1,7 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el
- * engranaje de la configuración, la cruz de añadir, el arco del calendario y
- * los que vayan llegando. Ninguno es un
+ * engranaje de la configuración, la cruz de añadir, el arco del calendario, los
+ * pergaminos de crear y de plegar, el ojo y la manícula. Ninguno es un
  * carácter, porque Android pinta muchos como emojis de colores.
  *
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
@@ -21,9 +21,9 @@ const trazo = (d: string, clase: string): SVGPathElement => {
   return p
 }
 
-const lienzo = (nombre: string, caja: string, ...partes: ReadonlyArray<SVGElement>): SVGSVGElement => {
+const lienzo = (nombre: string, vista: string, ...partes: ReadonlyArray<SVGElement>): SVGSVGElement => {
   const el: SVGSVGElement = svg("svg")
-  el.setAttribute("viewBox", caja)
+  el.setAttribute("viewBox", vista)
   el.setAttribute("aria-hidden", "true")
   el.setAttribute("class", `dibujo dibujo-${nombre}`)
   el.append(...partes)
@@ -74,24 +74,23 @@ const raya = (x1: number, y1: number, x2: number, y2: number, grosor: number, cl
   return l
 }
 
-/** Añadir: la cruz trebolada, cuatro brazos que acaban en tres lóbulos. */
-export const cruzTrebolada = (): SVGSVGElement =>
-  lienzo(
-    "cruz",
-    "0 0 100 100",
-    ...[0, 90, 180, 270].map((giro: number): SVGGElement => {
-      const brazo: SVGGElement = svg("g")
-      brazo.setAttribute("transform", `rotate(${giro} 50 50)`)
-      const palo: SVGRectElement = svg("rect")
-      palo.setAttribute("x", "45")
-      palo.setAttribute("y", "22")
-      palo.setAttribute("width", "10")
-      palo.setAttribute("height", "28")
-      palo.setAttribute("class", "lobulo")
-      brazo.append(palo, disco(50, 12, 8, "lobulo"), disco(40.5, 21, 7, "lobulo"), disco(59.5, 21, 7, "lobulo"))
-      return brazo
-    }),
-  )
+/** Los cuatro brazos de la cruz trebolada, cada uno acabado en tres lóbulos, en una caja de 100. */
+const brazos = (): ReadonlyArray<SVGGElement> =>
+  [0, 90, 180, 270].map((giro: number): SVGGElement => {
+    const brazo: SVGGElement = svg("g")
+    brazo.setAttribute("transform", `rotate(${giro} 50 50)`)
+    const palo: SVGRectElement = svg("rect")
+    palo.setAttribute("x", "45")
+    palo.setAttribute("y", "22")
+    palo.setAttribute("width", "10")
+    palo.setAttribute("height", "28")
+    palo.setAttribute("class", "lobulo")
+    brazo.append(palo, disco(50, 12, 8, "lobulo"), disco(40.5, 21, 7, "lobulo"), disco(59.5, 21, 7, "lobulo"))
+    return brazo
+  })
+
+/** Añadir: la cruz trebolada. */
+export const cruzTrebolada = (): SVGSVGElement => lienzo("cruz", "0 0 100 100", ...brazos())
 
 /** Medio anillo sobre la raya de abajo, de radio exterior `R` e interior `r`. */
 const media = (R: number, r: number, clase: string): SVGPathElement =>
@@ -141,6 +140,136 @@ export const arcoIluminado = (): SVGSVGElement =>
     ...rayos(50, 11, 19, 8, true, 2.6),
     raya(0, 56, 100, 56, 4, "oro"),
   )
+
+/** Un rectángulo con su clase. */
+const caja = (x: number, y: number, ancho: number, alto: number, clase: string): SVGRectElement => {
+  const r: SVGRectElement = svg("rect")
+  for (const [nombre, valor] of [
+    ["x", x],
+    ["y", y],
+    ["width", ancho],
+    ["height", alto],
+  ] as const)
+    r.setAttribute(nombre, String(valor))
+  r.setAttribute("class", clase)
+  return r
+}
+
+/** Una elipse con su clase. */
+const ovalo = (cx: number, cy: number, rx: number, ry: number, clase: string): SVGEllipseElement => {
+  const e: SVGEllipseElement = svg("ellipse")
+  for (const [nombre, valor] of [
+    ["cx", cx],
+    ["cy", cy],
+    ["rx", rx],
+    ["ry", ry],
+  ] as const)
+    e.setAttribute(nombre, String(valor))
+  e.setAttribute("class", clase)
+  return e
+}
+
+/** Un rodillo del pergamino, a la altura `y`: el cilindro y sus dos pomos de oro. */
+const rodillo = (y: number): ReadonlyArray<SVGElement> => [
+  caja(14, y - 5, 72, 10, "rodillo"),
+  ovalo(14, y, 4, 5, "pomo"),
+  ovalo(86, y, 4, 5, "pomo"),
+]
+
+/** El pergamino abierto: el pliego entre sus dos rodillos, con lo que lleve escrito. */
+const pliego = (...escrito: ReadonlyArray<SVGElement>): ReadonlyArray<SVGElement> => [
+  caja(22, 20, 56, 62, "pliego"),
+  ...escrito,
+  ...rodillo(16),
+  ...rodillo(82),
+]
+
+/** El sello de «nuevo», en la esquina: un disco de papel con la cruz trebolada. */
+const sello = (): SVGGElement => {
+  const g: SVGGElement = svg("g")
+  const cruz: SVGGElement = svg("g")
+  cruz.setAttribute("transform", "translate(66 66) scale(0.28)")
+  cruz.append(...brazos())
+  g.append(disco(80, 80, 17, "sello"), cruz)
+  return g
+}
+
+/** Nota nueva: un pergamino con renglones y la primera letra en rojo, y el sello de «nuevo». */
+export const pergaminoNota = (): SVGSVGElement =>
+  lienzo(
+    "pergamino",
+    "0 0 100 100",
+    ...pliego(
+      trazo("M30 46 L36 30 L42 46 M32.5 40 H39.5", "inicial"),
+      ...[32, 41].map((y: number): SVGLineElement => raya(46, y, 70, y, 2, "renglon")),
+      ...[51, 60, 69].map((y: number): SVGLineElement => raya(30, y, y === 69 ? 56 : 70, y, 2, "renglon")),
+    ),
+    sello(),
+  )
+
+/** Diagrama nuevo: un pergamino con tres cartelas unidas, la de arriba de lapislázuli, y el sello. */
+export const pergaminoDiagrama = (): SVGSVGElement =>
+  lienzo(
+    "pergamino",
+    "0 0 100 100",
+    ...pliego(
+      raya(50, 40, 36, 58, 3, "union"),
+      raya(50, 40, 64, 58, 3, "union"),
+      caja(38, 28, 24, 12, "cartela cartela-azul"),
+      caja(26, 58, 20, 11, "cartela"),
+      caja(54, 58, 20, 11, "cartela"),
+    ),
+    sello(),
+  )
+
+/** Plegar y desplegar: el pergamino enrollado, cerrado con su cinta, o abierto con renglones. */
+export const pergaminoPlegado = (abierto: boolean): SVGSVGElement =>
+  abierto
+    ? lienzo(
+        "plegado",
+        "0 0 100 100",
+        ...pliego(...[34, 46, 58, 70].map((y: number): SVGLineElement => raya(30, y, 70, y, 4, "renglon"))),
+      )
+    : lienzo(
+        "plegado",
+        "0 0 100 100",
+        caja(8, 28, 84, 44, "rodillo"),
+        ovalo(8, 50, 7, 22, "pomo"),
+        ovalo(92, 50, 7, 22, "pomo"),
+        caja(43, 26, 14, 48, "cinta"),
+      )
+
+/** Ocultar y mostrar: el ojo enseña la acción, cerrado para ocultar y abierto para mostrar. */
+export const ojo = (abierto: boolean): SVGSVGElement =>
+  abierto
+    ? lienzo(
+        "ojo",
+        "0 0 24 24",
+        trazo("M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "ojo-trazo"),
+        disco(12, 12, 3, "pupila"),
+      )
+    : lienzo(
+        "ojo",
+        "0 0 24 24",
+        trazo("M2 10c4 6 16 6 20 0", "ojo-trazo"),
+        trazo("M5 13.5 3.5 16M9.5 15.5 9 18.5M14.5 15.5 15 18.5M19 13.5 20.5 16", "ojo-trazo"),
+      )
+
+/** La manícula de los márgenes de los códices: puño de camisa, mano cerrada y el índice estirado. */
+export const manicula = (hacia: "izquierda" | "derecha"): SVGSVGElement => {
+  const mano: SVGGElement = svg("g")
+  if (hacia === "izquierda") mano.setAttribute("transform", "translate(64 0) scale(-1 1)")
+  mano.append(
+    trazo("M3 9 L13 8 L13 25 L3 24 Z", "mano"),
+    trazo("M7 9 L7 24 M10 8.5 L10 24.5", "pliegue"),
+    trazo(
+      "M13 9 C17 7 22 7 26 9 L56 9 C60 9 60 15 56 15 L34 15 C36 17 36 19 34 20 C36 21 36 24 33 25 C34 27 33 29 30 29 L18 29 C15 29 13 27 13 25 Z",
+      "mano",
+    ),
+    trazo("M33 20 L24 20 M33 25 L24 25 M34 15 L26 15 M18 9 C20 4 26 4 30 9", "pliegue"),
+  )
+  return lienzo("manicula", "0 0 64 32", mano)
+}
 
 /** La configuración: un engranaje de ocho dientes, hueco en el centro. */
 export const engranaje = (): SVGSVGElement => {

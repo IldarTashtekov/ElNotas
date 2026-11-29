@@ -70,6 +70,8 @@ export const es: Textos = {
     vacia: "Esta ventana no tiene notas ni diagramas.",
     nuevaNota: "Nueva nota",
     nuevoDiagrama: "Nuevo diagrama",
+    tipoNota: "nota",
+    tipoDiagrama: "diagrama",
     moverA: "Mover a…",
     ocultos: (n: number): string => `Ocultos (${n})`,
     seleccionadas: (n: number): string => (n === 1 ? "1 seleccionada" : `${n} seleccionadas`),

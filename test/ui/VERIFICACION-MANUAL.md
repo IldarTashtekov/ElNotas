@@ -147,9 +147,15 @@ Con el General, el calendario y tres o cuatro contextos de ventana:
 
 ## E. La lista de un contexto
 
-Con dos o tres notas en Compra (el botón **+** grande, varias veces):
+Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
 
-- **E1.** El botón **+** grande crea una «Nueva Nota» **en ese contexto** y entra en ella (desde
+- **E0.** La lista es **un índice**: cada fila, sin caja, con una **❧ roja** si es nota o una **⌘
+  roja** si es diagrama, el nombre, una **línea de puntos** y el tipo («nota», «diagrama») en
+  cursiva al final; un nombre largo se corta con «…» y el tipo sigue a la vista. Abajo a la
+  derecha, en vez de dos «+», **dos pergaminos** de crear (renglones con la primera letra en rojo, y
+  tres cartelas, la de arriba azul), cada uno con un **sello con la cruz verde**; el pequeño
+  (diagrama), montado sobre la esquina de abajo a la izquierda del grande (nota).
+- **E1.** El **pergamino grande** crea una «Nueva Nota» **en ese contexto** y entra en ella (desde
   Fase 4 · Notas). Desde el General la crea sin contexto: sale en el General y en ningún contexto.
 - **E2.** **Pulsación larga** (medio segundo) sobre una nota entra en modo selección y la marca.
   **Un toque corto no.** Si el dedo **se mueve** durante la pulsación, tampoco.
@@ -161,7 +167,7 @@ Con dos o tres notas en Compra (el botón **+** grande, varias veces):
   (Tab), **Espacio** entra o alterna.
 - **E6.** Se sale con **Escape** y con **atrás** (en Android, el del sistema), sin salir de la
   app.
-- **E7.** Durante la selección: abajo la barra con la cuenta, la papelera, *Mover a…* y, en un contexto, *Ocultar*; **el botón + desaparece**; **las cintas (con sus bastos), la cruz, el arco y el engranaje se desvaen** y no responden.
+- **E7.** Durante la selección: abajo la barra con la cuenta, la papelera, *Mover a…* y, en un contexto, *Ocultar*; **los dos pergaminos de crear desaparecen**; **las cintas (con sus bastos), la cruz, el arco y el engranaje se desvaen** y no responden.
 - **E8.** En un contexto la papelera dice **«Quitar»**, **no pregunta**, y las notas **siguen en el
   General**.
 - **E9.** En el General dice **«Borrar»** y **pregunta** con la hoja de abajo. Con *Cancelar*,
@@ -225,13 +231,15 @@ Con Compra con cuatro notas y un diagrama, y una segunda ventana de contexto, Ca
 - **K1.** Sin nada oculto, **no hay fila «Ocultos»**. En la selección de un contexto, la barra
   lleva **«Ocultar»**; en la del General, **no**.
 - **K2.** Seleccionar dos notas y **«Ocultar»**: se sale de la selección, las dos **desaparecen
-  de la lista** y arriba sale **«Ocultos (2)»** con un ojo tachado del color del fósforo, en
-  trazo, no un emoji. En el **General siguen las dos**. Sobrevive a recargar.
-- **K3.** Tocar «Ocultos (2)» abre **su lista encima**: la fila pasa a ser su título, con **◀**
-  delante, y debajo sólo las dos ocultas, en el orden de la lista; **los + desaparecen**. Se
+  de la lista** y arriba sale **«Ocultos (2)»** con un **pergamino enrollado** (atado con una cinta
+  roja) y un **ojo cerrado**, dibujados, no emojis. En la barra, «Ocultar» lleva el **ojo
+  cerrado**. En el **General siguen las dos**. Sobrevive a recargar.
+- **K3.** Tocar «Ocultos (2)» abre **su lista encima**: la fila pasa a ser su título, con el
+  **pergamino desplegado** delante, y debajo sólo las dos ocultas, en el orden de la lista; **los
+  pergaminos de crear desaparecen**. El pergamino cambia de dibujo, sin moverse. Se
   cierra tocando la fila, y con el **atrás** (en Android, el del sistema), sin salir de la app.
-- **K4.** Dentro, la selección funciona igual y la barra lleva **«Mostrar»**, *Mover a…* y la
-  papelera. **«Mostrar»** una: vuelve a **su sitio** en la lista del contexto, y la de los
+- **K4.** Dentro, la selección funciona igual y la barra lleva **«Mostrar»**, con el **ojo
+  abierto**, *Mover a…* y la papelera. **«Mostrar»** una: vuelve a **su sitio** en la lista del contexto, y la de los
   ocultos **sigue abierta** con «Ocultos (1)». **«Mostrar»** la última: la lista de los ocultos
   **se cierra sola** y la fila desaparece. En ningún caso se sale de la app.
 - **K5.** Una oculta, **abrirla** desde la lista de los ocultos: se abre como desde la del
@@ -247,22 +255,24 @@ Con Compra con cuatro notas y un diagrama, y una segunda ventana de contexto, Ca
 
 Con Compra con cinco elementos, alguno oculto:
 
-- **L1.** En la selección de un contexto, **cada fila** lleva un **⠿** a la derecha. Fuera de la
+- **L1.** En la selección de un contexto, **cada fila** lleva una **manícula** (la mano que
+  señala de los códices) a la derecha, apuntando a la fila; la de una fila elegida, sobre oro, en
+  **bermellón**. Fuera de la
   selección, no. En la selección del **General** y en la lista de los **ocultos**, tampoco.
 - **L2.** Con la selección, la fila «Ocultos (n)» **se queda en su sitio**, apagada: la lista
   **no sube** al entrar en la selección.
-- **L3.** Con dos filas seleccionadas que no están juntas, **arrastrar el ⠿** de una: **las
-  dos filas siguen al dedo a la vez**, como un bloque, y una **raya del fósforo** dice dónde caerán.
+- **L3.** Con dos filas seleccionadas que no están juntas, **arrastrar la manícula** de una:
+  **las dos filas siguen al dedo a la vez**, como un bloque, y una **raya de tinta** dice dónde caerán.
   Al soltar, las dos quedan
   **juntas, ahí, en el orden que tenían**, y **se sigue en la selección**, con las dos marcadas.
   Sobrevive a recargar.
-- **L4.** Arrastrar el ⠿ de una fila **no seleccionada**: se suma a la selección y se mueve con
+- **L4.** Arrastrar la manícula de una fila **no seleccionada**: se suma a la selección y se mueve con
   las demás.
-- **L5.** Soltar el bloque **donde estaba** no cambia nada. Tocar el ⠿ sin moverse **no marca
+- **L5.** Soltar el bloque **donde estaba** no cambia nada. Tocar la manícula sin moverse **no marca
   ni desmarca** la fila.
 - **L6.** Arrastrar por debajo de la última fila los deja **al final**. Lo oculto sigue oculto y
   en «Ocultos».
-- **L7.** En el móvil, arrastrar el ⠿ **no desliza la página** ni selecciona texto; con la
+- **L7.** En el móvil, arrastrar la manícula **no desliza la página** ni selecciona texto; con la
   lista más larga que la pantalla, llevar el dedo al borde de arriba o de abajo **la desliza
   sola**.
 

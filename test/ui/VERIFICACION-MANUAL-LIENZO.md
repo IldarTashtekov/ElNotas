@@ -45,12 +45,14 @@ directamente.
 
 ## A. Crear, listar y tirar un diagrama
 
-- **A1.** En la ventana de un contexto, abajo a la derecha, **debajo y a la izquierda** del **+**
-  grande, hay un **+ en hueco más pequeño**, por encima de la esquina del grande. Tocarlo crea «Nuevo
+- **A1.** En la ventana de un contexto, abajo a la derecha, **debajo y a la izquierda** del
+  **pergamino** grande (el de nota), hay otro **más pequeño**, con tres cartelas, por encima de la
+  esquina del grande. Tocarlo crea «Nuevo
   diagrama» y **entra** en él con el **nombre seleccionado**, listo para escribir encima. Escribir
   un nombre e Intro lo guarda.
 - **A2.** **✕ Salir** y el **atrás** vuelven a la ventana. El diagrama sale en la lista del
-  contexto, **detrás** de las notas, con una **raya gruesa a la izquierda**. Tocarlo lo abre, ya
+  contexto, **detrás** de las notas, con una **⌘ roja** delante y
+  «diagrama» en cursiva al final. Tocarlo lo abre, ya
   sin el nombre en edición.
 - **A3.** En el **General**, el diagrama sale **mezclado con las notas, por nombre**.
 - **A4.** Seleccionarlo (pulsación larga, o clic derecho) en un contexto: la papelera dice

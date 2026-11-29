@@ -46,10 +46,9 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
   la de imprenta antigua; los títulos de cabecera (General, Configuración, Calendario), en **gótica**,
   con la **primera letra en bermellón** y algo mayor. **No hay líneas de barrido** ni nada que brille,
   y **nada se mueve ni parpadea**.
-- **T3.** Lo que crea o confirma va en **bloque de tinta** (fondo de tinta, letra crema): el «+»
-  grande, el «+» de la última ventana, «+ Contexto», «+ Nota nueva» y las barras de abajo. El «+»
-  de diagrama nuevo va **en hueco** (borde de tinta, fondo de papel), para no confundirse con el de
-  nota.
+- **T3.** Lo que crea o confirma va en **bloque de tinta** (fondo de tinta, letra crema): «+ Contexto»,
+  «+ Nota nueva» y las barras de abajo. Nota nueva y diagrama nuevo, abajo a la derecha, son **dos
+  pergaminos** dibujados, no bloques.
 - **T4.** Lo de borrar es un **bloque bermellón** con letra crema: «Borrar» en ⚙, «Borrar todo», el
   botón de la pregunta antes de borrar y la opción de borrar de una hoja. El aviso de guardado
   detenido lleva el borde bermellón.

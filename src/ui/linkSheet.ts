@@ -6,6 +6,7 @@
  */
 
 import { elemento } from "./dom.js"
+import { pergaminoPlegado } from "./iconos.js"
 import type { LinkChoice, LinkChoices, LinkKind } from "./linkActions.js"
 import { isWebAddress } from "./linkActions.js"
 import type { Sheet } from "./sheet.js"
@@ -107,7 +108,7 @@ export const openLinkSheet = (
     plegar.type = "button"
     plegar.className = "selector-pasados"
     const pintarPlegado = (abiertos: boolean): void => {
-      plegar.textContent = `${abiertos ? "▾" : "▸"} ${textos.enlaces.eventosPasados(pasados.length)}`
+      plegar.replaceChildren(pergaminoPlegado(abiertos), textos.enlaces.eventosPasados(pasados.length))
       plegar.setAttribute("aria-expanded", abiertos ? "true" : "false")
       for (const p of pasados) p.hidden = !abiertos
     }

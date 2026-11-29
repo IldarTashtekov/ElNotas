@@ -1,6 +1,6 @@
 /*
  * La vista ventanas: las cintas, la cabecera con el título, el arco y el engranaje, las notas
- * como tarjetas, el modo selección, y los vacíos y los avisos de arriba.
+ * como entradas de un índice, el modo selección, y los vacíos y los avisos de arriba.
  */
 
 /* ── Las cintas: cuelgan del borde de arriba, en un carril que se desliza, y la cruz de añadir ── */
@@ -203,7 +203,7 @@ input.titulo {
   cursor: text;
 }
 
-/* ── Las listas como tarjetas: las notas aquí, los contextos en ⚙ ── */
+/* ── Las listas: las notas aquí, como un índice; los contextos en ⚙, como tarjetas ── */
 .notas,
 .ajustes {
   display: flex;
@@ -213,46 +213,67 @@ input.titulo {
   margin: 0;
   padding: 0;
 }
-.notas li,
 .ajustes > li {
   background: var(--papel-hondo);
   border: 1px solid var(--filete-suave);
   padding: 0.65rem 0.8rem;
 }
+.notas {
+  gap: 0;
+}
+/* Cada entrada: la viñeta roja, el nombre, una línea de puntos y el tipo en cursiva. */
 .notas li {
-  align-items: center;
+  align-items: baseline;
+  border-bottom: 1px solid var(--filete-suave);
   cursor: pointer;
   display: flex;
-  font-weight: 500;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  padding: 0.55rem 0.4rem;
   /* La pulsación larga es de la app: ni selección de texto ni el menú de iOS. */
   -webkit-touch-callout: none;
   touch-action: manipulation;
   user-select: none;
 
-  &:hover {
-    border-color: var(--filete);
+  /* Sólo con ratón: en el móvil el hover se queda pegado tras tocar. */
+  @media (hover: hover) {
+    &:hover {
+      background: var(--papel-hondo);
+    }
   }
   &:focus-visible {
     outline: 2px solid var(--bermellon);
-    outline-offset: 1px;
+    outline-offset: -2px;
   }
-}
-/* Un diagrama se distingue de una nota por la raya gruesa de la izquierda. */
-.notas li.diagrama {
-  border-left: 4px solid var(--tinta);
+  & .vineta {
+    color: var(--bermellon);
+    flex: none;
+    text-align: center;
+    width: 1rem;
+  }
+  & .puntos {
+    border-bottom: 1px dotted var(--tinta-suave);
+    flex: 1;
+    min-width: 1rem;
+  }
+  & .tipo {
+    color: var(--tinta-suave);
+    flex: none;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
 }
 /* En selección: un círculo en cada fila, y el tick en las elegidas. */
 .notas.seleccionando li::before {
+  align-self: center;
   border: 1.5px solid var(--apagado);
   content: "";
   flex: none;
   height: 1.05rem;
   width: 1.05rem;
 }
+/* La elegida, sobre oro; su manícula, en bermellón, más abajo. */
 .notas li.seleccionada {
   background: var(--oro-suave);
-  border-color: var(--tinta);
 }
 .notas.seleccionando li.seleccionada::before {
   background: var(--tinta);
@@ -263,27 +284,33 @@ input.titulo {
   font-size: 0.7rem;
   place-items: center;
 }
-/* El ⠿ de reordenar: al lado de cada fila, sólo en la selección de un contexto. */
+/* La manícula de reordenar: al final de cada fila, sólo en la selección de un contexto. */
 .notas li .nombre {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .notas li .asa {
   display: none;
 }
 .notas.reordenable li .asa {
-  color: var(--tinta-suave);
+  align-self: center;
+  color: var(--tinta);
   cursor: grab;
   display: block;
-  font-size: 1.2rem;
   line-height: 1;
-  margin: -0.65rem -0.8rem -0.65rem 0;
-  padding: 0.65rem 0.8rem;
-  /* El dedo sobre el ⠿ arrastra la fila, no la página. */
+  margin: -0.55rem -0.4rem -0.55rem 0;
+  padding: 0.55rem 0.4rem;
+  /* El dedo sobre la manícula arrastra la fila, no la página. */
   touch-action: none;
 }
+.notas.reordenable li.seleccionada .asa {
+  color: var(--bermellon);
+}
 .notas li.levantada {
-  border-color: var(--tinta);
+  background: var(--oro-suave);
   position: relative;
   z-index: 3;
 }
@@ -302,7 +329,7 @@ input.titulo {
     left: 0;
     position: absolute;
     right: 0;
-    top: calc(-0.225rem - 1px);
+    top: -1px;
   }
 }
 .notas.cae-al-final::after {
@@ -310,7 +337,8 @@ input.titulo {
   content: "";
   height: 2px;
 }
-/* «Ocultos (n)», encima de la lista: una fila más tenue, y abierta, de título. */
+/* «Ocultos (n)», encima de la lista: una fila más tenue, y abierta, de título. El pergamino, enrollado
+   o desplegado, dice si está abierta. */
 .fila-ocultos {
   align-items: center;
   background: none;
@@ -339,14 +367,8 @@ input.titulo {
     border-color: var(--tinta);
     color: var(--tinta);
   }
-  & .icono {
-    fill: none;
-    flex: none;
-    height: 1.1rem;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-width: 1.8;
-    width: 1.1rem;
+  & .dibujo-plegado {
+    margin-right: 0;
   }
 }
 ul.ajustes > li {

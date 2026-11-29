@@ -10,7 +10,7 @@
  * La fila de los ocultos abre su lista encima de la del contexto, y se cierra con
  * ella o con el atrás. Ahí se selecciona igual, y la barra dice «Mostrar».
  *
- * En la selección de un contexto, cada fila lleva un ⠿ al lado: arrastrarlo mueve
+ * En la selección de un contexto, cada fila lleva una manícula al lado: arrastrarla mueve
  * todo lo seleccionado —y esa fila, si no lo estaba— como un bloque, y al soltar
  * se sigue seleccionando. Ni en el General ni en los ocultos.
  */
@@ -20,6 +20,7 @@ import type { BackStack } from "./backStack.js"
 import type { Confirm } from "./sheet.js"
 import { elemento } from "./dom.js"
 import { dropIndex } from "./dropIndex.js"
+import { manicula, ojo, pergaminoDiagrama, pergaminoNota, pergaminoPlegado } from "./iconos.js"
 import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
 import {
   createDiagramIn,
@@ -63,7 +64,7 @@ const TOLERANCIA_PX: number = 10
 const BORDE_PX: number = 40
 const PASO_PX: number = 10
 
-/** Lo que dura un arrastre del ⠿: medido al empezar, como en `dragReorder`. */
+/** Lo que dura un arrastre de la manícula: medido al empezar, como en `dragReorder`. */
 interface Arrastre {
   /** Las filas seleccionadas: todas siguen al dedo, como un bloque. */
   readonly movidas: ReadonlyArray<HTMLElement>
@@ -80,27 +81,6 @@ const boton = (texto: string, alPulsar: () => void, clase?: string): HTMLButtonE
   if (clase !== undefined) b.className = clase
   b.addEventListener("click", alPulsar)
   return b
-}
-
-const SVG = "http://www.w3.org/2000/svg" as const
-
-/** Un ojo tachado, de trazo y en el color del texto: un emoji saldría a color. */
-const iconoOculto = (): SVGSVGElement => {
-  const icono: SVGSVGElement = document.createElementNS(SVG, "svg")
-  icono.setAttribute("viewBox", "0 0 24 24")
-  icono.setAttribute("aria-hidden", "true")
-  icono.classList.add("icono")
-  for (const d of ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "M4 4l16 16"]) {
-    const trazo: SVGPathElement = document.createElementNS(SVG, "path")
-    trazo.setAttribute("d", d)
-    icono.append(trazo)
-  }
-  const pupila: SVGCircleElement = document.createElementNS(SVG, "circle")
-  pupila.setAttribute("cx", "12")
-  pupila.setAttribute("cy", "12")
-  pupila.setAttribute("r", "3")
-  icono.append(pupila)
-  return icono
 }
 
 export const createItemList = ({
@@ -135,7 +115,7 @@ export const createItemList = ({
   sinNotas.className = "vacia"
   /* «+ Nota» crea y entra: la nota nueva se abre para escribir en ella. */
   const mas: HTMLButtonElement = boton(
-    "+",
+    "",
     (): void => {
       const nueva: Note | null = ventana === null ? null : createNoteIn(useCases, ventana)
       if (nueva !== null) onOpenNote(nueva.id)
@@ -144,9 +124,10 @@ export const createItemList = ({
   )
   mas.setAttribute("aria-label", textos.lista.nuevaNota)
   mas.title = textos.lista.nuevaNota
+  mas.append(pergaminoNota())
   /* «+ Diagrama», al lado: crea y entra, con el nombre a punto de escribirse. */
   const masDiagrama: HTMLButtonElement = boton(
-    "+",
+    "",
     (): void => {
       const nuevo: Diagram | null = ventana === null ? null : createDiagramIn(useCases, ventana)
       if (nuevo !== null) onOpenDiagram(nuevo.id, true)
@@ -155,6 +136,7 @@ export const createItemList = ({
   )
   masDiagrama.setAttribute("aria-label", textos.lista.nuevoDiagrama)
   masDiagrama.title = textos.lista.nuevoDiagrama
+  masDiagrama.append(pergaminoDiagrama())
 
   const cuenta: HTMLSpanElement = elemento("span")
   const papelera: HTMLButtonElement = boton("", (): void => tirar())
@@ -162,16 +144,21 @@ export const createItemList = ({
     moviendo = !moviendo
     pintar()
   })
+  /* El ojo enseña lo que hace el botón, como su texto: cerrado, ocultar; abierto, mostrar. */
+  const ojoCerrado: SVGSVGElement = ojo(false)
+  const ojoAbierto: SVGSVGElement = ojo(true)
+  const textoOcultar: HTMLSpanElement = elemento("span")
   const ocultar: HTMLButtonElement = boton("", (): void => alternarOcultos())
+  ocultar.append(ojoCerrado, ojoAbierto, textoOcultar)
   const destinos: HTMLElement = elemento("div")
   destinos.className = "selector"
   const barra: HTMLElement = elemento("div")
   barra.className = "barra"
   barra.append(cuenta, papelera, mover, ocultar, destinos)
 
-  /* Abierta, la fila hace de título de la lista, y la flecha dice que la cierra. */
-  const flechaOcultos: HTMLSpanElement = elemento("span", "◀")
-  flechaOcultos.setAttribute("aria-hidden", "true")
+  /* Abierta, la fila hace de título de la lista: el pergamino, desplegado, dice que la cierra. */
+  const enrollado: SVGSVGElement = pergaminoPlegado(false)
+  const desplegado: SVGSVGElement = pergaminoPlegado(true)
   const textoOcultos: HTMLSpanElement = elemento("span")
   const filaOcultos: HTMLButtonElement = boton(
     "",
@@ -181,7 +168,7 @@ export const createItemList = ({
     },
     "fila-ocultos",
   )
-  filaOcultos.append(flechaOcultos, iconoOculto(), textoOcultos)
+  filaOcultos.append(enrollado, desplegado, ojo(false), textoOcultos)
 
   const element: HTMLElement = elemento("div")
   element.append(filaOcultos, lista, sinNotas, masDiagrama, mas, barra)
@@ -298,10 +285,10 @@ export const createItemList = ({
     espera = null
   }
 
-  /* ── Reordenar con el ⠿ ── */
+  /* ── Reordenar con la manícula ── */
 
   let arrastre: Arrastre | null = null
-  /* El ⠿ pulsado que aún no se ha movido: un toque sin moverse no hace nada. */
+  /* La manícula pulsada que aún no se ha movido: un toque sin moverse no hace nada. */
   let asaPulsada: { readonly clave: string; readonly y: number } | null = null
 
   const puedeReordenar = (): boolean => seleccionando && ventana?.kind === "context" && !viendoOcultos
@@ -376,7 +363,7 @@ export const createItemList = ({
   })
   window.addEventListener("pointerup", (): void => soltarArrastre(true))
   window.addEventListener("pointercancel", (): void => soltarArrastre(false))
-  /* Con el ⠿ levantado, el dedo arrastra y no desliza la página. No pasivo: uno
+  /* Con la manícula levantada, el dedo arrastra y no desliza la página. No pasivo: uno
      pasivo no puede impedirlo. */
   lista.addEventListener(
     "touchmove",
@@ -419,7 +406,7 @@ export const createItemList = ({
   }
 
   lista.addEventListener("click", (evento: MouseEvent): void => {
-    /* El ⠿ arrastra; tocarlo sin moverse no marca ni desmarca. */
+    /* La manícula arrastra; tocarla sin moverse no marca ni desmarca. */
     if (enAsa(evento.target)) return
     if (tragarClick) {
       tragarClick = false
@@ -467,14 +454,25 @@ export const createItemList = ({
         fila.dataset["key"] = itemKey(item.ref)
         fila.tabIndex = 0
         fila.setAttribute("role", "option")
-        /* La clase no cambia: la clave lleva dentro si es nota o diagrama. */
-        if (item.ref.kind === "diagram") fila.classList.add("diagrama")
+        /* Una entrada de índice: la viñeta roja, el nombre, los puntos y el tipo.
+           No cambian: la clave lleva dentro si es nota o diagrama. */
+        const esDiagrama: boolean = item.ref.kind === "diagram"
+        if (esDiagrama) fila.classList.add("diagrama")
+        const vineta: HTMLSpanElement = elemento("span", esDiagrama ? "⌘" : "❧")
+        vineta.className = "vineta"
+        vineta.setAttribute("aria-hidden", "true")
         const nombre: HTMLSpanElement = elemento("span")
         nombre.className = "nombre"
-        const asa: HTMLSpanElement = elemento("span", "⠿")
+        const puntos: HTMLSpanElement = elemento("span")
+        puntos.className = "puntos"
+        const tipo: HTMLSpanElement = elemento("span", esDiagrama ? textos.lista.tipoDiagrama : textos.lista.tipoNota)
+        tipo.className = "tipo"
+        /* El asa de reordenar, la manícula: en el borde derecho, señala la fila. */
+        const asa: HTMLSpanElement = elemento("span")
         asa.className = "asa"
         asa.setAttribute("aria-hidden", "true")
-        fila.append(nombre, asa)
+        asa.append(manicula("izquierda"))
+        fila.append(vineta, nombre, puntos, tipo, asa)
         return fila
       },
       update: (fila: Element, item: ListItem): void => {
@@ -497,7 +495,8 @@ export const createItemList = ({
     filaOcultos.hidden = ocultos.length === 0
     filaOcultos.disabled = seleccionando
     filaOcultos.setAttribute("aria-expanded", viendoOcultos ? "true" : "false")
-    flechaOcultos.hidden = !viendoOcultos
+    enrollado.toggleAttribute("hidden", viendoOcultos)
+    desplegado.toggleAttribute("hidden", !viendoOcultos)
     setTextIfChanged(textoOcultos, textos.lista.ocultos(ocultos.length))
 
     barra.hidden = !seleccionando
@@ -505,7 +504,9 @@ export const createItemList = ({
     cuenta.textContent = textos.lista.seleccionadas(seleccion.size)
     papelera.textContent = trashDeletes(ventana) ? textos.comun.borrar : textos.comun.quitar
     ocultar.hidden = ventana.kind !== "context"
-    ocultar.textContent = viendoOcultos ? textos.lista.mostrar : textos.lista.ocultar
+    setTextIfChanged(textoOcultar, viendoOcultos ? textos.lista.mostrar : textos.lista.ocultar)
+    ojoCerrado.toggleAttribute("hidden", viendoOcultos)
+    ojoAbierto.toggleAttribute("hidden", !viendoOcultos)
     const estado: AppState = store.getState()
     const posibles: ReadonlyArray<Context> = moveTargets(estado, ventana)
     mover.disabled = posibles.length === 0

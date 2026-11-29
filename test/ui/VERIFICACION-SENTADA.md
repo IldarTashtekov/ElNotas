@@ -165,9 +165,9 @@ Con tres o cuatro ventanas, además del General:
 
 ### La lista de un contexto
 
-Con dos o tres notas en Compra (el botón **+** grande, varias veces):
+Con dos o tres notas en Compra (el **pergamino grande**, varias veces):
 
-- **CTX-E1.** El botón **+** grande crea una «Nueva Nota» **en ese contexto** y entra en ella.
+- **CTX-E1.** El **pergamino grande** crea una «Nueva Nota» **en ese contexto** y entra en ella.
   Desde el General la crea sin contexto: sale en el General y en ningún contexto.
 - **CTX-E2.** **Pulsación larga** sobre una nota entra en modo selección y la marca. **Un toque
   corto no.** Si el dedo **se mueve** durante la pulsación, tampoco.
@@ -177,8 +177,8 @@ Con dos o tres notas en Compra (el botón **+** grande, varias veces):
 - **CTX-E5.** 💻 **Clic derecho** y **Ctrl/Cmd+clic** entran; con el foco en una nota (Tab),
   **Espacio** entra o alterna.
 - **CTX-E6.** Se sale con Escape 💻 y con **el atrás**, sin salir de la app.
-- **CTX-E7.** Durante la selección: abajo la barra con la cuenta, la papelera y *Mover a…*; **el
-  botón + desaparece**; **las pestañas, el +, ▦ y ⚙ se apagan** y no responden.
+- **CTX-E7.** Durante la selección: abajo la barra con la cuenta, la papelera y *Mover a…*; **los
+  dos pergaminos de crear desaparecen**; **las cintas, la cruz, el arco y el engranaje se apagan** y no responden.
 - **CTX-E8.** En un contexto la papelera dice **«Quitar»**, **no pregunta**, y las notas **siguen
   en el General**.
 - **CTX-E9.** En el General dice **«Borrar»** y **pregunta** con la hoja de abajo. Con *Cancelar*,
@@ -190,7 +190,7 @@ Con dos o tres notas en Compra (el botón **+** grande, varias veces):
 
 ## 3. El editor
 
-Para cada apartado, una nota nueva con el botón **+** grande vale: nace vacía y se entra en ella.
+Para cada apartado, una nota nueva con el **pergamino grande** vale: nace vacía y se entra en ella.
 
 ### Abrir y salir
 
@@ -297,12 +297,14 @@ Hace falta **un contexto con alguna nota** y, para LZ-F2, **un segundo contexto*
 
 ### Crear, listar y tirar un diagrama
 
-- **LZ-A1.** En la ventana de un contexto, abajo a la derecha, **debajo y a la izquierda** del **+**
-  grande, hay un **+ en hueco más pequeño**, por encima de la esquina del grande. Tocarlo crea «Nuevo
+- **LZ-A1.** En la ventana de un contexto, abajo a la derecha, **debajo y a la izquierda** del
+  **pergamino** grande (el de nota), hay otro **más pequeño**, con tres cartelas, por encima de la
+  esquina del grande. Tocarlo crea «Nuevo
   diagrama» y **entra** en él con el **nombre seleccionado**, listo para escribir encima. Escribir
   un nombre e Intro lo guarda.
 - **LZ-A2.** **✕ Salir** y **el atrás** vuelven a la ventana. El diagrama sale en la lista del
-  contexto, **detrás** de las notas, con una **raya gruesa a la izquierda**. Tocarlo lo abre, ya sin
+  contexto, **detrás** de las notas, con una **⌘ roja** delante y
+  «diagrama» en cursiva al final. Tocarlo lo abre, ya sin
   el nombre en edición.
 - **LZ-A3.** En el **General**, el diagrama sale **mezclado con las notas, por nombre**.
 - **LZ-A4.** Seleccionarlo (pulsación larga) en un contexto: la papelera dice **«Quitar»** y lo

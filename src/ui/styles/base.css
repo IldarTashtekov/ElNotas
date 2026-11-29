@@ -127,8 +127,84 @@
     stroke-linejoin: round;
     stroke-width: 2.5;
   }
-  .dibujo-cruz .lobulo {
+  /* La cruz trebolada: sola, o en el sello de los pergaminos de crear. */
+  .dibujo .lobulo {
     fill: var(--verde);
+  }
+  /* Los pergaminos, iluminados: pliego crema con borde de oro, rodillos y pomos de oro. */
+  .dibujo-pergamino,
+  .dibujo-plegado {
+    & .pliego,
+    & .sello {
+      fill: var(--papel);
+      stroke: var(--oro);
+      stroke-width: 3;
+    }
+    & .rodillo {
+      fill: var(--papel-hondo);
+      stroke: var(--oro);
+      stroke-width: 3;
+    }
+    & .pomo {
+      fill: var(--oro);
+    }
+    & .renglon,
+    & .cartela {
+      fill: none;
+      stroke: var(--tinta);
+    }
+    & .cartela {
+      fill: var(--papel);
+      stroke-width: 1.6;
+    }
+    & .cartela-azul {
+      fill: var(--lapislazuli);
+    }
+    & .inicial {
+      fill: none;
+      stroke: var(--bermellon);
+      stroke-linejoin: round;
+      stroke-width: 3;
+    }
+    & .union {
+      stroke: var(--bermellon);
+    }
+  }
+  /* Enrollado, atado con una cinta bermellón. Junto al texto del pliegue, con su aire. */
+  .dibujo-plegado {
+    margin-right: 0.35em;
+
+    & .cinta {
+      fill: var(--bermellon);
+    }
+  }
+  /* El ojo, de trazo y en el color del texto. */
+  .dibujo-ojo {
+    & .ojo-trazo {
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-width: 1.8;
+    }
+    & .pupila {
+      fill: currentColor;
+    }
+  }
+  /* La manícula: mano de papel con el contorno en el color del texto. Es el doble de ancha que alta. */
+  .dibujo-manicula {
+    width: 2.4em;
+
+    & .mano,
+    & .pliegue {
+      fill: var(--papel);
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2.4;
+    }
+    & .pliegue {
+      fill: none;
+    }
   }
   /* El arco es medio círculo: más ancho que alto, centrado en la altura de los demás. */
   .dibujo-arco {

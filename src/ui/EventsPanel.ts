@@ -10,6 +10,7 @@ import type { CalendarEvent, Day, Store } from "#core/index"
 import { dayTitle } from "./calendarMonth.js"
 import { elemento } from "./dom.js"
 import { eventsByTime, splitPast } from "./eventList.js"
+import { pergaminoPlegado } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 export interface EventsPanelDeps {
@@ -60,16 +61,17 @@ export const createEventsPanel = ({ store, today, onOpenEvent, onNewEvent }: Eve
     if (upcoming.length === 0 && past.length === 0) contenido.append(elemento("p", textos.eventos.ninguno))
     contenido.append(...upcoming.map(linea))
     if (past.length > 0) {
-      contenido.append(
-        boton(
-          `${pasadosAbiertos ? "▾" : "▸"} ${textos.eventos.pasados(past.length)}`,
-          (): void => {
-            pasadosAbiertos = !pasadosAbiertos
-            pintar()
-          },
-          "grupo-pasados",
-        ),
+      const plegar: HTMLButtonElement = boton(
+        "",
+        (): void => {
+          pasadosAbiertos = !pasadosAbiertos
+          pintar()
+        },
+        "grupo-pasados",
       )
+      plegar.setAttribute("aria-expanded", pasadosAbiertos ? "true" : "false")
+      plegar.append(pergaminoPlegado(pasadosAbiertos), textos.eventos.pasados(past.length))
+      contenido.append(plegar)
       if (pasadosAbiertos) contenido.append(...past.map(linea))
     }
   }

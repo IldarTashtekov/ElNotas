@@ -68,6 +68,9 @@ export interface Textos {
     readonly vacia: string
     readonly nuevaNota: string
     readonly nuevoDiagrama: string
+    /** El tipo, en cursiva al final de cada entrada del índice. */
+    readonly tipoNota: string
+    readonly tipoDiagrama: string
     readonly moverA: string
     readonly ocultos: (n: number) => string
     readonly seleccionadas: (n: number) => string

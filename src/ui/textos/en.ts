@@ -76,6 +76,8 @@ export const en: Textos = {
     vacia: "This window has no notes or diagrams.",
     nuevaNota: "New note",
     nuevoDiagrama: "New diagram",
+    tipoNota: "note",
+    tipoDiagrama: "diagram",
     moverA: "Move to…",
     ocultos: (n: number): string => `Hidden (${n})`,
     seleccionadas: (n: number): string => `${n} selected`,

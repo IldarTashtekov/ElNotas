@@ -19,6 +19,7 @@ import { dayTitle } from "./calendarMonth.js"
 import { NO_ORDER, parseCalendarOrder } from "./calendarOrder.js"
 import { attachDragReorder } from "./dragReorder.js"
 import { elemento } from "./dom.js"
+import { pergaminoPlegado } from "./iconos.js"
 import type { Tap } from "./gestures.js"
 import type { RoutineChartView } from "./routineCharts.js"
 import type { RoutineList, RoutineRow, RowTap, WeekCell, WeekHeading, WeekRow } from "./routineList.js"
@@ -274,16 +275,17 @@ export const createRoutinesPanel = ({
     archivadas.hidden = !verArchivadas || todas.archived.length === 0
     const botones: HTMLButtonElement[] = [boton(textos.rutinas.nueva, abrirNueva, "secundario grupo-nuevo")]
     if (todas.archived.length > 0) {
-      botones.push(
-        boton(
-          `${verArchivadas ? "▾" : "▸"} ${textos.rutinas.archivadas(todas.archived.length)}`,
-          (): void => {
-            verArchivadas = !verArchivadas
-            pintar()
-          },
-          "secundario grupo-ver-archivados",
-        ),
+      const plegar: HTMLButtonElement = boton(
+        "",
+        (): void => {
+          verArchivadas = !verArchivadas
+          pintar()
+        },
+        "secundario grupo-ver-archivados",
       )
+      plegar.setAttribute("aria-expanded", verArchivadas ? "true" : "false")
+      plegar.append(pergaminoPlegado(verArchivadas), textos.rutinas.archivadas(todas.archived.length))
+      botones.push(plegar)
     }
     pie.replaceChildren(...botones)
   }
