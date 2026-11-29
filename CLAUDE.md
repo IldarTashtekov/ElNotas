@@ -167,7 +167,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 **Dominio**
 - Estado normalizado con `ItemRef`. `Versioned` con `revision` opaca. En un contexto, `hidden` ⊆ `items`.
 - Calendario: `Day`/`Time` son texto; eventos y rutinas en el core, **sin grupos**; semanas de lunes a domingo;
-  «hoy» lo da la plataforma; su orden, fuera del core. Evento: `*` en el día, **sin estado de hecho**; rutina tocada: sus días, con borde brillante; su tabla se desliza día a día hacia atrás, sin pasar de la semana de hoy, que es siempre la de la cuenta.
+  «hoy» lo da la plataforma; su orden, fuera del core. Evento: `*` en el día, **sin estado de hecho**; rutina tocada: sus días, con borde de tinta; su tabla se desliza día a día hacia atrás, sin pasar de la semana de hoy, que es siempre la de la cuenta.
 - `Position`: `root-end`, `after`, `before`, `last-child-of`, para `insert` y `move`. ⚠️ No la justifiques por la barra.
 - Nueve operaciones; **ni `indent`/`outdent`**. ⚠️ Anidar NO es `indent`: actúa en la siguiente. `move`: varias, juntas,
   con sus hijas; con un texto, a la raíz. «⠿ Ordenar»: tocar elige, se arrastra por el `⠿`, el dedo da la profundidad.
@@ -211,14 +211,14 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 - Nota nueva en su contexto, «Nueva Nota»; vacía se mantiene; nombres repetidos, sí. Título sólo en la cabecera,
   renombrable. `defaultView`, sin uso (en `TAREAS.md` → *Sin decidir*).
 - El atrás del navegador cierra lo de encima; una capa sin entrada en el historial se cierra sin ir atrás.
-- `UiState` (fósforo, idioma, ventanas, encuadres, orden y gráficas de rutinas, pestaña del calendario): un objeto en `elnotas:ui`, un
+- `UiState` (idioma, ventanas, encuadres, orden y gráficas de rutinas, pestaña del calendario): un objeto en `elnotas:ui`, un
   adaptador, sin core ni versión; guardar una sección no pisa las otras. Las capas, fuera: dónde se está, no cómo se ve.
 
 **Aspecto**
-- Terminal de fósforo: **verde, ámbar o magenta, a elegir en ⚙**, verde por defecto; **siempre en oscuro**.
-- Letra monoespaciada **del sistema**, sin fuente propia. Sin esquinas redondeadas ni sombras.
-- Crear o confirmar, en **vídeo inverso**; el rojo, sólo para borrar y los errores. Sin verde «de crear».
-- CRT suave y **fijo**: brillo leve y líneas de barrido con `pointer-events: none`. Nada se mueve.
+- **Grimorio de mago antes que medieval:** papel crema, tinta, bermellón, oro, lapislázuli y verde; cuero alrededor. **Siempre en claro.**
+- Dos letras **en la app** (`assets/letras/`, OFL): gótica en los títulos, inicial bermellón; IM Fell en lo demás. Sin esquinas ni sombras. Nada se mueve.
+- Crear o confirmar, en **bloque de tinta**; borrar, en **bermellón lleno**; añadir, la cruz trebolada verde.
+- Iconos dibujados en SVG, propios; **nunca un carácter que Android pinte como emoji**.
 - **Español o inglés, en ⚙**; de partida, el del navegador. Cambiarlo recarga. Los nombres por defecto, en el elegido
   («New Note»); lo ya creado no cambia. Días y meses con `Intl`. El `manifest`, sin traducir.
 
@@ -280,7 +280,7 @@ npm run check:arquitectura   # falla si ARCHITECTURE.md vuelve a ser anatomía o
 npm run check:referencias    # falla si un documento nombra un fichero, una orden o un alias que no existe
 npm run check:formato        # falla si algo no está como lo deja Prettier; npm run format lo arregla
 npm test                     # compila src/ y test/ a tmp-test/, EXIGE que haya pruebas y las lanza
-npm run check:roturas        # FUERA de check (~2 min), en una copia: puede ir a la vez. `-- fósforo`, sólo ésas
+npm run check:roturas        # FUERA de check (~2 min), en una copia: puede ir a la vez. `-- ventanas`, sólo ésas
 npm run build:web            # compila src/ a dist/web/ en ESM, para el navegador
 python3 -m http.server 8000                # y se abre http://localhost:8000
 python3 -m http.server 8000 --bind 0.0.0.0 # para el móvil: http://<IP del ordenador>:8000

@@ -1,4 +1,4 @@
-# Verificación manual del aspecto de terminal (Fase 8)
+# Verificación manual del aspecto (Fase 8; grimorio desde la Fase 13)
 
 **Esto no es documentación de diseño: es un procedimiento**, como sus vecinas
 `VERIFICACION-MANUAL.md` y `VERIFICACION-MANUAL-LIENZO.md`. Pasarla en escritorio **y** en el
@@ -6,15 +6,14 @@ móvil es el criterio de cierre de la Fase 8 (`TERMINADAS.md`).
 
 ## Por qué existe
 
-La Fase 8 sólo cambia CSS y el `background_color` del manifiesto: ninguna prueba de Node lo ve.
-Lo que puede romperse es **lo que se ve y lo que se toca**: un texto que no se lee, un botón que
-no se distingue de otro, la capa de las líneas de barrido comiéndose un toque, o el brillo de
-las letras frenando el lienzo.
+El aspecto es CSS, letras y dibujos: ninguna prueba de Node lo ve. Lo que puede romperse es **lo
+que se ve y lo que se toca**: un texto que no se lee sobre el papel, un botón que no se distingue
+de otro, una letra que no carga (sobre todo sin conexión) o un icono que se vuelve emoji.
 
 ## Cuándo hay que volver a pasarla
 
 - antes de cerrar la Fase 8;
-- al tocar `src/ui/styles/base.css` (la paleta, el brillo o las líneas de barrido);
+- al tocar `src/ui/styles/base.css` (la paleta o las letras) o `assets/letras/`;
 - T10, al tocar el idioma (`src/ui/language.ts`, `src/ui/dateNames.ts` o los textos);
 - al probar un navegador o un móvil nuevos.
 
@@ -32,29 +31,36 @@ las letras frenando el lienzo.
 
 La misma que `VERIFICACION-MANUAL.md`: `npm run build:web`, servir, y abrir por `localhost` o,
 en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota con casillas** y
-**un diagrama con nodos y relaciones**. Para T7, la copia publicada.
+**un diagrama con nodos y relaciones**. Para T7 y T11, la copia publicada.
 
 ---
 
 ## T. El aspecto
 
-- **T1.** Todo es **verde sobre negro** (el fósforo por defecto), con letra **monoespaciada**, **sin esquinas
-  redondeadas ni sombras**. Con el sistema en **modo claro**, igual: no hay versión clara.
-- **T2.** Se ven **líneas horizontales finas** encima de todo (las de barrido), también sobre
-  las hojas, y **nada se mueve ni parpadea**.
-- **T3.** Lo que crea o confirma va en **vídeo inverso** (fondo del color del fósforo, letra negra): el «+»
-  grande, el «+» de la última ventana, el de ⚙, «+ Contexto nuevo», «+ Nota nueva», «+ Diagrama
-  nuevo» y las barras de abajo. El «+» de diagrama nuevo va **en hueco** (borde del fósforo, fondo
-  negro), para no confundirse con el de nota.
-- **T4.** **Sólo lo de borrar y los errores son rojos**: «Borrar» en ⚙, «Borrar todo», el botón de
-  la pregunta antes de borrar y el borde del aviso de guardado detenido.
+- **T1.** Todo es **tinta sobre papel crema**, con **cuero** a los lados cuando la ventana es más
+  ancha que la página; **sin esquinas redondeadas ni sombras**. Con el sistema en **modo oscuro**,
+  igual: no hay versión oscura.
+- **T2.** Las dos letras **están cargadas**: en la consola,
+  `[...document.fonts].filter(f => f.status === "loaded").map(f => f.family)` incluye **IM Fell
+  English** y **UnifrakturMaguntia** (`document.fonts.check` no vale: da `true` también sin letra). El texto corrido va en
+  la de imprenta antigua; los títulos de cabecera (General, Configuración, Calendario), en **gótica**,
+  con la **primera letra en bermellón** y algo mayor. **No hay líneas de barrido** ni nada que brille,
+  y **nada se mueve ni parpadea**.
+- **T3.** Lo que crea o confirma va en **bloque de tinta** (fondo de tinta, letra crema): el «+»
+  grande, el «+» de la última ventana, «+ Contexto», «+ Nota nueva» y las barras de abajo. El «+»
+  de diagrama nuevo va **en hueco** (borde de tinta, fondo de papel), para no confundirse con el de
+  nota.
+- **T4.** Lo de borrar es un **bloque bermellón** con letra crema: «Borrar» en ⚙, «Borrar todo», el
+  botón de la pregunta antes de borrar y la opción de borrar de una hoja. El aviso de guardado
+  detenido lleva el borde bermellón.
 - **T5.** Las pestañas con un nombre largo lo **cortan con «…»**, sin partirlo ni desbordar.
-  Una palabra de ocho letras («contexto») sale cortada por poco, más en la activa por su ✕: se
-  acepta así.
-- **T6.** El **foco del teclado** (tabulador) es un recuadro del color del fósforo, recto, no el anillo blanco y
-  redondo del navegador.
+- **T6.** El **foco del teclado** (tabulador) es un recuadro **bermellón**, recto, no el anillo azul
+  y redondo del navegador. Dentro de una barra de tinta, el recuadro es **oro**. Lo seleccionado con
+  el ratón sale sobre **oro claro**. Lo apagado se distingue de la tinta y se lee: el «+» de las
+  ventanas desactivado (al seleccionar), los días de otro mes en el calendario, los días sin marcar
+  de una rutina (también en la columna de hoy) y un enlace roto.
 - **T10.** En ⚙, una sección propia, **Idioma** (**Language** en inglés), debajo de **Contextos**,
-  con **Español** y **English** y el del navegador en vídeo inverso. Pulsar **English**: la app **recarga** y sale **toda en inglés**, ⚙ incluida, con
+  con **Español** y **English** y el del navegador en bloque de tinta. Pulsar **English**: la app **recarga** y sale **toda en inglés**, ⚙ incluida, con
   **English** marcado. En el calendario, el mes es **«November 2026»**, la semana **M T W T F S S**
   y lo que se lee de un día, **«November 8, 2026»**; en la gráfica de una rutina, el lunes de cada
   semana va **mes/día** («11/2»); en la lista de eventos, en la hoja de enlazar un evento y en lo que
@@ -65,20 +71,19 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
 
 ## G. Que los toques sigan llegando
 
-- **G1.** ⚠️ Con las líneas de barrido encima, **todo responde al primer toque**: las pestañas, ▦, ⚙, abrir
+- **G1.** ⚠️ **Todo responde al primer toque**: las pestañas, ▦, ⚙, abrir
   una nota, las casillas, los botones de las barras, las hojas. *(En el navegador del panel, los
   clics simulados de ⚙ fallaron a ratos y por código funcionaba: aquí se mira con el dedo y el
   ratón de verdad.)*
 - **G2.** ⚠️ En el lienzo: **arrastrar el fondo, la rueda, el pellizco, la pulsación larga y
   arrastrar un pósit** funcionan como en `VERIFICACION-MANUAL-LIENZO.md` (B y D).
-- **G3.** ⚠️ **Arrastrar un pósit con muchos nodos va fluido** en el móvil. Si va a tirones,
-  probar con el brillo apagado (`--brillo: none` en `base.css`) y comparar. Si así va mejor, el
-  brillo se quita del lienzo.
 
 ## P. La PWA
 
 - **T7.** *(Móvil.)* **Publicar, desinstalar y reinstalar**: la **pantalla de carga es negra**, no
-  azul. Las barras del sistema salen **oscuras**.
+  azul (hasta que llegue el icono nuevo). Las barras del sistema salen con el color del sistema.
+- **T11.** *(Móvil, la PWA instalada y la app de Android.)* **Sin conexión** (modo avión), abrir la
+  app: los títulos siguen en **gótica** y el texto en la letra de imprenta, no en la del sistema.
 
 ---
 
@@ -120,4 +125,21 @@ T7  ⏭ no se puede aquí — la PWA publicada; lo pasa el usuario en el móvil
 
 Notas: consola sin errores. Los dos ❌ abren tarea en TAREAS.md → Sin fase asignada. En T8,
 «las líneas» que cambian de color son los bordes y las del lienzo: las de barrido son negras.
+```
+
+```
+Fecha:        2026-11-29
+Navegador:    Chrome/156.0.8078.100 (el del panel), 1024x768
+Quién:        el verificador (subagente), en el panel; T4 repasado por Claude tras el arreglo
+Commit:       ddebd78 más la tarea 2 del grimorio, sin comitear
+Origen:       localhost:8000, recargado sin caché
+
+T1  ✅ — tinta sobre crema, cuero a los lados; sin radios ni sombras; con el sistema oscuro, igual
+T2  ✅ — las dos letras cargadas; títulos en gótica con la inicial bermellón; sin barrido ni animaciones
+T3  ✅ — crear en bloque de tinta; el «+» pequeño de diagrama, en hueco
+T4  ✅ — tras el arreglo del revisor: «Borrar» de ⚙ y «Borrar todo», bloque bermellón con letra crema
+T5  ✅ — «…» sin desbordar; «contexto» activa sale «con…», como en la pasada anterior
+T6  ✅ — foco bermellón y recto; lo elegido sobre oro; lo apagado se distingue (el apagado se oscureció después)
+T10 ✅ parcial — idioma ida y vuelta; sin comprobar la gráfica de rutinas ni la lista de eventos
+G1  ✅ con el ratón del panel; con el dedo, pendiente del usuario
 ```

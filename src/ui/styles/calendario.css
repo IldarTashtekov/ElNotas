@@ -35,7 +35,6 @@
 .mes-titulo {
   flex: 1;
   text-align: center;
-  text-shadow: var(--brillo-fuerte);
 }
 .mes-hoy {
   padding: 0.3rem 0.6rem;
@@ -57,13 +56,13 @@
   grid-template-rows: repeat(6, max(2rem, calc((50vh - 6.5rem) / 6)));
 }
 .mes-dias span {
-  color: var(--muted);
+  color: var(--tinta-suave);
   font-size: 0.8rem;
   text-align: center;
 }
 .dia {
-  background: var(--row);
-  border: 1px solid var(--rowline);
+  background: var(--papel-hondo);
+  border: 1px solid var(--filete-suave);
   cursor: pointer;
   padding: 0;
   position: relative;
@@ -74,7 +73,7 @@
 }
 /* Los días de los meses vecinos completan la fila, apagados. */
 .dia.fuera {
-  color: var(--dim);
+  color: var(--apagado);
 }
 /* Un día con eventos lleva * a un lado del número. */
 .dia-marca {
@@ -96,26 +95,20 @@
   top: 0.15rem;
   width: auto;
 }
-/* Un día cumplido de la rutina tocada: el borde brillante, por dentro para no mover la casilla. */
+/* Un día cumplido de la rutina tocada: el borde de tinta, por dentro para no mover la casilla. */
 .dia.cumplido {
-  border-color: var(--accent);
-  outline: 2px solid var(--accent);
+  border-color: var(--tinta);
+  outline: 2px solid var(--tinta);
   outline-offset: -3px;
-  text-shadow: var(--brillo-fuerte);
 }
 .dia.hoy.cumplido {
-  outline-color: var(--accent-ink);
+  outline-color: var(--papel);
 }
-/* El de otro mes conserva el borde, pero el número sigue apagado y sin brillo: con él se emborrona. */
-.dia.fuera.cumplido {
-  text-shadow: none;
-}
-/* Hoy, en vídeo inverso. */
+/* Hoy, en bloque de tinta. */
 .dia.hoy {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  text-shadow: none;
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
 }
 
 /* ── La gráfica de una rutina, encima del mes ── */
@@ -134,22 +127,22 @@
   width: 100%;
 }
 .rutina-grafica-aviso {
-  color: var(--muted);
+  color: var(--tinta-suave);
   margin: 0;
   padding-top: 2rem;
   text-align: center;
 }
 .grafica-eje,
 .grafica-rejilla {
-  stroke: var(--dim);
+  stroke: var(--apagado);
 }
 .grafica-rejilla {
   stroke-dasharray: 2 4;
 }
 .grafica-dias,
 .grafica-semana {
-  fill: var(--muted);
-  font-family: var(--mono);
+  fill: var(--tinta-suave);
+  font-family: var(--letra-libro);
   font-size: 0.65rem;
 }
 .grafica-dias {
@@ -159,25 +152,25 @@
   text-anchor: middle;
 }
 .grafica-dias-meta {
-  fill: var(--accent);
+  fill: var(--tinta);
 }
 .grafica-meta {
-  stroke: var(--accent);
+  stroke: var(--tinta);
   stroke-dasharray: 6 4;
 }
 .grafica-linea {
   fill: none;
-  stroke: var(--muted);
+  stroke: var(--tinta-suave);
   stroke-width: 1.5;
 }
 .grafica-punto {
-  fill: var(--ground);
-  stroke: var(--muted);
+  fill: var(--papel);
+  stroke: var(--tinta-suave);
   stroke-width: 1.5;
 }
 .grafica-punto.cumplida {
-  fill: var(--accent);
-  stroke: var(--accent);
+  fill: var(--tinta);
+  stroke: var(--tinta);
 }
 
 /* ── La hoja de un día ── */
@@ -193,8 +186,8 @@
 }
 .evento {
   align-items: center;
-  background: var(--row);
-  border: 1px solid var(--rowline);
+  background: var(--papel-hondo);
+  border: 1px solid var(--filete-suave);
   display: flex;
 }
 .evento-texto {
@@ -220,11 +213,11 @@
   resize: vertical;
 }
 .evento-hoja .campo span {
-  color: var(--muted);
+  color: var(--tinta-suave);
   font-size: 0.85rem;
 }
 .evento-hoja .problema {
-  color: var(--danger);
+  color: var(--bermellon);
   margin: 0;
 }
 
@@ -244,8 +237,8 @@
   padding: 0;
 }
 .grupo {
-  background: var(--row);
-  border: 1px solid var(--rowline);
+  background: var(--papel-hondo);
+  border: 1px solid var(--filete-suave);
   user-select: none;
   -webkit-user-select: none;
   /* Mantener pulsado mueve la fila: el dedo no debe deslizar la página antes. */
@@ -253,8 +246,8 @@
 }
 /* La fila levantada pasa por encima de las demás. */
 .grupo.levantada {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background: var(--oro-suave);
+  border-color: var(--tinta);
   position: relative;
   z-index: 2;
 }
@@ -264,13 +257,13 @@
 
 /* ── Los eventos, por tiempo, con los pasados plegados ── */
 .grupo-eventos {
-  border-top: 1px solid var(--rowline);
+  border-top: 1px solid var(--filete-suave);
   display: flex;
   flex-direction: column;
   padding: 0.2rem 0.5rem 0.4rem 2.4rem;
 }
 .grupo-eventos p {
-  color: var(--muted);
+  color: var(--tinta-suave);
   margin: 0.3rem 0;
 }
 .grupo-evento,
@@ -284,7 +277,7 @@
   text-align: left;
 }
 .grupo-pasados {
-  color: var(--muted);
+  color: var(--tinta-suave);
 }
 
 /* ── Debajo: «+ Grupo» y «Archivados» ── */
@@ -306,17 +299,16 @@
 }
 .pestana {
   background: none;
-  border: 1px solid var(--rowline);
-  color: var(--muted);
+  border: 1px solid var(--filete-suave);
+  color: var(--tinta-suave);
   cursor: pointer;
   flex: 1;
   padding: 0.4rem;
 }
 .pestana[aria-selected="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  text-shadow: none;
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
 }
 
 /* ── La tabla de rutinas: nombre, siete días y la cuenta ── */
@@ -343,24 +335,24 @@
 /* La raya entre el domingo de una semana y el lunes de la siguiente, al deslizar. */
 .rutinas-dia.lunes,
 .rutina-dia.lunes {
-  border-left: 1px solid var(--muted);
+  border-left: 1px solid var(--tinta-suave);
 }
 .rutinas-cabecera span {
-  color: var(--muted);
+  color: var(--tinta-suave);
   font-size: 0.7rem;
   line-height: 1.1;
   text-align: center;
   white-space: pre;
 }
 .rutinas-cabecera .hoy {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--oro-suave);
+  color: var(--tinta);
 }
 /* Encima de la cuenta: % lleva a la gráfica y ▦, de vuelta al mes. */
 .rutinas-vista {
   background: none;
   border: none;
-  color: var(--accent);
+  color: var(--tinta);
   cursor: pointer;
   justify-self: end;
   padding: 0.3rem 0.2rem;
@@ -379,46 +371,46 @@
   white-space: nowrap;
 }
 .grupo.archivado .rutina-nombre {
-  color: var(--dim);
+  color: var(--apagado);
 }
 .rutina-cuenta {
-  color: var(--muted);
+  color: var(--tinta-suave);
   font-size: 0.8rem;
   text-align: right;
 }
 .rutina-cuenta.cumplida {
-  color: var(--accent);
+  color: var(--tinta);
 }
-/* Negra; la tocada, la que pinta el mes, lleva el fondo de color. */
+/* Sobre el papel; la tocada, la que pinta el mes, lleva el fondo de oro. */
 .rutina-fila {
-  background: var(--ground);
+  background: var(--papel);
 }
 .rutina-fila.tocada {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background: var(--oro-suave);
+  border-color: var(--tinta);
 }
 .rutina-dia {
   background: none;
   border: none;
-  color: var(--dim);
+  color: var(--apagado);
   cursor: pointer;
   padding: 0.7rem 0;
 }
 .rutina-dia.marcado {
-  color: var(--accent);
+  color: var(--tinta);
 }
 /* La columna de hoy, más clara de arriba abajo; en la fila tocada o levantada, que ya llevan ese fondo, un tono más. */
 .rutina-dia.hoy {
-  background: var(--accent-soft);
+  background: var(--oro-suave);
 }
 .rutina-fila.tocada .rutina-dia.hoy,
 .rutina-fila.levantada .rutina-dia.hoy {
-  background: var(--line);
+  background: var(--filete);
 }
 /* Sobre ese tono, el «·» apagado no se leería. */
 .rutina-fila.tocada .rutina-dia.hoy:not(.marcado),
 .rutina-fila.levantada .rutina-dia.hoy:not(.marcado) {
-  color: var(--muted);
+  color: var(--tinta-suave);
 }
 .rutina-dia[aria-disabled="true"] {
   cursor: default;
@@ -430,14 +422,13 @@
   gap: 0.3rem;
 }
 .rutina-meta {
-  background: var(--row);
-  border: 1px solid var(--rowline);
+  background: var(--papel-hondo);
+  border: 1px solid var(--filete-suave);
   cursor: pointer;
   padding: 0.4rem 0.7rem;
 }
 .rutina-meta[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  text-shadow: none;
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
 }

@@ -62,8 +62,8 @@
 
 /* El aviso de *Conectar*, arriba y en medio del lienzo. */
 .aviso-conectar {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--tinta);
+  color: var(--papel);
   font-size: 0.9rem;
   font-weight: 600;
   left: 50%;
@@ -71,7 +71,6 @@
   padding: 0.35rem 0.9rem;
   pointer-events: none;
   position: absolute;
-  text-shadow: none;
   top: 0.75rem;
   transform: translateX(-50%);
   z-index: 1;
@@ -131,10 +130,10 @@
 .lienzo > .mira,
 .lienzo > .seleccionar,
 .lienzo > .papelera-lienzo {
-  background: var(--screen);
-  border: 1px solid var(--line);
+  background: var(--papel);
+  border: 1px solid var(--filete);
   bottom: 0.75rem;
-  color: var(--accent);
+  color: var(--tinta);
   cursor: pointer;
   height: 2.5rem;
   padding: 0;
@@ -144,16 +143,16 @@
   z-index: 1;
 
   &:hover {
-    background: var(--row);
+    background: var(--papel-hondo);
   }
 }
-/* A la izquierda de la mira; con el modo puesto, en vídeo inverso. */
+/* A la izquierda de la mira; con el modo puesto, en bloque de tinta. */
 .lienzo > .seleccionar {
   right: 3.75rem;
 
   &[aria-pressed="true"] {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--tinta);
+    color: var(--papel);
   }
 }
 /* Y la papelera, a la izquierda de seleccionar. */
@@ -167,8 +166,8 @@
   padding: 0.3rem 0.5rem;
 
   &[aria-pressed="true"] {
-    background: var(--accent-ink);
-    color: var(--accent);
+    background: var(--papel);
+    color: var(--tinta);
   }
 }
 /* En el modo, el fondo no se agarra: se dibuja encima. */
@@ -176,8 +175,8 @@
   cursor: crosshair;
 }
 .rectangulo {
-  background: var(--accent-soft);
-  border: 1px dashed var(--accent);
+  background: var(--oro-suave);
+  border: 1px dashed var(--tinta);
   opacity: 0.6;
   pointer-events: none;
   position: absolute;
@@ -195,13 +194,13 @@
   width: 1px;
 
   & marker path {
-    fill: var(--muted);
+    fill: var(--tinta-suave);
   }
 }
 .relacion {
   & .linea {
     fill: none;
-    stroke: var(--muted);
+    stroke: var(--tinta-suave);
     stroke-width: 1.5;
   }
   /* El trazo que recibe el dedo: invisible y grueso, y el único de la capa que escucha. */
@@ -213,7 +212,7 @@
     stroke-width: 16;
   }
   &:hover .linea {
-    stroke: var(--accent);
+    stroke: var(--tinta);
   }
   & .guia {
     fill: none;
@@ -221,10 +220,10 @@
   }
   /* El texto, centrado sobre la línea y con un halo del fondo para leerse si cruza otra. */
   & .etiqueta {
-    fill: var(--ink);
-    font: 500 0.8rem var(--ui);
+    fill: var(--tinta);
+    font: 500 0.8rem var(--letra-libro);
     paint-order: stroke;
-    stroke: var(--screen);
+    stroke: var(--papel);
     stroke-linejoin: round;
     stroke-width: 4;
     text-anchor: middle;
@@ -242,8 +241,8 @@
 
 /* ── Los pósits: su posición es su centro ── */
 .posit {
-  background: var(--screen);
-  border: 1px solid var(--muted);
+  background: var(--papel);
+  border: 1px solid var(--tinta-suave);
   cursor: default;
   font-size: 0.95rem;
   line-height: 1.35;
@@ -257,12 +256,12 @@
   /* Un nodo-enlace, con la misma raya gruesa que un diagrama en la lista; roto,
      apagado, como un enlace roto en una nota. */
   &.enlace {
-    border-left: 4px solid var(--accent);
+    border-left: 4px solid var(--tinta);
   }
   &.roto {
-    border-left-color: var(--dim);
+    border-left-color: var(--apagado);
     & .texto {
-      color: var(--dim);
+      color: var(--apagado);
     }
   }
   &.hecho .texto {
@@ -271,20 +270,20 @@
   }
   /* Marcado en el modo de seleccionar, como una fila elegida de la lista. */
   &.marcado {
-    background: var(--accent-soft);
-    border-color: var(--accent);
+    background: var(--oro-suave);
+    border-color: var(--tinta);
   }
   &.levantado {
-    border-color: var(--accent);
+    border-color: var(--tinta);
     cursor: grabbing;
   }
   /* El nodo del que sale la relación que se está tirando. */
   &.origen {
-    border-color: var(--accent);
-    outline: 2px solid var(--accent-soft);
+    border-color: var(--tinta);
+    outline: 2px solid var(--oro-suave);
   }
   & .texto:empty::before {
-    color: var(--muted);
+    color: var(--tinta-suave);
     content: attr(data-vacio);
   }
 }

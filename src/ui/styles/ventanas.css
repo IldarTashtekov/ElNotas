@@ -6,7 +6,7 @@
 /* ── Las pestañas: el carril que se desliza y el «+» ── */
 .pestanas {
   align-items: stretch;
-  border-bottom: 1px solid var(--rowline);
+  border-bottom: 1px solid var(--filete-suave);
   display: flex;
   margin: 0 -1rem;
   padding: 0.35rem 0.5rem 0;
@@ -31,15 +31,15 @@
   }
   /* Seleccionando en la lista no se cambia de ventana. */
   &.apagadas .pestana-ventana {
-    color: var(--dim);
+    color: var(--apagado);
     cursor: default;
   }
 }
 .pestana-ventana {
   align-items: center;
-  border: 1px solid var(--rowline);
+  border: 1px solid var(--filete-suave);
   border-bottom: none;
-  color: var(--muted);
+  color: var(--tinta-suave);
   cursor: pointer;
   display: flex;
   flex: none;
@@ -73,15 +73,14 @@
     line-height: 1;
     padding: 0 0.1rem;
   }
-  /* La activa, en vídeo inverso. */
+  /* La activa, en bloque de tinta. */
   &.activa {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    text-shadow: none;
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--papel);
   }
   &.levantada {
-    border-color: var(--accent);
+    border-color: var(--tinta);
     position: relative;
     transition: none;
     z-index: 1;
@@ -94,7 +93,7 @@
 /* ── La cabecera: título, ▦ y ⚙ ── */
 .cabecera {
   align-items: center;
-  border-bottom: 1px solid var(--rowline);
+  border-bottom: 1px solid var(--filete-suave);
   display: flex;
   gap: 0.25rem;
   margin: 0 -1rem 0.75rem;
@@ -104,14 +103,14 @@
 .flecha {
   background: none;
   border: none;
-  color: var(--accent);
+  color: var(--tinta);
   cursor: pointer;
   font-size: 1.15rem;
   line-height: 1;
   padding: 0.55rem 0.65rem;
 
   &:hover:not(:disabled) {
-    background: var(--row);
+    background: var(--papel-hondo);
   }
 }
 .apagado,
@@ -120,13 +119,15 @@
   font-size: 1.38rem;
 }
 .flecha:disabled {
-  color: var(--dim) !important;
+  color: var(--apagado) !important;
 }
+/* Los títulos, en gótica, con la primera letra en bermellón y algo mayor, como una inicial. */
 .titulo {
   flex: 1;
-  font-size: 1.15rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-family: var(--letra-gotica);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
   margin: 0;
   min-width: 0;
   overflow: hidden;
@@ -134,9 +135,15 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.titulo::first-letter {
+  color: var(--bermellon);
+  font-size: 1.25em;
+}
 input.titulo {
-  background: var(--accent-soft);
-  border: 1.5px solid var(--accent);
+  background: var(--oro-suave);
+  border: 1.5px solid var(--tinta);
+  font-family: var(--letra-libro);
+  font-size: 1.15rem;
   outline: none;
   padding: 0.3rem 0.6rem;
   text-align: left;
@@ -157,8 +164,8 @@ input.titulo {
 }
 .notas li,
 .ajustes > li {
-  background: var(--row);
-  border: 1px solid var(--rowline);
+  background: var(--papel-hondo);
+  border: 1px solid var(--filete-suave);
   padding: 0.65rem 0.8rem;
 }
 .notas li {
@@ -173,38 +180,37 @@ input.titulo {
   user-select: none;
 
   &:hover {
-    border-color: var(--line);
+    border-color: var(--filete);
   }
   &:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--bermellon);
     outline-offset: 1px;
   }
 }
 /* Un diagrama se distingue de una nota por la raya gruesa de la izquierda. */
 .notas li.diagrama {
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--tinta);
 }
 /* En selección: un círculo en cada fila, y el tick en las elegidas. */
 .notas.seleccionando li::before {
-  border: 1.5px solid var(--dim);
+  border: 1.5px solid var(--apagado);
   content: "";
   flex: none;
   height: 1.05rem;
   width: 1.05rem;
 }
 .notas li.seleccionada {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background: var(--oro-suave);
+  border-color: var(--tinta);
 }
 .notas.seleccionando li.seleccionada::before {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
   content: "✓";
   display: grid;
   font-size: 0.7rem;
   place-items: center;
-  text-shadow: none;
 }
 /* El ⠿ de reordenar: al lado de cada fila, sólo en la selección de un contexto. */
 .notas li .nombre {
@@ -215,7 +221,7 @@ input.titulo {
   display: none;
 }
 .notas.reordenable li .asa {
-  color: var(--muted);
+  color: var(--tinta-suave);
   cursor: grab;
   display: block;
   font-size: 1.2rem;
@@ -226,7 +232,7 @@ input.titulo {
   touch-action: none;
 }
 .notas li.levantada {
-  border-color: var(--accent);
+  border-color: var(--tinta);
   position: relative;
   z-index: 3;
 }
@@ -234,12 +240,12 @@ input.titulo {
 .notas.arrastrando li .asa {
   cursor: grabbing;
 }
-/* Dónde caerá el bloque: una raya del fósforo encima de la fila, o al final. */
+/* Dónde caerá el bloque: una raya de tinta encima de la fila, o al final. */
 .notas li.cae-antes {
   position: relative;
 
   &::after {
-    background: var(--accent);
+    background: var(--tinta);
     content: "";
     height: 2px;
     left: 0;
@@ -249,7 +255,7 @@ input.titulo {
   }
 }
 .notas.cae-al-final::after {
-  background: var(--accent);
+  background: var(--tinta);
   content: "";
   height: 2px;
 }
@@ -257,8 +263,8 @@ input.titulo {
 .fila-ocultos {
   align-items: center;
   background: none;
-  border: 1px dashed var(--line);
-  color: var(--muted);
+  border: 1px dashed var(--filete);
+  color: var(--tinta-suave);
   cursor: pointer;
   display: flex;
   font: inherit;
@@ -271,16 +277,16 @@ input.titulo {
   width: 100%;
 
   &:hover:not(:disabled) {
-    border-color: var(--accent);
+    border-color: var(--tinta);
   }
   &:disabled {
-    color: var(--dim);
+    color: var(--apagado);
     cursor: default;
   }
   &[aria-expanded="true"] {
     border-style: solid;
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--tinta);
+    color: var(--tinta);
   }
   & .icono {
     fill: none;
@@ -302,46 +308,45 @@ ul.ajustes > li {
 
 /* ── Vacíos y avisos ── */
 .vacia {
-  color: var(--muted);
+  color: var(--tinta-suave);
   padding: 2rem 1rem;
   text-align: center;
 
   & button {
     background: none;
-    border: 1px solid var(--line);
-    color: var(--accent);
+    border: 1px solid var(--filete);
+    color: var(--tinta);
     cursor: pointer;
     padding: 0.4rem 1rem;
   }
 }
 .aviso {
-  background: var(--row);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--aviso);
+  background: var(--papel-hondo);
+  border: 1px solid var(--filete);
+  border-left: 4px solid var(--tinta);
   font-size: 0.9rem;
   margin-bottom: 0.75rem;
   padding: 0.25rem 1rem;
 }
 .aviso-guardado {
-  border-left-color: var(--danger);
+  border-left-color: var(--bermellon);
   position: sticky;
   top: 0.5rem;
   z-index: 2;
 }
 .aviso .recargar {
-  background: var(--accent);
+  background: var(--tinta);
   border: none;
-  color: var(--accent-ink);
+  color: var(--papel);
   cursor: pointer;
   font-weight: 600;
   margin: 0 0 0.6rem;
   padding: 0.45rem 0.9rem;
-  text-shadow: none;
 }
-/* La importación a medias: «Reintentar» en vídeo inverso y, al lado, abandonarla. */
+/* La importación a medias: «Reintentar» en bloque de tinta y, al lado, abandonarla. */
 .aviso .abandonar {
   background: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--filete);
   cursor: pointer;
   margin: 0 0 0.6rem 0.4rem;
   padding: 0.45rem 0.9rem;

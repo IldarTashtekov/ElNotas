@@ -32,7 +32,7 @@
   padding: 0.12rem 0;
 
   & > .texto {
-    caret-color: var(--accent);
+    caret-color: var(--tinta);
     flex: 1;
     min-height: 1.45em;
     min-width: 2rem;
@@ -45,7 +45,6 @@
     /* El formato: sólo en las que no se escriben; la activa se ve en crudo. */
     & .md-negrita {
       font-weight: 700;
-      text-shadow: var(--brillo-fuerte);
     }
     & .md-cursiva {
       font-style: italic;
@@ -60,7 +59,7 @@
       display: none;
 
       &.md-viva {
-        color: var(--dim);
+        color: var(--apagado);
         display: inline;
       }
     }
@@ -71,13 +70,12 @@
     }
     /* Un enlace interno cuyo destino ya no está: se apaga. */
     & .md-roto {
-      color: var(--dim);
+      color: var(--apagado);
     }
-    /* El título, sin letra más grande: más brillo y una raya debajo. */
+    /* El título, sin letra más grande: en negrita y con una raya debajo. */
     &.md-titulo {
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--filete);
       font-weight: 700;
-      text-shadow: var(--brillo-fuerte);
     }
   }
 }
@@ -85,8 +83,8 @@
 .marca {
   align-self: flex-start;
   background: none;
-  border: 1.5px solid var(--muted);
-  color: var(--accent-ink);
+  border: 1.5px solid var(--tinta-suave);
+  color: var(--papel);
   cursor: pointer;
   display: grid;
   flex: none;
@@ -103,12 +101,11 @@
 }
 .linea.marcada {
   & > .marca {
-    background: var(--accent);
-    border-color: var(--accent);
-    text-shadow: none;
+    background: var(--tinta);
+    border-color: var(--tinta);
   }
   & > .texto {
-    color: var(--muted);
+    color: var(--tinta-suave);
     text-decoration: line-through;
   }
 }
@@ -130,7 +127,7 @@
   }
   & .asa {
     align-self: flex-start;
-    color: var(--muted);
+    color: var(--tinta-suave);
     cursor: grab;
     display: block;
     flex: none;
@@ -139,10 +136,10 @@
     touch-action: none;
   }
   & .linea.elegida > .texto {
-    background: var(--accent-soft);
+    background: var(--oro-suave);
   }
   & .linea.elegida > .asa {
-    color: var(--accent);
+    color: var(--tinta);
   }
   & .linea.moviendo {
     opacity: 0.4;
@@ -153,7 +150,7 @@
 }
 /* Dónde caerán las líneas que se arrastran, a su profundidad. */
 .raya-orden {
-  background: var(--accent);
+  background: var(--tinta);
   height: 2px;
   pointer-events: none;
   position: absolute;
@@ -165,8 +162,8 @@
 }
 /* La burbuja de un enlace: bajo la línea activa, con «↗ Abrir» y «Quitar». */
 .burbuja-enlace {
-  background: var(--row);
-  border: 1px solid var(--line);
+  background: var(--papel-hondo);
+  border: 1px solid var(--filete);
   display: flex;
   gap: 0.25rem;
   padding: 0.2rem;
@@ -175,8 +172,8 @@
 
   & button {
     background: none;
-    border: 1px solid var(--line);
-    color: var(--accent);
+    border: 1px solid var(--filete);
+    color: var(--tinta);
     cursor: pointer;
     font: inherit;
     font-size: 0.85rem;
@@ -200,16 +197,15 @@
 
     /* Lo que se pegó no es una dirección: sólo se marca, sin mensaje. */
     &.invalido {
-      border-color: var(--danger);
+      border-color: var(--bermellon);
     }
   }
   & button {
-    background: var(--accent);
+    background: var(--tinta);
     border: none;
-    color: var(--accent-ink);
+    color: var(--papel);
     cursor: pointer;
     font-weight: 600;
     padding: 0.45rem 0.9rem;
-    text-shadow: none;
   }
 }

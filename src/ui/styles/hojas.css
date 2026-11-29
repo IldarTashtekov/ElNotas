@@ -6,24 +6,22 @@
 /* ── El «+» de las pestañas, al final de la fila ── */
 .flecha.agregar {
   align-items: center;
-  background: var(--accent);
-  color: var(--sobre-color);
+  background: var(--tinta);
+  color: var(--papel);
   display: inline-flex;
   font-size: 1.3rem;
   height: 2rem;
   justify-content: center;
   margin: 0 0.15rem;
   padding: 0;
-  text-shadow: none;
   width: 2rem;
 
   &:hover:not(:disabled) {
-    background: var(--accent);
-    filter: brightness(1.1);
+    background: var(--tinta-suave);
   }
   &:disabled {
-    background: var(--dim);
-    color: var(--screen) !important;
+    background: var(--apagado);
+    color: var(--papel) !important;
   }
 }
 
@@ -39,8 +37,8 @@
 }
 .hoja {
   animation: subir 0.18s ease-out;
-  background: var(--screen);
-  border-top: 1px solid var(--line);
+  background: var(--papel);
+  border-top: 1px solid var(--filete);
   display: flex;
   flex-direction: column;
   max-height: 80dvh;
@@ -51,7 +49,7 @@
   /* El asa de arriba. */
   &::before {
     align-self: center;
-    background: var(--line);
+    background: var(--filete);
     content: "";
     height: 4px;
     margin-bottom: 0.6rem;
@@ -72,13 +70,12 @@
   gap: 0.4rem;
 }
 .hoja-nuevo {
-  background: var(--accent);
+  background: var(--tinta);
   border: none;
-  color: var(--sobre-color);
+  color: var(--papel);
   cursor: pointer;
   font-weight: 600;
   padding: 0.55rem 0.9rem;
-  text-shadow: none;
   width: 100%;
 }
 /* La pregunta antes de borrar, con su botón rojo. */
@@ -88,30 +85,29 @@
   text-align: center;
 }
 .hoja-peligro {
-  background: var(--danger);
+  background: var(--bermellon);
   border: none;
-  color: var(--sobre-color);
+  color: var(--papel);
   cursor: pointer;
   font-weight: 600;
   padding: 0.6rem 0.9rem;
-  text-shadow: none;
   width: 100%;
 }
 .hoja .selector button {
-  background: var(--row);
+  background: var(--papel-hondo);
 }
 /* El plegable de los eventos pasados, en la hoja de enlazar: una fila entera, sin caja. */
 .hoja .selector .selector-pasados {
   background: none;
   border: none;
-  color: var(--muted);
+  color: var(--tinta-suave);
   flex-basis: 100%;
   padding: 0.35rem 0;
   text-align: left;
 
   &:hover {
     background: none;
-    color: var(--accent);
+    color: var(--tinta);
   }
 }
 .hoja-cancelar {

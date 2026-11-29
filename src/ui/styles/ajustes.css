@@ -4,8 +4,8 @@
  */
 
 h2 {
-  color: var(--muted);
-  font-family: var(--mono);
+  color: var(--tinta-suave);
+  font-family: var(--letra-libro);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -21,15 +21,14 @@ h2 {
     flex: 1;
     min-width: 0;
   }
-  /* Crear, en vídeo inverso: como el «+ Contexto nuevo» de la hoja. */
+  /* Crear, en bloque de tinta: como el «+ Contexto nuevo» de la hoja. */
   & button {
-    background: var(--accent);
+    background: var(--tinta);
     border: none;
-    color: var(--sobre-color);
+    color: var(--papel);
     cursor: pointer;
     font-weight: 600;
     padding: 0.45rem 0.6rem;
-    text-shadow: none;
   }
 }
 /* Lo que se puede poner en una ventana: en las hojas y en «Mover a…». */
@@ -40,53 +39,53 @@ h2 {
   padding: 0.5rem 0 0.15rem;
 
   & button {
-    background: var(--screen);
-    border: 1px solid var(--rowline);
+    background: var(--papel);
+    border: 1px solid var(--filete-suave);
     cursor: pointer;
     padding: 0.4rem 0.75rem;
 
     &:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      background: var(--oro-suave);
+      border-color: var(--tinta);
     }
   }
   & .grupo {
-    color: var(--muted);
+    color: var(--tinta-suave);
     flex-basis: 100%;
-    font-family: var(--mono);
+    font-family: var(--letra-libro);
     font-size: 0.68rem;
     letter-spacing: 0.08em;
     padding-top: 0.25rem;
     text-transform: uppercase;
   }
 }
-/* El idioma: un botón por cada uno, el elegido en vídeo inverso. */
+/* El idioma: un botón por cada uno, el elegido en bloque de tinta. */
 .idiomas {
   display: flex;
   gap: 0.4rem;
 
   & button {
-    background: var(--screen);
-    border: 1px solid var(--line);
+    background: var(--papel);
+    border: 1px solid var(--filete);
     cursor: pointer;
     padding: 0.4rem 0.9rem;
 
     &[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-      text-shadow: none;
+      background: var(--tinta);
+      border-color: var(--tinta);
+      color: var(--papel);
     }
   }
 }
 .secundario {
   background: none !important;
   border-color: transparent !important;
-  color: var(--muted) !important;
+  color: var(--tinta-suave) !important;
   cursor: pointer;
 }
 ul.ajustes .secundario {
-  color: var(--danger) !important;
+  background: var(--bermellon) !important;
+  color: var(--papel) !important;
 }
 
 /* ── Datos: «Borrar todo», en rojo, abajo del todo de la pantalla ── */
@@ -101,13 +100,13 @@ ul.ajustes .secundario {
   padding-top: 1.5rem;
 }
 .version {
-  color: var(--muted);
+  color: var(--tinta-suave);
   font-size: 0.8rem;
   margin: 1.5rem 0 0;
   text-align: center;
 }
 .explicacion {
-  color: var(--muted);
+  color: var(--tinta-suave);
   font-size: 0.9rem;
   margin: 0 0 0.6rem;
 }
@@ -118,8 +117,8 @@ ul.ajustes .secundario {
   margin-bottom: 1.2rem;
 
   & button {
-    background: var(--screen);
-    border: 1px solid var(--line);
+    background: var(--papel);
+    border: 1px solid var(--filete);
     cursor: pointer;
     padding: 0.45rem 0.9rem;
   }
@@ -130,14 +129,14 @@ ul.ajustes .secundario {
 }
 /* En la app de Android: cómo va la copia automática. */
 .copia-automatica {
-  color: var(--muted);
+  color: var(--tinta-suave);
   font-size: 0.9rem;
   margin: 0 0 1.2rem;
 }
 .borrar-todo {
-  background: none;
-  border: 1px solid var(--danger);
-  color: var(--danger);
+  background: var(--bermellon);
+  border: 1px solid var(--bermellon);
+  color: var(--papel);
   cursor: pointer;
   font-weight: 600;
   padding: 0.55rem 0.9rem;
@@ -150,14 +149,16 @@ ul.ajustes .secundario {
   gap: 0.4rem;
 
   & > button {
-    background: var(--row);
-    border: 1px solid var(--rowline);
+    background: var(--papel-hondo);
+    border: 1px solid var(--filete-suave);
     cursor: pointer;
     padding: 0.6rem 0.9rem;
     text-align: left;
 
     &.peligro {
-      color: var(--danger);
+      background: var(--bermellon);
+      border-color: var(--bermellon);
+      color: var(--papel);
     }
   }
 }

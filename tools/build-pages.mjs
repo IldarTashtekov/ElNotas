@@ -34,7 +34,7 @@ const DESTINO = ANDROID ? "dist/android" : "dist/pages"
 
 /** Lo que se publica, con su ruta del repo: ficheros sueltos y carpetas enteras. */
 const FICHEROS = ["index.html", "manifest.webmanifest", "assets/icono/icono-192.png", "assets/icono/icono-512.png"]
-const CARPETAS = ["dist/web", "src/ui/styles"]
+const CARPETAS = ["dist/web", "src/ui/styles", "assets/letras"]
 
 /** El service worker, que no se copia tal cual: se le pone delante la huella y la lista. */
 const SERVICE_WORKER = "pwa/sw.js"

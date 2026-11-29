@@ -10,3 +10,5 @@ tmp-roturas/
 
 # Overrides personales de Claude Code. Lo compartido va en .claude/settings.json
 .claude/settings.local.json
+# Las licencias de las letras viajan con ellas: la OFL lo exige.
+!assets/letras/*.txt

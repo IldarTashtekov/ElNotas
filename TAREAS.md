@@ -67,7 +67,7 @@ resumen, en `TERMINADAS.md`.
 - **El recorrido conjunto de las listas**, `test/ui/VERIFICACION-SENTADA.md` (Fase 5): quedó para
   la próxima vez que se pasen las del lienzo.
 
-### Fase 13 — Aspecto de grimorio medieval, y lo que no tenía fase — PLANIFICADA, la siguiente
+### Fase 13 — Aspecto de grimorio medieval, y lo que no tenía fase — EN CURSO
 
 **Pedida por el usuario el 2026-11-04.** **Qué es:** cambiar el aspecto de terminal de fósforo por
 uno de **grimorio medieval**, y con él las dos tareas que no tenían fase: los ajustes a la correa

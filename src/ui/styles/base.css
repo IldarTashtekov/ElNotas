@@ -1,42 +1,65 @@
 /*
- * Lo de debajo de todo: los colores de la terminal de fósforo, verde, ámbar o magenta,
- * la letra monoespaciada del sistema, las líneas de barrido y el aspecto por
- * defecto de los elementos.
+ * Lo de debajo de todo: los colores del grimorio (papel crema, tintas y las
+ * cuatro de iluminar), sus dos letras y el aspecto por defecto de los elementos.
  *
  * Va en la capa `base`, que pierde siempre contra cualquier regla con clase de
  * los otros ficheros. Los colores son variables: se cambian aquí y en ningún
  * otro sitio.
  */
 
+/* Las dos letras, dentro de la app: funcionan sin conexión. Licencia SIL OFL,
+   junto a los ficheros. */
+@font-face {
+  font-display: swap;
+  font-family: "IM Fell English";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "IM Fell English";
+  font-style: italic;
+  font-weight: 400;
+  src: url("../../../assets/letras/IMFellEnglish-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "UnifrakturMaguntia";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../../../assets/letras/UnifrakturMaguntia-Regular.woff2") format("woff2");
+}
+
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    /* La pantalla de carga y el fondo del icono de Android: negros hasta que llegue el icono nuevo. */
     --ground: #050301;
-    --ink: #33ff66;
-    --muted: #2bbf55;
-    --line: #155c28;
-    --screen: #0c0802;
-    --row: #04110a;
-    --rowline: #0d3318;
-    --accent: #33ff66;
-    --accent-ink: #0c0802;
-    --accent-soft: #0b3a18;
-    --danger: #ff5533;
-    --dim: #1f6b35;
-    /* La letra sobre los botones de color: crear y borrar. */
-    --sobre-color: #0c0802;
-    --aviso: var(--accent);
-    /* Lo que oscurece el fondo bajo una hoja. */
-    --velo: rgb(0 0 0 / 0.6);
-    /* El efecto de pantalla vieja: el halo de las letras y las líneas de barrido. */
-    --brillo: 0 0 4px color-mix(in srgb, var(--ink) 45%, transparent);
-    /* Más brillo: la negrita y los títulos de una nota. */
-    --brillo-fuerte: 0 0 3px var(--ink), 0 0 8px color-mix(in srgb, var(--ink) 70%, transparent);
-    --barrido: rgb(0 0 0 / 0.22);
-    /* Los puntos del lienzo: --dim a media intensidad. */
-    --rejilla: color-mix(in srgb, var(--dim) 50%, transparent);
-    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    --ui: var(--mono);
+    /* Lo que asoma alrededor de la página: las tapas del libro. */
+    --cuero: #3b2416;
+    --papel: #f6eedb;
+    /* El papel algo más hondo: las filas, lo que se distingue del fondo. */
+    --papel-hondo: #ecdfc0;
+    --tinta: #2b1d0e;
+    --tinta-suave: #6b5236;
+    /* Lo que ya no se puede tocar o no lleva a ninguna parte. */
+    --apagado: #8f7b60;
+    /* Las líneas: bordes y separaciones. */
+    --filete: #c9a86b;
+    --filete-suave: #e0cfa8;
+    --bermellon: #8b1e1a;
+    --oro: #c9a13b;
+    /* El oro bajo lo elegido: la fila, el foco. */
+    --oro-suave: #e8c977;
+    --lapislazuli: #1b3a9c;
+    --verde: #2f6b3a;
+    /* Lo que oscurece la página bajo una hoja. */
+    --velo: rgb(43 29 14 / 0.45);
+    /* Los puntos del lienzo. */
+    --rejilla: color-mix(in srgb, var(--apagado) 60%, transparent);
+    --letra-libro: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
+    --letra-gotica: "UnifrakturMaguntia", "IM Fell English", serif;
   }
   * {
     box-sizing: border-box;
@@ -47,36 +70,30 @@
     display: none !important;
   }
   html {
-    background: var(--ground);
+    background: var(--cuero);
   }
   body {
-    background: var(--screen);
-    color: var(--ink);
-    font: 15px/1.5 var(--ui);
+    background: var(--papel);
+    color: var(--tinta);
+    font: 17px/1.45 var(--letra-libro);
     margin: 0 auto;
     max-width: 40rem;
     min-height: 100dvh;
     padding: 0 1rem 1rem;
-    text-shadow: var(--brillo);
   }
-  /* Las líneas de barrido: una capa encima de todo que no recibe ni un toque. */
-  body::after {
-    background: repeating-linear-gradient(transparent 0 2px, var(--barrido) 2px 3px);
-    content: "";
-    inset: 0;
-    pointer-events: none;
-    position: fixed;
-    z-index: 100;
-  }
-  /* El foco del teclado, en ámbar y recto: el del navegador es blanco y redondo. */
+  /* El foco del teclado, recto y en bermellón: el del navegador es azul y redondo. */
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--bermellon);
     outline-offset: 1px;
   }
-  /* Lo seleccionado, en vídeo inverso: el azul del navegador no es del fósforo. */
+  /* Sobre un fondo de tinta, el bermellón no se ve: allí, oro. */
+  .barra :focus-visible {
+    outline-color: var(--oro);
+  }
+  /* Lo seleccionado, sobre oro: el azul del navegador no es del libro. */
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--oro-suave);
+    color: var(--tinta);
   }
   button {
     color: inherit;
@@ -85,15 +102,15 @@
   }
   input,
   textarea {
-    background: var(--screen);
-    border: 1px solid var(--line);
-    color: var(--ink);
+    background: var(--papel);
+    border: 1px solid var(--filete);
+    color: var(--tinta);
     font: inherit;
     padding: 0.5rem 0.65rem;
 
     &:focus {
-      border-color: var(--accent);
-      outline: 2px solid var(--accent-soft);
+      border-color: var(--tinta);
+      outline: 2px solid var(--oro-suave);
     }
   }
 }
