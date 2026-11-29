@@ -17,7 +17,7 @@ const copia = (): Backup =>
       "manifest.json": '{"schemaVersion":1}',
       "notes/n1.json": '{"id":"n1"}',
     },
-    uiState: { phosphor: "amber", calendarTab: "routines" },
+    uiState: { language: "en", calendarTab: "routines" },
   })
 
 const problemaDe = (r: Result<Backup, BackupProblem>): BackupProblem => {

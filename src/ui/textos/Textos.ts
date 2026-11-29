@@ -167,15 +167,10 @@ export interface Textos {
     readonly nombreContextoNuevo: string
     readonly masContexto: string
     readonly preguntaBorrarContexto: (nombre: string) => string
-    readonly colorPantalla: string
-    readonly fosforoVerde: string
-    readonly fosforoAmbar: string
-    readonly fosforoMagenta: string
     readonly sinBorrar: string
     readonly borrarTodo: string
     readonly explicacionBorrarTodo: string
     readonly seccionContextos: string
-    readonly seccionPantalla: string
     readonly seccionIdioma: string
     readonly seccionDatos: string
     readonly preguntaEnBlanco: string

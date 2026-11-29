@@ -1,5 +1,5 @@
 /**
- * El estado de la UI de este dispositivo, en un solo objeto: el fósforo, el
+ * El estado de la UI de este dispositivo, en un solo objeto: el
  * idioma, las ventanas, los encuadres de los diagramas, el orden de las rutinas,
  * la pestaña del calendario y la gráfica de las rutinas. No viaja con las notas.
  *
@@ -19,15 +19,12 @@ import type { Framings } from "./diagramFraming.js"
 import { parseFramings } from "./diagramFraming.js"
 import type { Language } from "./language.js"
 import { parseLanguage } from "./language.js"
-import type { Phosphor } from "./phosphor.js"
-import { parsePhosphor } from "./phosphor.js"
 import type { RoutineCharts } from "./routineCharts.js"
 import { parseRoutineCharts } from "./routineCharts.js"
 import type { WindowsLayout } from "./windows.js"
 import { parseWindowsLayout } from "./windows.js"
 
 export interface UiState {
-  readonly phosphor: Phosphor
   /** `null` mientras no se elija: entonces manda el del navegador. */
   readonly language: Language | null
   readonly windows: WindowsLayout
@@ -62,7 +59,6 @@ const esRegistro = (x: unknown): x is Registro => typeof x === "object" && x !==
 export const parseUiState = (guardado: unknown): UiState => {
   const r: Registro = esRegistro(guardado) ? guardado : {}
   return {
-    phosphor: parsePhosphor(r["phosphor"]),
     language: parseLanguage(r["language"]),
     windows: parseWindowsLayout(r["windows"]),
     framings: parseFramings(r["framings"]),

@@ -62,7 +62,6 @@ const nombresDe = (app: App): ReadonlyArray<string> =>
 
 /** El estado de la pantalla de otro dispositivo, ya con la forma que deja su lector. */
 const PANTALLA: unknown = {
-  phosphor: "magenta",
   language: "en",
   windows: { windows: [{ kind: "general" }], active: { kind: "general" } },
   framings: { d1: { x: 10, y: -20, scale: 2 } },
@@ -143,13 +142,13 @@ test("el estado de la pantalla de la copia pasa por el lector: lo que no tiene f
   const guardado: unknown = pantallaDe(almacen)
   assert.deepEqual(guardado, {
     ...(guardado as object),
-    phosphor: "green",
     language: null,
     framings: { d1: { x: 1, y: 2, scale: 2 } },
     calendarOrder: { routines: ["r1", "r2"], archived: ["r2"] },
     calendarTab: "events",
   })
   assert.equal("sobra" in (guardado as object), false)
+  assert.equal("phosphor" in (guardado as object), false)
 })
 
 test("la marca se quita, y lo que no es de la app no se toca", async (): Promise<void> => {

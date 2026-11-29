@@ -46,7 +46,7 @@ export const createCalendarTabSetting = ({ persistence, logger }: CalendarTabSet
     set: (tab: CalendarTab): void => {
       if (tab === actual) return
       actual = tab
-      /* Un fallo al guardar no se avisa, como el del fósforo: la pestaña se ve
+      /* Un fallo al guardar no se avisa: la pestaña se ve
          igual y sólo se pierde al recargar. Queda en la consola. */
       const guardado: Result<void, StorageError> = persistence.save(actual)
       if (!guardado.ok) logger.failure("no se guardó la pestaña del calendario", guardado.error)

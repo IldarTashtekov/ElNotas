@@ -1,6 +1,6 @@
 /**
- * La vista configuración: los contextos, con crear y borrar, el color de la
- * pantalla y el idioma, y abajo los datos: exportar e importar una copia, y «Borrar todo»,
+ * La vista configuración: los contextos, con crear y borrar, el idioma, y abajo
+ * los datos: exportar e importar una copia, y «Borrar todo»,
  * que deja la app en blanco tras preguntar.
  *
  * Se monta al abrirla y se desmonta al salir, así que lo que hubiera a medias
@@ -12,8 +12,6 @@ import type { BackupActions, ExportResult, ImportPreparation } from "./backup.js
 import { elemento } from "./dom.js"
 import type { Language, LanguageChoice, LanguageSetting } from "./language.js"
 import { languageChoices } from "./language.js"
-import type { Phosphor, PhosphorChoice, PhosphorSetting } from "./phosphor.js"
-import { phosphorChoices } from "./phosphor.js"
 import type { Confirm } from "./sheet.js"
 import { reconcile, setTextIfChanged } from "./reconcile.js"
 import type { SettingsContent } from "./settingsContent.js"
@@ -31,7 +29,6 @@ import { textos } from "./textos/idioma.js"
 export interface SettingsViewDeps {
   readonly store: Store
   readonly useCases: UseCases
-  readonly phosphor: PhosphorSetting
   readonly language: LanguageSetting
   /** Pregunta antes de borrar. Lo pone quien monta la vista. */
   readonly confirm: Confirm
@@ -59,7 +56,7 @@ const boton = (texto: string, alPulsar: () => void, clase?: string): HTMLButtonE
 /** Devuelve la función que la desmonta. */
 export const mountSettingsView = (
   raiz: HTMLElement,
-  { store, useCases, phosphor, language, confirm, onExit, onResetAll, backup, version, logger }: SettingsViewDeps,
+  { store, useCases, language, confirm, onExit, onResetAll, backup, version, logger }: SettingsViewDeps,
 ): (() => void) => {
   const titulo: HTMLHeadingElement = elemento("h1", textos.ajustes.titulo)
   titulo.className = "titulo"
@@ -133,34 +130,10 @@ export const mountSettingsView = (
     return s
   }
 
-  /* ── La pantalla: un botón por fósforo, el elegido en vídeo inverso ── */
-
-  const fosforos: HTMLElement = elemento("div")
-  fosforos.className = "fosforos"
-  fosforos.setAttribute("role", "group")
-  fosforos.setAttribute("aria-label", textos.ajustes.colorPantalla)
-  const marcarElegido = (): void => {
-    const elegido: Phosphor = phosphor.get()
-    for (const b of fosforos.children) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-phosphor") === elegido))
-    }
-  }
-  fosforos.append(
-    ...phosphorChoices().map((opcion: PhosphorChoice): HTMLButtonElement => {
-      const b: HTMLButtonElement = boton(opcion.label, (): void => {
-        phosphor.set(opcion.value)
-        marcarElegido()
-      })
-      b.dataset["phosphor"] = opcion.value
-      return b
-    }),
-  )
-  marcarElegido()
-
-  /* ── El idioma: igual, cada uno escrito en el suyo; elegir otro recarga ── */
+  /* ── El idioma: un botón por idioma, cada uno escrito en el suyo; elegir otro recarga ── */
 
   const idiomas: HTMLElement = elemento("div")
-  idiomas.className = "fosforos"
+  idiomas.className = "idiomas"
   const actual: Language = language.get()
   idiomas.append(
     ...languageChoices().map((opcion: LanguageChoice): HTMLButtonElement => {
@@ -281,7 +254,6 @@ export const mountSettingsView = (
   vista.append(
     cabecera,
     seccion(textos.ajustes.seccionContextos, formulario, listaContextos),
-    seccion(textos.ajustes.seccionPantalla, fosforos),
     seccion(textos.ajustes.seccionIdioma, idiomas),
     datos,
     pie,

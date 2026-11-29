@@ -182,41 +182,15 @@ export const ROTURAS = [
     prueba: "un guardado automático que falla queda en el registro; uno pedido con flush, no",
   },
 
-  /* ── El fósforo ── */
+  /* ── Las ventanas ── */
   {
-    nombre: "fósforo: elegir el que ya estaba no hace nada",
-    fichero: "src/ui/phosphor.ts",
-    buscar: "      if (phosphor === actual) return\n",
-    poner: "",
-    caza: "pruebas",
-    prueba: "elegir el que ya está no hace nada: ni aplica ni guarda",
-  },
-  {
-    nombre: "fósforo: lo que no es un fósforo conocido es el de siempre",
-    fichero: "src/ui/phosphor.ts",
-    buscar: "?.value ?? DEFAULT_PHOSPHOR\n",
-    poner: "?.value ?? (guardado as Phosphor)\n",
-    caza: "pruebas",
-    prueba: "parsePhosphor convierte cualquier otra cosa en el de siempre",
-  },
-  {
-    nombre: "fósforo: se pinta al crearlo",
-    fichero: "src/ui/phosphor.ts",
-    buscar: "  apply(actual)\n  return {",
-    poner: "  return {",
-    caza: "pruebas",
-    prueba: "al crearlo aplica lo guardado, sin volver a guardarlo",
-  },
-  {
-    nombre: "fósforo: un fallo al guardar se registra",
-    fichero: "src/ui/phosphor.ts",
-    buscar: 'logger.failure("no se guardó el fósforo", guardado.error)',
+    nombre: "calendario: un fallo al guardar la pestaña se registra",
+    fichero: "src/ui/calendarTab.ts",
+    buscar: 'logger.failure("no se guardó la pestaña del calendario", guardado.error)',
     poner: "void logger",
     caza: "pruebas",
-    prueba: "un fallo al guardar queda en el registro, y un guardado bueno no",
+    prueba: "un fallo al guardar queda en el registro, y la pestaña cambia igual",
   },
-
-  /* ── Las ventanas ── */
   {
     nombre: "ventanas: un fallo al guardar se registra",
     fichero: "src/ui/windowsModel.ts",
@@ -729,9 +703,9 @@ export const ROTURAS = [
   },
   {
     nombre: "check:descartes: un Result tirado con void",
-    fichero: "src/ui/phosphor.ts",
+    fichero: "src/ui/calendarTab.ts",
     buscar: "const guardado: Result<void, StorageError> = persistence.save(actual)",
-    poner: "void persistence.save(actual); const guardado: Result<void, StorageError> = ok(undefined)",
+    poner: "void persistence.save(actual); const guardado: Result<void, StorageError> = { ok: true, value: undefined }",
     caza: "check:descartes",
   },
   {

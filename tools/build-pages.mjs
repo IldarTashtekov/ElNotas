@@ -48,8 +48,7 @@ function fallar([primera, ...resto]) {
 }
 
 // El manifiesto no lee variables CSS: su fondo de la pantalla de carga es una copia
-// del `--ground` de base.css. Sólo se define una vez, en `:root`, y vale para el
-// ámbar y para el verde (el verde no lo cambia): es el que se compara.
+// del `--ground` de base.css. Sólo se define una vez, en `:root`: es el que se compara.
 const BASE_CSS = "src/ui/styles/base.css"
 const suelo = readFileSync(BASE_CSS, "utf8").match(/--ground:\s*(#[0-9a-f]+)\s*;/i)?.[1]
 const fondo = JSON.parse(readFileSync("manifest.webmanifest", "utf8")).background_color

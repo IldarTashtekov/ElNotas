@@ -39,7 +39,7 @@ en el móvil, por la IP del ordenador. Para I5 e I6, además, **la copia publica
 el móvil.
 
 Hace falta: **un contexto con dos notas, un diagrama movido y acercado, tres ventanas y el
-fósforo en verde.**
+calendario en la pestaña Rutinas.**
 
 > Por la IP de casa no hay HTTPS, y sin HTTPS el navegador no ofrece «Guardar como»: ahí la copia
 > va siempre a Descargas. Es lo esperado.
@@ -53,7 +53,7 @@ fósforo en verde.**
   carpeta y se guarda: abajo sale **«Copia guardada.»**
 - **E2.** Abrir ese fichero con un editor de texto: se lee, y lleva `"app": "elnotas"`, los
   ficheros de las notas en `files`, `"backupVersion": 2` y en `uiState` las ventanas en
-  `windows`, `"phosphor": "green"` y en `framings` el encuadre del diagrama.
+  `windows`, `"calendarTab": "routines"` y en `framings` el encuadre del diagrama.
 - **E3.** **Exportar copia** y **cerrar el diálogo sin guardar**: no sale ningún mensaje y no
   aparece ningún fichero.
 - **E4.** *(Firefox o Safari, que no tienen «Guardar como».)* **Exportar copia** la deja en
@@ -65,12 +65,12 @@ fósforo en verde.**
 
 ## I. Importar
 
-- **I1.** Crear una nota **«Sobra»**, poner el fósforo en **ámbar** y mover el corcho del diagrama. ⚙ → **Importar copia** abre
+- **I1.** Crear una nota **«Sobra»**, pasar el calendario a la pestaña **Eventos** y mover el corcho del diagrama. ⚙ → **Importar copia** abre
   el **selector de ficheros** del sistema. Elegir la copia de E1: sube la hoja con **lo que trae**
   («La copia trae 2 notas, 1 diagrama y 1 contexto…») y el botón rojo **«Sustituir todo»**.
 - **I2.** **Cancelar**: la hoja se cierra y **no cambia nada**; «Sobra» sigue ahí.
 - **I3.** Repetir I1 y pulsar **«Sustituir todo»**: la app **recarga** y queda **como en la
-  copia**: sin «Sobra», con sus **tres ventanas**, el fósforo **verde** y el diagrama **donde se
+  copia**: sin «Sobra», con sus **tres ventanas**, el calendario en **Rutinas** y el diagrama **donde se
   miraba al exportar**.
 - **I4.** Elegir **el mismo fichero dos veces seguidas** (cancelando la primera): la segunda vez
   **vuelve a preguntar**.
@@ -85,7 +85,7 @@ fósforo en verde.**
   **sin importar**.
 - **I9.** Una copia de **antes de juntar el estado de la UI** (`"backupVersion": 1`, con
   `windows`, `phosphor` y `framing` sueltos): se importa sin quejarse y **entran las notas**, pero
-  la pantalla vuelve a lo de siempre (fósforo verde, sólo el General, sin encuadres).
+  la pantalla vuelve a lo de siempre (sólo el General, sin encuadres).
 
 ## F. Una importación que se queda a medias
 

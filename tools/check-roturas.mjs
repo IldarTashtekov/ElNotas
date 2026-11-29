@@ -8,7 +8,7 @@
  *
  * Falla si una sobrevive (nada la caza), si caducó (su texto ya no está, o está
  * dos veces), si no se puede traducir o si no tiene fichero de pruebas.
- * `npm run check:roturas -- fósforo` pasa sólo las que lo lleven en el nombre.
+ * `npm run check:roturas -- ventanas` pasa sólo las que lo lleven en el nombre.
  *
  * No toca el proyecto: rompe y compila en una copia, `tmp-roturas/<pid>/`, hecha
  * al empezar con lo que hay en el disco, versionado o nuevo (lo ignorado, no), y

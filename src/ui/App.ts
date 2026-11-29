@@ -40,7 +40,6 @@ import { mountNoteView } from "./NoteView.js"
 import type { OpenLayer, OpenLayersPersistence } from "./openLayers.js"
 import { layersToRestore } from "./openLayers.js"
 import type { LanguageSetting } from "./language.js"
-import type { PhosphorSetting } from "./phosphor.js"
 import { mountSettingsView } from "./SettingsView.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { createConfirm, createSheet } from "./sheet.js"
@@ -54,8 +53,6 @@ export interface AppDeps {
   readonly windows: WindowsModel
   /** Dónde se miraba cada diagrama, compartido por su vista y su ventana. */
   readonly framing: DiagramFraming
-  /** El color de la pantalla, que se elige en la configuración. */
-  readonly phosphor: PhosphorSetting
   /** El idioma de los textos, que se elige en la configuración. */
   readonly language: LanguageSetting
   /** Dónde se guarda lo abierto encima de la ventana, para volver a ello al recargar. */

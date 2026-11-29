@@ -38,28 +38,6 @@
     --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     --ui: var(--mono);
   }
-  /* Los otros fósforos, si se eligen en la configuración: los negros y el rojo, los
-     mismos; cambia sólo lo que brilla. */
-  :root[data-phosphor="amber"] {
-    --ink: #ffb000;
-    --muted: #c08a1e;
-    --line: #5a4210;
-    --row: #150e03;
-    --rowline: #33250a;
-    --accent: #ffb000;
-    --accent-soft: #3a2805;
-    --dim: #6b4d12;
-  }
-  :root[data-phosphor="magenta"] {
-    --ink: #ff00e6;
-    --muted: #d100bd;
-    --line: #66005a;
-    --row: #14031a;
-    --rowline: #3d0a46;
-    --accent: #ff00e6;
-    --accent-soft: #45004d;
-    --dim: #7a0070;
-  }
   * {
     box-sizing: border-box;
   }

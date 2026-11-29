@@ -22,7 +22,7 @@ const AHORA: number = new Date(2026, 9, 12, 10).getTime()
 const reloj: Clock = { now: (): number => AHORA }
 
 const PANTALLA: unknown = {
-  phosphor: "green",
+  language: "en",
   windows: { windows: [{ kind: "general" }], active: { kind: "general" } },
   framings: { d1: { x: 10, y: -20, scale: 2 } },
   calendarOrder: { routines: ["r1", "r2"], archived: [] },

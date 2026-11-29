@@ -23,8 +23,6 @@ import type {
   LanguagePersistence,
   LanguageSetting,
   MountedApp,
-  Phosphor,
-  PhosphorSetting,
   UiStatePersistence,
   WindowsModel,
 } from "#ui/index"
@@ -33,7 +31,6 @@ import {
   createRoutineChartsSetting,
   createDiagramFraming,
   createLanguageSetting,
-  createPhosphorSetting,
   createWindowsModel,
   describeBootError,
   describeImportFailure,
@@ -226,14 +223,6 @@ const iniciar = async (): Promise<void> => {
   /* Otra vez: la copia importada pudo traer otro, y «Borrar todo» lo olvida. */
   const language: LanguageSetting = elegirIdioma(uiStateSection(estadoUi, "language"))
 
-  /* El color, antes de arrancar: así lo que se pinte mientras tanto ya sale con él. */
-  const phosphor: PhosphorSetting = createPhosphorSetting({
-    persistence: uiStateSection(estadoUi, "phosphor"),
-    logger: consoleLogger,
-    apply: (elegido: Phosphor): void => {
-      document.documentElement.dataset["phosphor"] = elegido
-    },
-  })
   const calendarTab: CalendarTabSetting = createCalendarTabSetting({
     persistence: uiStateSection(estadoUi, "calendarTab"),
     logger: consoleLogger,
@@ -319,7 +308,6 @@ const iniciar = async (): Promise<void> => {
     calendarOrder: uiStateSection(estadoUi, "calendarOrder"),
     calendarTab,
     routineCharts,
-    phosphor,
     language,
     openLayers: createLocalStorageOpenLayers(almacen),
     corrupt: app.corrupt,

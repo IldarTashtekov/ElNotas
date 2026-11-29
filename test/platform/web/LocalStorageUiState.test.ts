@@ -8,8 +8,8 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import type { Result, StorageError } from "#core/index"
-import type { PhosphorSetting, UiStatePersistence } from "#ui/index"
-import { createPhosphorSetting, parseUiState, uiStateSection } from "#ui/index"
+import type { LanguageSetting, UiStatePersistence } from "#ui/index"
+import { createLanguageSetting, parseUiState, uiStateSection } from "#ui/index"
 import type { CalendarTabSetting } from "#ui/calendarTab"
 import { createCalendarTabSetting } from "#ui/calendarTab"
 import {
@@ -37,10 +37,10 @@ test("sin nada guardado, load devuelve null", (): void => {
 
 test("lo guardado se vuelve a leer igual", (): void => {
   const almacen: FakeStorage = createFakeStorage()
-  createLocalStorageUiState(almacen).save({ phosphor: "amber", calendarTab: "routines" })
+  createLocalStorageUiState(almacen).save({ language: "en", calendarTab: "routines" })
   assert.deepEqual(createLocalStorageUiState(almacen).load(), {
     ok: true,
-    value: { phosphor: "amber", calendarTab: "routines" },
+    value: { language: "en", calendarTab: "routines" },
   })
 })
 
@@ -85,27 +85,33 @@ test("«Borrar todo» se lleva también el estado de la UI", (): void => {
   assert.equal(almacen.getItem(UI_STATE_KEY), null)
 })
 
-test("AL RECARGAR, el fósforo y la pestaña vuelven como se dejaron, cada uno en su sección", (): void => {
+test("AL RECARGAR, el idioma y la pestaña vuelven como se dejaron, cada uno en su sección", (): void => {
   const almacen: FakeStorage = createFakeStorage()
   const antes: UiStatePersistence = createLocalStorageUiState(almacen)
-  createPhosphorSetting({ persistence: uiStateSection(antes, "phosphor"), apply: sinPintar, logger: silentLogger }).set(
-    "magenta",
-  )
+  createLanguageSetting({
+    persistence: uiStateSection(antes, "language"),
+    browser: "es",
+    apply: sinPintar,
+    reload: sinPintar,
+    logger: silentLogger,
+  }).set("en")
   createCalendarTabSetting({ persistence: uiStateSection(antes, "calendarTab"), logger: silentLogger }).set("routines")
 
   const despues: UiStatePersistence = createLocalStorageUiState(almacen)
-  const fosforo: PhosphorSetting = createPhosphorSetting({
-    persistence: uiStateSection(despues, "phosphor"),
+  const idioma: LanguageSetting = createLanguageSetting({
+    persistence: uiStateSection(despues, "language"),
+    browser: "es",
     apply: sinPintar,
+    reload: sinPintar,
     logger: silentLogger,
   })
   const pestana: CalendarTabSetting = createCalendarTabSetting({
     persistence: uiStateSection(despues, "calendarTab"),
     logger: silentLogger,
   })
-  assert.equal(fosforo.get(), "magenta")
+  assert.equal(idioma.get(), "en")
   assert.equal(pestana.get(), "routines")
   const leido: Result<unknown, StorageError> = despues.load()
   if (!leido.ok) assert.fail("tenía que leerse")
-  assert.equal(parseUiState(leido.value).phosphor, "magenta")
+  assert.equal(parseUiState(leido.value).language, "en")
 })
