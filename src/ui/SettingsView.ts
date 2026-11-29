@@ -10,6 +10,7 @@
 import type { AppState, Context, Logger, Unsubscribe, Store, UseCases } from "#core/index"
 import type { BackupActions, ExportResult, ImportPreparation } from "./backup.js"
 import { elemento } from "./dom.js"
+import { bastos } from "./iconos.js"
 import type { Language, LanguageChoice, LanguageSetting } from "./language.js"
 import { languageChoices } from "./language.js"
 import type { Confirm } from "./sheet.js"
@@ -62,7 +63,8 @@ export const mountSettingsView = (
   titulo.className = "titulo"
   const cabecera: HTMLElement = elemento("header")
   cabecera.className = "cabecera"
-  const salir: HTMLButtonElement = boton("✕", onExit, "flecha")
+  const salir: HTMLButtonElement = boton("", onExit, "flecha")
+  salir.append(bastos())
   salir.setAttribute("aria-label", textos.ajustes.salir)
   cabecera.append(titulo, salir)
 

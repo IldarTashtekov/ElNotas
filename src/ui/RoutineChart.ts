@@ -10,10 +10,10 @@
 
 import type { Day, Routine, RoutineId, Store } from "#core/index"
 import { partsOf } from "#core/index"
-import { svg } from "./canvasButtons.js"
 import type { ChartAxis } from "./chartAxis.js"
 import { axisStart, clampAxis, defaultAxis, panAxis, pinchAxis, weekX, zoomAxis } from "./chartAxis.js"
 import { elemento } from "./dom.js"
+import { svg } from "./iconos.js"
 import type { RoutineChartsSetting, WeekCount } from "./routineCharts.js"
 import { routineWeeks } from "./routineCharts.js"
 import { wheelFactor } from "./viewport.js"

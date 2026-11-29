@@ -54,6 +54,9 @@
     --oro-suave: #e8c977;
     --lapislazuli: #1b3a9c;
     --verde: #2f6b3a;
+    /* La madera de los bastos de cerrar, con su contorno. */
+    --madera: #d39a4e;
+    --madera-oscura: #4a2a10;
     /* Lo que oscurece la página bajo una hoja. */
     --velo: rgb(43 29 14 / 0.45);
     /* Los puntos del lienzo. */
@@ -99,6 +102,30 @@
     color: inherit;
     font: inherit;
     white-space: nowrap;
+  }
+  /* Los dibujos de los botones (los bastos, el engranaje): del tamaño de la
+     letra, y en línea con el texto que los acompañe. */
+  .dibujo {
+    flex: none;
+    height: 1.2em;
+    vertical-align: -0.25em;
+    width: 1.2em;
+  }
+  .dibujo-bastos .madera {
+    fill: var(--madera);
+    stroke: var(--madera-oscura);
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
+  .dibujo-engranaje {
+    & .aro {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3.5;
+    }
+    & .diente {
+      fill: currentColor;
+    }
   }
   input,
   textarea {

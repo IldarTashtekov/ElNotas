@@ -8,6 +8,7 @@
 import type { CalendarPanel, CalendarPanelDeps, CalendarTarget } from "./CalendarPanel.js"
 import { createCalendarPanel } from "./CalendarPanel.js"
 import { elemento } from "./dom.js"
+import { bastos } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 export interface CalendarViewDeps extends CalendarPanelDeps {
@@ -20,7 +21,8 @@ export interface CalendarViewDeps extends CalendarPanelDeps {
 export const mountCalendarView = (raiz: HTMLElement, { onExit, target, ...deps }: CalendarViewDeps): (() => void) => {
   const titulo: HTMLHeadingElement = elemento("h1", textos.ventanas.calendario)
   titulo.className = "titulo"
-  const salir: HTMLButtonElement = elemento("button", "✕")
+  const salir: HTMLButtonElement = elemento("button")
+  salir.append(bastos())
   salir.type = "button"
   salir.className = "flecha"
   salir.setAttribute("aria-label", textos.calendario.salir)

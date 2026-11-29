@@ -6,11 +6,8 @@
  */
 
 import { elemento } from "./dom.js"
+import { svg } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
-
-/** Un elemento SVG: `elemento` crea los de HTML, y éstos van en otro espacio de nombres. */
-export const svg = <K extends keyof SVGElementTagNameMap>(etiqueta: K): SVGElementTagNameMap[K] =>
-  document.createElementNS("http://www.w3.org/2000/svg", etiqueta)
 
 /** Un dibujo de 24 × 24, en el color del texto del botón. */
 const dibujo = (...partes: ReadonlyArray<SVGElement>): SVGSVGElement => {

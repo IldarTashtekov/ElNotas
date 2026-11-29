@@ -10,6 +10,7 @@ import type { Day, DiagramId, EventId, Note, NoteId, RoutineId, Store, Unsubscri
 import { elemento } from "./dom.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
+import { bastos } from "./iconos.js"
 import type { NoteEditor } from "./NoteEditor.js"
 import { createNoteEditor } from "./NoteEditor.js"
 import type { Sheet } from "./sheet.js"
@@ -69,7 +70,8 @@ export const mountNoteView = (
     sheet,
   })
 
-  const salir: HTMLButtonElement = elemento("button", "✕")
+  const salir: HTMLButtonElement = elemento("button")
+  salir.append(bastos())
   salir.type = "button"
   salir.setAttribute("aria-label", textos.comun.salir)
   salir.title = textos.comun.salir

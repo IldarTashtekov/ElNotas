@@ -35,6 +35,7 @@ import { createDiagramCanvas } from "./DiagramCanvas.js"
 import { attachDragReorder } from "./dragReorder.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { corruptNotice, elemento } from "./dom.js"
+import { bastos, engranaje } from "./iconos.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
 import type { NoteEditor } from "./NoteEditor.js"
@@ -130,12 +131,13 @@ export const mountWindowsView = (
   })
   const cabecera: HTMLElement = elemento("header")
   cabecera.className = "cabecera"
-  const engranaje = (): HTMLButtonElement => {
-    const boton: HTMLButtonElement = flecha("⚙", textos.ajustes.titulo)
+  const botonAjustes = (): HTMLButtonElement => {
+    const boton: HTMLButtonElement = flecha("", textos.ajustes.titulo)
+    boton.append(engranaje())
     boton.addEventListener("click", onOpenSettings)
     return boton
   }
-  const ajustes: HTMLButtonElement = engranaje()
+  const ajustes: HTMLButtonElement = botonAjustes()
   const calendario: HTMLButtonElement = flecha("▦", textos.ventanas.calendario)
   calendario.classList.add("icono-calendario")
   calendario.addEventListener("click", onOpenCalendar)
@@ -162,7 +164,7 @@ export const mountWindowsView = (
      pestañas, con su «+», también. */
   const sinVentanas: HTMLElement = elemento("div")
   sinVentanas.className = "vacia"
-  sinVentanas.append(elemento("p", textos.ventanas.sinVentanas), engranaje())
+  sinVentanas.append(elemento("p", textos.ventanas.sinVentanas), botonAjustes())
 
   let vista: WindowView = { kind: "empty" }
 
@@ -282,7 +284,8 @@ export const mountWindowsView = (
     simbolo.setAttribute("aria-hidden", "true")
     const nombre: HTMLSpanElement = elemento("span")
     nombre.className = "nombre"
-    const cerrar: HTMLButtonElement = elemento("button", "✕")
+    const cerrar: HTMLButtonElement = elemento("button")
+    cerrar.append(bastos())
     cerrar.type = "button"
     cerrar.className = "cerrar"
     li.append(simbolo, nombre, cerrar)

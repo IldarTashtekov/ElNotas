@@ -312,5 +312,10 @@
 
   & .salir {
     margin-left: auto;
+
+    /* Los bastos, separados de «Salir». */
+    & .dibujo {
+      margin-right: 0.35em;
+    }
   }
 }

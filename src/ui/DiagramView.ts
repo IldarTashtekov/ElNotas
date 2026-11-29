@@ -17,6 +17,7 @@ import { createDiagramCanvas } from "./DiagramCanvas.js"
 import { elemento } from "./dom.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
+import { bastos } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 export interface DiagramViewDeps {
@@ -80,7 +81,8 @@ export const mountDiagramView = (
     today,
   })
 
-  const salir: HTMLButtonElement = elemento("button", textos.diagrama.salir)
+  const salir: HTMLButtonElement = elemento("button")
+  salir.append(bastos(), textos.diagrama.salir)
   salir.type = "button"
   salir.className = "salir"
   salir.addEventListener("click", (): void => {
