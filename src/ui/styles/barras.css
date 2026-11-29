@@ -99,19 +99,57 @@
     }
   }
 }
+/* La de la nota, clara: papel con un filete encima y los símbolos a tinta; el botón puesto, en bloque de tinta. */
 .barra-modo {
+  background: var(--papel);
+  border-top: 1px solid var(--filete);
+  color: var(--tinta);
   /* Sólo símbolos, en un renglón: si no caben, se desliza. */
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
 
+  & :focus-visible {
+    outline-color: var(--bermellon);
+  }
   & button {
+    color: var(--tinta);
     flex: none;
     font-size: 1.35rem;
     min-width: 2.5rem;
+
+    &.activo {
+      background: var(--tinta);
+      color: var(--papel);
+    }
+    &.anidar.activo {
+      background: none;
+      color: var(--tinta);
+      outline-color: var(--tinta);
+    }
   }
   & .salir {
     margin-left: auto;
+  }
+  /* «Ordenar»: los romanos en vertical, más altos que los demás símbolos. */
+  & .ordenar {
+    padding-block: 0.1rem;
+
+    & .dibujo-romanos {
+      height: 2.1rem;
+      vertical-align: middle;
+      width: 1.5rem;
+    }
+    /* Puesto, el bloque de tinta ocupa la barra de arriba abajo, con el dibujo en su sitio. */
+    &.activo {
+      align-self: stretch;
+      margin-block: -0.55rem;
+    }
+  }
+  & .dibujo-casilla {
+    height: 1.1em;
+    vertical-align: -0.15em;
+    width: 1.1em;
   }
   /* La cadena de enlazar: dibujada, del tamaño de los símbolos de al lado. */
   & .icono {

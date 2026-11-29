@@ -242,6 +242,17 @@
       stroke: var(--bermellon);
     }
   }
+  /* La casilla puesta y los romanos de «Ordenar», en el color del texto. */
+  .dibujo-casilla .casilla-trazo {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+  .dibujo-romanos .numeral {
+    fill: currentColor;
+  }
   .dibujo-engranaje {
     & .aro {
       fill: none;

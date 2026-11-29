@@ -1,5 +1,5 @@
 /*
- * La nota: una línea por renglón, la casilla que se rellena con el ✓, las
+ * La nota: una línea por renglón, la casilla con su ✓ dentro, las
  * marcadas tachadas, las hijas sangradas y el formato de las líneas que no se
  * están escribiendo.
  */
@@ -49,8 +49,10 @@
     & .md-cursiva {
       font-style: italic;
     }
+    /* El enlace, en bermellón y subrayado de puntos. */
     & .md-enlace {
-      text-decoration: underline;
+      color: var(--bermellon);
+      text-decoration: underline dotted;
       text-underline-offset: 0.2em;
     }
     /* Las marcas de negrita y cursiva de la línea activa: texto real, escondido
@@ -59,7 +61,7 @@
       display: none;
 
       &.md-viva {
-        color: var(--apagado);
+        color: var(--tinta-suave);
         display: inline;
       }
     }
@@ -72,19 +74,29 @@
     & .md-roto {
       color: var(--apagado);
     }
-    /* El título, sin letra más grande: en negrita y con una raya debajo. */
+    /* El título, en gótica con la inicial en bermellón, como los de las cabeceras, y una raya debajo. */
     &.md-titulo {
       border-bottom: 1px solid var(--filete);
-      font-weight: 700;
+      font-family: var(--letra-gotica);
+      font-size: 1.3em;
+      font-weight: 400;
+
+      &::first-letter {
+        color: var(--bermellon);
+      }
+    }
+    /* La activa, la que se ve en crudo: con una pauta de oro debajo. */
+    &[contenteditable] {
+      background: linear-gradient(var(--oro), var(--oro)) bottom / 100% 2px no-repeat;
     }
   }
 }
-/* La casilla: una caja que se rellena con el ✓, pegada a la primera línea del texto aunque éste crezca. */
+/* La casilla: una caja de tinta con el ✓ dentro, pegada a la primera línea del texto aunque éste crezca. */
 .marca {
   align-self: flex-start;
   background: none;
-  border: 1.5px solid var(--tinta-suave);
-  color: var(--papel);
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
   cursor: pointer;
   display: grid;
   flex: none;
@@ -99,15 +111,10 @@
   place-items: center;
   width: 1.05rem;
 }
-.linea.marcada {
-  & > .marca {
-    background: var(--tinta);
-    border-color: var(--tinta);
-  }
-  & > .texto {
-    color: var(--tinta-suave);
-    text-decoration: line-through;
-  }
+/* Marcada: el texto en tinta suave, tachado en bermellón. */
+.linea.marcada > .texto {
+  color: var(--tinta-suave);
+  text-decoration: line-through var(--bermellon);
 }
 .hijas {
   flex-basis: 100%;
@@ -117,7 +124,7 @@
 .asa {
   display: none;
 }
-/* Ordenando no se escribe ni se selecciona texto: se eligen líneas y se arrastran por su ⠿. */
+/* Ordenando no se escribe ni se selecciona texto: se eligen líneas y se arrastran por su manícula. */
 .contenido.ordenando {
   user-select: none;
   -webkit-user-select: none;
@@ -131,15 +138,15 @@
     cursor: grab;
     display: block;
     flex: none;
-    padding: 0.12rem 0.5rem 0.12rem 0.1rem;
-    /* El dedo en el ⠿ arrastra la línea, no desplaza la página. */
+    padding: 0.12rem 0.4rem 0.12rem 0.1rem;
+    /* El dedo en la manícula arrastra la línea, no desplaza la página. */
     touch-action: none;
   }
   & .linea.elegida > .texto {
     background: var(--oro-suave);
   }
   & .linea.elegida > .asa {
-    color: var(--tinta);
+    color: var(--bermellon);
   }
   & .linea.moviendo {
     opacity: 0.4;
@@ -160,7 +167,7 @@
   cursor: text;
   font-style: italic;
 }
-/* La burbuja de un enlace: bajo la línea activa, con «↗ Abrir» y «Quitar». */
+/* La burbuja de un enlace: bajo la línea activa, con «Abrir» y «Quitar». */
 .burbuja-enlace {
   background: var(--papel-hondo);
   border: 1px solid var(--filete);
@@ -178,6 +185,11 @@
     font: inherit;
     font-size: 0.85rem;
     padding: 0.3rem 0.65rem;
+
+    /* La manícula de «Abrir», con aire antes del texto. */
+    & .dibujo-manicula {
+      margin-right: 0.3em;
+    }
   }
 }
 /* El texto del enlace, en la hoja de enlazar: una fila entera sobre la dirección. */

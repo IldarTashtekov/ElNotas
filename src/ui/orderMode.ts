@@ -1,6 +1,6 @@
 /**
  * El modo Ordenar de una nota en pantalla: con él puesto no se escribe, tocar una
- * línea la elige o la suelta, y el ⠿ de cada una la arrastra —con las elegidas,
+ * línea la elige o la suelta, y la manícula de cada una la arrastra —con las elegidas,
  * si lo está— hasta donde enseña la raya. La profundidad la da lo a la derecha
  * que vaya el dedo, y junto al borde de la pantalla la nota se desplaza sola.
  * Con el modo puesto aparece la papelera, que borra las elegidas.
@@ -12,11 +12,12 @@
 import type { Content, ContentId, Position } from "#core/index"
 import { contentId } from "#core/index"
 import { elemento } from "./dom.js"
+import { romanos } from "./iconos.js"
 import type { DropTarget, FlatLine } from "./lineOrder.js"
 import { dropTarget, flatLines, linesToDelete, linesToMove, movesText, remainingLines } from "./lineOrder.js"
 import { textos } from "./textos/idioma.js"
 
-/** Lo que se mueve el dedo antes de que un toque en el ⠿ sea un arrastre. */
+/** Lo que se mueve el dedo antes de que un toque en la manícula sea un arrastre. */
 const ARRASTRE_PX: number = 5
 /** Cerca de un borde de la pantalla la nota se desplaza sola, a paso fijo. */
 const BORDE_PX: number = 48
@@ -27,7 +28,7 @@ const SANGRIA_REM: number = 1.6
 export interface OrderModeDeps {
   /** El contenido de la nota, donde se pinta la raya. */
   readonly element: HTMLElement
-  /** Las líneas, cada una con su `data-id` y su ⠿. */
+  /** Las líneas, cada una con su `data-id` y su manícula. */
   readonly lines: HTMLElement
   readonly content: () => ReadonlyArray<Content> | null
   readonly onMove: (ids: ReadonlyArray<ContentId>, at: Position) => void
@@ -38,7 +39,7 @@ export interface OrderModeDeps {
 }
 
 export interface OrderMode {
-  /** «⠿», Ordenar, para la barra de la nota. */
+  /** Los romanos de «Ordenar», para la barra de la nota. */
   readonly button: HTMLButtonElement
   /** La papelera, para la barra: sólo con el modo puesto, y apagada sin nada que borrar. */
   readonly trash: HTMLButtonElement
@@ -85,10 +86,11 @@ export const createOrderMode = ({ element, lines, content, onMove, onDelete, onT
   let activo: boolean = false
   let elegidas: ReadonlySet<ContentId> = new Set<ContentId>()
   let arrastre: Arrastre | null = null
-  /** Tras arrastrar llega un `click` sobre el ⠿: ése no elige. */
+  /** Tras arrastrar llega un `click` sobre la manícula: ése no elige. */
   let tragarClick: boolean = false
 
-  const button: HTMLButtonElement = elemento("button", "⠿")
+  const button: HTMLButtonElement = elemento("button")
+  button.append(romanos())
   button.type = "button"
   button.setAttribute("aria-label", textos.comun.ordenar)
   button.title = textos.comun.ordenar
@@ -181,7 +183,7 @@ export const createOrderMode = ({ element, lines, content, onMove, onDelete, onT
   }
   element.addEventListener("pointerdown", alBajar, true)
 
-  /* ── Arrastrar desde el ⠿ ── */
+  /* ── Arrastrar desde la manícula ── */
 
   const medirSangria = (): number => {
     const hijas: HTMLElement | null = lines.querySelector<HTMLElement>(".hijas")
@@ -263,7 +265,7 @@ export const createOrderMode = ({ element, lines, content, onMove, onDelete, onT
     if (a === null) return
     a.x = evento.clientX
     a.y = evento.clientY
-    /* Hasta que el dedo se aleja, aún puede ser un toque: el ⠿ también elige. */
+    /* Hasta que el dedo se aleja, aún puede ser un toque: la manícula también elige. */
     if (!a.movido && Math.hypot(a.x - a.inicioX, a.y - a.inicioY) <= ARRASTRE_PX) return
     if (!a.movido) {
       a.movido = true

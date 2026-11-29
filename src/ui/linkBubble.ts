@@ -1,11 +1,12 @@
 /**
- * La burbuja de un enlace: un elemento con «↗ Abrir» y, si el enlace está
+ * La burbuja de un enlace: un elemento con «Abrir» con su manícula y, si el enlace está
  * guardado, «Cambiar» y «Quitar», que se coloca bajo la línea que se escribe.
  * Quien la usa decide cuándo sale y qué hace cada botón; aquí sólo se dibuja y
  * se coloca.
  */
 
 import { elemento } from "./dom.js"
+import { manicula } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 export interface LinkBubble {
@@ -36,6 +37,7 @@ export const createLinkBubble = (acciones: {
   element.className = "burbuja-enlace"
   element.hidden = true
   const abrir: HTMLButtonElement = boton(textos.enlaces.abrir, acciones.onOpen)
+  abrir.prepend(manicula("derecha"))
   const cambiar: HTMLButtonElement = boton(textos.enlaces.cambiar, acciones.onChange)
   const quitar: HTMLButtonElement = boton(textos.comun.quitar, acciones.onRemove)
   element.append(abrir, cambiar, quitar)

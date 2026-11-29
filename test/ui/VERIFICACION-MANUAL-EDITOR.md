@@ -45,7 +45,7 @@ Para cada sección, una nota nueva con el **pergamino grande** vale: nace vacía
 
 - **A1.** Tocar una nota de la lista la abre; **Intro** con el foco en la fila, también.
 - **A2.** La cabecera lleva **sólo el título**, sin ⚙. Tocar el título lo renombra.
-- **A3.** Abajo, la barra, sólo con símbolos: **☐**, **↳** (apagado), la cadena de enlazar, **⠿** y **✕** (sección V).
+- **A3.** Abajo, la barra, sólo con símbolos: **☐**, **↳** (apagado), la cadena de enlazar, los romanos **I II III** y los **bastos** (sección V).
 - **A4.** **✕ Salir** y el **atrás** (en Android, el del sistema) vuelven a **la misma ventana**.
 - **A5.** Recargar con la nota abierta vuelve a la nota (las capas).
 
@@ -104,7 +104,8 @@ Para cada sección, una nota nueva con el **pergamino grande** vale: nace vacía
 
 ## F. Marcar
 
-- **F1.** Tocar el **☐** marca y desmarca. Una marcada sale tachada.
+- **F1.** Tocar el **☐** marca y desmarca: la caja, de tinta, con el **✓** de tinta dentro, sin rellenarse. Una
+  marcada sale **en tinta suave y tachada en bermellón**.
 - **F2.** **Ctrl/Cmd+Intro** con el cursor en una casilla la marca.
 - **F3.** Con **Tab** hasta el ☐, **Espacio** lo marca.
 - **F4.** Marcar una casilla **no marca a sus hijas**.
@@ -265,16 +266,16 @@ mira [la web](https://example.com) o www.example.com.
 ```
 
 - **N1.** Al abrir la nota, ninguna línea está activa y todas se ven formateadas: la **negrita**
-  con **más brillo**, la *cursiva* inclinada, **sin ver los `**` ni los `*`**; el título
-  (`# `) con una **raya debajo** y **sin letra mayor** que las demás ni el `# `; los enlaces
-  **subrayados** y sin los corchetes ni el paréntesis.
+  **más gruesa**, la *cursiva* inclinada, **sin ver los `**` ni los `*`**; el título
+  (`# `) en **gótica, con la inicial en bermellón**, algo mayor, con una **raya debajo** y sin el `# `; los enlaces
+  **en bermellón, subrayados de puntos**, y sin los corchetes ni el paréntesis; uno roto, apagado.
 - **N2.** `www.example.com.` se detecta **solo** como enlace, **sin el punto final** (el punto
   queda fuera del subrayado).
 - **N3.** Con `\*suelta\*` se ve `*suelta*`, con los asteriscos, **sin cursiva**: la barra invertida
   escribe la marca literal y no se ve. Una marca **sin cerrar** (`**sin cerrar y *esta tampoco`) se
   ve **como texto**, con sus asteriscos.
-- **N4.** Tocar la línea la **activa en crudo**: salen todas las marcas (`**`, `[`, `](…)`, la
-  barra, el `# `), sin formato. Tocar **otra** línea la devuelve a formateada, y la nueva pasa a
+- **N4.** Tocar la línea la **activa en crudo**, en la misma letra y con una **pauta de oro debajo**:
+  salen todas las marcas (`**`, `[`, `](…)`, la barra, el `# `), sin formato. Tocar **otra** línea la devuelve a formateada, y la nueva pasa a
   crudo.
 - **N5.** ⚠️ Un toque **en medio de una palabra formateada** (dentro de la negrita, de un enlace)
   deja el cursor **en su sitio del texto crudo**, sobre la misma letra que se tocó, **aunque haya
@@ -298,15 +299,15 @@ Con una nota con un enlace **a la web** (`[la web](https://example.com)`), una d
 diagrama.
 
 - **O1.** Con el cursor **estrictamente dentro** de un enlace guardado (no en el borde) sale, **bajo
-  la línea**, la burbuja con **«↗ Abrir»**, **«Cambiar»** y **«Quitar»**. En una **dirección suelta**,
-  sólo **«↗ Abrir»**. Fuera del enlace, o en el borde, **se va**.
+  la línea**, la burbuja con **«Abrir»** (con su manícula delante), **«Cambiar»** y **«Quitar»**. En una **dirección suelta**,
+  sólo **«Abrir»**. Fuera del enlace, o en el borde, **se va**.
 - **O2.** Mover el cursor con **← →** a través del enlace la saca y la esconde; tocar otra línea la
   esconde.
 - **O3.** ⚠️ Pulsar un botón de la burbuja **no quita el foco ni mueve el cursor** (en el móvil, el
   teclado no se cierra). *(Móvil, el teclado.)*
-- **O4.** «↗ Abrir» en un enlace **web** abre una pestaña nueva. *(En el panel se simula:
+- **O4.** «Abrir» en un enlace **web** abre una pestaña nueva. *(En el panel se simula:
   registrando `window.open`; se apunta como 🔁.)*
-- **O5.** «↗ Abrir» en un enlace **a una nota** o **a un diagrama** lo abre **apilado encima**; el
+- **O5.** «Abrir» en un enlace **a una nota** o **a un diagrama** lo abre **apilado encima**; el
   **atrás** (o ✕ Salir) vuelve a la nota de antes, con la burbuja escondida.
 - **O6.** Desde esa nota, abrir **otra más** (que tenga un enlace). El atrás las deshace **una a
   una** (Q1).
@@ -381,12 +382,12 @@ con `?depurar`: `window.elnotas.store`).
   da **uno** y su `data-raw` es el Markdown entero. Un enlace a algo **borrado** lleva además
   `md-roto` (apagado).
 - **R2.** ⚠️ **Tocar el bloque** deja el cursor **justo después** de él y sale **su burbuja**
-  («↗ Abrir», «Cambiar», «Quitar»), **bajo el bloque**. Tocar un enlace de una línea **formateada**
+  («Abrir», «Cambiar», «Quitar»), **bajo el bloque**. Tocar un enlace de una línea **formateada**
   (que se activa) hace lo mismo con **ese** enlace, también si hay **varios** en la línea. El
   cursor **nunca** queda dentro del bloque.
 - **R3.** La burbuja **se va** al teclear, al mover el cursor con ← → lejos del bloque, al tocar
   otra línea o al apagarse la línea. Con el cursor **dentro** de la dirección suelta
-  (`www.example.com`), sale la burbuja con sólo «↗ Abrir», como antes.
+  (`www.example.com`), sale la burbuja con sólo «Abrir», como antes.
 - **R4.** ⚠️ **Retroceso** con el cursor **justo tras** el bloque lo borra **entero** (de una
   pulsación) y el cursor queda donde estaba; **Suprimir** con el cursor **justo antes** de un
   bloque, igual. La nota deja de llevar el Markdown de ese enlace (`document.querySelector(…)` o
@@ -464,10 +465,10 @@ otra casilla con `hoy [Leer](#id-de-la-rutina)`; y una línea de texto con `[Lee
 - **T1.** «Enlazar…» (y «Cambiar») ofrece, además de notas y diagramas, **«Eventos»** (con su día y
   hora delante, los de hoy en adelante primero y luego los pasados) y **«Rutinas»** (todas, las
   archivadas también). Un grupo vacío no sale.
-- **T2.** «↗ Abrir» en el enlace al **evento** abre el **calendario encima**, en el mes del evento y con
+- **T2.** «Abrir» en el enlace al **evento** abre el **calendario encima**, en el mes del evento y con
   **su hoja de edición** abierta. El atrás cierra la hoja, otro atrás el calendario y otro vuelve a la
   nota.
-- **T3.** «↗ Abrir» en el enlace a la **rutina** de una línea normal abre el calendario en la pestaña
+- **T3.** «Abrir» en el enlace a la **rutina** de una línea normal abre el calendario en la pestaña
   **Rutinas** con **esa fila tocada**.
 - **T4.** La casilla cuyo texto es **sólo** el enlace a la rutina se ve **desmarcada**; pulsarla marca
   **hoy** en la rutina (la fila del calendario lo muestra) y la casilla se ve **marcada**; pulsarla
@@ -484,16 +485,17 @@ otra casilla con `hoy [Leer](#id-de-la-rutina)`; y una línea de texto con `[Lee
 Una nota con: texto `Compra semanal`; casilla `Fruta` con hijas `Manzanas` y `Peras`; casillas
 `Limpieza` y `Pagar luz`.
 
-- **U1.** «⠿ Ordenar» en la barra: se pone en vídeo inverso, cada línea enseña su `⠿` a la izquierda y
+- **U1.** «Ordenar» (los romanos) en la barra: se pone en bloque de tinta **de arriba abajo de la
+  barra**, sin que el dibujo se mueva, cada línea enseña a su izquierda una **manícula** que la señala, y
   «☐ Casilla», «↳ Anidar» y «Enlazar…» se apagan. Tocar una línea **no** pone el cursor ni abre el
   teclado, y no se selecciona texto.
-- **U2.** Tocar `Manzanas` y `Pagar luz` las elige (fondo de color, `⠿` brillante); tocar otra vez una la
+- **U2.** Tocar `Manzanas` y `Pagar luz` las elige (fondo de oro, la manícula en bermellón); tocar otra vez una la
   suelta. Tocar la caja de una casilla elige la línea, **no** la marca.
-- **U3.** Arrastrar el `⠿` de `Pagar luz` (elegida) hasta debajo de `Compra semanal`, sin irse a la
+- **U3.** Arrastrar la manícula de `Pagar luz` (elegida) hasta debajo de `Compra semanal`, sin irse a la
   derecha: mientras se arrastra, las elegidas se ven apagadas y una **raya** enseña dónde caerán; al
   soltar quedan `Manzanas` y `Pagar luz` **juntas, en ese orden**, bajo `Compra semanal`, en la raíz. Las
   dos siguen elegidas.
-- **U4.** Arrastrar el `⠿` de una línea **sin elegir** la mueve sólo a ella.
+- **U4.** Arrastrar la manícula de una línea **sin elegir** la mueve sólo a ella.
 - **U5.** Arrastrar `Limpieza` bajo `Peras` yéndose a la derecha: la raya se corre un nivel por cada
   sangría, hasta uno más que la de encima; al soltar queda como hija o nieta según la raya. Volver a la
   izquierda del todo la saca del árbol.
@@ -503,27 +505,30 @@ Una nota con: texto `Compra semanal`; casilla `Fruta` con hijas `Manzanas` y `Pe
   cambia nada (ni la fecha de la nota).
 - **U8.** En una nota larga, con el dedo junto al borde de arriba o de abajo la nota **se desplaza
   sola** y la raya la sigue.
-- **U9.** Volver a pulsar «⠿ Ordenar» sale: los `⠿` desaparecen, se olvida la elección y tocar una
+- **U9.** Volver a pulsar «Ordenar» sale: las manículas desaparecen, se olvida la elección y tocar una
   línea vuelve a escribir en ella.
-- **U10.** *(móvil, el usuario)* Arrastrar con el dedo desde el `⠿` **no** desplaza la página; desde el
+- **U10.** *(móvil, el usuario)* Arrastrar con el dedo desde la manícula **no** desplaza la página; desde el
   resto de la línea, sí. La barra, en un renglón a 375 px.
 
 ## V. La barra, sólo con símbolos
 
-- **V1.** La barra de la nota lleva sólo símbolos: **☐** (☑ con la casilla puesta), **↳**,
-  una **cadena** de dos eslabones en diagonal, dibujada en el color del fósforo (enlazar), **⠿** (ordenar) y, en la vista nota, **✕** a la derecha. Al pasar el ratón,
+- **V1.** La barra de la nota es **clara**, papel con un filete fino encima, y lleva sólo símbolos a
+  tinta: **☐** (con la casilla puesta, una caja con su visto **dibujada**, en bloque de tinta), **↳**
+  (armado, con borde discontinuo de tinta), una **cadena** de dos eslabones en diagonal (enlazar), los
+  romanos **I, II y III** en vertical, más altos que los demás (ordenar) y, en la vista nota, los
+  **bastos** a la derecha. Al pasar el ratón,
   cada uno dice su nombre: «Casilla», «Anidar», «Enlazar…», «Ordenar», «Salir».
 - **V2.** A 375 px va **en un renglón**; si no cupiera, se desliza de lado, sin saltar de línea.
-- **V3.** Cada uno hace lo de antes: ☐ la casilla, ↳ anidar, la cadena abre la hoja «Enlazar», ⠿ el
-  modo Ordenar, ✕ sale.
+- **V3.** Cada uno hace lo de antes: ☐ la casilla, ↳ anidar, la cadena abre la hoja «Enlazar», los
+  romanos el modo Ordenar, los bastos salen.
 
-## W. Borrar en «⠿ Ordenar» *(Fase 10, tarea 14)*
+## W. Borrar en «Ordenar» *(Fase 10, tarea 14)*
 
 Con una nota de prueba: un texto, una casilla «Fruta» con dos hijas «Manzanas» y «Peras», y otra
 casilla suelta.
 
-- **W1.** Sin el modo, en la barra **no hay papelera**. Con **⠿** puesto aparece justo a su derecha,
-  dibujada en el color del fósforo y **apagada** mientras no haya nada elegido. Al salir del modo, se va.
+- **W1.** Sin el modo, en la barra **no hay papelera**. Con **Ordenar** puesto aparece justo a su derecha,
+  dibujada a tinta y **apagada** mientras no haya nada elegido. Al salir del modo, se va.
 - **W2.** Se eligen el texto y «Peras», y se pulsa la papelera: la hoja pregunta
   **«¿Borrar 2 líneas?»** con «Borrar» en rojo. **Cancelar** no borra nada; «Borrar» se lleva las dos.
 - **W3.** Se elige sólo «Fruta»: la hoja cuenta **también sus hijas** («¿Borrar 2 líneas?», con la
@@ -536,7 +541,7 @@ No son fallos; se anotan para que no se marquen como tales, y para decidir si se
 
 - **Varias «Nueva Nota» iguales** en el selector de ventanas: toda nota nace con ese nombre. Es
   decisión (2026-09-29): pueden existir notas con el mismo nombre; lo que las distingue es su id.
-- **No hay `indent` ni `outdent`**: para cambiar de nivel una línea, se arrastra en «⠿ Ordenar»
+- **No hay `indent` ni `outdent`**: para cambiar de nivel una línea, se arrastra en «Ordenar»
   (sección U). Si además hacen falta como órdenes sueltas es una pregunta del editor, en `TAREAS.md`.
 - **Una selección que empieza en la línea que se está escribiendo no sale de ella**: el navegador
   no deja que salga de un campo editable. Para seleccionar varias, se empieza en otra línea.
@@ -923,3 +928,30 @@ Sin probar: crear el evento pasado desde la interfaz, y el móvil.
 
 Notas: lo colado en una composición como `x` + salto + casilla deja `x` en una línea de texto propia,
 como al pegarlo. Sin errores nuevos en la consola.
+
+
+### Pasada 17 — escritorio, el aspecto del grimorio en el editor (2026-11-29)
+
+| | |
+|---|---|
+| Fecha | 2026-11-29 |
+| Navegador y versión | el navegador del panel (Linux), Chrome 156, a 758×818 |
+| Quién | el verificador, en el panel |
+| Commit | `3eb303d`, con la tarea 7 del grimorio sin comitear |
+| Origen | `localhost:8001/?depurar`, con una nota «Recetario» creada desde la consola |
+
+| Paso | Resultado |
+|---|---|
+| A3 | ✅ ☐, ↳ apagado, la cadena, los romanos I II III y los bastos, en un renglón |
+| F1 | ✅ caja y ✓ de tinta, sin relleno; marcada, tinta suave y tachado bermellón; se desmarca |
+| N1 | ✅ título en gótica con la inicial bermellón y su raya; negrita y cursiva sin marcas; enlace bermellón punteado; el roto, apagado. Sin probar `\*suelta\*` ni `www.example.com.` |
+| N4 | ✅ la activa con la pauta de oro, en la letra del libro; los `**` y los enlaces, como dicen R y S |
+| O1 | ✅ «Abrir» con su manícula, «Cambiar» y «Quitar» bajo la línea. Sin probar la dirección suelta |
+| U1 | ✅ «Ordenar» en bloque de tinta de arriba abajo de la barra, sin mover el dibujo; una manícula por línea; lo de escribir, apagado; sin cursor |
+| U2 | ✅ las elegidas con fondo de oro y la manícula bermellón; la caja elige, no marca |
+| U9 | ✅ se van las manículas y la elección; tocar una línea vuelve a escribir |
+| V1 | ✅ barra crema con su filete; la casilla puesta, dibujada, en bloque de tinta; ↳ armado con borde discontinuo de tinta; los nombres al pasar el ratón |
+| V3 | ✅ cada botón hace lo de antes |
+| W1 | ✅ la papelera sólo en el modo, a tinta y apagada sin nada elegido |
+
+Notas: sin errores en la consola.

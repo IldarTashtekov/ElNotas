@@ -67,6 +67,7 @@ import type { Confirm, Sheet } from "./sheet.js"
 import { createConfirm } from "./sheet.js"
 import type { WritingMode } from "./writingMode.js"
 import { INITIAL_MODE, toggleNest } from "./writingMode.js"
+import { casillaPuesta, manicula } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 export interface NoteEditorDeps {
@@ -527,8 +528,9 @@ export const createNoteEditor = ({
     const fila: HTMLElement = elemento("div")
     fila.dataset["id"] = content.id
     fila.className = isCheckBox(content) ? "linea casilla" : "linea"
-    /* El asa del modo Ordenar: sólo se ve con él puesto. */
-    const asa: HTMLSpanElement = elemento("span", "⠿")
+    /* El asa del modo Ordenar, una manícula que señala la línea: sólo se ve con él puesto. */
+    const asa: HTMLSpanElement = elemento("span")
+    asa.append(manicula("derecha"))
     asa.className = "asa"
     asa.setAttribute("aria-hidden", "true")
     /* Nace sin editar: sólo lo es la línea activa, y lo pone `activar`. */
@@ -1525,7 +1527,9 @@ export const createNoteEditor = ({
     enlazar.disabled = orden.active()
     casilla.setAttribute("aria-pressed", modo.checkbox ? "true" : "false")
     casilla.classList.toggle("activo", modo.checkbox)
-    casilla.textContent = modo.checkbox ? "☑" : "☐"
+    /* Puesta, dibujada: Android pinta el ☑ como un emoji. */
+    if (modo.checkbox ? casilla.querySelector("svg") === null : casilla.textContent !== "☐")
+      casilla.replaceChildren(modo.checkbox ? casillaPuesta() : "☐")
     anidar.disabled = !modo.checkbox || orden.active()
     anidar.setAttribute("aria-pressed", modo.nestArmed ? "true" : "false")
     /* ⚠️ El armado tiene que verse: actúa sobre una línea que todavía no existe. */

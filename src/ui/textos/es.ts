@@ -93,7 +93,7 @@ export const es: Textos = {
     grupoEventos: "Eventos",
     eventosPasados: (n: number): string => `Eventos pasados (${n})`,
     grupoRutinas: "Rutinas",
-    abrir: "↗ Abrir",
+    abrir: "Abrir",
     cambiar: "Cambiar",
     textoPorDefecto: "enlace",
     yaNoExiste: "El enlace ya no existe",

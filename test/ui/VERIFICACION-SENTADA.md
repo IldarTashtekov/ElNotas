@@ -196,7 +196,7 @@ Para cada apartado, una nota nueva con el **pergamino grande** vale: nace vacía
 
 - **ED-A1.** Tocar una nota de la lista la abre; 💻 **Intro** con el foco en la fila, también.
 - **ED-A2.** La cabecera lleva **sólo el título**, sin ⚙. Tocar el título lo renombra.
-- **ED-A3.** Abajo, la barra, sólo con símbolos: **☐**, **↳** (apagado), la cadena de enlazar, **⠿** y **✕**.
+- **ED-A3.** Abajo, la barra, sólo con símbolos: **☐**, **↳** (apagado), la cadena de enlazar, los romanos **I II III** y los **bastos**.
 - **ED-A4.** **✕ Salir** y **el atrás** vuelven a **la misma ventana**.
 - **ED-A5.** Recargar con la nota abierta vuelve a la nota (las capas).
 
@@ -260,7 +260,8 @@ En el móvil, con el **borrar del teclado** (es también ED-H2).
 
 ### Marcar
 
-- **ED-F1.** Tocar el **☐** marca y desmarca. Una marcada sale tachada.
+- **ED-F1.** Tocar el **☐** marca y desmarca: el **✓** de tinta, sin rellenar la caja. Una marcada sale
+  **en tinta suave y tachada en bermellón**.
 - **ED-F2.** 💻 **Ctrl/Cmd+Intro** con el cursor en una casilla la marca.
 - **ED-F3.** 💻 Con **Tab** hasta el ☐, **Espacio** lo marca.
 - **ED-F4.** Marcar una casilla **no marca a sus hijas**.
@@ -608,7 +609,7 @@ No son fallos; se anotan para no marcarlos como tales, y para decidir si se agua
 
 - **Varias «Nueva Nota» iguales** en los selectores: toda nota nace con ese nombre, y pueden
   existir notas con el mismo nombre; lo que las distingue es su id (2026-09-29).
-- **No hay `indent` ni `outdent`**: para cambiar de nivel una línea, se arrastra en «⠿ Ordenar».
+- **No hay `indent` ni `outdent`**: para cambiar de nivel una línea, se arrastra en «Ordenar».
   Si además hacen falta como órdenes sueltas es una pregunta del editor (`TAREAS.md`).
 
 **De la Fase 5:**

@@ -1,9 +1,8 @@
 /**
- * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el
- * engranaje de la configuración, la cruz de añadir, el arco del calendario, los
- * pergaminos de crear y de plegar, el ojo, la manícula y la calavera de «Borrar todo». Ninguno es un
- * carácter, porque Android pinta muchos como emojis de colores.
- *
+ * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el engranaje,
+ * la cruz de añadir, el arco del calendario, los pergaminos, el ojo, la manícula,
+ * la casilla puesta, los romanos de «Ordenar» y la calavera de «Borrar todo».
+ * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
  * lleva el botón), con la clase `dibujo dibujo-<nombre>`. Sus colores los pone
  * la hoja de estilo, nunca el dibujo.
@@ -270,6 +269,30 @@ export const manicula = (hacia: "izquierda" | "derecha"): SVGSVGElement => {
   )
   return lienzo("manicula", "0 0 64 32", mano)
 }
+
+/** El botón «Casilla» puesto: la caja con el visto dentro, a trazo y en el color del texto. */
+export const casillaPuesta = (): SVGSVGElement =>
+  lienzo(
+    "casilla",
+    "0 0 24 24",
+    caja(4, 4, 16, 16, "casilla-trazo"),
+    trazo("M7.5 12.5 10.5 15.5 16.5 8.5", "casilla-trazo"),
+  )
+
+/** Un número romano de palos, centrado y con su remate arriba y abajo, entre `y` e `y + 10`. */
+const palos = (cuantos: number, y: number): ReadonlyArray<SVGRectElement> =>
+  Array.from({ length: cuantos }, (_: unknown, i: number): ReadonlyArray<SVGRectElement> => {
+    const x: number = 15 + (i - (cuantos - 1) / 2) * 6.5
+    return [
+      caja(x - 1.6, y, 3.2, 10, "numeral"),
+      caja(x - 3, y, 6, 1.6, "numeral"),
+      caja(x - 3, y + 8.4, 6, 1.6, "numeral"),
+    ]
+  }).flat()
+
+/** «Ordenar»: I, II y III, uno debajo de otro, como los capítulos de un códice. */
+export const romanos = (): SVGSVGElement =>
+  lienzo("romanos", "0 0 30 42", ...palos(1, 1), ...palos(2, 16), ...palos(3, 31))
 
 /**
  * «Borrar todo»: una calavera, el cráneo en el color del texto y las cuencas
