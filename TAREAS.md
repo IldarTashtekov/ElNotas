@@ -74,12 +74,12 @@ uno de **grimorio medieval**, y con él las dos tareas que no tenían fase: los 
 larga y el formato del texto en el editor. **Reordenada por el usuario el 2026-11-11:** primero ésta,
 después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.**
 
-- [ ] **1. Las decisiones abiertas** *(pensar)*: si el grimorio **sustituye** al fósforo o **se suma**
-      como estilo a elegir en ⚙; qué fuente (incluir una, con licencia libre, rompe «letra del
-      sistema»); inicial capitular; cuánto ornamento cabe en el móvil; si el lienzo también es
-      pergamino; el icono. Reabre casi todo *Aspecto* de `CLAUDE.md`. **Se cierra cuando** el
-      usuario contesta, `CLAUDE.md` recoge el aspecto nuevo y esta entrada se sustituye por las
-      tareas de la fase.
+- [ ] **El aspecto de grimorio**, decidido con el usuario el 2026-11-29: diseño en
+      `docs/superpowers/specs/2026-11-26-grimorio-design.md` y plan en
+      `docs/superpowers/plans/2026-11-29-grimorio.md`, con diez tareas, de quitar el fósforo al
+      cierre. Antes de la primera, el usuario descarga las letras en `assets/letras/`. **Se cierra
+      cuando** las diez tareas del plan están comiteadas en `fase-13` y el usuario prueba en el
+      móvil la PWA sin red y la app.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
