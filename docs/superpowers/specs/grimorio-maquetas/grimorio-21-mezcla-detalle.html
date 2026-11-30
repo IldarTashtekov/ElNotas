@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio de mago — la mezcla, cambio a cambio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Metamorphous&family=UnifrakturMaguntia&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1c130c; color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1050px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 0 0 4px; }
+  .sub { color: #b9a582; max-width: 78ch; margin: 0 0 8px; }
+  section { border-top: 1px solid #4a3522; margin-top: 30px; padding-top: 20px; }
+  section > p { color: #cdbb98; max-width: 78ch; margin: 0 0 12px; }
+  .decide { background: #3a2614; border-left: 4px solid #e8a15a; padding: 8px 12px; color: #f0d9b5; max-width: 78ch; margin: 0 0 14px; }
+  .mio { color: #9fc7e0; font-style: italic; }
+  .fila { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+  .rotulo { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #e9dcc0; }
+  .rotulo small { font-weight: 400; color: #b9a582; }
+  .flecha { align-self: center; font-size: 26px; color: #8a7a5a; }
+
+  /* Los dos papeles */
+  .antes { --papel: #f6eedb; --tinta: #2b1d0e; --suave: #6b5236; --rubrica: #8b1e1a; --filete: #c9a86b; --filete-suave: #e0cfa8; --titulo: "UnifrakturMaguntia", serif; }
+  .despues { --papel: #ecdcb4; --tinta: #2e1a0b; --suave: #5e4126; --rubrica: #b0182a; --filete: #8c6a3c; --filete-suave: #cdb07a; --titulo: "Metamorphous", serif;
+    --hoja: #5b8a3a; --agua: #3f7fa6; --violeta: #5b2a86; }
+  .hoja-papel { background: var(--papel); color: var(--tinta); font-family: "IM Fell English", serif; padding: 14px 18px; }
+  .despues.hoja-papel, .despues .hoja-papel, .pagina.despues { background:
+      radial-gradient(ellipse 130px 95px at 86% 22%, #5b8a3a40, transparent 70%),
+      radial-gradient(ellipse 160px 120px at 8% 78%, #3f7fa638, transparent 70%),
+      radial-gradient(circle 60px at 45% 58%, #7a4a1a1c, transparent 70%),
+      radial-gradient(ellipse at center, #f3e4bf, #dcc08a 100%); }
+
+  /* Muestras de color */
+  .paleta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .paleta span { width: 66px; height: 58px; display: grid; place-items: end center; font-size: 10px; padding-bottom: 3px; color: #fff; text-shadow: 0 0 2px #000; border: 1px solid #0006; text-align: center; line-height: 1.1; }
+  .paleta span.nueva { outline: 2px solid #9fc7e0; outline-offset: 2px; }
+
+  /* Títulos */
+  .titulo { font-family: var(--titulo); font-size: 30px; line-height: 1.15; }
+  .titulo .ini, .ini { color: var(--rubrica); }
+
+  /* Móvil */
+  .telefono { width: 320px; flex: none; background: #3b2416; padding: 10px; }
+  .pagina { position: relative; overflow: hidden; min-height: 540px; background: var(--papel); color: var(--tinta); font-family: "IM Fell English", serif; padding: 0 16px 16px; }
+  .pagina.despues { padding-left: 28px; padding-right: 26px; }
+  .cab { position: relative; text-align: center; padding: 14px 0 10px; font-family: var(--titulo); font-size: 28px; line-height: 1.1; border-bottom: 1px solid var(--filete); }
+  .despues .cab { font-size: 24px; padding-top: 26px; border-bottom: none; }
+  .cab svg.circulo { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); }
+  .lunas { display: flex; justify-content: center; gap: 8px; margin: 2px 0 8px; }
+  .ocultos { display: flex; align-items: center; gap: 8px; border: 1px dashed var(--filete); padding: 4px 10px; color: var(--suave); font-size: 14px; margin: 8px 0; }
+  .despues .ocultos { border-style: solid; border-color: var(--violeta); color: var(--violeta); }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--filete-suave); }
+  .vin { width: 16px; display: inline-grid; place-items: center; color: var(--rubrica); flex: none; align-self: center; }
+  .tipo { margin-left: auto; font-style: italic; font-size: 12px; color: var(--suave); }
+  .nota h3 { font-family: var(--titulo); font-weight: 400; font-size: 22px; margin: 14px 0 4px; border-bottom: 1px solid var(--filete); }
+  .linea { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+  .caja { width: 15px; height: 15px; border: 1.5px solid var(--tinta); display: grid; place-items: center; font-size: 11px; flex: none; }
+  .caja.redonda { border-radius: 50%; border-color: var(--agua); background: #3f7fa61a; color: var(--agua); }
+  .caja.redonda.puesta { background: var(--agua); color: #f3e4bf; }
+  .caja.cuadrada { border-radius: 0; }
+  .hecha { color: var(--suave); text-decoration: line-through var(--rubrica); }
+  .semana { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 14px; text-align: center; font-size: 14px; }
+  .semana b { font-weight: 400; color: var(--rubrica); font-size: 12px; }
+  .semana span { position: relative; padding: 7px 0; border-top: 1px solid var(--filete-suave); }
+  .semana .hoy::after { content: ""; position: absolute; inset: 3px 6px; border: 2px solid var(--rubrica); border-radius: 50%; }
+  .semana.verde .hoy::after { border-color: var(--hoja); }
+  .semana .ev::before { content: "✢"; position: absolute; right: 2px; top: 0; font-size: 9px; color: var(--rubrica); }
+  .margen { position: absolute; top: 0; bottom: 0; pointer-events: none; }
+  .margen.izq { left: 2px; } .margen.der { right: 2px; }
+
+  /* Piezas sueltas */
+  .pieza { padding: 14px 18px; min-width: 220px; }
+  .cajas-demo { display: flex; flex-direction: column; gap: 6px; }
+
+  /* Otras vistas */
+  .lienzo { position: relative; width: 300px; height: 190px; }
+  .nodo { position: absolute; padding: 4px 10px; font-size: 14px; background: var(--papel); border: 3px double var(--tinta); }
+  .despues .nodo { background: #f3e4bf; }
+  .velo { background: rgb(43 29 14 / .45); padding: 30px 14px 0; width: 300px; }
+  .hoja-inf { background: var(--papel); padding: 14px; font-family: "IM Fell English", serif; color: var(--tinta); }
+  .hoja-inf .pregunta { font-family: var(--titulo); font-size: 19px; margin-bottom: 10px; }
+  .botones { display: flex; gap: 8px; }
+  .btn { padding: 6px 12px; border: 1px solid var(--tinta); font: inherit; background: none; color: var(--tinta); }
+  .btn.borrar { background: var(--rubrica); color: #fff; border-color: var(--rubrica); }
+  .ajuste { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--filete-suave); width: 300px; }
+  .chip { padding: 2px 10px; border: 1px solid var(--tinta); }
+  .chip.on { background: var(--tinta); color: var(--papel); }
+</style>
+</head>
+<body>
+<main>
+  <h1>La idea 7, cambio a cambio</h1>
+  <p class="sub">El círculo de invocación con las aguadas del Voynich. Cada apartado enseña un cambio: a la izquierda lo de hoy, a la
+    derecha lo nuevo. <span class="mio">En azul y cursiva</span>, lo que propongo yo y no salía en la maqueta.
+    <span style="color:#e8a15a">En naranja</span>, lo que tienes que decidir. Abajo del todo, los dos móviles enteros.</p>
+
+  <!-- 1 -->
+  <section>
+    <h2>1 · El fondo</h2>
+    <p>El papel pasa de crema liso a pergamino algo más tostado, más oscuro hacia los bordes, con dos aguadas de acuarela
+      (verde arriba a la derecha, azul abajo a la izquierda) y una mancha vieja. Sólo CSS: degradados, sin imágenes. No se mueve
+      al desplazar, va con la página.</p>
+    <div class="fila">
+      <div><div class="rotulo">Hoy</div><div class="antes hoja-papel" style="width:300px;height:200px">Papel crema liso.</div></div>
+      <div class="flecha">→</div>
+      <div><div class="rotulo">Nuevo</div><div class="despues hoja-papel" style="width:300px;height:200px">Pergamino con aguadas.</div></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2 · La paleta</h2>
+    <p>Se quedan papel, tinta, tinta suave, filetes y oro. Entran tres colores <span style="color:#9fc7e0">(recuadrados)</span>: hoja, agua
+      y violeta. <span class="mio">El bermellón sube a carmín, más vivo, para que no se apague sobre el pergamino más oscuro.</span>
+      El lapislázuli se queda para la cinta del calendario.</p>
+    <div class="rotulo">Hoy</div>
+    <div class="paleta" style="margin-bottom:14px">
+      <span style="background:#f6eedb;color:#2b1d0e;text-shadow:none">papel<br>#f6eedb</span><span style="background:#2b1d0e">tinta</span><span style="background:#6b5236">tinta suave</span>
+      <span style="background:#8b1e1a">bermellón<br>#8b1e1a</span><span style="background:#c9a13b">oro</span><span style="background:#1b3a9c">lapislázuli</span><span style="background:#2f6b3a">verde</span>
+    </div>
+    <div class="rotulo">Nuevo</div>
+    <div class="paleta">
+      <span style="background:#ecdcb4;color:#2e1a0b;text-shadow:none">pergamino<br>#ecdcb4</span><span style="background:#2e1a0b">sepia</span><span style="background:#5e4126">tinta suave</span>
+      <span style="background:#b0182a">carmín<br>#b0182a</span><span style="background:#c9a13b">oro</span><span style="background:#1b3a9c">lapislázuli</span>
+      <span class="nueva" style="background:#5b8a3a">hoja<br>#5b8a3a</span><span class="nueva" style="background:#3f7fa6">agua<br>#3f7fa6</span><span class="nueva" style="background:#5b2a86">violeta<br>#5b2a86</span>
+    </div>
+    <p style="margin-top:12px">El verde de hoy (`#2f6b3a`, el de la cruz de añadir) <span class="mio">se funde con hoja</span>: un verde, no dos.</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3 · La letra de los títulos</h2>
+    <p>La gótica (UnifrakturMaguntia) deja paso a Metamorphous: mayúsculas de aire alquímico, más legible. La inicial sigue en
+      rojo. El texto sigue en IM Fell. Licencia libre: iría dentro de la app, como las de hoy.</p>
+    <div class="decide">Reabre la decisión cerrada «gótica en los títulos».</div>
+    <div class="fila">
+      <div class="antes hoja-papel pieza">
+        <div class="rotulo" style="color:#2b1d0e">Hoy</div>
+        <div class="titulo"><span class="ini">C</span>ompra</div>
+        <div class="titulo"><span class="ini">C</span>alendario</div>
+        <div class="titulo"><span class="ini">P</span>ociones de luna</div>
+      </div>
+      <div class="flecha">→</div>
+      <div class="despues hoja-papel pieza">
+        <div class="rotulo" style="color:#2e1a0b">Nuevo</div>
+        <div class="titulo"><span class="ini">C</span>ompra</div>
+        <div class="titulo"><span class="ini">C</span>alendario</div>
+        <div class="titulo"><span class="ini">P</span>ociones de luna</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4 · La cabecera</h2>
+    <p>El título de cada vista, dentro de un círculo doble con un pentáculo, en trazo fino y apagado para que no compita con el
+      nombre. Debajo, en lugar de la raya, cinco fases de la luna como separador.
+      <span class="mio">El círculo, del ancho justo del título corto; con un nombre largo, el círculo no crece: el nombre se sale de él por los lados.</span></p>
+    <div class="fila">
+      <div><div class="rotulo">Hoy</div><div class="antes hoja-papel" style="width:300px;padding:0 16px 10px" id="cab-antes"></div></div>
+      <div class="flecha">→</div>
+      <div><div class="rotulo">Nuevo</div><div class="despues hoja-papel" style="width:300px;padding:0 16px 10px" id="cab-despues"></div></div>
+      <div><div class="rotulo">Nuevo, nombre largo</div><div class="despues hoja-papel" style="width:300px;padding:0 16px 10px" id="cab-larga"></div></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5 · Los márgenes</h2>
+    <p>Una enredadera verde sube por el margen izquierdo, con hojas; por el derecho, sigilos sueltos. Son adorno fijo: no se tocan
+      ni se mueven, y se comen unos 12 px por lado en el móvil.</p>
+    <div class="decide">Decide: los dos márgenes, sólo la enredadera, o ninguno (el pergamino y lo demás se quedan igual).</div>
+    <div class="fila" id="margenes"></div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2>6 · Las viñetas de las filas</h2>
+    <p>Hoy, ❧ para las notas y ⌘ para los diagramas, en rojo. Nuevo: un sigilo dibujado, uno para nota y otro para diagrama.
+      <span class="mio">Su color, fijo por elemento (sale de su id, como el color de las cintas): no cambia al reordenar ni al
+      recargar.</span> Además quita la duda de que ❧ y ⌘ salgan con la letra del sistema en Android.</p>
+    <div class="fila">
+      <div class="antes hoja-papel pieza" style="width:300px" id="vin-antes"></div>
+      <div class="flecha">→</div>
+      <div class="despues hoja-papel pieza" style="width:300px" id="vin-despues"></div>
+      <div class="despues hoja-papel pieza"><div class="rotulo" style="color:#2e1a0b">Los dos sigilos</div><div id="vin-grandes" style="display:flex;gap:18px;align-items:center"></div></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <h2>7 · Las casillas</h2>
+    <p>Hoy, cuadradas de tinta con ✓. En la maqueta, redondas como un sello, en azul agua.</p>
+    <div class="decide">Decide. Choca con la decisión cerrada «sin esquinas» si se lee como «nada redondeado». Tres opciones:
+      A redonda (la de la maqueta), B cuadrada en azul agua, C cuadrada como hoy.</div>
+    <div class="fila" id="cajas"></div>
+  </section>
+
+  <!-- 8 -->
+  <section>
+    <h2>8 · El círculo de hoy en el calendario</h2>
+    <p>Hoy va en rojo. En la maqueta, en verde hoja. La crucecita de los eventos sigue en rojo.
+      <span class="mio">Lo propongo verde: el rojo queda para los eventos y no se confunden.</span></p>
+    <div class="fila">
+      <div class="despues hoja-papel pieza" style="width:300px"><div class="rotulo" style="color:#2e1a0b">Rojo</div><div class="semana" id="sem-rojo"></div></div>
+      <div class="despues hoja-papel pieza" style="width:300px"><div class="rotulo" style="color:#2e1a0b">Verde (propuesto)</div><div class="semana verde" id="sem-verde"></div></div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section>
+    <h2>9 · Las demás vistas</h2>
+    <p><span class="mio">Sin rediseño propio: heredan el fondo, los colores y la letra de los títulos.</span> Así quedarían el lienzo,
+      una hoja de confirmar y una fila de ⚙.</p>
+    <div class="fila">
+      <div><div class="rotulo">Lienzo <small>hoy</small></div><div class="antes hoja-papel lienzo" id="lz-antes"></div></div>
+      <div><div class="rotulo">Lienzo <small>nuevo</small></div><div class="despues hoja-papel lienzo" id="lz-despues"></div></div>
+    </div>
+    <div class="fila" style="margin-top:18px">
+      <div><div class="rotulo">Hoja de confirmar <small>hoy</small></div><div class="antes velo"><div class="hoja-inf"><div class="pregunta">¿Borrar «Pociones»?</div><div class="botones"><button class="btn borrar">Borrar</button><button class="btn">Cancelar</button></div></div></div></div>
+      <div><div class="rotulo">Hoja de confirmar <small>nuevo</small></div><div class="despues velo"><div class="hoja-inf" style="background:#f0e2bd"><div class="pregunta"><span class="ini">¿</span>Borrar «Pociones»?</div><div class="botones"><button class="btn borrar">Borrar</button><button class="btn">Cancelar</button></div></div></div></div>
+      <div><div class="rotulo">⚙ <small>hoy y nuevo</small></div>
+        <div class="antes hoja-papel" style="padding:0;width:300px"><div class="ajuste">Idioma <span><span class="chip on">Español</span> <span class="chip">English</span></span></div></div>
+        <div class="despues hoja-papel" style="padding:0;width:300px;margin-top:8px"><div class="ajuste">Idioma <span><span class="chip on">Español</span> <span class="chip">English</span></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section>
+    <h2>10 · Todo junto</h2>
+    <p>La misma pantalla, hoy y con todos los cambios (márgenes: los dos; casillas: A redondas; hoy: verde).</p>
+    <div class="fila">
+      <div><div class="rotulo">Hoy</div><div class="telefono"><div class="pagina antes" id="tel-antes"></div></div></div>
+      <div class="flecha">→</div>
+      <div><div class="rotulo">Nuevo</div><div class="telefono"><div class="pagina despues" id="tel-despues"></div></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const ojoCerrado = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 10c4 6 16 6 20 0"/><path d="M5 13.5 3.5 16M9.5 15.5 9 18.5M14.5 15.5 15 18.5M19 13.5 20.5 16"/></svg>'
+const sigiloNota = (c, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M5 8l14 8M19 8 5 16"/></svg>`
+const sigiloDiagrama = (c, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 4.5 19 17H5Z"/><circle cx="12" cy="12.5" r="1.6" fill="${c}"/></svg>`
+const pentaculo = (c) => {
+  const p = [...Array(5)].map((_, i) => { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; return `${50 + 40 * Math.cos(a)},${50 + 40 * Math.sin(a)}` }).join(' ')
+  return `<svg class="circulo" width="120" height="66" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${c}" stroke-width="1" opacity=".55"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="43"/><polygon points="${p}"/></svg>`
+}
+const luna = (f, c) => `<svg width="14" height="14" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="${c}" stroke-width="1.3"/>${f === 0 ? `<circle cx="10" cy="10" r="8" fill="${c}"/>` : f === 4 ? '' : `<path d="M10 2a8 8 0 0 ${f < 2 ? 1 : 0} 0 16" fill="${c}"/>`}</svg>`
+const lunas = '<div class="lunas">' + [0, 1, 2, 3, 4].map((f) => luna(f, '#3f7fa6')).join('') + '</div>'
+const enredadera = (h) => `<svg class="margen izq" width="16" height="${h}" viewBox="0 0 16 ${h}" fill="none" stroke="#5b8a3a" stroke-width="1.5"><path d="M8 ${h}` +
+  [...Array(Math.ceil(h / 80))].map((_, i) => `S${i % 2 ? 2 : 14} ${h - i * 80 - 40} 8 ${h - (i + 1) * 80}`).join(' ') + '"/>' +
+  [...Array(Math.floor(h / 90))].map((_, i) => { const y = 60 + i * 90; return `<path d="M8 ${y}q${i % 2 ? 7 : -7} -9 ${i % 2 ? 8 : -8} -2" fill="#5b8a3a" fill-opacity=".45"/>` }).join('') + '</svg>'
+const sigilos = (h) => `<svg class="margen der" width="16" height="${h}" viewBox="0 0 16 ${h}" fill="none" stroke="#5b8a3a" stroke-width="1.1" opacity=".65">` +
+  [...Array(Math.floor(h / 110))].map((_, i) => { const y = 70 + i * 110; return i % 2 ? `<path d="M3 ${y}h10M8 ${y - 5}v10M4 ${y - 4}l8 8"/>` : `<circle cx="8" cy="${y}" r="4.5"/><path d="M8 ${y - 4.5}v9"/>` }).join('') + '</svg>'
+
+const COLORES = ['#5b8a3a', '#3f7fa6', '#5b2a86', '#b0182a']
+const filas = [['Pan', 'nota', 0], ['Huevos', 'nota', 3], ['Plano', 'diagrama', 1], ['Leche', 'nota', 2], ['Esquema', 'diagrama', 0]]
+const vinHoy = (k) => k === 'nota' ? '❧' : '⌘'
+const vinNueva = (k, c) => k === 'nota' ? sigiloNota(COLORES[c]) : sigiloDiagrama(COLORES[c])
+const lista = (nuevo, n = 4) => `<ul class="lista">${filas.slice(0, n).map(([t, k, c]) => `<li><span class="vin">${nuevo ? vinNueva(k, c) : vinHoy(k)}</span>${t}<span class="tipo">${k}</span></li>`).join('')}</ul>`
+const semana = (cls) => ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => `<b>${d}</b>`).join('') + [24, 25, 26, 27, 28, 29, 30].map((n) => `<span class="${n === 30 ? 'hoy' : ''} ${n === 26 ? 'ev' : ''}">${n}</span>`).join('')
+
+/* 4 · cabeceras */
+$('cab-antes').innerHTML = '<div class="cab"><span class="ini">C</span>ompra</div>'
+$('cab-despues').innerHTML = `<div class="cab">${pentaculo('#3f7fa6')}<span class="ini">C</span>ompra</div>${lunas}`
+$('cab-larga').innerHTML = `<div class="cab">${pentaculo('#3f7fa6')}<span class="ini">I</span>ngredientes del aquelarre</div>${lunas}`
+
+/* 5 · márgenes */
+const muestraMargen = (titulo, izq, der) => `<div><div class="rotulo">${titulo}</div><div class="telefono" style="width:220px"><div class="pagina despues" style="min-height:300px;padding-left:${izq ? 26 : 16}px;padding-right:${der ? 24 : 16}px">${izq ? enredadera(300) : ''}${der ? sigilos(300) : ''}<div class="cab" style="font-size:20px">${pentaculo('#3f7fa6')}<span class="ini">C</span>ompra</div>${lunas}${lista(true, 4)}</div></div></div>`
+$('margenes').innerHTML = muestraMargen('Los dos', true, true) + muestraMargen('Sólo la enredadera', true, false) + muestraMargen('Ninguno', false, false)
+
+/* 6 · viñetas */
+$('vin-antes').innerHTML = '<div class="rotulo" style="color:#2b1d0e">Hoy</div>' + lista(false, 5)
+$('vin-despues').innerHTML = '<div class="rotulo" style="color:#2e1a0b">Nuevo</div>' + lista(true, 5)
+$('vin-grandes').innerHTML = `<div style="text-align:center">${sigiloNota('#5b2a86', 44)}<div>nota</div></div><div style="text-align:center">${sigiloDiagrama('#5b2a86', 44)}<div>diagrama</div></div>`
+
+/* 7 · casillas */
+const cajaDemo = (titulo, clase, antes) => `<div class="${antes ? 'antes' : 'despues'} hoja-papel pieza"><div class="rotulo" style="color:#2e1a0b">${titulo}</div><div class="cajas-demo">
+  <div class="linea"><span class="caja ${clase}"></span>Raíz de mandrágora</div>
+  <div class="linea"><span class="caja ${clase} puesta">✓</span><span class="hecha">Plumas de grajo</span></div></div></div>`
+$('cajas').innerHTML = cajaDemo('Hoy', '', true) + cajaDemo('A · Redonda, agua', 'redonda', false) +
+  cajaDemo('B · Cuadrada, agua', 'redonda cuadrada', false) + cajaDemo('C · Cuadrada de tinta', '', false)
+
+/* 8 · hoy */
+$('sem-rojo').innerHTML = semana()
+$('sem-verde').innerHTML = semana()
+
+/* 9 · lienzo */
+const lienzo = (nuevo) => {
+  const linea = nuevo ? '#2e1a0b' : '#2b1d0e', etiq = nuevo ? '#b0182a' : '#8b1e1a'
+  return `<svg width="300" height="190" style="position:absolute;inset:0"><defs><marker id="p${nuevo ? 1 : 0}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="${linea}"/></marker></defs>
+    <line x1="110" y1="45" x2="70" y2="140" stroke="${linea}" stroke-width="1.5" marker-end="url(#p${nuevo ? 1 : 0})"/><line x1="150" y1="45" x2="215" y2="140" stroke="${linea}" stroke-width="1.5" marker-end="url(#p${nuevo ? 1 : 0})"/>
+    <text x="196" y="88" fill="${etiq}" font-style="italic" font-size="12" font-family="IM Fell English" transform="rotate(55 196 88)">se hierve con</text></svg>
+    <div class="nodo" style="left:95px;top:20px">Nodo uno</div><div class="nodo" style="left:20px;top:142px">Mandrágora</div>
+    <div class="nodo" style="left:170px;top:142px"><span class="hecha">Plumas de grajo</span></div>`
+}
+$('lz-antes').innerHTML = lienzo(false)
+$('lz-despues').innerHTML = lienzo(true)
+
+/* 10 · todo junto */
+const pantalla = (nuevo) => (nuevo ? enredadera(540) + sigilos(540) : '') +
+  `<div class="cab">${nuevo ? pentaculo('#3f7fa6') : ''}<span class="ini">C</span>ompra</div>${nuevo ? lunas : ''}` +
+  `<div class="ocultos">${ojoCerrado} Ocultos (1)</div>${lista(nuevo, 5)}` +
+  `<div class="nota"><h3><span class="ini">P</span>ociones</h3>
+    <div class="linea"><span class="caja ${nuevo ? 'redonda' : ''}"></span>Raíz de mandrágora</div>
+    <div class="linea"><span class="caja ${nuevo ? 'redonda puesta' : ''}">✓</span><span class="hecha">Plumas de grajo</span></div>
+    <div class="linea" style="padding-left:23px">Hervir a luna llena.</div></div>` +
+  `<div class="semana ${nuevo ? 'verde' : ''}">${semana()}</div>`
+$('tel-antes').innerHTML = pantalla(false)
+$('tel-despues').innerHTML = pantalla(true)
+</script>
+</body>
+</html>

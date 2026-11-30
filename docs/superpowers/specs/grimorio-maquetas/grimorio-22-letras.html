@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio de mago — letras para los títulos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra&family=Almendra+Display&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Unicase:wght@500&family=Eagle+Lake&family=Fondamento&family=Fruktur&family=Grenze+Gotisch:wght@500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Jim+Nightshade&family=Lancelot&family=Macondo&family=MedievalSharp&family=Metamorphous&family=Mystery+Quest&family=New+Rocker&family=Pirata+One&family=Uncial+Antiqua&family=UnifrakturMaguntia&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1c130c; color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #b9a582; max-width: 80ch; margin: 0 0 18px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .tarjeta { color: #2e1a0b; padding: 12px 16px 14px; position: relative;
+    background:
+      radial-gradient(ellipse 130px 95px at 90% 15%, #2f6b3a33, transparent 70%),
+      radial-gradient(ellipse 160px 120px at 5% 90%, #5b2a8626, transparent 70%),
+      radial-gradient(ellipse at center, #f3e4bf, #dcc08a 100%); }
+  .tarjeta.actual { outline: 3px solid #e8a15a; }
+  .nombre { font: 600 13px/1.3 system-ui, sans-serif; color: #5e4126; display: flex; justify-content: space-between; gap: 8px; }
+  .nombre i { font-weight: 400; font-style: normal; color: #7a6040; }
+  .cab { text-align: center; font-size: 30px; line-height: 1.15; margin: 8px 0 2px; }
+  .ini { color: #b0182a; }
+  .h3 { font-size: 22px; border-bottom: 1px solid #8c6a3c; margin: 8px 0 4px; }
+  .larga { font-size: 19px; text-align: center; }
+  .cuerpo { font-family: "IM Fell English", serif; font-size: 15px; }
+  .caracteres { font-size: 17px; color: #5e4126; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Letras para los títulos</h1>
+  <p class="sub">Todas de licencia libre (OFL): cualquiera puede ir dentro de la app, como las de hoy. Cada tarjeta, sobre el
+    pergamino nuevo: la cabecera «Compra» con la inicial en carmín, el título de una nota, un nombre largo y los caracteres
+    del castellano (¿¡ñáéíóú). El texto de debajo sigue en IM Fell. La de hoy, recuadrada en naranja.</p>
+  <div class="rejilla" id="rejilla"></div>
+</main>
+<script>
+const letras = [
+  ['UnifrakturMaguntia', 'la de hoy: gótica de imprenta'],
+  ['Metamorphous', 'alquímica, de la maqueta'],
+  ['Almendra', 'caligráfica, de pluma'],
+  ['Almendra Display', 'caligráfica, sólo mayúsculas adornadas'],
+  ['Uncial Antiqua', 'uncial: los libros irlandeses'],
+  ['MedievalSharp', 'de pluma ancha, angulosa'],
+  ['Pirata One', 'gótica estrecha, más moderna'],
+  ['Grenze Gotisch', 'gótica legible'],
+  ['Fruktur', 'gótica gruesa, de cartel'],
+  ['Eagle Lake', 'caligrafía de cuento'],
+  ['Mystery Quest', 'de libro de hechizos, juguetona'],
+  ['Macondo', 'de manuscrito antiguo, irregular'],
+  ['Fondamento', 'cursiva de canciller, sobria'],
+  ['Jim Nightshade', 'a mano, alargada, misteriosa'],
+  ['Lancelot', 'de romance de caballería'],
+  ['New Rocker', 'gótica con ganchos, más dura'],
+  ['Cinzel Decorative', 'capitales romanas con adornos'],
+  ['Cormorant Unicase', 'elegante, mayúsculas y minúsculas mezcladas'],
+  ['IM Fell English SC', 'la del texto, en versalitas'],
+]
+document.getElementById('rejilla').innerHTML = letras.map(([f, d]) => `
+  <div class="tarjeta${f === 'UnifrakturMaguntia' ? ' actual' : ''}">
+    <div class="nombre">${f}<i>${d}</i></div>
+    <div style="font-family:'${f}', serif">
+      <div class="cab"><span class="ini">C</span>ompra</div>
+      <div class="h3"><span class="ini">P</span>ociones de luna</div>
+      <div class="larga"><span class="ini">I</span>ngredientes del aquelarre</div>
+      <div class="caracteres">¿Mañana? ¡Sí! · árbol, éter, ídolo, óleo, último</div>
+    </div>
+    <div class="cuerpo">Raíz de mandrágora. Hervir a luna llena.</div>
+  </div>`).join('')
+</script>
+</body>
+</html>

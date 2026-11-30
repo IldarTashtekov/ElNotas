@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimorio de mago — siete ideas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:ital@0;1&family=Almendra+Display&family=Cinzel+Decorative:wght@400;700&family=Grenze+Gotisch:wght@500;700&family=IM+Fell+English:ital@0;1&family=Metamorphous&family=Uncial+Antiqua&family=UnifrakturMaguntia&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1c130c; color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #b9a582; max-width: 75ch; margin: 0 0 8px; }
+  section { border-top: 1px solid #4a3522; margin-top: 34px; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 28px; }
+  .texto { flex: 1 1 300px; max-width: 520px; }
+  .texto h2 { font-size: 20px; margin: 0 0 6px; }
+  .texto p { color: #cdbb98; margin: 0 0 10px; }
+  .texto ul { color: #cdbb98; margin: 0 0 12px; padding-left: 20px; }
+  .paleta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .paleta span { width: 46px; height: 46px; display: grid; place-items: end center; font-size: 9px; padding-bottom: 2px; color: #fff; text-shadow: 0 0 2px #000; border: 1px solid #0006; }
+  .muestra { background: #f3e9d2; color: #2b1d0e; padding: 10px 14px; }
+  .muestra .g { font-size: 30px; line-height: 1.1; }
+  .ojo-aviso { color: #e8a15a; }
+
+  /* ── El móvil, común a todos ── */
+  .telefono { width: 330px; flex: none; background: #3b2416; padding: 10px; }
+  .pagina { position: relative; overflow: hidden; min-height: 560px; background: var(--papel); color: var(--tinta); font-family: var(--letra); font-size: 16px; padding: 0 16px 16px; }
+  .cab { position: relative; text-align: center; padding: 14px 0 10px; font-family: var(--titulo); font-size: 28px; line-height: 1.1; }
+  .cab .ini { color: var(--rubrica); }
+  .cab svg.orla { display: block; margin: 2px auto 0; }
+  .ocultos { display: flex; align-items: center; gap: 8px; border: 1px dashed var(--filete); padding: 4px 10px; color: var(--suave); font-size: 14px; margin: 6px 0 8px; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--filete-suave); }
+  .lista .vin { width: 16px; display: inline-grid; place-items: center; color: var(--rubrica); flex: none; }
+  .lista .tipo { margin-left: auto; font-style: italic; font-size: 12px; color: var(--suave); }
+  .nota { margin-top: 16px; }
+  .nota h3 { font-family: var(--titulo); font-weight: 400; font-size: 22px; margin: 0 0 4px; border-bottom: 1px solid var(--filete); }
+  .nota h3::first-letter { color: var(--rubrica); }
+  .linea { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+  .caja { width: 15px; height: 15px; border: 1.5px solid var(--tinta); display: grid; place-items: center; font-size: 11px; flex: none; }
+  .hecha { color: var(--suave); text-decoration: line-through var(--rubrica); }
+  .semana { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 16px; text-align: center; font-size: 14px; }
+  .semana b { font-weight: 400; color: var(--rubrica); font-size: 12px; }
+  .semana span { position: relative; padding: 6px 0; border-top: 1px solid var(--filete-suave); }
+  .semana .hoy::after { content: ""; position: absolute; inset: 2px 7px; border: 2px solid var(--rubrica); border-radius: 50%; }
+  .semana .ev::before { content: "✢"; position: absolute; right: 3px; top: 0; font-size: 9px; color: var(--rubrica); }
+  .margen { position: absolute; top: 0; bottom: 0; width: 18px; pointer-events: none; }
+  .margen.izq { left: 0; } .margen.der { right: 0; }
+
+  /* ── 0 · Lo de ahora, para comparar ── */
+  .t0 { --papel: #f6eedb; --tinta: #2b1d0e; --suave: #6b5236; --rubrica: #8b1e1a; --filete: #c9a86b; --filete-suave: #e0cfa8;
+        --letra: "IM Fell English", serif; --titulo: "UnifrakturMaguntia", serif; }
+
+  /* ── 1 · Herbolario Voynich ── */
+  .t1 { --papel: #f2ead2; --tinta: #3a2a17; --suave: #6e5a3c; --rubrica: #a8432a; --filete: #b8a070; --filete-suave: #ddd0ad;
+        --letra: "IM Fell English", serif; --titulo: "Almendra", serif; }
+  .t1 .pagina { background:
+      radial-gradient(ellipse 120px 90px at 88% 18%, #5b8a3a33, transparent 70%),
+      radial-gradient(ellipse 150px 110px at 10% 70%, #3f7fa62e, transparent 70%),
+      radial-gradient(ellipse 90px 70px at 70% 92%, #c99a3c33, transparent 70%), var(--papel); padding-left: 30px; }
+  .t1 .lista li:nth-child(1) .vin { color: #5b8a3a; } .t1 .lista li:nth-child(2) .vin { color: #3f7fa6; }
+  .t1 .lista li:nth-child(3) .vin { color: #a8432a; } .t1 .lista li:nth-child(4) .vin { color: #c99a3c; }
+  .t1 .cab .ini { color: #5b8a3a; }
+  .t1 .caja { border-color: #3f7fa6; background: #3f7fa61a; }
+  .t1 .semana .hoy::after { border-color: #5b8a3a; border-width: 3px; opacity: .8; }
+  .t1 .cifra { font-family: "Almendra", serif; font-style: italic; color: #6e5a3c99; font-size: 13px; letter-spacing: 1px; margin: 10px 0 0; }
+
+  /* ── 2 · Círculo de invocación ── */
+  .t2 { --papel: #e6cf9c; --tinta: #2e1a0b; --suave: #5e4126; --rubrica: #b0182a; --filete: #8c6a3c; --filete-suave: #c6a771;
+        --letra: "IM Fell English", serif; --titulo: "Metamorphous", serif; }
+  .t2 .pagina { background:
+      radial-gradient(circle 70px at 85% 30%, #8a5a2a30, transparent 70%),
+      radial-gradient(circle 110px at 15% 85%, #7a4a1a2a, transparent 70%),
+      radial-gradient(circle 50px at 40% 55%, #5a3a1a1c, transparent 70%),
+      radial-gradient(ellipse at center, #efdcae, #d7b97c 100%); padding-left: 26px; padding-right: 26px; }
+  .t2 .cab { font-size: 24px; padding-top: 26px; }
+  .t2 .cab svg.circulo { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); }
+  .t2 .lista .vin { color: #5b2a86; }
+  .t2 .ocultos { border-style: solid; border-color: #5b2a86; color: #5b2a86; }
+  .t2 .caja { border-radius: 50%; border-color: #5b2a86; }
+  .t2 .semana b { color: #5b2a86; }
+  .t2 .lunas { display: flex; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+
+  /* ── 3 · Tarot ── */
+  .t3 { --papel: #f4e8cc; --tinta: #111; --suave: #4a3a2a; --rubrica: #c8342b; --filete: #111; --filete-suave: #111;
+        --letra: "IM Fell English", serif; --titulo: "Grenze Gotisch", serif; }
+  .t3 .cab { margin: 12px 0 8px; border: 3px solid #111; background: #e8b520; font-weight: 700; padding: 6px 0 4px; }
+  .t3 .cab small { display: block; font-family: "IM Fell English", serif; font-size: 13px; letter-spacing: 3px; }
+  .t3 .lista li { border: 2px solid #111; margin-bottom: 5px; padding: 4px 8px; }
+  .t3 .lista li:nth-child(4n+1) { background: #c8342b; color: #fff; } .t3 .lista li:nth-child(4n+2) { background: #2a5caa; color: #fff; }
+  .t3 .lista li:nth-child(4n+3) { background: #3f8f4a; color: #fff; } .t3 .lista li:nth-child(4n) { background: #e9b99a; }
+  .t3 .lista li .vin, .t3 .lista li .tipo { color: inherit; }
+  .t3 .ocultos { border: 2px solid #111; background: #e9b99a; color: #111; }
+  .t3 .caja { border-width: 2px; background: #e8b520; }
+  .t3 .semana span { border: 1px solid #111; margin: 1px; }
+  .t3 .semana .hoy { background: #e8b520; } .t3 .semana .hoy::after { display: none; }
+
+  /* ── 4 · Alquimia ── */
+  .t4 { --papel: #f1ece0; --tinta: #1a1612; --suave: #5a5048; --rubrica: #b22222; --filete: #1a1612; --filete-suave: #d6cdbb;
+        --letra: "IM Fell English", serif; --titulo: "Uncial Antiqua", serif; }
+  .t4 .bandas { display: grid; grid-template-columns: repeat(4, 1fr); height: 8px; margin: 0 -16px; }
+  .t4 .cab { font-size: 26px; }
+  .t4 .lista .vin { font-size: 15px; }
+  .t4 .lista li:nth-child(1) .vin { color: #d4a017; } .t4 .lista li:nth-child(2) .vin { color: #8a8f96; }
+  .t4 .lista li:nth-child(3) .vin { color: #b22222; } .t4 .lista li:nth-child(4) .vin { color: #2e7d4f; }
+  .t4 .hecha { text-decoration-color: #b22222; color: #b22222; }
+  .t4 .caja { border-color: #1a1612; }
+  .t4 .semana .hoy::after { border-color: #d4a017; }
+
+  /* ── 5 · Cuaderno del aprendiz ── */
+  .t5 { --papel: #f7f1df; --tinta: #2b2a4a; --suave: #6a6680; --rubrica: #a0143c; --filete: #b9b2d0; --filete-suave: #dcd6ea;
+        --letra: "IM Fell English", serif; --titulo: "Almendra Display", serif; }
+  .t5 .pagina { background: repeating-linear-gradient(#f7f1df 0 25px, #c9d6ea 25px 26px); padding-left: 34px; }
+  .t5 .pagina::before { content: ""; position: absolute; left: 24px; top: 0; bottom: 0; border-left: 1px solid #d9748a; }
+  .t5 .lista li { border-bottom: none; }
+  .t5 .lista li:nth-child(1) { color: #1f6b3a; } .t5 .lista li:nth-child(2) { color: #5b2a86; }
+  .t5 .lista li:nth-child(3) { color: #a0143c; } .t5 .lista li:nth-child(4) { color: #1f4a8a; }
+  .t5 .lista .vin { color: inherit; }
+  .t5 .nota h3 { color: #5b2a86; border-bottom: none; }
+  .t5 .glosa { position: absolute; right: 8px; top: 196px; width: 80px; transform: rotate(-6deg); font-family: "Almendra", serif; font-style: italic; font-size: 12px; color: #a0143c; line-height: 1.2; }
+  .t5 .hecha { text-decoration: none; position: relative; }
+  .t5 .hecha svg { position: absolute; left: -2px; top: 2px; }
+
+  /* ── 6 · Astrolabio nocturno ── */
+  .t6 { --papel: #0f1f4a; --tinta: #efe3c2; --suave: #a9a6c4; --rubrica: #e2b94a; --filete: #c9a13b; --filete-suave: #2b3c74;
+        --letra: "IM Fell English", serif; --titulo: "Cinzel Decorative", serif; }
+  .t6 .pagina { background: radial-gradient(circle at 30% 20%, #1b3a8c, #0b1638 80%); }
+  .t6 .cab { font-size: 22px; letter-spacing: 1px; }
+  .t6 .lista .vin { color: #e2b94a; }
+  .t6 .caja { border-color: #e2b94a; color: #e2b94a; }
+  .t6 .hecha { text-decoration-color: #e2b94a; }
+
+  /* ── 7 · La mezcla: el círculo con las aguadas del Voynich ── */
+  .t7 { --papel: #ecdcb4; --tinta: #2e1a0b; --suave: #5e4126; --rubrica: #b0182a; --filete: #8c6a3c; --filete-suave: #cdb07a;
+        --letra: "IM Fell English", serif; --titulo: "Metamorphous", serif; }
+  .t7 .pagina { background:
+      radial-gradient(ellipse 130px 95px at 86% 22%, #5b8a3a40, transparent 70%),
+      radial-gradient(ellipse 160px 120px at 8% 78%, #3f7fa638, transparent 70%),
+      radial-gradient(circle 60px at 45% 58%, #7a4a1a1c, transparent 70%),
+      radial-gradient(ellipse at center, #f3e4bf, #dcc08a 100%); padding-left: 28px; }
+  .t7 .cab { font-size: 24px; padding-top: 26px; }
+  .t7 .cab svg.circulo { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); }
+  .t7 .lista li:nth-child(1) .vin { color: #5b8a3a; } .t7 .lista li:nth-child(2) .vin { color: #3f7fa6; }
+  .t7 .lista li:nth-child(3) .vin { color: #5b2a86; } .t7 .lista li:nth-child(4) .vin { color: #b0182a; }
+  .t7 .ocultos { border-style: solid; border-color: #5b2a86; color: #5b2a86; }
+  .t7 .caja { border-radius: 50%; border-color: #3f7fa6; background: #3f7fa61a; }
+  .t7 .semana .hoy::after { border-color: #5b8a3a; }
+  .t7 .lunas { display: flex; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Grimorio de mago — siete ideas</h1>
+  <p class="sub">La misma pantalla en todas: la ventana «Compra», un trozo de la nota «Pociones» y una semana del calendario.
+    Son bocetos para elegir rumbo, no el diseño final: los dibujos de verdad se harían a mano en SVG, como los de ahora.
+    La primera es lo que hay hoy, para comparar.</p>
+
+  <!-- ═══ 0 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>0 · Lo de ahora (libro medieval)</h2>
+      <p>Papel crema, tinta, bermellón y oro; gótica en los títulos. Ordenado, de copista.</p>
+    </div>
+    <div class="telefono t0"><div class="pagina" data-pantalla></div></div>
+  </section>
+
+  <!-- ═══ 1 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>1 · El herbolario Voynich</h2>
+      <p>El cuaderno de un botánico brujo: vitela clara con aguadas de acuarela que manchan fuera del trazo,
+        una enredadera que sube por el margen, una viñeta de hoja distinta en cada nota y líneas de escritura
+        inventada como adorno.</p>
+      <div class="paleta"><span style="background:#f2ead2;color:#3a2a17;text-shadow:none">vitela</span><span style="background:#5b8a3a">hoja</span><span style="background:#3f7fa6">agua</span><span style="background:#a8432a">óxido</span><span style="background:#c99a3c">ocre</span><span style="background:#3a2a17">tinta</span></div>
+      <div class="muestra"><div class="g" style="font-family:Almendra">Herbolario de Pociones</div>Almendra en los títulos; IM Fell en el texto.</div>
+    </div>
+    <div class="telefono t1"><div class="pagina" data-pantalla data-extra="voynich"></div></div>
+  </section>
+
+  <!-- ═══ 2 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>2 · El círculo de invocación</h2>
+      <p>El de tu imagen: pergamino tostado con manchas, todo trazado con regla y compás. El título, dentro de un círculo
+        con su pentáculo; las fases de la luna como separador; sigilos en los márgenes; las casillas, redondas como sellos.</p>
+      <div class="paleta"><span style="background:#e6cf9c;color:#2e1a0b;text-shadow:none">pergamino</span><span style="background:#2e1a0b">sepia</span><span style="background:#5b2a86">violeta</span><span style="background:#3c8d2f">veneno</span><span style="background:#b0182a">carmín</span><span style="background:#c9a13b">oro</span></div>
+      <div class="muestra"><div class="g" style="font-family:Metamorphous">Círculo de Pociones</div>Metamorphous en los títulos: de aire alquímico.</div>
+    </div>
+    <div class="telefono t2"><div class="pagina" data-pantalla data-extra="circulo"></div></div>
+  </section>
+
+  <!-- ═══ 3 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>3 · El tarot</h2>
+      <p>Colores planos y vivos con contorno de tinta gruesa, como un tarot antiguo pintado a mano. Cada ventana, una
+        carta con su número romano; cada fila, una placa de color. La que menos miedo tiene al color.</p>
+      <div class="paleta"><span style="background:#c8342b">rojo</span><span style="background:#2a5caa">azul</span><span style="background:#e8b520">amarillo</span><span style="background:#3f8f4a">verde</span><span style="background:#e9b99a;color:#111;text-shadow:none">carne</span><span style="background:#111">tinta</span></div>
+      <div class="muestra"><div class="g" style="font-family:'Grenze Gotisch';font-weight:700">Arcano de Pociones</div>Grenze Gotisch: una gótica más legible que la de hoy.</div>
+    </div>
+    <div class="telefono t3"><div class="pagina" data-pantalla data-extra="tarot"></div></div>
+  </section>
+
+  <!-- ═══ 4 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>4 · La alquimia</h2>
+      <p>Las cuatro fases de la Gran Obra en una banda arriba: nigredo, albedo, citrinitas, rubedo. Las viñetas son
+        símbolos de los planetas y los metales (en la app, dibujados por nosotros: aquí van como letras). Lo hecho
+        pasa a rubedo, en rojo.</p>
+      <div class="paleta"><span style="background:#1a1612">nigredo</span><span style="background:#f1ece0;color:#1a1612;text-shadow:none">albedo</span><span style="background:#d4a017">citrinitas</span><span style="background:#b22222">rubedo</span><span style="background:#2e7d4f">león verde</span></div>
+      <div class="muestra"><div class="g" style="font-family:'Uncial Antiqua'">Opus de Pociones</div>Uncial Antiqua en los títulos.</div>
+    </div>
+    <div class="telefono t4"><div class="pagina" data-pantalla data-extra="alquimia"></div></div>
+  </section>
+
+  <!-- ═══ 5 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>5 · El cuaderno del aprendiz</h2>
+      <p>Menos solemne: el mago escribe con el tintero que pilla, así que cada cosa sale en una tinta (verde, violeta,
+        carmín, azul). Papel pautado con margen, glosas torcidas en el margen y lo hecho, tachado a mano de verdad.</p>
+      <div class="paleta"><span style="background:#f7f1df;color:#2b2a4a;text-shadow:none">papel</span><span style="background:#1f6b3a">verde</span><span style="background:#5b2a86">violeta</span><span style="background:#a0143c">carmín</span><span style="background:#1f4a8a">azul</span></div>
+      <div class="muestra"><div class="g" style="font-family:'Almendra Display'">Apuntes de Pociones</div>Almendra Display en los títulos.</div>
+    </div>
+    <div class="telefono t5"><div class="pagina" data-pantalla data-extra="aprendiz"></div></div>
+  </section>
+
+  <!-- ═══ 6 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>6 · El astrolabio nocturno</h2>
+      <p>Un mapa del cielo: lapislázuli hondo, oro y plata; las fases de la luna en el calendario y, en el diagrama,
+        las relaciones como constelaciones.</p>
+      <p class="ojo-aviso">Ojo: rompe la decisión cerrada «siempre en claro».</p>
+      <div class="paleta"><span style="background:#0f1f4a">noche</span><span style="background:#1b3a8c">lapislázuli</span><span style="background:#e2b94a">oro</span><span style="background:#c7cbd6;color:#0f1f4a;text-shadow:none">plata</span><span style="background:#efe3c2;color:#0f1f4a;text-shadow:none">pergamino</span></div>
+      <div class="muestra"><div class="g" style="font-family:'Cinzel Decorative'">Astra de Pociones</div>Cinzel Decorative en los títulos.</div>
+    </div>
+    <div class="telefono t6"><div class="pagina" data-pantalla data-extra="astro"></div></div>
+  </section>
+
+  <!-- ═══ 7 ═══ -->
+  <section>
+    <div class="texto">
+      <h2>7 · La mezcla: el círculo con las aguadas del Voynich (la que recomiendo)</h2>
+      <p>La geometría y los sigilos del 2, pero el pergamino menos tostado y con las manchas de acuarela verde y azul
+        del 1, y una viñeta de color distinto por fila. Mago, sin ser oscuro.</p>
+      <div class="paleta"><span style="background:#ecdcb4;color:#2e1a0b;text-shadow:none">pergamino</span><span style="background:#5b8a3a">hoja</span><span style="background:#3f7fa6">agua</span><span style="background:#5b2a86">violeta</span><span style="background:#b0182a">carmín</span><span style="background:#2e1a0b">sepia</span></div>
+      <div class="muestra"><div class="g" style="font-family:Metamorphous">Círculo de Pociones</div>Metamorphous en los títulos; IM Fell en el texto.</div>
+    </div>
+    <div class="telefono t7"><div class="pagina" data-pantalla data-extra="mezcla"></div></div>
+  </section>
+</main>
+
+<script>
+/* Pinta la misma pantalla en cada móvil, con los adornos de su idea. */
+const ojoCerrado = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 10c4 6 16 6 20 0"/><path d="M5 13.5 3.5 16M9.5 15.5 9 18.5M14.5 15.5 15 18.5M19 13.5 20.5 16"/></svg>'
+const hoja = '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M4 20C4 9 11 4 21 3c-1 10-6 17-17 17Zm0 0 9-9" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.6"/></svg>'
+const sigilo = (c) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M5 8l14 8M19 8 5 16"/></svg>`
+const pentaculo = (r, c) => {
+  const p = [...Array(5)].map((_, i) => { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; return `${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}` }).join(' ')
+  return `<svg class="circulo" width="120" height="66" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${c}" stroke-width="1" opacity=".55"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="43"/><polygon points="${p}"/></svg>`
+}
+const luna = (f, c) => `<svg width="14" height="14" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="${c}" stroke-width="1.3"/>${f === 0 ? `<circle cx="10" cy="10" r="8" fill="${c}"/>` : f === 4 ? '' : `<path d="M10 2a8 8 0 0 ${f < 2 ? 1 : 0} 0 16" fill="${c}"/>`}</svg>`
+const lunas = (c) => `<div class="lunas">${[0, 1, 2, 3, 4].map((f) => luna(f, c)).join('')}</div>`
+const tachon = '<svg width="140" height="14" viewBox="0 0 140 14" fill="none" stroke="#a0143c" stroke-width="1.6"><path d="M2 9c20-5 40 3 60-2s45 2 76-3M4 5c30 4 70-3 132 3"/></svg>'
+const enredadera = '<svg class="margen izq" width="18" height="560" viewBox="0 0 18 560" fill="none" stroke="#5b8a3a" stroke-width="1.6"><path d="M9 560C2 520 16 480 9 440S2 360 9 320 16 240 9 200 2 120 9 80 14 20 9 0"/>' +
+  [60, 150, 250, 340, 430, 510].map((y, i) => `<path d="M9 ${y}q${i % 2 ? 8 : -8} -10 ${i % 2 ? 9 : -9} -2" fill="#5b8a3a" fill-opacity=".45"/>`).join('') + '</svg>'
+const sigilosMargen = (c) => `<svg class="margen der" width="20" height="560" viewBox="0 0 20 560" fill="none" stroke="${c}" stroke-width="1.2" opacity=".6">` +
+  [80, 190, 300, 420, 520].map((y, i) => i % 2 ? `<path d="M4 ${y}h12M10 ${y - 6}v12M5 ${y - 5}l10 10"/>` : `<circle cx="10" cy="${y}" r="5"/><path d="M10 ${y - 5}v10"/>`).join('') + '</svg>'
+
+const filas = [['Pan', 'nota'], ['Huevos', 'nota'], ['Plano', 'diagrama'], ['Leche', 'nota']]
+const vinetas = {
+  t0: () => '❧', t1: () => hoja, t2: () => sigilo('#5b2a86'), t3: () => '✦', t4: (i) => ['☉', '☽', '♂', '♀'][i],
+  t5: () => '~', t6: (i) => ['✶', '✧', '✶', '✧'][i], t7: (i) => sigilo(['#5b8a3a', '#3f7fa6', '#5b2a86', '#b0182a'][i]),
+}
+const titulos = { t3: 'Compra' }
+
+for (const p of document.querySelectorAll('[data-pantalla]')) {
+  const t = p.parentElement.classList[1]
+  const extra = p.dataset.extra
+  const cab = extra === 'circulo' || extra === 'mezcla'
+    ? `${pentaculo(40, extra === 'circulo' ? '#5b2a86' : '#3f7fa6')}<span class="ini">C</span>ompra`
+    : extra === 'tarot' ? `<small>· XIII ·</small><span class="ini" style="color:#111">C</span>ompra`
+    : `<span class="ini">C</span>ompra`
+  const orla = extra === 'astro'
+    ? '<svg class="orla" width="160" height="14" viewBox="0 0 160 14" fill="none" stroke="#c9a13b"><path d="M0 7h60M100 7h60"/><circle cx="80" cy="7" r="5"/><circle cx="68" cy="7" r="1.5" fill="#c9a13b"/><circle cx="92" cy="7" r="1.5" fill="#c9a13b"/></svg>'
+    : ''
+  p.innerHTML =
+    (extra === 'alquimia' ? '<div class="bandas"><i style="background:#1a1612"></i><i style="background:#f1ece0;border-bottom:1px solid #1a1612"></i><i style="background:#d4a017"></i><i style="background:#b22222"></i></div>' : '') +
+    (extra === 'voynich' || extra === 'mezcla' ? enredadera : '') +
+    (extra === 'circulo' || extra === 'mezcla' ? sigilosMargen(extra === 'circulo' ? '#5b2a86' : '#5b8a3a') : '') +
+    `<div class="cab">${cab}${orla}</div>` +
+    (extra === 'circulo' || extra === 'mezcla' ? lunas(extra === 'circulo' ? '#5e4126' : '#3f7fa6') : '') +
+    `<div class="ocultos">${ojoCerrado} Ocultos (1)</div>` +
+    `<ul class="lista">${filas.map(([n, k], i) => `<li><span class="vin">${vinetas[t](i)}</span>${n}<span class="tipo">${k}</span></li>`).join('')}</ul>` +
+    `<div class="nota"><h3>Pociones</h3>
+      <div class="linea"><span class="caja"></span>Raíz de mandrágora</div>
+      <div class="linea"><span class="caja">✓</span><span class="hecha">${extra === 'aprendiz' ? tachon : ''}Plumas de grajo</span></div>
+      <div class="linea" style="padding-left:23px">Hervir a luna llena.</div></div>` +
+    (extra === 'aprendiz' ? '<div class="glosa">¡ojo! la mandrágora grita al sacarla</div>' : '') +
+    `<div class="semana">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => `<b>${d}</b>`).join('')}${[24, 25, 26, 27, 28, 29, 30].map((n) => `<span class="${n === 30 ? 'hoy' : ''} ${n === 26 ? 'ev' : ''}">${n}</span>`).join('')}</div>` +
+    (extra === 'voynich' ? '<p class="cifra">qokedy · daiin · shedy otaiin · chol</p>' : '') +
+    (extra === 'astro' ? '<svg width="290" height="60" viewBox="0 0 290 60" style="margin-top:10px" fill="#e2b94a" stroke="#e2b94a" stroke-width=".7" stroke-dasharray="2 3"><path d="M20 40 70 15 130 35 190 10 260 30" fill="none"/><circle cx="20" cy="40" r="2.5"/><circle cx="70" cy="15" r="3"/><circle cx="130" cy="35" r="2"/><circle cx="190" cy="10" r="3"/><circle cx="260" cy="30" r="2.5"/></svg>' : '')
+}
+</script>
+</body>
+</html>
