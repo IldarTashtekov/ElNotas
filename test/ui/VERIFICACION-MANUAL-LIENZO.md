@@ -99,7 +99,7 @@ directamente.
 - **C5.** **Doble toque en un pósit** abre su menú, con su texto de título: *Conectar · Editar ·
   Enlazar… · Marcar hecho · Borrar* (en un nodo-enlace, *Cambiar enlace* y *Quitar enlace* en vez de *Enlazar…*). *(Escritorio: también con clic derecho.)* *Conectar* se prueba en
   `VERIFICACION-MANUAL-RELACIONES.md`.
-- **C6.** **Marcar hecho** lo pone en **tinta suave, tachado en bermellón**; el menú dice entonces **Desmarcar hecho**.
+- **C6.** **Marcar hecho** lo pone en **tinta suave, tachado en carmín**; el menú dice entonces **Desmarcar hecho**.
 - **C7.** **Borrar** lo quita **sin preguntar**, y con él sus líneas.
 - **C8.** Un texto largo se parte en líneas y **el pósit crece hacia abajo**; el ancho no cambia.
 - **C9.** *(Con la consola.)* Borrar un pósit **deja de vigilarlo**: el lienzo no sigue

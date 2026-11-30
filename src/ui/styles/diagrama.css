@@ -196,7 +196,7 @@
     fill: var(--tinta);
   }
 }
-/* Las relaciones, en tinta; su texto, en cursiva bermellón. */
+/* Las relaciones, en tinta; su texto, en cursiva carmín. */
 .relacion {
   & .linea {
     fill: none;
@@ -221,7 +221,7 @@
   }
   /* El texto, centrado sobre la línea y con un halo del fondo para leerse si cruza otra. */
   & .etiqueta {
-    fill: var(--bermellon);
+    fill: var(--carmin);
     font: italic 0.85rem var(--letra-libro);
     paint-order: stroke;
     stroke: var(--papel);
@@ -265,10 +265,10 @@
       color: var(--apagado);
     }
   }
-  /* Hecho, como una casilla marcada: tinta suave, tachado en bermellón. */
+  /* Hecho, como una casilla marcada: tinta suave, tachado en carmín. */
   &.hecho .texto {
     color: var(--tinta-suave);
-    text-decoration: line-through var(--bermellon);
+    text-decoration: line-through var(--carmin);
   }
   /* Marcado en el modo de seleccionar, como una fila elegida de la lista. */
   &.marcado {

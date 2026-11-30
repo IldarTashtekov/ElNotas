@@ -215,9 +215,9 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
   adaptador, sin core ni versión; guardar una sección no pisa las otras. Las capas, fuera: dónde se está, no cómo se ve.
 
 **Aspecto**
-- **Grimorio de mago antes que medieval:** papel crema, tinta, bermellón, oro, lapislázuli y verde; cuero alrededor. **Siempre en claro.**
-- Dos letras **en la app** (`assets/letras/`, OFL): gótica en los títulos, inicial bermellón; IM Fell en lo demás. Sin esquinas ni sombras. Nada se mueve.
-- Crear o confirmar, en **bloque de tinta**; borrar, en **bermellón lleno**; añadir, la cruz trebolada verde.
+- **Grimorio de mago antes que medieval:** pergamino, tinta, carmín, oro, lapislázuli, verde y violeta; cuero alrededor. **Siempre en claro.**
+- Dos letras **en la app** (`assets/letras/`, OFL): gótica en los títulos, inicial carmín; IM Fell en lo demás. Sin esquinas ni sombras. Nada se mueve.
+- Crear o confirmar, en **bloque de tinta**; borrar, en **carmín lleno**; añadir, la cruz trebolada verde.
 - Iconos dibujados en SVG, propios; **nunca un carácter que Android pinte como emoji**.
 - **Español o inglés, en ⚙**; de partida, el del navegador. Cambiarlo recarga. Los nombres por defecto, en el elegido
   («New Note»); lo ya creado no cambia. Días y meses con `Intl`. El `manifest`, sin traducir.

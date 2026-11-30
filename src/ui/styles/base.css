@@ -1,6 +1,7 @@
 /*
- * Lo de debajo de todo: los colores del grimorio (papel crema, tintas y las
- * cuatro de iluminar), sus dos letras y el aspecto por defecto de los elementos.
+ * Lo de debajo de todo: los colores del grimorio (pergamino, tintas y las
+ * de iluminar, con el carmín y el violeta), sus dos letras y el aspecto por
+ * defecto de los elementos.
  *
  * Va en la capa `base`, que pierde siempre contra cualquier regla con clase de
  * los otros ficheros. Los colores son variables: se cambian aquí y en ningún
@@ -38,20 +39,21 @@
     --ground: #050301;
     /* Lo que asoma alrededor de la página: las tapas del libro. */
     --cuero: #3b2416;
-    --papel: #f6eedb;
+    --papel: #ecdcb4;
     /* El papel algo más hondo: las filas, lo que se distingue del fondo. */
-    --papel-hondo: #ecdfc0;
+    --papel-hondo: #e0cc9c;
     --tinta: #2b1d0e;
-    --tinta-suave: #6b5236;
+    --tinta-suave: #5e4126;
     /* Lo que ya no se puede tocar o no lleva a ninguna parte. */
-    --apagado: #8f7b60;
+    --apagado: #7a6546;
     /* Las líneas: bordes y separaciones. */
-    --filete: #c9a86b;
-    --filete-suave: #e0cfa8;
-    --bermellon: #8b1e1a;
+    --filete: #8c6a3c;
+    --filete-suave: #cdb07a;
+    --carmin: #b0182a;
+    --violeta: #5b2a86;
     --oro: #c9a13b;
     /* El oro bajo lo elegido: la fila, el foco. */
-    --oro-suave: #e8c977;
+    --oro-suave: #e2b955;
     --lapislazuli: #1b3a9c;
     --verde: #2f6b3a;
     /* La madera de los bastos de cerrar, con su contorno. */
@@ -84,7 +86,23 @@
     background: var(--cuero);
   }
   body {
-    background: var(--papel);
+    /* El pergamino, más tostado hacia los bordes, con dos aguadas (verde arriba a la derecha, violeta abajo a
+       la izquierda) y una mancha vieja. Baja con la página. */
+    background:
+      radial-gradient(ellipse 60% 35% at 86% 12%, color-mix(in srgb, var(--verde) 25%, transparent), transparent 70%),
+      radial-gradient(ellipse 65% 40% at 8% 88%, color-mix(in srgb, var(--violeta) 22%, transparent), transparent 70%),
+      radial-gradient(
+        circle 9rem at 45% 55%,
+        color-mix(in srgb, var(--madera-oscura) 7%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--papel) 85%, var(--oro-suave)),
+        var(--papel) 40%,
+        color-mix(in srgb, var(--papel) 80%, var(--madera)) 100%
+      ),
+      var(--papel);
     color: var(--tinta);
     font: 17px/1.45 var(--letra-libro);
     margin: 0 auto;
@@ -92,12 +110,12 @@
     min-height: 100dvh;
     padding: 0 1rem 1rem;
   }
-  /* El foco del teclado, recto y en bermellón: el del navegador es azul y redondo. */
+  /* El foco del teclado, recto y en carmín: el del navegador es azul y redondo. */
   :focus-visible {
-    outline: 2px solid var(--bermellon);
+    outline: 2px solid var(--carmin);
     outline-offset: 1px;
   }
-  /* Sobre un fondo de tinta, el bermellón no se ve: allí, oro. */
+  /* Sobre un fondo de tinta, el carmín no se ve: allí, oro. */
   .barra :focus-visible {
     outline-color: var(--oro);
   }
@@ -129,7 +147,7 @@
   .dibujo .lobulo {
     fill: var(--verde);
   }
-  /* Los pergaminos, iluminados: pliego crema con borde de oro, rodillos y pomos de oro. */
+  /* Los pergaminos, iluminados: pliego claro con borde de oro, rodillos y pomos de oro. */
   .dibujo-pergamino,
   .dibujo-plegado {
     & .pliego,
@@ -160,20 +178,20 @@
     }
     & .inicial {
       fill: none;
-      stroke: var(--bermellon);
+      stroke: var(--carmin);
       stroke-linejoin: round;
       stroke-width: 3;
     }
     & .union {
-      stroke: var(--bermellon);
+      stroke: var(--carmin);
     }
   }
-  /* Enrollado, atado con una cinta bermellón. Junto al texto del pliegue, con su aire. */
+  /* Enrollado, atado con una cinta carmín. Junto al texto del pliegue, con su aire. */
   .dibujo-plegado {
     margin-right: 0.35em;
 
     & .cinta {
-      fill: var(--bermellon);
+      fill: var(--carmin);
     }
   }
   /* El ojo, de trazo y en el color del texto. */
@@ -228,16 +246,16 @@
       stroke: var(--oro);
     }
   }
-  /* La calavera: el cráneo del color del texto, las cuencas del bermellón del botón. */
+  /* La calavera: el cráneo del color del texto, las cuencas del carmín del botón. */
   .dibujo-calavera {
     & .craneo {
       fill: currentColor;
     }
     & .cuenca {
-      fill: var(--bermellon);
+      fill: var(--carmin);
     }
     & .cuenca-raya {
-      stroke: var(--bermellon);
+      stroke: var(--carmin);
     }
   }
   /* La casilla puesta y los romanos de «Ordenar», en el color del texto. */
@@ -251,14 +269,14 @@
   .dibujo-romanos .numeral {
     fill: currentColor;
   }
-  /* Lo del almanaque: la crucecita de los eventos y el círculo de hoy, en bermellón; el aspa de
+  /* Lo del almanaque: la crucecita de los eventos y el círculo de hoy, en carmín; el aspa de
      la rutina hecha, en el color del texto. */
   .dibujo-crucecita .brazo-cruz {
-    fill: var(--bermellon);
+    fill: var(--carmin);
   }
   .dibujo-circulo-hoy .trazo-hoy {
     fill: none;
-    stroke: var(--bermellon);
+    stroke: var(--carmin);
     stroke-linecap: round;
     stroke-width: 2;
   }

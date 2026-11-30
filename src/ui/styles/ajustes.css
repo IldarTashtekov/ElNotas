@@ -3,10 +3,10 @@
  * contenido (también el del «+» de las pestañas) y las acciones de una hoja.
  */
 
-/* Los rótulos, como las rúbricas de un códice: bermellón y versalitas, con un
+/* Los rótulos, como las rúbricas de un códice: carmín y versalitas, con un
    filete que se desvanece. */
 h2 {
-  color: var(--bermellon);
+  color: var(--carmin);
   font-family: var(--letra-libro);
   font-size: 1rem;
   font-variant: small-caps;
@@ -15,7 +15,7 @@ h2 {
   margin: 1.25rem 0 0.5rem;
 
   &::after {
-    background: linear-gradient(90deg, var(--bermellon), transparent);
+    background: linear-gradient(90deg, var(--carmin), transparent);
     content: "";
     display: block;
     height: 1px;
@@ -23,7 +23,7 @@ h2 {
   }
 }
 /* Los campos de ⚙ y de las hojas: una línea para escribir encima. Con el foco,
-   el oro debajo; el bermellón queda para lo que no vale. */
+   el oro debajo; el carmín queda para lo que no vale. */
 .vista-ajustes input,
 .hoja input,
 .hoja textarea {
@@ -91,7 +91,7 @@ h2 {
     touch-action: auto;
     user-select: text;
     -webkit-user-select: text;
-    color: var(--bermellon);
+    color: var(--carmin);
     flex-basis: 100%;
     font-family: var(--letra-libro);
     font-size: 0.85rem;
@@ -125,7 +125,7 @@ h2 {
   cursor: pointer;
 }
 ul.ajustes .secundario {
-  background: var(--bermellon) !important;
+  background: var(--carmin) !important;
   color: var(--papel) !important;
 }
 
@@ -174,11 +174,11 @@ ul.ajustes .secundario {
   font-size: 0.9rem;
   margin: 0 0 1.2rem;
 }
-/* En bermellón lleno, con la calavera en crema a la izquierda. */
+/* En carmín lleno, con la calavera del color del papel a la izquierda. */
 .borrar-todo {
   align-items: center;
-  background: var(--bermellon);
-  border: 1px solid var(--bermellon);
+  background: var(--carmin);
+  border: 1px solid var(--carmin);
   color: var(--papel);
   cursor: pointer;
   display: inline-flex;
@@ -201,15 +201,15 @@ ul.ajustes .secundario {
     text-align: left;
 
     &:not(.peligro)::before {
-      color: var(--bermellon);
+      color: var(--carmin);
       content: "❧ " / "";
     }
     &:hover:not(.peligro) {
       background: var(--papel-hondo);
     }
     &.peligro {
-      background: var(--bermellon);
-      border-color: var(--bermellon);
+      background: var(--carmin);
+      border-color: var(--carmin);
       color: var(--papel);
       margin-top: 0.4rem;
       padding: 0.6rem 0.9rem;

@@ -105,7 +105,7 @@ Para cada sección, una nota nueva con el **pergamino grande** vale: nace vacía
 ## F. Marcar
 
 - **F1.** Tocar el **☐** marca y desmarca: la caja, de tinta, con el **✓** de tinta dentro, sin rellenarse. Una
-  marcada sale **en tinta suave y tachada en bermellón**.
+  marcada sale **en tinta suave y tachada en carmín**.
 - **F2.** **Ctrl/Cmd+Intro** con el cursor en una casilla la marca.
 - **F3.** Con **Tab** hasta el ☐, **Espacio** lo marca.
 - **F4.** Marcar una casilla **no marca a sus hijas**.
@@ -267,8 +267,8 @@ mira [la web](https://example.com) o www.example.com.
 
 - **N1.** Al abrir la nota, ninguna línea está activa y todas se ven formateadas: la **negrita**
   **más gruesa**, la *cursiva* inclinada, **sin ver los `**` ni los `*`**; el título
-  (`# `) en **gótica, con la inicial en bermellón**, algo mayor, con una **raya debajo** y sin el `# `; los enlaces
-  **en bermellón, subrayados de puntos**, y sin los corchetes ni el paréntesis; uno roto, apagado.
+  (`# `) en **gótica, con la inicial en carmín**, algo mayor, con una **raya debajo** y sin el `# `; los enlaces
+  **en carmín, subrayados de puntos**, y sin los corchetes ni el paréntesis; uno roto, apagado.
 - **N2.** `www.example.com.` se detecta **solo** como enlace, **sin el punto final** (el punto
   queda fuera del subrayado).
 - **N3.** Con `\*suelta\*` se ve `*suelta*`, con los asteriscos, **sin cursiva**: la barra invertida
@@ -489,7 +489,7 @@ Una nota con: texto `Compra semanal`; casilla `Fruta` con hijas `Manzanas` y `Pe
   barra**, sin que el dibujo se mueva, cada línea enseña a su izquierda una **manícula** que la señala, y
   «☐ Casilla», «↳ Anidar» y «Enlazar…» se apagan. Tocar una línea **no** pone el cursor ni abre el
   teclado, y no se selecciona texto.
-- **U2.** Tocar `Manzanas` y `Pagar luz` las elige (fondo de oro, la manícula en bermellón); tocar otra vez una la
+- **U2.** Tocar `Manzanas` y `Pagar luz` las elige (fondo de oro, la manícula en carmín); tocar otra vez una la
   suelta. Tocar la caja de una casilla elige la línea, **no** la marca.
 - **U3.** Arrastrar la manícula de `Pagar luz` (elegida) hasta debajo de `Compra semanal`, sin irse a la
   derecha: mientras se arrastra, las elegidas se ven apagadas y una **raya** enseña dónde caerán; al

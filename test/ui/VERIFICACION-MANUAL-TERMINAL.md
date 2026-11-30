@@ -37,23 +37,23 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
 
 ## T. El aspecto
 
-- **T1.** Todo es **tinta sobre papel crema**, con **cuero** a los lados cuando la ventana es más
+- **T1.** Todo es **tinta sobre pergamino**, más tostado hacia los bordes, con una aguada verde arriba a la derecha y otra violeta abajo a la izquierda, y **cuero** a los lados cuando la ventana es más
   ancha que la página; **sin esquinas redondeadas ni sombras**. Con el sistema en **modo oscuro**,
   igual: no hay versión oscura.
 - **T2.** Las dos letras **están cargadas**: en la consola,
   `[...document.fonts].filter(f => f.status === "loaded").map(f => f.family)` incluye **IM Fell
   English** y **UnifrakturMaguntia** (`document.fonts.check` no vale: da `true` también sin letra). El texto corrido va en
   la de imprenta antigua; los títulos de cabecera (General, Configuración, Calendario), en **gótica**,
-  con la **primera letra en bermellón** y algo mayor. **No hay líneas de barrido** ni nada que brille,
+  con la **primera letra en carmín** y algo mayor. **No hay líneas de barrido** ni nada que brille,
   y **nada se mueve ni parpadea**.
 - **T3.** Lo que crea o confirma va en **bloque de tinta** (fondo de tinta, letra crema): «+ Contexto»,
   «+ Nota nueva» y las barras de abajo. Nota nueva y diagrama nuevo, abajo a la derecha, son **dos
   pergaminos** dibujados, no bloques.
-- **T4.** Lo de borrar es un **bloque bermellón** con letra crema: «Borrar» en ⚙, «Borrar todo», el
+- **T4.** Lo de borrar es un **bloque carmín** con letra crema: «Borrar» en ⚙, «Borrar todo», el
   botón de la pregunta antes de borrar y la opción de borrar de una hoja. El aviso de guardado
-  detenido lleva el borde bermellón.
+  detenido lleva el borde carmín.
 - **T5.** Las pestañas con un nombre largo lo **cortan con «…»**, sin partirlo ni desbordar.
-- **T6.** El **foco del teclado** (tabulador) es un recuadro **bermellón**, recto, no el anillo azul
+- **T6.** El **foco del teclado** (tabulador) es un recuadro **carmín**, recto, no el anillo azul
   y redondo del navegador. Dentro de una barra de tinta, el recuadro es **oro**. Lo seleccionado con
   el ratón sale sobre **oro claro**. Lo apagado se distingue de la tinta y se lee: el «+» de las
   ventanas desactivado (al seleccionar), los días de otro mes en el calendario, los días sin marcar
@@ -67,21 +67,21 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
   «2026-11-08». Recargar: **sigue en inglés**. Volver a **Español**: recarga,
   **«noviembre de 2026»**, **L M X J V S D** y la gráfica en **día/mes** («2/11»). Pulsar el ya
   elegido **no recarga**.
-- **T12.** En ⚙, cada sección lleva su **rótulo en bermellón y versalitas** (Contextos, Idioma,
+- **T12.** En ⚙, cada sección lleva su **rótulo en carmín y versalitas** (Contextos, Idioma,
   Datos) con un **filete rojo que se desvanece** hacia la derecha. El campo de «Nuevo contexto» es
   **una línea** para escribir encima, sin caja, con el texto de ayuda en cursiva. **«Borrar todo»**,
-  en bermellón lleno, lleva a su izquierda una **calavera** dibujada en crema; ningún otro botón la
+  en carmín lleno, lleva a su izquierda una **calavera** dibujada en crema; ningún otro botón la
   lleva.
 - **T13.** Las **hojas** que suben desde abajo (la cruz de las cintas, la pregunta antes de borrar,
-  el ⋮ de un nodo) son papel crema con **doble filete de tinta**: uno grueso arriba y otro fino por
+  el ⋮ de un nodo) son pergamino con **doble filete de tinta**: uno grueso arriba y otro fino por
   dentro, sin el asa de antes. El título, si lo lleva (no la pregunta antes de borrar), va en
-  **gótica con la inicial en bermellón**; los demás rótulos de dentro (el día en el calendario, el
+  **gótica con la inicial en carmín**; los demás rótulos de dentro (el día en el calendario, el
   nombre de una rutina, «Evento nuevo» en su formulario), rúbricas rojas en versalitas. Las opciones
   que se eligen llevan una **❧ roja** delante, y los rótulos de grupo («Notas:», «Diagramas:») son
   rúbricas rojas pequeñas, **sin caja**. Un nombre larguísimo, con espacios o sin ellos, se corta
   con «…» en una línea y la hoja **no se desliza de lado**. Los campos (también los del formulario
   de un evento) son **una línea** de tinta, con un **fondo de oro claro** al escribir; en «Enlazar», una dirección que no
-  vale se marca en **bermellón**. Crear sigue en bloque de tinta y borrar en bermellón lleno.
+  vale se marca en **carmín**. Crear sigue en bloque de tinta y borrar en carmín lleno.
 
 ## G. Que los toques sigan llegando
 

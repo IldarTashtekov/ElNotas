@@ -48,10 +48,10 @@ lista con **dos ventanas** como mínimo (el General y otra).
 
 Con la ventana o la vista del calendario abierta, en el mes de hoy.
 
-- **B1.** Arriba, **«mes de año»** en gótica con la inicial en bermellón, entre dos **manículas** que
-  señalan a cada lado, y un botón **hoy**; debajo, las iniciales **L M X J V S D** en bermellón y la
+- **B1.** Arriba, **«mes de año»** en gótica con la inicial en carmín, entre dos **manículas** que
+  señalan a cada lado, y un botón **hoy**; debajo, las iniciales **L M X J V S D** en carmín y la
   rejilla de lunes a domingo, sin cajas: los días, sobre el papel, separados por un filete arriba.
-  **Hoy** lleva un **círculo bermellón** trazado a mano alrededor del número. Los días de los meses
+  **Hoy** lleva un **círculo carmín** trazado a mano alrededor del número. Los días de los meses
   vecinos que completan la primera y la última fila salen **apagados**.
 - **B2.** La manícula de la **derecha** y la de la **izquierda** cambian de mes (también a través del fin de año). **hoy** vuelve al mes de
   hoy y, estando ya en él, **no hace nada** (sale apagado).
@@ -61,7 +61,7 @@ Con la ventana o la vista del calendario abierta, en el mes de hoy.
   y **Guardar**, y encima **Volver al día** con una manícula que señala a la izquierda, que vuelve a
   la lista del día sin guardar. Guardar con el motivo vacío crea un evento «Evento».
 - **B5.** Tras guardar, la hoja vuelve a la lista del día con el evento; en la rejilla el día lleva una
-  **crucecita bermellón** arriba a la derecha del número.
+  **crucecita carmín** arriba a la derecha del número.
 - **B6.** Un evento **con hora** sale como «18:00 Cena»; los de **todo el día** primero y luego por
   hora.
 - **B7.** Un **día** o una **hora** mal escritos no guardan: sale en rojo «Pon un día válido.» o «Pon
@@ -119,7 +119,7 @@ Bajo la rejilla, la pestaña **Rutinas** (la otra es **Eventos**). Hace falta al
 y otra sin ella; hoy es miércoles 28 de octubre de 2026.
 
 - **E1.** Bajo el mes hay dos pestañas, **Eventos** y **Rutinas**, sin caja: la elegida, en tinta y
-  subrayada en bermellón; la otra, en tinta suave. Sólo se ve la lista de la elegida. La de rutinas lleva **+ Rutina** y, con rutinas, una **tabla**: una cabecera con L M X J V
+  subrayada en carmín; la otra, en tinta suave. Sólo se ve la lista de la elegida. La de rutinas lleva **+ Rutina** y, con rutinas, una **tabla**: una cabecera con L M X J V
   S D y el número de cada día (hoy resaltado) y una fila por rutina con su nombre, siete casillas y
   «n/meta» (o «n» sin meta). Sin redondas, sin ⋮ y sin desplegables.
 - **E1b.** **La columna de hoy se ve de arriba abajo:** su cabecera y su casilla en **cada fila**
@@ -605,4 +605,15 @@ E4   ✅ — el aspa al marcar hoy, y se quita; el día por llegar no se marca
 E5   ✅ — borde de tinta en los días de la tocada; en Eventos, ninguno y las crucecitas
 E6b  ✅
 E6c  ✅ — el 28 de octubre, con borde de tinta y el número apagado, sin resplandor
+```
+
+```
+Fecha:        2026-11-30
+Quién:        el verificador, en el panel (Chrome 156), 390 px
+Commit:       3c378df, con el pergamino y la paleta del mago sin comitear
+Pasos:        sólo los de color
+
+B1   ✅ — iniciales, círculo de hoy y la inicial del mes en carmín (#b0182a)
+B5   ✅ — las crucecitas del 1 y el 5 de diciembre, en carmín
+E1   ✅ — la pestaña elegida, subrayada en carmín; la otra, en tinta suave
 ```

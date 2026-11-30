@@ -261,7 +261,7 @@ En el móvil, con el **borrar del teclado** (es también ED-H2).
 ### Marcar
 
 - **ED-F1.** Tocar el **☐** marca y desmarca: el **✓** de tinta, sin rellenar la caja. Una marcada sale
-  **en tinta suave y tachada en bermellón**.
+  **en tinta suave y tachada en carmín**.
 - **ED-F2.** 💻 **Ctrl/Cmd+Intro** con el cursor en una casilla la marca.
 - **ED-F3.** 💻 Con **Tab** hasta el ☐, **Espacio** lo marca.
 - **ED-F4.** Marcar una casilla **no marca a sus hijas**.

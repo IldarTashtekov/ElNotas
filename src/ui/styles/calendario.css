@@ -39,7 +39,7 @@
   text-align: center;
 
   &::first-letter {
-    color: var(--bermellon);
+    color: var(--carmin);
   }
 }
 .mes-flecha {
@@ -72,7 +72,7 @@
   grid-template-rows: repeat(6, max(2rem, calc((50vh - 6.5rem) / 6)));
 }
 .mes-dias span {
-  color: var(--bermellon);
+  color: var(--carmin);
   font-size: 0.8rem;
   text-align: center;
 }
@@ -92,7 +92,7 @@
 .dia.fuera {
   color: var(--apagado);
 }
-/* Un día con eventos lleva una crucecita bermellón arriba a la derecha. */
+/* Un día con eventos lleva una crucecita carmín arriba a la derecha. */
 .dia-marca {
   line-height: 0;
   position: absolute;
@@ -109,7 +109,7 @@
   outline: 2px solid var(--tinta);
   outline-offset: -3px;
 }
-/* Hoy, rodeado a mano en bermellón, sobre el número. */
+/* Hoy, rodeado a mano en carmín, sobre el número. */
 .dibujo-circulo-hoy {
   height: 2rem;
   left: 50%;
@@ -231,7 +231,7 @@
   font-size: 0.85rem;
 }
 .evento-hoja .problema {
-  color: var(--bermellon);
+  color: var(--carmin);
   margin: 0;
 }
 
@@ -320,9 +320,9 @@
   flex: 1;
   padding: 0.4rem;
 }
-/* La elegida, en tinta y subrayada en bermellón. */
+/* La elegida, en tinta y subrayada en carmín. */
 .pestana[aria-selected="true"] {
-  border-bottom-color: var(--bermellon);
+  border-bottom-color: var(--carmin);
   color: var(--tinta);
 }
 
@@ -420,13 +420,13 @@
   vertical-align: -0.15em;
   width: 1rem;
 }
-/* La columna de hoy, más clara de arriba abajo; en la fila tocada o levantada, que ya llevan ese fondo, un tono más. */
+/* La columna de hoy, en oro de arriba abajo; en la fila tocada o levantada, que ya llevan ese fondo, un tono más. */
 .rutina-dia.hoy {
   background: var(--oro-suave);
 }
 .rutina-fila.tocada .rutina-dia.hoy,
 .rutina-fila.levantada .rutina-dia.hoy {
-  background: var(--filete);
+  background: color-mix(in srgb, var(--filete) 35%, var(--oro-suave));
 }
 /* Sobre ese tono, el «·» apagado no se leería. */
 .rutina-fila.tocada .rutina-dia.hoy:not(.marcado),

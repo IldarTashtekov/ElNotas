@@ -83,7 +83,7 @@ En escritorio, «doble toque» es doble clic, y el **clic derecho** abre los mis
 ## D. El texto de la línea
 
 - **D1.** **Texto** pone un campo en el **medio de la línea**. Escribir e **Intro**: el texto
-  sale **a lo largo** de la línea, centrado y un poco por encima, **en cursiva bermellón**.
+  sale **a lo largo** de la línea, centrado y un poco por encima, **en cursiva carmín**.
 - **D2.** ⚠️ En una línea que va **de derecha a izquierda**, el texto se lee **derecho**, no boca
   abajo.
 - **D3.** **Escape** descarta; tocar fuera guarda; **vaciar** el campo y guardar quita el texto.

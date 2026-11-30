@@ -110,7 +110,7 @@
   scrollbar-width: none;
 
   & :focus-visible {
-    outline-color: var(--bermellon);
+    outline-color: var(--carmin);
   }
   & button {
     color: var(--tinta);

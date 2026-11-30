@@ -96,7 +96,7 @@
   & .dibujo-arco.nombre {
     font-size: 1.1rem;
   }
-  /* Los bastos, abajo, sobre la punta: pequeños y en crema. */
+  /* Los bastos, abajo, sobre la punta: pequeños y del color del papel. */
   & .cerrar {
     background: none;
     border: none;
@@ -172,7 +172,7 @@
     opacity: 0.4;
   }
 }
-/* Los títulos, en gótica, con la primera letra en bermellón y algo mayor, como una inicial. */
+/* Los títulos, en gótica, con la primera letra en carmín y algo mayor, como una inicial. */
 .titulo {
   flex: 1;
   font-family: var(--letra-gotica);
@@ -187,7 +187,7 @@
   white-space: nowrap;
 }
 .titulo::first-letter {
-  color: var(--bermellon);
+  color: var(--carmin);
   font-size: 1.25em;
 }
 input.titulo {
@@ -241,11 +241,11 @@ input.titulo {
     }
   }
   &:focus-visible {
-    outline: 2px solid var(--bermellon);
+    outline: 2px solid var(--carmin);
     outline-offset: -2px;
   }
   & .vineta {
-    color: var(--bermellon);
+    color: var(--carmin);
     flex: none;
     text-align: center;
     width: 1rem;
@@ -271,7 +271,7 @@ input.titulo {
   height: 1.05rem;
   width: 1.05rem;
 }
-/* La elegida, sobre oro; su manícula, en bermellón, más abajo. */
+/* La elegida, sobre oro; su manícula, en carmín, más abajo. */
 .notas li.seleccionada {
   background: var(--oro-suave);
 }
@@ -307,7 +307,7 @@ input.titulo {
   touch-action: none;
 }
 .notas.reordenable li.seleccionada .asa {
-  color: var(--bermellon);
+  color: var(--carmin);
 }
 .notas li.levantada {
   background: var(--oro-suave);
@@ -399,7 +399,7 @@ ul.ajustes > li {
   padding: 0.25rem 1rem;
 }
 .aviso-guardado {
-  border-left-color: var(--bermellon);
+  border-left-color: var(--carmin);
   position: sticky;
   top: 0.5rem;
   z-index: 2;

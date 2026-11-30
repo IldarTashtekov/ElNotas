@@ -257,7 +257,7 @@ Con Compra con cinco elementos, alguno oculto:
 
 - **L1.** En la selección de un contexto, **cada fila** lleva una **manícula** (la mano que
   señala de los códices) a la derecha, apuntando a la fila; la de una fila elegida, sobre oro, en
-  **bermellón**. Fuera de la
+  **carmín**. Fuera de la
   selección, no. En la selección del **General** y en la lista de los **ocultos**, tampoco.
 - **L2.** Con la selección, la fila «Ocultos (n)» **se queda en su sitio**, apagada: la lista
   **no sube** al entrar en la selección.

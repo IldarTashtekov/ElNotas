@@ -49,9 +49,9 @@
     & .md-cursiva {
       font-style: italic;
     }
-    /* El enlace, en bermellón y subrayado de puntos. */
+    /* El enlace, en carmín y subrayado de puntos. */
     & .md-enlace {
-      color: var(--bermellon);
+      color: var(--carmin);
       text-decoration: underline dotted;
       text-underline-offset: 0.2em;
     }
@@ -74,7 +74,7 @@
     & .md-roto {
       color: var(--apagado);
     }
-    /* El título, en gótica con la inicial en bermellón, como los de las cabeceras, y una raya debajo. */
+    /* El título, en gótica con la inicial en carmín, como los de las cabeceras, y una raya debajo. */
     &.md-titulo {
       border-bottom: 1px solid var(--filete);
       font-family: var(--letra-gotica);
@@ -82,7 +82,7 @@
       font-weight: 400;
 
       &::first-letter {
-        color: var(--bermellon);
+        color: var(--carmin);
       }
     }
     /* La activa, la que se ve en crudo: con una pauta de oro debajo. */
@@ -111,10 +111,10 @@
   place-items: center;
   width: 1.05rem;
 }
-/* Marcada: el texto en tinta suave, tachado en bermellón. */
+/* Marcada: el texto en tinta suave, tachado en carmín. */
 .linea.marcada > .texto {
   color: var(--tinta-suave);
-  text-decoration: line-through var(--bermellon);
+  text-decoration: line-through var(--carmin);
 }
 .hijas {
   flex-basis: 100%;
@@ -146,7 +146,7 @@
     background: var(--oro-suave);
   }
   & .linea.elegida > .asa {
-    color: var(--bermellon);
+    color: var(--carmin);
   }
   & .linea.moviendo {
     opacity: 0.4;
@@ -209,8 +209,8 @@
 
     /* Lo que se pegó no es una dirección: sólo se marca, sin mensaje. */
     &.invalido {
-      background: color-mix(in srgb, var(--bermellon) 12%, transparent);
-      border-color: var(--bermellon);
+      background: color-mix(in srgb, var(--carmin) 12%, transparent);
+      border-color: var(--carmin);
     }
   }
   & button {
