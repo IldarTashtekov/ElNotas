@@ -26,10 +26,10 @@
 }
 @font-face {
   font-display: swap;
-  font-family: "UnifrakturMaguntia";
+  font-family: "IM Fell English SC";
   font-style: normal;
   font-weight: 400;
-  src: url("../../../assets/letras/UnifrakturMaguntia-Regular.woff2") format("woff2");
+  src: url("../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2");
 }
 
 @layer base {
@@ -72,7 +72,7 @@
     /* Lo que oscurece la página bajo una hoja. */
     --velo: rgb(43 29 14 / 0.45);
     --letra-libro: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
-    --letra-gotica: "UnifrakturMaguntia", "IM Fell English", serif;
+    --letra-titulos: "IM Fell English SC", "IM Fell English", serif;
   }
   * {
     box-sizing: border-box;

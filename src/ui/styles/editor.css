@@ -74,10 +74,10 @@
     & .md-roto {
       color: var(--apagado);
     }
-    /* El título, en gótica con la inicial en carmín, como los de las cabeceras, y una raya debajo. */
+    /* El título, en versalitas con la inicial en carmín, como los de las cabeceras, y una raya debajo. */
     &.md-titulo {
       border-bottom: 1px solid var(--filete);
-      font-family: var(--letra-gotica);
+      font-family: var(--letra-titulos);
       font-size: 1.3em;
       font-weight: 400;
 

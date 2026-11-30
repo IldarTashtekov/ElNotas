@@ -48,7 +48,7 @@ lista con **dos ventanas** como mínimo (el General y otra).
 
 Con la ventana o la vista del calendario abierta, en el mes de hoy.
 
-- **B1.** Arriba, **«mes de año»** en gótica con la inicial en carmín, entre dos **manículas** que
+- **B1.** Arriba, **«mes de año»** en versalitas con la inicial en carmín, entre dos **manículas** que
   señalan a cada lado, y un botón **hoy**; debajo, las iniciales **L M X J V S D** en carmín y la
   rejilla de lunes a domingo, sin cajas: los días, sobre el papel, separados por un filete arriba.
   **Hoy** lleva un **círculo carmín** trazado a mano alrededor del número. Los días de los meses

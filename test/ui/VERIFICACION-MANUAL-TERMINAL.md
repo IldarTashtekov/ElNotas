@@ -42,8 +42,8 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
   igual: no hay versión oscura.
 - **T2.** Las dos letras **están cargadas**: en la consola,
   `[...document.fonts].filter(f => f.status === "loaded").map(f => f.family)` incluye **IM Fell
-  English** y **UnifrakturMaguntia** (`document.fonts.check` no vale: da `true` también sin letra). El texto corrido va en
-  la de imprenta antigua; los títulos de cabecera (General, Configuración, Calendario), en **gótica**,
+  English** e **IM Fell English SC** (`document.fonts.check` no vale: da `true` también sin letra). El texto corrido va en
+  la de imprenta antigua; los títulos de cabecera (General, Configuración, Calendario), en **versalitas** (IM Fell English SC),
   con la **primera letra en carmín** y algo mayor. **No hay líneas de barrido** ni nada que brille,
   y **nada se mueve ni parpadea**.
 - **T3.** Lo que crea o confirma va en **bloque de tinta** (fondo de tinta, letra crema): «+ Contexto»,
@@ -75,7 +75,7 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
 - **T13.** Las **hojas** que suben desde abajo (la cruz de las cintas, la pregunta antes de borrar,
   el ⋮ de un nodo) son pergamino con **doble filete de tinta**: uno grueso arriba y otro fino por
   dentro, sin el asa de antes. El título, si lo lleva (no la pregunta antes de borrar), va en
-  **gótica con la inicial en carmín**; los demás rótulos de dentro (el día en el calendario, el
+  **versalitas en tinta, con la inicial en carmín**; los demás rótulos de dentro (el día en el calendario, el
   nombre de una rutina, «Evento nuevo» en su formulario), rúbricas rojas en versalitas. Las opciones
   que se eligen llevan una **❧ roja** delante, y los rótulos de grupo («Notas:», «Diagramas:») son
   rúbricas rojas pequeñas, **sin caja**. Un nombre larguísimo, con espacios o sin ellos, se corta
@@ -97,7 +97,7 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
 - **T7.** *(Móvil.)* **Publicar, desinstalar y reinstalar**: la **pantalla de carga es negra**, no
   azul (hasta que llegue el icono nuevo). Las barras del sistema salen con el color del sistema.
 - **T11.** *(Móvil, la PWA instalada y la app de Android.)* **Sin conexión** (modo avión), abrir la
-  app: los títulos siguen en **gótica** y el texto en la letra de imprenta, no en la del sistema.
+  app: los títulos siguen en **versalitas** y el texto en la letra de imprenta, no en la del sistema.
 
 ---
 
@@ -156,4 +156,14 @@ T5  ✅ — «…» sin desbordar; «contexto» activa sale «con…», como en 
 T6  ✅ — foco bermellón y recto; lo elegido sobre oro; lo apagado se distingue (el apagado se oscureció después)
 T10 ✅ parcial — idioma ida y vuelta; sin comprobar la gráfica de rutinas ni la lista de eventos
 G1  ✅ con el ratón del panel; con el dedo, pendiente del usuario
+```
+
+```
+Fecha:        2026-11-30
+Quién:        el verificador, en el panel (Chrome 156), 390 px
+Commit:       3b8e99c, con los títulos en versalitas sin comitear
+Pasos:        T2, T13
+
+T2   ✅ — cargadas IM Fell English e IM Fell English SC; títulos en versalitas, inicial carmín y mayor
+T13  ✅ — «Añadir ventana» en versalitas con la A carmín; rúbricas rojas; «Borrar» en carmín lleno
 ```

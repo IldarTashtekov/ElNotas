@@ -34,7 +34,7 @@
 }
 .mes-titulo {
   flex: 1;
-  font-family: var(--letra-gotica);
+  font-family: var(--letra-titulos);
   font-size: 1.35rem;
   text-align: center;
 

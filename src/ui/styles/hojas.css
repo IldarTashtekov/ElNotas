@@ -38,11 +38,11 @@
   padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom));
   width: 100%;
 
-  /* El título de la hoja, en gótica con la inicial en carmín, como los de la
+  /* El título de la hoja, en versalitas de tinta con la inicial en carmín, como los de la
      cabecera. Los demás `h2` de dentro (un día, una rutina) son rúbricas. */
   & .hoja-titulo {
     color: var(--tinta);
-    font-family: var(--letra-gotica);
+    font-family: var(--letra-titulos);
     font-size: 1.4rem;
     font-variant: normal;
     letter-spacing: 0;

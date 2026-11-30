@@ -267,7 +267,7 @@ mira [la web](https://example.com) o www.example.com.
 
 - **N1.** Al abrir la nota, ninguna línea está activa y todas se ven formateadas: la **negrita**
   **más gruesa**, la *cursiva* inclinada, **sin ver los `**` ni los `*`**; el título
-  (`# `) en **gótica, con la inicial en carmín**, algo mayor, con una **raya debajo** y sin el `# `; los enlaces
+  (`# `) en **versalitas, con la inicial en carmín**, algo mayor, con una **raya debajo** y sin el `# `; los enlaces
   **en carmín, subrayados de puntos**, y sin los corchetes ni el paréntesis; uno roto, apagado.
 - **N2.** `www.example.com.` se detecta **solo** como enlace, **sin el punto final** (el punto
   queda fuera del subrayado).

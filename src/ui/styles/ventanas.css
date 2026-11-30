@@ -172,10 +172,10 @@
     opacity: 0.4;
   }
 }
-/* Los títulos, en gótica, con la primera letra en carmín y algo mayor, como una inicial. */
+/* Los títulos, en versalitas, con la primera letra en carmín y algo mayor, como una inicial. */
 .titulo {
   flex: 1;
-  font-family: var(--letra-gotica);
+  font-family: var(--letra-titulos);
   font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.2;
