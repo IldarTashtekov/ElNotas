@@ -221,7 +221,7 @@ input.titulo {
 .notas {
   gap: 0;
 }
-/* Cada entrada: la viñeta roja, el nombre, una línea de puntos y el tipo en cursiva. */
+/* Cada entrada: el sigilo, el nombre, una línea de puntos y el tipo en cursiva. */
 .notas li {
   align-items: baseline;
   border-bottom: 1px solid var(--filete-suave);
@@ -244,11 +244,22 @@ input.titulo {
     outline: 2px solid var(--carmin);
     outline-offset: -2px;
   }
+  /* El sigilo, de un color fijo por elemento: verde, lapislázuli, violeta o carmín. */
   & .vineta {
-    color: var(--carmin);
+    color: var(--verde);
     flex: none;
     text-align: center;
-    width: 1rem;
+    width: 1.2em;
+
+    &[data-tinte="2"] {
+      color: var(--lapislazuli);
+    }
+    &[data-tinte="3"] {
+      color: var(--violeta);
+    }
+    &[data-tinte="4"] {
+      color: var(--carmin);
+    }
   }
   & .puntos {
     border-bottom: 1px dotted var(--tinta-suave);

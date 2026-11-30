@@ -13,6 +13,7 @@ import { diagramRef, noteRef } from "#core/index"
 import type { WindowRef, WindowsLayout } from "./windows.js"
 import { sameWindow } from "./windows.js"
 import { textos } from "./textos/idioma.js"
+import { tinteDe } from "./tinte.js"
 
 /** Una fila de la lista de una ventana: una nota o un diagrama, con su nombre. */
 export interface ListItem {
@@ -80,9 +81,7 @@ const RUEDA: ReadonlyArray<RibbonTint> = [1, 2, 3, 4, 5, 6]
  */
 export const ribbonTint = (ref: WindowRef): RibbonTint => {
   if (ref.kind === "general" || ref.kind === "calendar") return ref.kind
-  const clave: string = `${ref.kind}:${ref.id}`
-  const suma: number = [...clave].reduce((total: number, letra: string): number => total + letra.charCodeAt(0), 0)
-  return RUEDA[suma % RUEDA.length] ?? 1
+  return RUEDA[tinteDe(`${ref.kind}:${ref.id}`, RUEDA.length) - 1] ?? 1
 }
 
 export const windowTabs = (layout: WindowsLayout, state: AppState): ReadonlyArray<WindowTab> =>

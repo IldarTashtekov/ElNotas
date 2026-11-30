@@ -149,9 +149,11 @@ Con el General, el calendario y tres o cuatro contextos de ventana:
 
 Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
 
-- **E0.** La lista es **un índice**: cada fila, sin caja, con una **❧ roja** si es nota o una **⌘
-  roja** si es diagrama, el nombre, una **línea de puntos** y el tipo («nota», «diagrama») en
-  cursiva al final; un nombre largo se corta con «…» y el tipo sigue a la vista. Abajo a la
+- **E0.** La lista es **un índice**: cada fila, sin caja, con un **sigilo** delante (de nota, un
+  círculo con un asterisco; de diagrama, un círculo con un triángulo y un punto), el nombre, una **línea de puntos** y el tipo («nota», «diagrama») en
+  cursiva al final; un nombre largo se corta con «…» y el tipo sigue a la vista. Cada sigilo lleva un
+  color (verde, lapislázuli, violeta o carmín) que es **siempre el mismo para ese elemento**: no cambia
+  al reordenar, al recargar ni en otra ventana donde esté. Abajo a la
   derecha, en vez de dos «+», **dos pergaminos** de crear (renglones con la primera letra en rojo, y
   tres cartelas, la de arriba azul), cada uno con un **sello con la cruz verde**; el pequeño
   (diagrama), montado sobre la esquina de abajo a la izquierda del grande (nota).

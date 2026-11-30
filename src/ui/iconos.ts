@@ -1,7 +1,7 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el engranaje,
  * la cruz de añadir, el arco del calendario, los pergaminos, el ojo, la manícula,
- * la casilla puesta, los romanos de «Ordenar», lo del almanaque y la calavera.
+ * los sigilos de las viñetas, la casilla puesta, los romanos de «Ordenar», lo del almanaque y la calavera.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
  * lleva el botón), con la clase `dibujo dibujo-<nombre>`. Sus colores los pone
@@ -253,6 +253,25 @@ export const ojo = (abierto: boolean): SVGSVGElement =>
         trazo("M2 10c4 6 16 6 20 0", "ojo-trazo"),
         trazo("M5 13.5 3.5 16M9.5 15.5 9 18.5M14.5 15.5 15 18.5M19 13.5 20.5 16", "ojo-trazo"),
       )
+
+/** Las viñetas de las filas: un sigilo de nota, un círculo con un asterisco de tres trazos. */
+export const sigiloNota = (): SVGSVGElement =>
+  lienzo(
+    "sigilo-nota",
+    "0 0 24 24",
+    disco(12, 12, 9, "sigilo-trazo"),
+    trazo("M12 3v18M5 8l14 8M19 8 5 16", "sigilo-trazo"),
+  )
+
+/** Y el de diagrama: un círculo con un triángulo y un punto en medio. */
+export const sigiloDiagrama = (): SVGSVGElement =>
+  lienzo(
+    "sigilo-diagrama",
+    "0 0 24 24",
+    disco(12, 12, 9, "sigilo-trazo"),
+    trazo("M12 4.5 19 17H5Z", "sigilo-trazo"),
+    disco(12, 12.5, 1.6, "sigilo-punto"),
+  )
 
 /** La manícula de los márgenes de los códices: puño de camisa, mano cerrada y el índice estirado. */
 export const manicula = (hacia: "izquierda" | "derecha"): SVGSVGElement => {

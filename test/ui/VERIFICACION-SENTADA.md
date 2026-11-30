@@ -304,7 +304,7 @@ Hace falta **un contexto con alguna nota** y, para LZ-F2, **un segundo contexto*
   diagrama» y **entra** en él con el **nombre seleccionado**, listo para escribir encima. Escribir
   un nombre e Intro lo guarda.
 - **LZ-A2.** **✕ Salir** y **el atrás** vuelven a la ventana. El diagrama sale en la lista del
-  contexto, **detrás** de las notas, con una **⌘ roja** delante y
+  contexto, **detrás** de las notas, con el **sigilo de diagrama** delante y
   «diagrama» en cursiva al final. Tocarlo lo abre, ya sin
   el nombre en edición.
 - **LZ-A3.** En el **General**, el diagrama sale **mezclado con las notas, por nombre**.

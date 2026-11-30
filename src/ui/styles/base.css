@@ -194,6 +194,20 @@
       fill: var(--carmin);
     }
   }
+  /* Los sigilos de las viñetas, de trazo y en el color de la viñeta. */
+  .dibujo-sigilo-nota,
+  .dibujo-sigilo-diagrama {
+    & .sigilo-trazo {
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.6;
+    }
+    & .sigilo-punto {
+      fill: currentColor;
+    }
+  }
   /* El ojo, de trazo y en el color del texto. */
   .dibujo-ojo {
     & .ojo-trazo {

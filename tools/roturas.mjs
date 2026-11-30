@@ -957,6 +957,14 @@ export const ROTURAS = [
     prueba: "el tinte de una ventana no cambia al moverla ni al cerrar otra",
   },
   {
+    nombre: "ventanas: el tinte de una viñeta o una cinta no sale de su clave",
+    fichero: "src/ui/tinte.ts",
+    buscar: "% cuantos) + 1",
+    poner: "% cuantos) * 0 + 1",
+    caza: "pruebas",
+    prueba: "el tinte cae en la paleta y se reparte entre sus colores",
+  },
+  {
     nombre: "calendario: reconcileOrder copia siempre",
     fichero: "src/ui/calendarOrder.ts",
     buscar: "if (vivos.length === guardado.length && nuevos.length === 0) return guardado",
