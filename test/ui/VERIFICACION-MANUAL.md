@@ -157,6 +157,15 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
   derecha, en vez de dos «+», **dos pergaminos** de crear (renglones con la primera letra en rojo, y
   tres cartelas, la de arriba azul), cada uno con un **sello con la cruz verde**; el pequeño
   (diagrama), montado sobre la esquina de abajo a la izquierda del grande (nota).
+- **E0b.** **Los márgenes:** por el borde izquierdo de la página sube una **enredadera verde** con
+  hojas, y por el derecho van **sigilos sueltos**, más tenues (un círculo con su raya, una cruz con
+  un aspa). Están en el hueco de cada lado: **ninguna fila de la lista ni línea de una nota se monta
+  sobre ellos**. Lo que llega hasta el borde pasa **por encima** de ellos, y se toca como siempre:
+  las cintas, la raya de la cabecera, el arco y ⚙ (tocarlos por su lado del borde los abre), y los
+  pósits del lienzo al desplazarlo. Con una **nota**, un **diagrama** o **⚙** abiertos encima siguen
+  ahí, salvo al pie, donde la barra de abajo los tapa (también la de la selección); con una **hoja**
+  abierta, el velo los oscurece como al resto. Con la
+  ventana más ancha que la página, van en el borde de la página, no en el del cuero.
 - **E1.** El **pergamino grande** crea una «Nueva Nota» **en ese contexto** y entra en ella (desde
   Fase 4 · Notas). Desde el General la crea sin contexto: sale en el General y en ningún contexto.
 - **E2.** **Pulsación larga** (medio segundo) sobre una nota entra en modo selección y la marca.

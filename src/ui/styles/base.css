@@ -109,6 +109,41 @@
     max-width: 40rem;
     min-height: 100dvh;
     padding: 0 1rem 1rem;
+    /* Los márgenes van detrás de todo lo de la página: sin esto, detrás del fondo. */
+    position: relative;
+    z-index: 0;
+  }
+  /* Los márgenes iluminados, dentro del hueco de 1rem de cada lado: una enredadera verde con
+     hojas sube por la izquierda, y por la derecha, sigilos sueltos. Son adorno: ni se tocan ni
+     se mueven. La forma es una máscara; el color, el de la variable. */
+  body::before,
+  body::after {
+    bottom: 0;
+    content: "";
+    mask-repeat: repeat-y;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 1rem;
+    z-index: -1;
+  }
+  /* Sin máscara, el color saldría en dos franjas macizas: mejor sin márgenes. */
+  @supports (mask-image: none) {
+    body::before,
+    body::after {
+      background-color: var(--verde);
+    }
+  }
+  body::before {
+    left: 0;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='160' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M8 160 S14 120 8 80 S2 40 8 0'/%3E%3Cpath d='M9.5 112 q6 -10 6 -2 q-2 5 -6 2Z M6.5 34 q-6 -10 -6 -2 q2 5 6 2Z' fill='%23000' fill-opacity='.5' stroke-width='1'/%3E%3C/svg%3E");
+    mask-size: 1rem 10rem;
+  }
+  body::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='220' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'%3E%3Ccircle cx='8' cy='70' r='4.5'/%3E%3Cpath d='M8 65.5v9 M3 180h10 M8 175v10 M4 176l8 8'/%3E%3C/svg%3E");
+    mask-size: 1rem 13.75rem;
+    opacity: 0.65;
+    right: 0;
   }
   /* El foco del teclado, recto y en carmín: el del navegador es azul y redondo. */
   :focus-visible {
