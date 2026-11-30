@@ -20,7 +20,7 @@ import type { BackStack } from "./backStack.js"
 import type { Confirm } from "./sheet.js"
 import { elemento } from "./dom.js"
 import { dropIndex } from "./dropIndex.js"
-import { manicula, ojo, pergaminoDiagrama, pergaminoNota, pergaminoPlegado } from "./iconos.js"
+import { manicula, ojo, pergaminoDiagrama, pergaminoNota } from "./iconos.js"
 import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
 import {
   createDiagramIn,
@@ -156,9 +156,9 @@ export const createItemList = ({
   barra.className = "barra"
   barra.append(cuenta, papelera, mover, ocultar, destinos)
 
-  /* Abierta, la fila hace de título de la lista: el pergamino, desplegado, dice que la cierra. */
-  const enrollado: SVGSVGElement = pergaminoPlegado(false)
-  const desplegado: SVGSVGElement = pergaminoPlegado(true)
+  /* Abierta, la fila hace de título de la lista: el ojo, cerrado con la lista plegada y abierto dentro. */
+  const filaOjoCerrado: SVGSVGElement = ojo(false)
+  const filaOjoAbierto: SVGSVGElement = ojo(true)
   const textoOcultos: HTMLSpanElement = elemento("span")
   const filaOcultos: HTMLButtonElement = boton(
     "",
@@ -168,7 +168,7 @@ export const createItemList = ({
     },
     "fila-ocultos",
   )
-  filaOcultos.append(enrollado, desplegado, ojo(false), textoOcultos)
+  filaOcultos.append(filaOjoCerrado, filaOjoAbierto, textoOcultos)
 
   const element: HTMLElement = elemento("div")
   element.append(filaOcultos, lista, sinNotas, masDiagrama, mas, barra)
@@ -495,8 +495,8 @@ export const createItemList = ({
     filaOcultos.hidden = ocultos.length === 0
     filaOcultos.disabled = seleccionando
     filaOcultos.setAttribute("aria-expanded", viendoOcultos ? "true" : "false")
-    enrollado.toggleAttribute("hidden", viendoOcultos)
-    desplegado.toggleAttribute("hidden", !viendoOcultos)
+    filaOjoCerrado.toggleAttribute("hidden", viendoOcultos)
+    filaOjoAbierto.toggleAttribute("hidden", !viendoOcultos)
     setTextIfChanged(textoOcultos, textos.lista.ocultos(ocultos.length))
 
     barra.hidden = !seleccionando

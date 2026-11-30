@@ -337,8 +337,8 @@ input.titulo {
   content: "";
   height: 2px;
 }
-/* «Ocultos (n)», encima de la lista: una fila más tenue, y abierta, de título. El pergamino, enrollado
-   o desplegado, dice si está abierta. */
+/* «Ocultos (n)», encima de la lista: una fila más tenue, y abierta, de título. El ojo, cerrado o
+   abierto, dice si está abierta. */
 .fila-ocultos {
   align-items: center;
   background: none;
@@ -366,9 +366,6 @@ input.titulo {
     border-style: solid;
     border-color: var(--tinta);
     color: var(--tinta);
-  }
-  & .dibujo-plegado {
-    margin-right: 0;
   }
 }
 ul.ajustes > li {
