@@ -83,7 +83,9 @@ y recargar. En el móvil, borrar los datos del sitio desde los ajustes del naveg
 
 - **A1.** Recién limpio, al abrir se ve **una ventana: el General**, vacía: arriba, colgando del
   borde, sólo la **cinta granate del General** (activa: más larga, con los bastos abajo) y la **cruz
-  trebolada verde**; debajo, el título, el arco del calendario y el engranaje.
+  trebolada verde**; debajo, el título, el arco del calendario y el engranaje. Las cintas **cuelgan
+  sobre el título** y pueden taparlo un poco; el título, el arco y ⚙ responden igual al toque por
+  donde no los tapa una cinta.
 - **A2.** ⚙ → *Contextos* → crear «Compra». Vuelve a la ventana: **Compra no tiene ventana
   todavía** (crear un contexto no se la da).
 - **A3.** La cruz de las cintas → *Compra*: aparece la cinta **Compra**, al final y activa, sin
@@ -304,6 +306,24 @@ siempre.
 
 Una tabla por pasada. En *Resultado*: ✅, ❌ con lo que pasó, o «no se puede probar aquí» y por
 qué.
+
+### Pasada 6 — panel a 390 px, las cintas sobre el título (Fase 13)
+
+| | |
+|---|---|
+| Fecha | 2026-11-30 |
+| Quién | el verificador, en el panel (Chrome 156, emulando un móvil) |
+| Commit | `badd00c`, con las cintas sobre el título sin comitear |
+
+| Paso | Resultado |
+|---|---|
+| A1 | ✅ — la activa tapa el principio del título y el arco; lo que no tapa responde |
+| B1, B5 | ✅ |
+| D1, D4, D5 | 🔁 simulado — pulsación larga y rueda, bien; deslizar con el dedo y el menú del sistema, del usuario |
+| E7, I6 | ✅ |
+| Eventos / Rutinas del calendario | ✅ — responden al toque tras acotar la regla a las cintas |
+
+Notas: el arco y los bastos de salir, un 20 % mayores, siguen funcionando. Consola sin errores de la app.
 
 ### Pasada 5 — móvil, L7 y D (reordenar y pestañas, Fase 10)
 

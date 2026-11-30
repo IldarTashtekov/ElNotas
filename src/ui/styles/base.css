@@ -172,6 +172,13 @@
     vertical-align: -0.25em;
     width: 1.2em;
   }
+  /* Los bastos de salir, algo mayores que los demás dibujos; los de la punta de las
+     cintas, no. */
+  .flecha > .dibujo-bastos,
+  .salir > .dibujo-bastos {
+    height: 1.45em;
+    width: 1.45em;
+  }
   .dibujo-bastos .madera {
     fill: var(--madera);
     stroke: var(--madera-oscura);

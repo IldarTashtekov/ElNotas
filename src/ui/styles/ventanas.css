@@ -27,6 +27,7 @@
   }
   & > .agregar {
     flex: none;
+    pointer-events: auto;
     font-size: 1.35rem;
 
     &:hover:not(:disabled) {
@@ -54,6 +55,7 @@
   height: 4.75rem;
   opacity: 0.85;
   padding: 0.4rem 0 0.8rem;
+  pointer-events: auto;
   transition: transform 0.15s ease;
   width: 2.25rem;
   /* La pulsación larga arrastra: ni seleccionar texto ni el menú de iOS. */
@@ -135,7 +137,21 @@
   cursor: grabbing;
 }
 
+/* Las cintas cuelgan por encima de la cabecera. Sólo ellas y la cruz recogen toques: el
+   hueco entre dos deja pasar el dedo al título, al arco y a ⚙. Con `nav`, porque las
+   pestañas Eventos / Rutinas del calendario comparten la clase. */
+nav.pestanas {
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+
 /* ── La cabecera: título, ▦ y ⚙ ── */
+/* Bajo las cintas, sube hasta donde acaban las que no están activas: la activa, más
+   larga, cae un poco sobre ella y puede tapar el principio del título. */
+nav.pestanas + .cabecera {
+  margin-top: -1.75rem;
+}
 .cabecera {
   align-items: center;
   border-bottom: 1px solid var(--filete-suave);
@@ -160,7 +176,7 @@
 }
 /* El arco del calendario, algo mayor que las demás flechas (1.15rem): es medio círculo. */
 .flecha.icono-calendario {
-  font-size: 1.38rem;
+  font-size: 1.65rem;
 }
 .apagado,
 .flecha:disabled {
