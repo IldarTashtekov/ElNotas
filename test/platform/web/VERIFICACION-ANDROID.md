@@ -124,9 +124,11 @@ a otra app, así que dice «Copia enviada», no «guardada».
   la forma de icono que traiga el móvil (redonda o cuadrada con esquinas), la cabeza y los libros se
   ven enteros, y no sale el marco verde del icono de la PWA, ni cortado ni como un icono dentro de
   otro. Si el lanzador deja cambiar la forma, probar también la redonda.
-- **D2. Al abrir, todo negro.** Cerrar la app desde las recientes y abrirla: la pantalla de carga
-  es negra y no hay ningún destello blanco antes de que salga la app. En Android 12 o más, en el
-  centro sale el «nerd» en un círculo; no el icono genérico de Android ni el robot de Capacitor.
+- **D2. Al abrir, pergamino.** *(Grimorio, Fase 13.)* Cerrar la app desde las recientes y abrirla:
+  la pantalla de carga es del pergamino de la app, y no hay ningún destello blanco ni negro antes
+  de que salga la app. En el centro, en cualquier versión de Android, sale el **sigilo de las notas en tinta**
+  (un círculo con tres rayas que se cruzan) con un **punto carmín** en medio, entero; no el
+  «nerd», ni el icono genérico de Android, ni el robot de Capacitor.
 
 ## E. La release, firmada con la clave del usuario (Fase 12, tarea 6)
 

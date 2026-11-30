@@ -35,7 +35,8 @@
 @layer base {
   :root {
     color-scheme: light;
-    /* La pantalla de carga y el fondo del icono de Android: negros hasta que llegue el icono nuevo. */
+    /* La pantalla de carga de la PWA y el fondo del icono: el negro del icono del nerd. La de
+       Android, en cambio, es de papel. */
     --ground: #050301;
     /* Lo que asoma alrededor de la página: las tapas del libro. */
     --cuero: #3b2416;

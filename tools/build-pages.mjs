@@ -9,8 +9,8 @@
  * desarrollo no hay service worker, porque el index.html del repo no lo registra.
  * Se niega a terminar si index.html o el manifiesto piden algo con ruta absoluta
  * o algo que no se publica: es el fallo que sólo se notaría en el móvil. También,
- * si el fondo del manifiesto (y, para Android, los del proyecto Android y su
- * pantalla de carga) no es el `--ground` de base.css.
+ * si el fondo del manifiesto no es el `--ground` de base.css o, para Android, si
+ * los colores del proyecto Android (la carga, el visor, el icono) no son los suyos.
  */
 import { createHash } from "node:crypto"
 import {
@@ -64,9 +64,8 @@ if (fondo?.toLowerCase() !== suelo.toLowerCase()) {
   ])
 }
 
-// La app de Android tampoco lee variables CSS: el fondo del visor y el del icono son
-// más copias del mismo `--ground`. La pantalla de carga no copia el color: apunta al
-// del icono, y se comprueba que siga apuntando.
+// La app de Android tampoco lee variables CSS: sus colores son copias de los de base.css.
+// La pantalla de carga no copia el color: apunta a carga_fondo, y se comprueba que siga.
 if (ANDROID) {
   // XML no admite «--» dentro de un comentario ni un «-» justo antes del cierre, y Gradle
   // sólo lo dice al compilar el .apk. Los recursos y el manifiesto, todo lo de src/main.
@@ -91,33 +90,68 @@ if (ANDROID) {
     readFileSync(`${RES}/styles.xml`, "utf8")
       .replace(/<!--[\s\S]*?-->/g, "")
       .match(/<style name="AppTheme\.NoActionBarLaunch"[\s\S]*?<\/style>/)?.[0] ?? ""
-  const sinApuntar = ["android:background", "windowSplashScreenBackground"].filter(
-    (atributo) => !estilos.includes(`"${atributo}">@color/ic_launcher_background<`),
-  )
+  const sinApuntar = [
+    ["android:background", "@color/carga_fondo"],
+    ["windowSplashScreenBackground", "@color/carga_fondo"],
+    ["windowSplashScreenAnimatedIcon", "@drawable/carga_sigilo"],
+  ].filter(([atributo, valor]) => !estilos.includes(`"${atributo}">${valor}<`))
   if (sinApuntar.length > 0) {
     fallar([
-      "La pantalla de carga de Android no toma el fondo de ic_launcher_background. Se",
-      `  vería otro color al abrir la app. En ${RES}/styles.xml, AppTheme.NoActionBarLaunch`,
-      "  tiene que poner @color/ic_launcher_background en:",
-      ...sinApuntar.map((atributo) => `    ${atributo}`),
+      "La pantalla de carga de Android no toma su fondo de carga_fondo o su dibujo de",
+      `  carga_sigilo. Se vería otra cosa al abrir la app. En ${RES}/styles.xml,`,
+      "  AppTheme.NoActionBarLaunch tiene que poner:",
+      ...sinApuntar.map(([atributo, valor]) => `    ${atributo}: ${valor}`),
     ])
   }
+  // La carga y el fondo del visor son el pergamino; el fondo del icono, el negro del nerd.
+  // El sigilo de la carga, en la tinta y el carmín de la app.
+  const variable = (nombre) =>
+    readFileSync(BASE_CSS, "utf8").match(new RegExp(`--${nombre}:\\s*(#[0-9a-f]+)\\s*;`, "i"))?.[1]
+  const sigilo = readFileSync("android/app/src/main/res/drawable/carga_sigilo.xml", "utf8")
   const copias = [
     [
       "capacitor.config.json  backgroundColor",
       JSON.parse(readFileSync("capacitor.config.json", "utf8")).backgroundColor,
+      "papel",
+    ],
+    [
+      `${RES}/carga.xml  carga_fondo`,
+      readFileSync(`${RES}/carga.xml`, "utf8").match(/"carga_fondo">\s*(#[0-9a-f]+)/i)?.[1],
+      "papel",
     ],
     [
       `${RES}/ic_launcher_background.xml  ic_launcher_background`,
       readFileSync(`${RES}/ic_launcher_background.xml`, "utf8").match(/"ic_launcher_background">\s*(#[0-9a-f]+)/i)?.[1],
+      "ground",
     ],
+    // Cada color del sigilo se compara: el trazo, con la tinta; el relleno, con el carmín.
+    // Sólo se salta el relleno transparente. Algo que no sea «#» y seis cifras (un
+    // @color, ocho cifras opacas) no se puede comparar, y cae como distinto.
+    ...[...sigilo.matchAll(/android:(stroke|fill)Color="([^"]*)"/g)]
+      .filter((m) => !(m[1] === "fill" && m[2] === "#00000000"))
+      .map((m) => [
+        `drawable/carga_sigilo.xml  ${m[1]}Color`,
+        /^#[0-9a-f]{6}$/i.test(m[2]) ? m[2] : `${m[2]} (no se compara)`,
+        m[1] === "stroke" ? "tinta" : "carmin",
+      ]),
   ]
-  const distintas = copias.filter(([, color]) => color?.toLowerCase() !== suelo.toLowerCase())
+  // Un sigilo sin trazo o sin relleno en color no tendría nada que comparar: pasaría en falso.
+  for (const tipo of ["strokeColor", "fillColor"]) {
+    if (!copias.some(([donde]) => donde === `drawable/carga_sigilo.xml  ${tipo}`)) {
+      copias.push([`drawable/carga_sigilo.xml  ${tipo}`, undefined, tipo === "strokeColor" ? "tinta" : "carmin"])
+    }
+  }
+  // Una variable que falte en base.css no se da por igual a una copia que también falte.
+  const distintas = copias.filter(
+    ([, color, nombre]) => variable(nombre) === undefined || color?.toLowerCase() !== variable(nombre).toLowerCase(),
+  )
   if (distintas.length > 0) {
     fallar([
-      "El fondo de la app de Android no coincide con el de la app. Se vería un",
-      `  destello de otro color al abrirla. Tienen que valer lo que --ground (${suelo}):`,
-      ...distintas.map(([donde, color]) => `    ${donde}: ${color ?? "(no está)"}`),
+      "Un color del proyecto Android no coincide con el de la app. Se vería un",
+      `  destello de otro color al abrirla. Cada uno tiene que valer lo que su variable de ${BASE_CSS}:`,
+      ...distintas.map(
+        ([donde, color, nombre]) => `    ${donde}: ${color ?? "(no está)"}, y --${nombre} vale ${variable(nombre)}`,
+      ),
     ])
   }
 }

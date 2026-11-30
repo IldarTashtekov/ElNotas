@@ -235,7 +235,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 - GitHub Pages, rutas relativas. Publica Actions al subir a `main`, sólo si `check` pasa.
 - Actualización en silencio (`skipWaiting`); un `import()` dinámico la reabriría.
 - `persist()` en `main.ts`, fuera de `try` y de `check:fronteras`. *Service worker* en JS plano, `pwa/sw.js`, sólo en la copia publicada.
-- Icono `purpose: "any"`: el «nerd» con lluvia de letras verdes sobre negro. Orientación libre, versión en ⚙, carga negra.
+- Icono `purpose: "any"`: el «nerd» con lluvia de letras verdes sobre negro. Orientación libre, versión en ⚙, carga negra; en la app de Android, pergamino con un sigilo.
 - Barras del móvil con el color del sistema: sin `theme-color` ni `theme_color`.
 
 **Copia de seguridad**
