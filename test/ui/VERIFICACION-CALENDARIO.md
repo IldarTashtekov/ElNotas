@@ -48,27 +48,30 @@ lista con **dos ventanas** como mínimo (el General y otra).
 
 Con la ventana o la vista del calendario abierta, en el mes de hoy.
 
-- **B1.** Arriba, **‹ mes de año ›** y un botón **hoy**; debajo, las iniciales **L M X J V S D** y la
-  rejilla de lunes a domingo. **Hoy** sale en vídeo inverso. Los días de los meses vecinos que
-  completan la primera y la última fila salen **apagados**.
-- **B2.** **›** y **‹** cambian de mes (también a través del fin de año). **hoy** vuelve al mes de
+- **B1.** Arriba, **«mes de año»** en gótica con la inicial en bermellón, entre dos **manículas** que
+  señalan a cada lado, y un botón **hoy**; debajo, las iniciales **L M X J V S D** en bermellón y la
+  rejilla de lunes a domingo, sin cajas: los días, sobre el papel, separados por un filete arriba.
+  **Hoy** lleva un **círculo bermellón** trazado a mano alrededor del número. Los días de los meses
+  vecinos que completan la primera y la última fila salen **apagados**.
+- **B2.** La manícula de la **derecha** y la de la **izquierda** cambian de mes (también a través del fin de año). **hoy** vuelve al mes de
   hoy y, estando ya en él, **no hace nada** (sale apagado).
 - **B3.** En la pestaña **Eventos**, pulsar un día abre una **hoja** con el día como título («2 de julio de 2026»). Sin eventos
   dice «Sin eventos este día.» y ofrece **+ Evento**.
 - **B4.** **+ Evento** abre el formulario con **Día** (el pulsado), **Hora** (vacía), **Motivo**
-  y **Guardar**. Guardar con el motivo vacío crea un evento «Evento».
-- **B5.** Tras guardar, la hoja vuelve a la lista del día con el evento; en la rejilla el día lleva un
-  **asterisco** (`*`) junto al número.
+  y **Guardar**, y encima **Volver al día** con una manícula que señala a la izquierda, que vuelve a
+  la lista del día sin guardar. Guardar con el motivo vacío crea un evento «Evento».
+- **B5.** Tras guardar, la hoja vuelve a la lista del día con el evento; en la rejilla el día lleva una
+  **crucecita bermellón** arriba a la derecha del número.
 - **B6.** Un evento **con hora** sale como «18:00 Cena»; los de **todo el día** primero y luego por
   hora.
 - **B7.** Un **día** o una **hora** mal escritos no guardan: sale en rojo «Pon un día válido.» o «Pon
   una hora válida, como 18:00.» y la hoja sigue abierta.
-- **B8.** Un evento no se marca como hecho: la fila no lleva casilla y el asterisco de la rejilla no
+- **B8.** Un evento no se marca como hecho: la fila no lleva casilla y la crucecita de la rejilla no
   cambia nunca de aspecto.
 - **B9.** Pulsar el texto de un evento lo abre para **editar**; cambiar el **Día** lo mueve (la
-  hoja pasa a ese día y el asterisco cambia de casilla).
+  hoja pasa a ese día y la crucecita cambia de casilla).
 - **B10.** **Borrar** pide confirmar («¿Borrar este evento? No se puede deshacer.»); **Cancelar** lo
-  deja; **Borrar** lo quita y el asterisco de la rejilla desaparece.
+  deja; **Borrar** lo quita y la crucecita de la rejilla desaparece.
 - **B11.** El **atrás del navegador** cierra la hoja (y el formulario con ella).
 - **B12.** Con eventos creados, **recargar**: siguen ahí y marcados.
 - **B13.** A **375 px** y en escritorio, la rejilla cabe entera, sin barra horizontal, y la hoja se
@@ -115,8 +118,8 @@ calendario entra y sale.
 Bajo la rejilla, la pestaña **Rutinas** (la otra es **Eventos**). Hace falta alguna rutina con meta
 y otra sin ella; hoy es miércoles 28 de octubre de 2026.
 
-- **E1.** Bajo el mes hay dos pestañas, **Eventos** y **Rutinas**; sólo se ve la lista de la
-  elegida. La de rutinas lleva **+ Rutina** y, con rutinas, una **tabla**: una cabecera con L M X J V
+- **E1.** Bajo el mes hay dos pestañas, **Eventos** y **Rutinas**, sin caja: la elegida, en tinta y
+  subrayada en bermellón; la otra, en tinta suave. Sólo se ve la lista de la elegida. La de rutinas lleva **+ Rutina** y, con rutinas, una **tabla**: una cabecera con L M X J V
   S D y el número de cada día (hoy resaltado) y una fila por rutina con su nombre, siete casillas y
   «n/meta» (o «n» sin meta). Sin redondas, sin ⋮ y sin desplegables.
 - **E1b.** **La columna de hoy se ve de arriba abajo:** su cabecera y su casilla en **cada fila**
@@ -146,23 +149,23 @@ y otra sin ella; hoy es miércoles 28 de octubre de 2026.
   tabla sale otra vez en la **semana de hoy**. Marcar un día, o un cambio en otra rutina, **no** la
   devuelven. Tras deslizar con el dedo, la siguiente pulsación con el **teclado**
   (Espacio en una casilla) marca: no se pierde.
-- **E4.** Pulsar un día de esa semana lo **marca** (X) o lo **desmarca** (·); los días que aún no
+- **E4.** Pulsar un día de esa semana lo **marca** (un **aspa** dibujada) o lo **desmarca** (·); los días que aún no
   han llegado salen apagados y **no se pueden marcar**. Al llegar a la meta la cuenta lleva **✓**.
 - **E5.** **Tocar** una fila (en cualquier parte: su **nombre**, su cuenta, el hueco entre ellos, o marcando un día) la resalta:
-  en la pestaña **Rutinas** el mes enseña con el **borde brillante** los días marcados **sólo de la rutina
+  en la pestaña **Rutinas** el mes enseña con el **borde de tinta** los días marcados **sólo de la rutina
   tocada**; tocar otra cambia el mes; tocar la tocada, fuera de las casillas, la suelta. Al empezar
   no hay ninguna tocada y ningún día con borde. En la pestaña **Eventos** el mes pinta sólo los
-  eventos, con un asterisco a un lado del número, y ningún borde brillante.
+  eventos, con la crucecita arriba a la derecha del número, y ningún borde de tinta.
 - **E6.** Un **doble clic** en **cualquier parte de la fila** (el nombre, la cuenta o el hueco)
   abre una hoja con **Renombrar**, **Cambiar meta**, **Archivar** y **Borrar**, y la rutina queda
   **tocada** al cerrarla (esté como estuviera antes). En las **casillas de los días** el doble clic
   sólo marca y desmarca, sin hoja. Un solo clic no abre nada. Con el teclado, **Intro** sobre el nombre abre la hoja. Cambiar la
   meta **recalcula** las semanas pasadas.
 - **E6b.** En la pestaña **Rutinas**, pulsar un día del **mes** no hace nada: ni hoja ni «+ Evento»,
-  y el puntero no es de mano. ‹ ›, **hoy** y volver a **Eventos** siguen funcionando, y en Eventos
+  y el puntero no es de mano. Las manículas, **hoy** y volver a **Eventos** siguen funcionando, y en Eventos
   pulsar un día vuelve a abrir su hoja.
 - **E6c.** Con una rutina tocada que tenga cumplido un día de **otro mes** que se ve en la rejilla
-  (la primera o la última fila): ese día lleva el **borde brillante**, pero su número sigue
+  (la primera o la última fila): ese día lleva el **borde de tinta**, pero su número sigue
   **apagado**, como los otros días de fuera, y **sin resplandor**, nítido.
 - **E7.** **Borrar** pide confirmar y dice cuántos días se pierden y que se puede **archivar**
   («¿Borrar la rutina «X»? Se pierden sus n días marcados…»); al aceptar, desaparece.
@@ -581,4 +584,25 @@ Notas: en la segunda vuelta, cambiar de ventana y volver en menos de ~0,6 s deja
 (dependía de un `ResizeObserver`); ahora quien esconde el panel se lo dice. Con una capa encima de
 la ventana del calendario (⚙) también vuelve a hoy. El dedo de verdad: E3b y E3e ✅ en el móvil,
 el usuario, el 2026-11-26, con `4af0b04` publicado.
+```
+
+```
+Fecha:        2026-11-30
+Quién:        el verificador, en el panel (Chrome 156), escritorio y 375 px
+Commit:       a320d6f, con el almanaque del grimorio sin comitear
+Pasos:        sólo los de aspecto de la Fase 13
+
+B1   ✅ — «noviembre de 2026» en gótica con la «n» bermellón, entre manículas; iniciales en
+     bermellón; sin cajas, filete arriba; el 30, con su círculo bermellón; los de fuera, apagados
+B2   ✅ — las manículas cambian de mes, también a enero de 2027; «hoy» apagado en el mes de hoy
+B4   ✅ — sólo «Volver al día»: con su manícula a la izquierda, vuelve a la lista sin crear nada
+B5   ✅ — la crucecita bermellón, arriba a la derecha del 10
+B8   ✅
+B10  ✅ — al borrar, la crucecita desaparece
+B13  🔁 simulado — a 375 px sin barra horizontal y Guardar a la vista; el teclado, en el móvil (M3)
+E1   ✅ — sin caja; la elegida, en tinta subrayada en bermellón; la otra, en tinta suave
+E4   ✅ — el aspa al marcar hoy, y se quita; el día por llegar no se marca
+E5   ✅ — borde de tinta en los días de la tocada; en Eventos, ninguno y las crucecitas
+E6b  ✅
+E6c  ✅ — el 28 de octubre, con borde de tinta y el número apagado, sin resplandor
 ```

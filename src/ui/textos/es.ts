@@ -113,7 +113,7 @@ export const es: Textos = {
     dia: "Día",
     hora: "Hora",
     preguntaBorrar: "¿Borrar este evento? No se puede deshacer.",
-    volverAlDia: "‹ Volver al día",
+    volverAlDia: "Volver al día",
     eventoNuevo: "Evento nuevo",
     editar: "Editar evento",
   },

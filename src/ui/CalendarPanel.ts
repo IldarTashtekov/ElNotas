@@ -43,6 +43,7 @@ import { createRoutinesPanel } from "./RoutinesPanel.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { createSheet } from "./sheet.js"
 import { weekdayInitials } from "./dateNames.js"
+import { circuloHoy, crucecita, manicula } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 /** Una pestaña que no se guarda: la del calendario que no la comparte con nadie. */
@@ -146,9 +147,12 @@ export const createCalendarPanel = ({
 
   const titulo: HTMLSpanElement = elemento("span")
   titulo.className = "mes-titulo"
-  const anterior: HTMLButtonElement = boton("‹", (): void => ir(-1), "flecha")
+  /* El mes de antes y el de después: manículas que señalan a cada lado. */
+  const anterior: HTMLButtonElement = boton("", (): void => ir(-1), "flecha mes-flecha")
+  anterior.append(manicula("izquierda"))
   anterior.setAttribute("aria-label", textos.calendario.mesAnterior)
-  const siguiente: HTMLButtonElement = boton("›", (): void => ir(1), "flecha")
+  const siguiente: HTMLButtonElement = boton("", (): void => ir(1), "flecha mes-flecha")
+  siguiente.append(manicula("derecha"))
   siguiente.setAttribute("aria-label", textos.calendario.mesSiguiente)
   const irAHoy: HTMLButtonElement = boton(
     textos.calendario.hoy,
@@ -190,8 +194,9 @@ export const createCalendarPanel = ({
     b.tabIndex = quieto ? -1 : 0
     if (quieto) b.setAttribute("aria-disabled", "true")
     b.classList.toggle("fuera", !c.inMonth)
-    b.classList.toggle("hoy", c.isToday)
-    /* Cada pestaña pinta lo suyo en el mes: * los eventos, el borde brillante las rutinas marcadas. */
+    /* Hoy, rodeado a mano. */
+    if (c.isToday) b.append(circuloHoy())
+    /* Cada pestaña pinta lo suyo en el mes: la crucecita los eventos, el borde de tinta las rutinas marcadas. */
     const conEventos: boolean = tabs.get() === "events" && c.marked
     const conRutinas: boolean = tabs.get() === "routines" && c.routinesDone > 0
     b.classList.toggle("marcado", conEventos)
@@ -202,8 +207,8 @@ export const createCalendarPanel = ({
     )
     if (conEventos) {
       const marca: HTMLElement = elemento("i")
-      marca.className = "dia-marca asterisco"
-      marca.textContent = "*"
+      marca.className = "dia-marca"
+      marca.append(crucecita())
       b.append(marca)
     }
     return b
@@ -328,8 +333,9 @@ export const createCalendarPanel = ({
         modo = { kind: "lista", day }
         pintarCaja()
       },
-      "secundario",
+      "secundario volver-al-dia",
     )
+    volver.prepend(manicula("izquierda"))
     caja.replaceChildren(
       volver,
       /* El rótulo del formulario, como el del día: una rúbrica. */

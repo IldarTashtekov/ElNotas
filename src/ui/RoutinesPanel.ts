@@ -19,7 +19,7 @@ import { dayTitle } from "./calendarMonth.js"
 import { NO_ORDER, parseCalendarOrder } from "./calendarOrder.js"
 import { attachDragReorder } from "./dragReorder.js"
 import { elemento } from "./dom.js"
-import { pergaminoPlegado } from "./iconos.js"
+import { aspa, pergaminoPlegado } from "./iconos.js"
 import type { Tap } from "./gestures.js"
 import type { RoutineChartView } from "./routineCharts.js"
 import type { RoutineList, RoutineRow, RowTap, WeekCell, WeekHeading, WeekRow } from "./routineList.js"
@@ -155,7 +155,8 @@ export const createRoutinesPanel = ({
 
   /** Pone en una casilla el día que le toca; al deslizar se reescribe la misma, sin cambiarla por otra. */
   const ponerCelda = (b: HTMLButtonElement, r: Routine, c: WeekCell, hoy: Day): void => {
-    b.textContent = c.marked ? "X" : "·"
+    /* Marcado, un aspa de tinta; sin marcar, un punto apagado. */
+    b.replaceChildren(c.marked ? aspa() : "·")
     b.dataset["day"] = c.day
     /* Un día por llegar no se marca. No va con `disabled`: hay navegadores que a un botón
        desactivado no le mandan el puntero, y sobre él no se podría empezar a deslizar. */

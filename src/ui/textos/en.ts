@@ -119,7 +119,7 @@ export const en: Textos = {
     dia: "Day",
     hora: "Time",
     preguntaBorrar: "Delete this event? This can't be undone.",
-    volverAlDia: "‹ Back to the day",
+    volverAlDia: "Back to the day",
     eventoNuevo: "New event",
     editar: "Edit event",
   },

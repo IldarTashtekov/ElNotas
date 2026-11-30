@@ -251,6 +251,23 @@
   .dibujo-romanos .numeral {
     fill: currentColor;
   }
+  /* Lo del almanaque: la crucecita de los eventos y el círculo de hoy, en bermellón; el aspa de
+     la rutina hecha, en el color del texto. */
+  .dibujo-crucecita .brazo-cruz {
+    fill: var(--bermellon);
+  }
+  .dibujo-circulo-hoy .trazo-hoy {
+    fill: none;
+    stroke: var(--bermellon);
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+  .dibujo-aspa .aspa-trazo {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2.2;
+  }
   .dibujo-engranaje {
     & .aro {
       fill: none;

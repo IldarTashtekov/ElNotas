@@ -1,6 +1,6 @@
 /*
- * El calendario: el mes como rejilla de lunes a domingo, la barra con ‹ mes ›
- * y «hoy», y la hoja de un día con sus eventos y el formulario de uno.
+ * El calendario, un almanaque: el mes como rejilla de lunes a domingo, la barra
+ * con las manículas y «hoy», y la hoja de un día con sus eventos y el formulario de uno.
  */
 
 .calendario {
@@ -26,7 +26,7 @@
   visibility: hidden;
 }
 
-/* ── La barra del mes: ‹ octubre de 2026 › hoy ── */
+/* ── La barra del mes: ☜ octubre de 2026 ☞ hoy ── */
 .mes-barra {
   align-items: center;
   display: flex;
@@ -34,7 +34,21 @@
 }
 .mes-titulo {
   flex: 1;
+  font-family: var(--letra-gotica);
+  font-size: 1.35rem;
   text-align: center;
+
+  &::first-letter {
+    color: var(--bermellon);
+  }
+}
+.mes-flecha {
+  padding: 0.3rem 0.2rem;
+
+  & .dibujo-manicula {
+    height: 1.3em;
+    width: 2.6em;
+  }
 }
 .mes-hoy {
   padding: 0.3rem 0.6rem;
@@ -53,16 +67,19 @@
 /* Siempre seis filas, aunque el mes tenga cinco semanas: la que sobra, vacía. El mes, con barra y
    cabecera, no pasa de la mitad de la pantalla: las seis filas se reparten el resto. */
 .mes-rejilla {
+  /* Sin hueco entre columnas: el filete de arriba de los días, corrido. */
+  column-gap: 0;
   grid-template-rows: repeat(6, max(2rem, calc((50vh - 6.5rem) / 6)));
 }
 .mes-dias span {
-  color: var(--tinta-suave);
+  color: var(--bermellon);
   font-size: 0.8rem;
   text-align: center;
 }
 .dia {
-  background: var(--papel-hondo);
-  border: 1px solid var(--filete-suave);
+  background: none;
+  border: none;
+  border-top: 1px solid var(--filete-suave);
   cursor: pointer;
   padding: 0;
   position: relative;
@@ -75,40 +92,32 @@
 .dia.fuera {
   color: var(--apagado);
 }
-/* Un día con eventos lleva * a un lado del número. */
+/* Un día con eventos lleva una crucecita bermellón arriba a la derecha. */
 .dia-marca {
-  bottom: 0.15rem;
-  font-size: 0.7rem;
-  font-style: normal;
-  left: 0;
-  line-height: 1;
+  line-height: 0;
   position: absolute;
-  text-align: center;
-  width: 100%;
-}
-.dia-marca.asterisco {
-  bottom: auto;
-  font-size: 1rem;
-  left: auto;
-  right: 0.3rem;
-  text-align: right;
-  top: 0.15rem;
-  width: auto;
+  right: 0.2rem;
+  top: 0.2rem;
+
+  & .dibujo-crucecita {
+    height: 0.7rem;
+    width: 0.7rem;
+  }
 }
 /* Un día cumplido de la rutina tocada: el borde de tinta, por dentro para no mover la casilla. */
 .dia.cumplido {
-  border-color: var(--tinta);
   outline: 2px solid var(--tinta);
   outline-offset: -3px;
 }
-.dia.hoy.cumplido {
-  outline-color: var(--papel);
-}
-/* Hoy, en bloque de tinta. */
-.dia.hoy {
-  background: var(--tinta);
-  border-color: var(--tinta);
-  color: var(--papel);
+/* Hoy, rodeado a mano en bermellón, sobre el número. */
+.dibujo-circulo-hoy {
+  height: 2rem;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2rem;
 }
 
 /* ── La gráfica de una rutina, encima del mes ── */
@@ -171,6 +180,11 @@
 .grafica-punto.cumplida {
   fill: var(--tinta);
   stroke: var(--tinta);
+}
+
+/* La manícula de «Volver al día», con aire antes del texto. */
+.volver-al-dia .dibujo-manicula {
+  margin-right: 0.3em;
 }
 
 /* ── La hoja de un día ── */
@@ -299,16 +313,17 @@
 }
 .pestana {
   background: none;
-  border: 1px solid var(--filete-suave);
+  border: none;
+  border-bottom: 2px solid transparent;
   color: var(--tinta-suave);
   cursor: pointer;
   flex: 1;
   padding: 0.4rem;
 }
+/* La elegida, en tinta y subrayada en bermellón. */
 .pestana[aria-selected="true"] {
-  background: var(--tinta);
-  border-color: var(--tinta);
-  color: var(--papel);
+  border-bottom-color: var(--bermellon);
+  color: var(--tinta);
 }
 
 /* ── La tabla de rutinas: nombre, siete días y la cuenta ── */
@@ -398,6 +413,12 @@
 }
 .rutina-dia.marcado {
   color: var(--tinta);
+}
+/* El aspa del día hecho, en el color de la celda. */
+.rutina-dia .dibujo-aspa {
+  height: 1rem;
+  vertical-align: -0.15em;
+  width: 1rem;
 }
 /* La columna de hoy, más clara de arriba abajo; en la fila tocada o levantada, que ya llevan ese fondo, un tono más. */
 .rutina-dia.hoy {

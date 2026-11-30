@@ -1,7 +1,7 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el engranaje,
  * la cruz de añadir, el arco del calendario, los pergaminos, el ojo, la manícula,
- * la casilla puesta, los romanos de «Ordenar» y la calavera de «Borrar todo».
+ * la casilla puesta, los romanos de «Ordenar», lo del almanaque y la calavera.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
  * lleva el botón), con la clase `dibujo dibujo-<nombre>`. Sus colores los pone
@@ -293,6 +293,26 @@ const palos = (cuantos: number, y: number): ReadonlyArray<SVGRectElement> =>
 /** «Ordenar»: I, II y III, uno debajo de otro, como los capítulos de un códice. */
 export const romanos = (): SVGSVGElement =>
   lienzo("romanos", "0 0 30 42", ...palos(1, 1), ...palos(2, 16), ...palos(3, 31))
+
+/** Un día con eventos: la crucecita patada (✠), de brazos que se abren hacia fuera. */
+export const crucecita = (): SVGSVGElement =>
+  lienzo(
+    "crucecita",
+    "0 0 24 24",
+    trazo("M12 12 8.6 2.5H15.4ZM12 12 21.5 8.6V15.4ZM12 12 15.4 21.5H8.6ZM12 12 2.5 15.4V8.6Z", "brazo-cruz"),
+  )
+
+/** Hoy: un círculo rodeado a mano, algo torcido y con los cabos que se pasan. */
+export const circuloHoy = (): SVGSVGElement =>
+  lienzo(
+    "circulo-hoy",
+    "0 0 40 40",
+    trazo("M10 9C17 3 32 4 35 14 38 25 29 35 18 34 8 33 3 24 6 15 8 10 13 7 19 6", "trazo-hoy"),
+  )
+
+/** Un día marcado de una rutina: un aspa de tinta, de dos trazos a mano. */
+export const aspa = (): SVGSVGElement =>
+  lienzo("aspa", "0 0 24 24", trazo("M6 6.5C10 10 14 14 18 18M17.5 6C13 10 10 14 6.5 18", "aspa-trazo"))
 
 /**
  * «Borrar todo»: una calavera, el cráneo en el color del texto y las cuencas
