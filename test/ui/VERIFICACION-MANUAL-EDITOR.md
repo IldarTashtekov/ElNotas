@@ -46,6 +46,9 @@ Para cada sección, una nota nueva con el **pergamino grande** vale: nace vacía
 - **A1.** Tocar una nota de la lista la abre; **Intro** con el foco en la fila, también.
 - **A2.** La cabecera lleva **sólo el título**, sin ⚙. Tocar el título lo renombra.
 - **A3.** Abajo, la barra, sólo con símbolos: **☐**, **↳** (apagado), la cadena de enlazar, los romanos **I II III** y los **bastos** (sección V).
+- **A3b.** Bajar del todo, en una nota vacía y en una de unas 60 líneas: la barra **toca el borde de
+  abajo**, sin una franja de fondo debajo; la última línea se ve entera encima de ella, y la vacía
+  no se desliza. Lo mismo en una ventana de tipo nota (sección I).
 - **A4.** **✕ Salir** y el **atrás** (en Android, el del sistema) vuelven a **la misma ventana**.
 - **A5.** Recargar con la nota abierta vuelve a la nota (las capas).
 
