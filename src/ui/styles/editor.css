@@ -87,10 +87,6 @@
         color: var(--carmin);
       }
     }
-    /* La activa, la que se ve en crudo: con una pauta de oro debajo. */
-    &[contenteditable] {
-      background: linear-gradient(var(--oro), var(--oro)) bottom / 100% 2px no-repeat;
-    }
   }
 }
 /* La casilla: una caja de tinta con el ✓ dentro, pegada a la primera línea del texto aunque éste crezca. */

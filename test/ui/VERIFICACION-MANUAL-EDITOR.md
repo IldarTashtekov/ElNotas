@@ -277,7 +277,7 @@ mira [la web](https://example.com) o www.example.com.
 - **N3.** Con `\*suelta\*` se ve `*suelta*`, con los asteriscos, **sin cursiva**: la barra invertida
   escribe la marca literal y no se ve. Una marca **sin cerrar** (`**sin cerrar y *esta tampoco`) se
   ve **como texto**, con sus asteriscos.
-- **N4.** Tocar la línea la **activa en crudo**, en la misma letra y con una **pauta de oro debajo**:
+- **N4.** Tocar la línea la **activa en crudo**, en la misma letra y **sin raya ni fondo** que la marquen:
   salen todas las marcas (`**`, `[`, `](…)`, la barra, el `# `), sin formato. Tocar **otra** línea la devuelve a formateada, y la nueva pasa a
   crudo.
 - **N5.** ⚠️ Un toque **en medio de una palabra formateada** (dentro de la negrita, de un enlace)
