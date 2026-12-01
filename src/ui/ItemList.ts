@@ -20,7 +20,7 @@ import type { BackStack } from "./backStack.js"
 import type { Confirm } from "./sheet.js"
 import { elemento } from "./dom.js"
 import { dropIndex } from "./dropIndex.js"
-import { manicula, ojo, pergaminoDiagrama, pergaminoNota, sigiloDiagrama, sigiloNota } from "./iconos.js"
+import { manicula, nazar, ojo, pergaminoDiagrama, pergaminoNota, sigiloDiagrama, sigiloNota } from "./iconos.js"
 import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
 import {
   createDiagramIn,
@@ -157,9 +157,9 @@ export const createItemList = ({
   barra.className = "barra"
   barra.append(cuenta, papelera, mover, ocultar, destinos)
 
-  /* Abierta, la fila hace de título de la lista: el ojo, cerrado con la lista plegada y abierto dentro. */
+  /* Abierta, la fila hace de título de la lista: el ojo, cerrado con la lista plegada y, dentro, el ojo turco. */
   const filaOjoCerrado: SVGSVGElement = ojo(false)
-  const filaOjoAbierto: SVGSVGElement = ojo(true)
+  const filaOjoAbierto: SVGSVGElement = nazar()
   const textoOcultos: HTMLSpanElement = elemento("span")
   const filaOcultos: HTMLButtonElement = boton(
     "",

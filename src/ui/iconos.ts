@@ -1,6 +1,6 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el engranaje,
- * la cruz de añadir, el arco del calendario, los pergaminos, el ojo, la manícula,
+ * la cruz de añadir, el arco del calendario, los pergaminos, el ojo, el ojo turco, la manícula,
  * los sigilos de las viñetas, la casilla puesta, los romanos de «Ordenar», lo del almanaque y la calavera.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
@@ -253,6 +253,19 @@ export const ojo = (abierto: boolean): SVGSVGElement =>
         trazo("M2 10c4 6 16 6 20 0", "ojo-trazo"),
         trazo("M5 13.5 3.5 16M9.5 15.5 9 18.5M14.5 15.5 15 18.5M19 13.5 20.5 16", "ojo-trazo"),
       )
+
+/** El ojo turco de la fila de ocultos abierta: una almendra de lapislázuli, con las cuatro pestañas del ojo cerrado hacia arriba, y otra de papel dentro, el
+    iris azul claro y la pupila. */
+export const nazar = (): SVGSVGElement =>
+  lienzo(
+    "nazar",
+    "0 0 24 24",
+    trazo("M5.5 7.7 4 5.2M9.5 6.3 9 3.3M14.5 6.3 15 3.3M18.5 7.7 20 5.2", "nazar-pestanas"),
+    trazo("M1 12C5.5 4 18.5 4 23 12C18.5 20 5.5 20 1 12Z", "nazar-fuera"),
+    trazo("M3.5 12C7.5 6 16.5 6 20.5 12C16.5 18 7.5 18 3.5 12Z", "nazar-blanco"),
+    disco(12, 12, 3.9, "nazar-claro"),
+    disco(12, 12, 1.9, "nazar-pupila"),
+  )
 
 /** Las viñetas de las filas: un sigilo de nota, un círculo con un asterisco de tres trazos. */
 export const sigiloNota = (): SVGSVGElement =>

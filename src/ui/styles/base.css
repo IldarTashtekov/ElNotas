@@ -56,6 +56,8 @@
     /* El oro bajo lo elegido: la fila, el foco. */
     --oro-suave: #e2b955;
     --lapislazuli: #1b3a9c;
+    /* El iris del ojo turco. */
+    --lapislazuli-claro: #8d9dce;
     --verde: #2f6b3a;
     /* La madera de los bastos de cerrar, con su contorno. */
     --madera: #d39a4e;
@@ -261,6 +263,27 @@
     }
     & .pupila {
       fill: currentColor;
+    }
+  }
+  /* El ojo turco: los colores de cada parte. */
+  .dibujo-nazar {
+    & .nazar-pestanas {
+      fill: none;
+      stroke: var(--lapislazuli);
+      stroke-linecap: round;
+      stroke-width: 1.8;
+    }
+    & .nazar-fuera {
+      fill: var(--lapislazuli);
+    }
+    & .nazar-blanco {
+      fill: var(--papel);
+    }
+    & .nazar-claro {
+      fill: var(--lapislazuli-claro);
+    }
+    & .nazar-pupila {
+      fill: var(--tinta);
     }
   }
   /* La manícula: mano de papel con el contorno en el color del texto. Es el doble de ancha que alta. */

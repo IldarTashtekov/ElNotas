@@ -244,11 +244,11 @@ Con Compra con cuatro notas y un diagrama, y una segunda ventana de contexto, Ca
 - **K1.** Sin nada oculto, **no hay fila «Ocultos»**. En la selección de un contexto, la barra
   lleva **«Ocultar»**; en la del General, **no**.
 - **K2.** Seleccionar dos notas y **«Ocultar»**: se sale de la selección, las dos **desaparecen
-  de la lista** y arriba sale **«Ocultos (2)»** con un **ojo cerrado** dibujado, no un emoji, y
+  de la lista** y arriba sale **«Ocultos (2)»** con un **ojo cerrado** dibujado en lapislázuli, no un emoji, y
   ningún pergamino. En la barra, «Ocultar» lleva el **ojo
   cerrado**. En el **General siguen las dos**. Sobrevive a recargar.
 - **K3.** Tocar «Ocultos (2)» abre **su lista encima**: la fila pasa a ser su título, con el
-  **ojo abierto** delante, y debajo sólo las dos ocultas, en el orden de la lista; **los
+  **ojo turco** delante (almendrado y con las cuatro pestañas del cerrado, hacia arriba: lapislázuli por fuera, papel dentro, el iris azul claro y la pupila de tinta), y debajo sólo las dos ocultas, en el orden de la lista; **los
   pergaminos de crear desaparecen**. El ojo cambia de dibujo, sin moverse. Se
   cierra tocando la fila, y con el **atrás** (en Android, el del sistema), sin salir de la app.
 - **K4.** Dentro, la selección funciona igual y la barra lleva **«Mostrar»**, con el **ojo

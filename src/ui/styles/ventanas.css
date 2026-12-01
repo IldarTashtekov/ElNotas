@@ -389,6 +389,10 @@ input.titulo {
     color: var(--apagado);
     cursor: default;
   }
+  /* El ojo cerrado, del lapislázuli del ojo turco. */
+  &:not(:disabled) .dibujo-ojo {
+    color: var(--lapislazuli);
+  }
   &[aria-expanded="true"] {
     border-style: solid;
     border-color: var(--tinta);
