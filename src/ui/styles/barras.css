@@ -151,8 +151,9 @@
     vertical-align: -0.15em;
     width: 1.1em;
   }
-  /* La cadena de enlazar: dibujada, del tamaño de los símbolos de al lado. */
-  & .icono {
+  /* La cadena de enlazar y el pentagrama de los símbolos: dibujados, del tamaño de los símbolos de al lado. */
+  & .icono,
+  & .dibujo-pentagrama {
     display: block;
     fill: none;
     height: 1.4rem;
@@ -161,5 +162,10 @@
     stroke-linecap: round;
     stroke-width: 2.6;
     width: 1.4rem;
+  }
+  /* La estrella, más fina: con el trazo de los eslabones se le cierra el pentágono de dentro. */
+  & .dibujo-pentagrama {
+    stroke-linejoin: round;
+    stroke-width: 1.7;
   }
 }

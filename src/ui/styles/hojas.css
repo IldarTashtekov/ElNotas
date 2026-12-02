@@ -113,6 +113,35 @@
     color: var(--tinta);
   }
 }
+/* La paleta de los símbolos: por grupos, con su nombre en versalitas y una rejilla de casillas. */
+.simbolos-grupo h3 {
+  color: var(--tinta-suave);
+  font-family: var(--letra-titulos);
+  font-size: 0.95rem;
+  font-weight: 400;
+  margin: 0.6rem 0 0.2rem;
+}
+.simbolos-fila {
+  display: flex;
+  flex-wrap: wrap;
+
+  & button {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--tinta);
+    cursor: pointer;
+    font-size: 1.5rem;
+    height: 2.75rem;
+    line-height: 1;
+    padding: 0;
+    width: 2.75rem;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--filete);
+    }
+  }
+}
 .hoja-cancelar {
   align-self: center;
   border: none;

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El botón de los símbolos</title>
+<!-- Las hojas de la app, tal cual: la barra sale como en la nota. -->
+<link rel="stylesheet" href="../../../../src/ui/styles/base.css">
+<link rel="stylesheet" href="../../../../src/ui/styles/barras.css">
+<style>
+  body { margin: 0 auto; max-width: 375px; padding: 1rem; }
+  h1 { font-family: var(--letra-titulos); font-size: 1.4rem; margin: 0 0 0.5rem; }
+  h1::first-letter { color: var(--carmin); }
+  h2 { font-family: var(--letra-titulos); font-size: 1.1rem; margin: 1.6rem 0 0.3rem; }
+  p { margin: 0.3rem 0; }
+  .barra.barra-modo { position: static; margin: 0.4rem -1rem 0; }
+  .nuevo { outline: 1px dashed var(--carmin); outline-offset: -3px; }
+  .grande { display: flex; gap: 1.5rem; align-items: center; margin-top: 0.6rem; }
+  .grande svg { width: 4.5rem; height: 4.5rem; fill: none; stroke: var(--tinta); stroke-linecap: round; stroke-width: 2.6; }
+  .grande .fino { stroke-width: 1.9; stroke-linecap: butt; stroke-linejoin: miter; }
+  .barra .estrella, .grande .estrella { stroke-width: 1.7; stroke-linejoin: round; }
+  .nota { color: var(--tinta-suave); font-style: italic; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>El botón de los símbolos</h1>
+<p>Va en la barra de la nota, justo detrás de «Enlazar» (marcado con la raya roja). Dibujado con el mismo trazo que los eslabones de enlazar. Tres candidatos; el usuario eligió un cuarto, el pentagrama sin círculo (D), que va más fino para que no se le cierre el pentágono de dentro.</p>
+<div id="opciones"></div>
+<p class="nota">Debajo de cada barra, el dibujo en grande: a la izquierda con el trazo de la barra, a la derecha con el de la letra de los símbolos.</p>
+
+<script type="module">
+  import { romanos, bastos } from "../../../../dist/web/ui/iconos.js"
+
+  const ENLACE = '<g transform="rotate(-45 12 12)"><path d="M11 8.5H5.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 0 3.5-3.5"/><path d="M13 15.5h5.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 0-3.5 3.5"/></g>'
+  const OPCIONES = [
+    ["A", "Mercurio ☿, el signo del alquimista", '<circle cx="12" cy="10.5" r="4"/><path d="M8 2.5A4 4 0 0 0 16 2.5M12 14.5V22M8.8 18.3H15.2"/>'],
+    ["B", "El alambique ⚗, la herramienta del oficio", '<path d="M10 3H14M10.5 3V9.5L5 19.5H17L13.5 9.5V3M13.5 6.5 20 5"/><path d="M7 15.5H15"/>'],
+    ["C", "El pentáculo ⛤, lo mágico", '<circle cx="12" cy="12" r="9.5"/><path d="M12 4.4 16.47 18.15 4.77 9.65H19.23L7.53 18.15Z"/>'],
+    ["D", "El pentagrama, sin círculo: el elegido", '<path class="estrella" d="M12 2.6 17.88 20.69 2.49 9.51H21.51L6.12 20.69Z"/>'],
+  ]
+  const icono = (dibujo) => `<svg viewBox="0 0 24 24" aria-hidden="true" class="icono">${dibujo}</svg>`
+  const boton = (contenido, clase = "") => `<button type="button" class="${clase}">${contenido}</button>`
+
+  document.getElementById("opciones").innerHTML = OPCIONES.map(([letra, nombre, dibujo]) => `
+    <h2>${letra} · ${nombre}</h2>
+    <div class="barra barra-modo" data-letra="${letra}">
+      ${boton("☐")}${boton("↳", "anidar")}${boton(icono(ENLACE))}${boton(icono(dibujo), "nuevo")}${boton("", "ordenar")}${boton("", "salir")}
+    </div>
+    <div class="grande"><svg viewBox="0 0 24 24">${dibujo}</svg><svg viewBox="0 0 24 24" class="fino">${dibujo}</svg></div>`).join("")
+
+  for (const barra of document.querySelectorAll(".barra-modo")) {
+    barra.querySelector(".ordenar").append(romanos())
+    barra.querySelector(".salir").append(bastos())
+  }
+</script>
+</body>
+</html>

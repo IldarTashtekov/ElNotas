@@ -1,7 +1,7 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el engranaje,
  * la cruz de añadir, el arco del calendario, los pergaminos, el ojo, el ojo turco, la manícula,
- * los sigilos de las viñetas, la casilla puesta, los romanos de «Ordenar», lo del almanaque y la calavera.
+ * los sigilos de las viñetas, la casilla puesta, los romanos de «Ordenar», el pentagrama de los símbolos, lo del almanaque y la calavera.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
  * lleva el botón), con la clase `dibujo dibujo-<nombre>`. Sus colores los pone
@@ -341,6 +341,10 @@ export const circuloHoy = (): SVGSVGElement =>
     "0 0 40 40",
     trazo("M10 9C17 3 32 4 35 14 38 25 29 35 18 34 8 33 3 24 6 15 8 10 13 7 19 6", "trazo-hoy"),
   )
+
+/** El botón de la paleta de los símbolos: un pentagrama, la estrella de cinco puntas de un trazo, sin círculo. */
+export const pentagrama = (): SVGSVGElement =>
+  lienzo("pentagrama", "0 0 24 24", trazo("M12 2.6 17.88 20.69 2.49 9.51H21.51L6.12 20.69Z", "pentagrama-trazo"))
 
 /** Un día marcado de una rutina: un aspa de tinta, de dos trazos a mano. */
 export const aspa = (): SVGSVGElement =>

@@ -65,9 +65,12 @@ import { createOrderMode } from "./orderMode.js"
 import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { createConfirm } from "./sheet.js"
+import type { Simbolo } from "./simbolos.js"
+import { insertarSimbolo } from "./simbolos.js"
+import { openSymbolSheet } from "./symbolSheet.js"
 import type { WritingMode } from "./writingMode.js"
 import { INITIAL_MODE, toggleNest } from "./writingMode.js"
-import { casillaPuesta, manicula } from "./iconos.js"
+import { casillaPuesta, manicula, pentagrama } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 export interface NoteEditorDeps {
@@ -121,7 +124,7 @@ interface Seleccion {
 export interface NoteEditor {
   /** Las líneas, o la invitación a escribir si la nota está vacía. */
   readonly element: HTMLElement
-  /** Los botones del modo y de enlazar, para la barra de abajo. */
+  /** Los botones del modo, de enlazar y de los símbolos, para la barra de abajo. */
   readonly modeButtons: ReadonlyArray<HTMLElement>
   /** Repinta si la nota cambió. Lo llama quien escucha al `Store`. */
   readonly refresh: (nota: Note) => void
@@ -1508,6 +1511,22 @@ export const createNoteEditor = ({
   })
   enlazar.replaceChildren(iconoEnlace())
 
+  const simbolos: HTMLButtonElement = botonDeBarra("", textos.simbolos.boton, (): void => {
+    const sel: Seleccion | null = seleccionRecordada()
+    const raw: string | undefined = sel === null ? undefined : textoDe(sel.line)
+    /* Sin cursor no hay dónde escribirlo, como en «Enlazar»: no hace nada. */
+    if (sel === null || raw === undefined) return
+    const from: number = Math.min(sel.from, raw.length)
+    const to: number = Math.min(sel.to, raw.length)
+    openSymbolSheet(sheet, (simbolo: Simbolo): void => {
+      /* Con la hoja abierta la línea pudo borrarse o cambiar: entonces no se escribe. */
+      if (textoDe(sel.line) !== raw) return
+      const escrito: { readonly texto: string; readonly cursor: number } = insertarSimbolo(raw, from, to, simbolo.texto)
+      escribirLinea(sel.line, escrito.texto, escrito.cursor)
+    })
+  })
+  simbolos.replaceChildren(pentagrama())
+
   const casilla: HTMLButtonElement = botonDeBarra("☐", textos.nota.casilla, (): void => {
     const caret: Caret | null = cursorRecordado()
     ordenar((): EditResult => toggleCheckbox(deps, caret, modo))
@@ -1525,6 +1544,7 @@ export const createNoteEditor = ({
     /* Ordenando no se escribe: lo de escribir se apaga. */
     casilla.disabled = orden.active()
     enlazar.disabled = orden.active()
+    simbolos.disabled = orden.active()
     casilla.setAttribute("aria-pressed", modo.checkbox ? "true" : "false")
     casilla.classList.toggle("activo", modo.checkbox)
     /* Puesta, dibujada: Android pinta el ☑ como un emoji. */
@@ -1542,7 +1562,7 @@ export const createNoteEditor = ({
 
   return {
     element,
-    modeButtons: [casilla, anidar, enlazar, orden.button, orden.trash],
+    modeButtons: [casilla, anidar, enlazar, simbolos, orden.button, orden.trash],
     refresh,
     destroy: (): void => {
       document.removeEventListener("selectionchange", recordarCursor)

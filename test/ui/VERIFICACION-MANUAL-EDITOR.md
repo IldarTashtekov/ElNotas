@@ -34,8 +34,8 @@ viejo, y partir una línea la dejaba con el texto antiguo en pantalla.
 ## Preparación
 
 La misma que `VERIFICACION-MANUAL.md` (compilar con `npm run build:web`, servir, abrir por
-`localhost` o, en el móvil, por la IP). Las secciones J–L usan la consola y sólo se pasan en
-escritorio; J necesita abrir la app con **`?depurar`** al final de la dirección.
+`localhost` o, en el móvil, por la IP). Las secciones J–L, X5 y X6 usan la consola y sólo se
+pasan en escritorio; J, X5 y X6 necesitan abrir la app con **`?depurar`** al final de la dirección.
 
 Para cada sección, una nota nueva con el **pergamino grande** vale: nace vacía y se entra en ella.
 
@@ -490,7 +490,7 @@ Una nota con: texto `Compra semanal`; casilla `Fruta` con hijas `Manzanas` y `Pe
 
 - **U1.** «Ordenar» (los romanos) en la barra: se pone en bloque de tinta **de arriba abajo de la
   barra**, sin que el dibujo se mueva, cada línea enseña a su izquierda una **manícula** que la señala, y
-  «☐ Casilla», «↳ Anidar» y «Enlazar…» se apagan. Tocar una línea **no** pone el cursor ni abre el
+  «☐ Casilla», «↳ Anidar», «Enlazar…» y «Símbolos» se apagan. Tocar una línea **no** pone el cursor ni abre el
   teclado, y no se selecciona texto.
 - **U2.** Tocar `Manzanas` y `Pagar luz` las elige (fondo de oro, la manícula en carmín); tocar otra vez una la
   suelta. Tocar la caja de una casilla elige la línea, **no** la marca.
@@ -517,10 +517,11 @@ Una nota con: texto `Compra semanal`; casilla `Fruta` con hijas `Manzanas` y `Pe
 
 - **V1.** La barra de la nota es **clara**, papel con un filete fino encima, y lleva sólo símbolos a
   tinta: **☐** (con la casilla puesta, una caja con su visto **dibujada**, en bloque de tinta), **↳**
-  (armado, con borde discontinuo de tinta), una **cadena** de dos eslabones en diagonal (enlazar), los
+  (armado, con borde discontinuo de tinta), una **cadena** de dos eslabones en diagonal (enlazar), un
+  **pentagrama** de trazo fino, la estrella sin círculo (los símbolos), los
   romanos **I, II y III** en vertical, más altos que los demás (ordenar) y, en la vista nota, los
   **bastos** a la derecha. Al pasar el ratón,
-  cada uno dice su nombre: «Casilla», «Anidar», «Enlazar…», «Ordenar», «Salir».
+  cada uno dice su nombre: «Casilla», «Anidar», «Enlazar…», «Símbolos», «Ordenar», «Salir».
 - **V2.** A 375 px va **en un renglón**; si no cupiera, se desliza de lado, sin saltar de línea.
 - **V3.** Cada uno hace lo de antes: ☐ la casilla, ↳ anidar, la cadena abre la hoja «Enlazar», los
   romanos el modo Ordenar, los bastos salen.
@@ -537,6 +538,44 @@ casilla suelta.
 - **W3.** Se elige sólo «Fruta»: la hoja cuenta **también sus hijas** («¿Borrar 2 líneas?», con la
   «Manzanas» que queda), y «Borrar» se lleva la casilla con todo su árbol.
 - **W4.** Tras borrar no queda nada elegido y la papelera vuelve a estar apagada.
+
+## X. La paleta de los símbolos *(Fase 13)*
+
+Una nota con la línea `Disolver  con` (dos espacios en medio).
+
+- **X1.** Con el cursor entre los dos espacios, el **pentagrama** de la barra abre la hoja «Elige un
+  símbolo»: cuatro grupos con su nombre en versalitas («Planetas y metales», «Alquimia», «Zodiaco»,
+  «Mágicos») y en cada uno su rejilla, 12, 12, 12 y 10, dibujados todos con el mismo trazo anguloso.
+  Al pasar el ratón cada uno dice su nombre («Mercurio», «Azufre», «Aries»…).
+- **X2.** Tocar ☿ cierra la hoja y deja `Disolver ☿ con`, con **el cursor justo detrás** del ☿, y se
+  sigue escribiendo ahí sin tocar nada.
+- **X3.** Con `con` seleccionado, elegir 🜍 lo **sustituye**: `Disolver ☿ 🜍`.
+- **X4.** Sin cursor en ninguna línea (recién abierta la nota), el pentagrama **no hace nada**. Con
+  «Ordenar» puesto está apagado.
+- **X5.** *(escritorio, con `?depurar`)* Con el cursor en la línea, se abre la hoja y, con ella abierta,
+  se cambia la línea desde la consola:
+
+  ```js
+  const { store, useCases } = window.elnotas
+  const nota = Object.values(store.getState().notes).find((n) => n.name === "NOMBRE DE LA NOTA")
+  const linea = nota.content.find((c) => c.text.startsWith("Disolver"))
+  useCases.setText(nota.id, linea.id, "Disolver otra cosa")
+  ```
+
+  Al elegir un símbolo **no se escribe nada**: la línea queda `Disolver otra cosa`, sin aviso. Igual
+  si en vez de cambiarla se borra (`useCases.remove(nota.id, [linea.id])`): no se escribe ni falla.
+  *(Otra pestaña no sirve para esto: ésta no se entera hasta guardar, y lo que sale es el aviso de
+  «Recargar».)*
+- **X5b.** Cancelar, Escape, tocar fuera y el atrás cierran la hoja **sin escribir**, y el cursor
+  sigue en la línea donde estaba: se sigue escribiendo sin tocarla.
+- **X6.** Elegir ♈ (que lleva el selector de texto invisible detrás): la **flecha** lo cruza de una
+  vez, sin pararse en medio, y un **retroceso** detrás lo borra entero; no queda nada suelto
+  (con `?depurar`, la línea guardada no lleva un `\uFE0E` solo).
+- **X7.** Copiar la línea con ☿ y ♈ y pegarla dentro de otra nota: salen iguales. Pegada en otra app
+  del sistema, ☿ y ♈ son los caracteres de siempre; el **uroboros**, un cuadradito (aceptado).
+- **X8.** *(móvil, el usuario)* Con el teclado abierto, el pentagrama abre la hoja sin que el teclado
+  la tape, y al elegir, el teclado vuelve con el cursor detrás del símbolo. ♈, ⚕ y 👁 salen con nuestra letra, en tinta, **no como emoji de
+  colores**, en la PWA y en la app de Android.
 
 ## Comportamientos conocidos
 
@@ -958,3 +997,30 @@ como al pegarlo. Sin errores nuevos en la consola.
 | W1 | ✅ la papelera sólo en el modo, a tinta y apagada sin nada elegido |
 
 Notas: sin errores en la consola.
+
+### Pasada 18 — escritorio y 375 px, X: la paleta de los símbolos (2026-12-02)
+
+| | |
+|---|---|
+| Fecha | 2026-12-02 |
+| Navegador y versión | el navegador del panel (Linux), Chrome 156, en escritorio y a 375×812 |
+| Quién | el verificador, en el panel |
+| Commit | `e61be6d`, con el cambio sin comitear |
+| Origen | `localhost:8001/?depurar`, en inglés |
+
+| Paso | Resultado |
+|---|---|
+| X1 | ✅ «Pick a symbol», cuatro grupos de 12, 12, 12 y 10, con su nombre en el `title`; a 375 px entra entera |
+| X2 | ✅ `Disolver ☿ con`, y lo escrito después cae detrás del ☿; también a 375 px |
+| X3 | ✅ `con` seleccionado, sustituido por 🜍 |
+| X4 | ✅ sin cursor no abre la hoja; con «Ordenar», apagado |
+| X5 | ✅ la línea cambiada por consola con la hoja abierta: no se escribe; Cancelar, Escape, fuera y el atrás cierran sin escribir. Con la versión anterior del paso: sin el borrado ni el cursor tras cerrar |
+| X6 | ✅ guardado `2648 fe0e`; la flecha lo cruza de una vez y el retroceso lo borra entero |
+| X7 | 🔁 simulado (el panel no deja usar el portapapeles): copiado `Disolver ☿ ♈︎`, y pegado en otra nota con los mismos códigos. Fuera de la app, sin probar |
+| X8 | ⏭ lo pasa el usuario en el móvil |
+| V1–V3 | ✅ la barra con el pentagrama detrás de la cadena, «Symbols», en un renglón a 375 px |
+| U1 | ✅ sólo «Symbols» apagado con «Ordenar» |
+
+Notas: sin errores en la consola. La hoja tarda en asentarse al subir y un toque antes cae fuera de los
+botones. Una línea cambiada por consola mientras se edita sigue enseñando el texto viejo hasta reabrir
+la nota (de antes de esta tarea).
