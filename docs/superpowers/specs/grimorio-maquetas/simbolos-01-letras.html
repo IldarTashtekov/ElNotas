@@ -63,8 +63,8 @@
 <body>
 <main>
   <h1>Símbolos del grimorio</h1>
-  <div class="cambio">Trazo: <button id="b-plu" aria-pressed="true">A pluma</button> <button id="b-ang" aria-pressed="false">Anguloso</button> <button id="b-red" aria-pressed="false">Redondeado</button></div>
-  <p class="nota">Maqueta: cada símbolo, dibujado a mano y trazado como con una pluma de punta ancha, puesto como si fuera
+  <div class="cambio">Trazo: <button id="b-plu" aria-pressed="false">A pluma</button> <button id="b-ang" aria-pressed="true">Anguloso</button> <button id="b-red" aria-pressed="false">Redondeado</button></div>
+  <p class="nota">Maqueta: cada símbolo, dibujado a mano con un trazo anguloso (el elegido; «A pluma» y «Redondeado» se descartaron), puesto como si fuera
   una letra junto a IM Fell. La letra de verdad tendrá formas rellenas, pero se verá así. El de fondo rosado
   no tiene carácter de Unicode (ver abajo).</p>
 
@@ -75,7 +75,7 @@
   <p class="nota">El botón, en la barra de abajo de la nota, junto a la casilla y el enlace. Tocar un símbolo lo pone donde está el cursor.</p>
   <div class="movil"><div class="hoja" id="hoja"></div><div class="barra" id="barra"></div></div>
 
-  <h2>Los 47, uno a uno</h2>
+  <h2>Los 46, uno a uno</h2>
   <div id="grupos"></div>
 
   <h2>El de la zona privada</h2>
@@ -99,7 +99,6 @@
     ["Planetas y metales", "Neptuno", "U+2646", '<path d="M5 4C5 11.5 19 11.5 19 4M12 3V22M8 17.5H16"/>'],
     ["Planetas y metales", "Plutón", "U+2647", '<circle cx="12" cy="6.5" r="2.6"/><path d="M6 4A6 6 0 0 0 18 4M12 10V22M8.5 17H15.5"/>'],
 
-    ["Alquimia", "Quintaesencia", "U+1F700", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V9M12 15V20.5M3.5 12H9M15 12H20.5"/>'],
     ["Alquimia", "Aire", "U+1F701", '<path d="M12 3 21 20H3Z M6.2 13.5H17.8"/>'],
     ["Alquimia", "Fuego", "U+1F702", '<path d="M12 3 21 20H3Z"/>'],
     ["Alquimia", "Tierra", "U+1F703", '<path d="M12 21 3 4H21Z M6.2 10.5H17.8"/>'],
@@ -182,7 +181,7 @@
     }
     svg.prepend(g);
   }
-  elegir("plu");
+  elegir("ang");
 </script>
 </body>
 </html>

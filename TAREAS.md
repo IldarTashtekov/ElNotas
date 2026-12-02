@@ -81,7 +81,7 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       cuando** las diez tareas del plan están comiteadas en `fase-13` y el usuario prueba en el
       móvil la PWA sin red y la app.
 - [ ] **Los símbolos alquímicos, zodiacales y mágicos**, *pedidos por el usuario el 2026-12-02*:
-      47 símbolos escritos como caracteres desde una paleta, dibujados a pluma en una letra propia.
+      46 símbolos escritos como caracteres desde una paleta, dibujados en una letra propia, de trazo anguloso.
       Diseño en `docs/superpowers/specs/2026-12-02-simbolos-design.md` y plan en
       `docs/superpowers/plans/2026-12-02-simbolos.md`. **Se cierra cuando** las tareas 1–4 del plan
       están comiteadas en `fase-13` y el usuario ve en el móvil, en la PWA y en la app, que el
