@@ -15,7 +15,8 @@
  * se escribió, o un enlace entero, que enseña el nombre de lo enlazado; un toque
  * en él lo abre, tras esperar un instante por si llega el segundo toque. Un pósit se mueve arrastrándolo con el
  * ratón, o manteniéndolo pulsado y arrastrando con el dedo, y se guarda una vez,
- * al soltar; con el dedo junto a un borde, el corcho avanza hacia ese lado.
+ * al soltar; con el dedo junto a un borde, el corcho avanza hacia ese lado. Mientras se edita un
+ * pósit, el pentagrama de su esquina abre la paleta de los símbolos.
  *
  * El botón de seleccionar, junto a la mira, cambia de modo: arrastrar dibuja un
  * rectángulo que marca lo que toca, arrastrar un marcado mueve el grupo, un
@@ -49,7 +50,7 @@ import type { Rect } from "./canvasSelection.js"
 import { EDGE_SPEED_PX_S, boxesTouching, edgeDirection, rectBetween } from "./canvasSelection.js"
 import type { DiagramFraming } from "./diagramFraming.js"
 import { briefNotice, elemento } from "./dom.js"
-import { svg } from "./iconos.js"
+import { pentagrama, svg } from "./iconos.js"
 import type { Tap } from "./gestures.js"
 import { DOUBLE_TAP_MS, LONG_PRESS_MS, isDoubleTap, movedBeyondTolerance } from "./gestures.js"
 import type { LinkKind, ResolvedLink } from "./linkActions.js"
@@ -71,6 +72,9 @@ import type { Box, RelationCurve } from "./relationGeometry.js"
 import { curveMidpoint, curvePath, fanOffsets, labelPath, relationCurve, relationsOf } from "./relationGeometry.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { createConfirm, createSheet } from "./sheet.js"
+import type { Simbolo } from "./simbolos.js"
+import { insertarSimbolo } from "./simbolos.js"
+import { openSymbolSheet } from "./symbolSheet.js"
 import type { Framing, Point, Viewport } from "./viewport.js"
 import {
   centeredViewport,
@@ -216,6 +220,8 @@ export const createDiagramCanvas = ({
   /* La de enlazar, aparte: se abre al elegir en la de los menús, y el cierre de ésa,
      que llega después, la vaciaría si fuera la misma. */
   const hojaEnlace: Sheet = createSheet(back)
+  /* La de los símbolos, aparte por lo mismo: se edita desde el menú, y su cierre aún puede llegar. */
+  const hojaSimbolos: Sheet = createSheet(back)
   /* Transparente para la columna: el lienzo es el que ocupa el sitio. */
   const marco: HTMLElement = elemento("div")
   marco.className = "lienzo-marco"
@@ -225,7 +231,7 @@ export const createDiagramCanvas = ({
   avisoConectar.setAttribute("role", "status")
   avisoConectar.hidden = true
   lienzo.append(avisoConectar)
-  marco.append(lienzo, menu.element, hojaEnlace.element)
+  marco.append(lienzo, menu.element, hojaEnlace.element, hojaSimbolos.element)
 
   /* ── El encuadre ── */
 
@@ -513,12 +519,53 @@ export const createDiagramCanvas = ({
       campo.style.height = `${campo.scrollHeight}px`
     }
     let hecho: boolean = false
+    /* Con la paleta abierta, el foco está en la hoja: ese `blur` no termina la edición. Al volver
+       el foco al campo —se elija o se cancele— vuelve a contar. */
+    let enPaleta: boolean = false
+    const simbolos: HTMLButtonElement = elemento("button")
+    simbolos.type = "button"
+    simbolos.className = "posit-simbolos"
+    simbolos.setAttribute("aria-label", textos.simbolos.boton)
+    simbolos.title = textos.simbolos.boton
+    /* Con Tab el foco saldría del campo y terminaría la edición antes de llegar aquí. */
+    simbolos.tabIndex = -1
+    simbolos.append(pentagrama())
+    simbolos.addEventListener("pointerdown", (evento: PointerEvent): void => {
+      /* Sin quitar el foco al campo, que guarda dónde está el cursor; y el dedo no es del lienzo. */
+      evento.preventDefault()
+      evento.stopPropagation()
+    })
+    /* Tampoco abre el menú del pósit, que terminaría la edición. */
+    simbolos.addEventListener("contextmenu", (evento: MouseEvent): void => {
+      evento.preventDefault()
+      evento.stopPropagation()
+    })
+    simbolos.addEventListener("click", (): void => {
+      if (hecho) return
+      const desde: number = campo.selectionStart
+      const hasta: number = campo.selectionEnd
+      enPaleta = true
+      openSymbolSheet(hojaSimbolos, (simbolo: Simbolo): void => {
+        if (hecho) return
+        const escrito: { readonly texto: string; readonly cursor: number } = insertarSimbolo(
+          campo.value,
+          desde,
+          hasta,
+          simbolo.texto,
+        )
+        campo.value = escrito.texto
+        campo.focus()
+        campo.setSelectionRange(escrito.cursor, escrito.cursor)
+        ajustarAlto()
+      })
+    })
     const terminar = (guardar: boolean): void => {
       if (hecho) return
       /* Antes de tocar el DOM: quitar el campo dispara su `blur`, que vuelve aquí. */
       hecho = true
       editando = null
       const valor: string = campo.value
+      simbolos.remove()
       campo.replaceWith(texto)
       if (guardar) useCases.setNodeText(diagramId, id, editedNodeText(store.getState(), nodo.text, valor))
       pintar()
@@ -532,10 +579,16 @@ export const createDiagramCanvas = ({
       }
       if (evento.key === "Escape") terminar(false)
     })
-    campo.addEventListener("blur", (): void => terminar(true))
+    campo.addEventListener("focus", (): void => {
+      enPaleta = false
+    })
+    campo.addEventListener("blur", (): void => {
+      if (!enPaleta) terminar(true)
+    })
 
     editando = id
     texto.replaceWith(campo)
+    el.append(simbolos)
     ajustarAlto()
     campo.focus()
     asomar()

@@ -17,6 +17,7 @@ pellizco y la pulsación larga sólo se ven en un móvil de verdad.**
 
 - antes de cerrar Fase 5 · Lienzo;
 - al tocar `src/ui/DiagramCanvas.ts`, que es donde viven los gestos, o `src/ui/canvasSelection.ts`;
+  y la sección K, al tocar `src/ui/symbolSheet.ts` o `src/ui/sheet.ts`;
 - al probar un navegador o un móvil nuevos.
 
 **Cada pasada se anota abajo, debajo de la anterior.**
@@ -214,6 +215,28 @@ Con un diagrama de cuatro pósits o más y alguna línea entre ellos.
 - **J3.** Al soltar se guarda donde quedó; **recargar**: el diagrama se mira desde donde llevó el
   avance.
 
+## K. Los símbolos en un pósit *(Fase 13)*
+
+- **K1.** Editando el texto de un pósit (su menú → *Editar*), en su **esquina de abajo a la
+  derecha**, por fuera, sale un **pentagrama** en un cuadrado de pergamino con filete de tinta,
+  con el nombre **«Símbolos»** al pasar el ratón, **por encima** de un pósit vecino que lo pise.
+  Fuera de la edición no se ve. El clic derecho en él no abre el menú del pósit.
+- **K2.** Con el cursor a mitad del texto, tocar el pentagrama abre **«Elige un símbolo»** y el
+  pósit **sigue en edición** (no se guarda ni se cierra el campo). Elegir ☿: entra **en el
+  cursor**, la hoja se cierra y se sigue escribiendo **detrás del ☿**. Con un trozo seleccionado,
+  lo sustituye.
+- **K3.** Abrir la hoja y cerrarla sin elegir —*Cancelar*, Escape, tocando fuera o con el atrás—:
+  el pósit **sigue en edición** con el texto tal cual y el cursor donde estaba.
+- **K4.** Tras elegir, **Intro** guarda el texto con el símbolo, y el pósit lo enseña con **nuestra
+  letra** (`font-family` del texto con «ElNotas Simbolos» delante). **Escape** en el campo, en
+  cambio, descarta también el símbolo.
+- **K5.** Tocar el pentagrama **no arrastra** el pósit ni mueve el corcho.
+- **K6.** Tras K2 y tras K3, tocar el corcho **guarda y cierra** la edición, como siempre: no se
+  queda colgada.
+- **K7.** *(móvil, lo pasa el usuario)* Tocar el pentagrama con el teclado abierto abre la hoja,
+  entera, y el pósit **sigue en edición**; tras elegir, el teclado vuelve sobre el pósit y se
+  sigue escribiendo.
+
 ---
 
 ## Conocidos
@@ -334,3 +357,23 @@ Notas: el usuario las dio por buenas todas juntas («todo rula»), sin detalle p
 | I2 | ✅ — los marcados, con fondo de oro; el rectángulo, de trazos de tinta (visto con eventos de puntero desde la consola) |
 | I9 | ✅ |
 | D3 | ⏭ de móvil: lo pasa el usuario |
+
+### Pasada 6 — escritorio, K: los símbolos en un pósit (Fase 13)
+
+| | |
+|---|---|
+| Fecha | 2026-12-02 |
+| Quién | el verificador, en el panel (Chrome 156), a 800×700 |
+| Commit | `4659ec5`, con la paleta del lienzo sin comitear; `localhost:8001/?depurar`, en inglés |
+
+| Paso | Resultado |
+|---|---|
+| K1 | ✅ — pergamino con filete de tinta, `title` «Symbols»; encima de un pósit vecino que lo pisa; el clic derecho no abre hoja |
+| K2 | ✅ — ☿ en el cursor y se sigue escribiendo detrás; con un trozo seleccionado, lo sustituye |
+| K3 | ✅ — Cancel, Escape, fuera y el atrás: texto, cursor y foco intactos |
+| K4 | ✅ — Intro guarda con el símbolo, en nuestra letra; Escape descarta también el elegido |
+| K5 | ✅ — arrastrar desde el botón no mueve pósits ni corcho |
+| K6 | ✅ — tras elegir y tras cancelar, tocar el corcho guarda y cierra |
+| K7 | ⏭ de móvil: lo pasa el usuario |
+
+Notas: sin errores en la consola. La hoja tarda en asentarse al subir; un clic antes no hace nada.

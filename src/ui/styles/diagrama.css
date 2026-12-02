@@ -288,6 +288,34 @@
     content: attr(data-vacio);
   }
 }
+/* El pentagrama de los símbolos mientras se edita un pósit: en su esquina de abajo, por fuera.
+   El pósit que lo lleva, por encima de los vecinos, que si no lo taparían. */
+.posit:has(> .posit-simbolos) {
+  z-index: 1;
+}
+.posit-simbolos {
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  bottom: -1.1rem;
+  color: var(--tinta);
+  height: 2rem;
+  padding: 0;
+  position: absolute;
+  right: -1.1rem;
+  width: 2rem;
+
+  & .dibujo-pentagrama {
+    display: block;
+    fill: none;
+    height: 1.3rem;
+    margin: auto;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+    width: 1.3rem;
+  }
+}
 .posit-campo {
   border: none;
   display: block;
