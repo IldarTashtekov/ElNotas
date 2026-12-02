@@ -6,6 +6,8 @@
  * funciones.
  */
 
+import type { ClaveSimbolo, GrupoSimbolos } from "../simbolos.js"
+
 export interface Textos {
   /** El código del idioma, para `Intl` y el `lang` de la página. */
   readonly codigo: "es" | "en"
@@ -236,5 +238,12 @@ export interface Textos {
     readonly desarchivar: string
     readonly preguntaBorrar: (nombre: string, dias: number) => string
     readonly eligeUna: string
+  }
+  /** La paleta de los símbolos: el botón de la barra, su hoja, los grupos y el nombre de cada uno. */
+  readonly simbolos: {
+    readonly boton: string
+    readonly titulo: string
+    readonly grupos: Readonly<Record<GrupoSimbolos, string>>
+    readonly nombres: Readonly<Record<ClaveSimbolo, string>>
   }
 }

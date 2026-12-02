@@ -1,6 +1,6 @@
 /*
  * Lo de debajo de todo: los colores del grimorio (pergamino, tintas y las
- * de iluminar, con el carmín y el violeta), sus dos letras y el aspecto por
+ * de iluminar, con el carmín y el violeta), sus letras y el aspecto por
  * defecto de los elementos.
  *
  * Va en la capa `base`, que pierde siempre contra cualquier regla con clase de
@@ -8,7 +8,7 @@
  * otro sitio.
  */
 
-/* Las dos letras, dentro de la app: funcionan sin conexión. Licencia SIL OFL,
+/* Las letras, dentro de la app: funcionan sin conexión. Licencia SIL OFL,
    junto a los ficheros. */
 @font-face {
   font-display: swap;
@@ -30,6 +30,18 @@
   font-style: normal;
   font-weight: 400;
   src: url("../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2");
+}
+/* La tercera, nuestra: los símbolos de la paleta, con el mismo dibujo en todas partes. Va delante de
+   las otras, pero sólo para sus códigos: lo demás lo sigue dibujando IM Fell. */
+@font-face {
+  font-display: swap;
+  font-family: "ElNotas Simbolos";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../../../assets/letras/ElNotasSimbolos.woff2") format("woff2");
+  unicode-range:
+    U+221E, U+2609, U+2625, U+2629, U+263D-2653, U+2695, U+2697, U+26B8, U+26E4, U+2721, U+2B20, U+E000, U+FE0E,
+    U+1F441, U+1F701-1F704, U+1F70D, U+1F70F, U+1F714, U+1F71A, U+1F71B, U+1F71E, U+1F74A;
 }
 
 @layer base {
@@ -74,8 +86,8 @@
     --cinta-6: #4f5a22;
     /* Lo que oscurece la página bajo una hoja. */
     --velo: rgb(43 29 14 / 0.45);
-    --letra-libro: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
-    --letra-titulos: "IM Fell English SC", "IM Fell English", serif;
+    --letra-libro: "ElNotas Simbolos", "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
+    --letra-titulos: "ElNotas Simbolos", "IM Fell English SC", "IM Fell English", serif;
   }
   * {
     box-sizing: border-box;

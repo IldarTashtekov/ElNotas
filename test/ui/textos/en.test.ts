@@ -75,7 +75,13 @@ test("lo que se lee de un día dice sus eventos y sus rutinas sólo si los hay",
 /* ── Nada sin traducir ── */
 
 /** Las claves cuyo texto se escribe igual en los dos idiomas. */
-const IGUALES: ReadonlyArray<string> = ["ventanas.general"]
+const IGUALES: ReadonlyArray<string> = [
+  "ventanas.general",
+  "simbolos.nombres.aries",
+  "simbolos.nombres.leo",
+  "simbolos.nombres.virgo",
+  "simbolos.nombres.libra",
+]
 
 /**
  * Cada frase de un idioma, con el camino de su clave: `comun.borrar`, o

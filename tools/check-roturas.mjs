@@ -4,7 +4,8 @@
  *
  * Las que cazan las pruebas no recompilan el proyecto: se compila una vez al
  * empezar, y en cada rotura sólo se traduce a JS el fichero roto y se pasa sólo
- * su fichero de pruebas (el espejo, o el que diga `pruebasEn`).
+ * su fichero de pruebas (el espejo, o el que diga `pruebasEn`). Si lo roto no es
+ * TypeScript (una hoja de estilo, unos datos), no se traduce: las pruebas lo leen.
  *
  * Falla si una sobrevive (nada la caza), si caducó (su texto ya no está, o está
  * dos veces), si no se puede traducir o si no tiene fichero de pruebas.
@@ -158,7 +159,10 @@ for (const rotura of elegidas) {
   const roto = original.replace(buscar, poner)
   writeFileSync(fichero, roto)
   let r
-  if (caza === "pruebas") {
+  if (caza === "pruebas" && !fichero.endsWith(".ts")) {
+    /* Un fichero que no es código (una hoja, unos datos): las pruebas lo leen tal cual de la copia. */
+    r = await pruebas(enPruebas)
+  } else if (caza === "pruebas") {
     const js = traducir(fichero, roto)
     if (js === null) {
       writeFileSync(fichero, original)
