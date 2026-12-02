@@ -80,6 +80,12 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       cierre. Antes de la primera, el usuario descarga las letras en `assets/letras/`. **Se cierra
       cuando** las diez tareas del plan están comiteadas en `fase-13` y el usuario prueba en el
       móvil la PWA sin red y la app.
+- [ ] **Los símbolos alquímicos, zodiacales y mágicos**, *pedidos por el usuario el 2026-12-02*:
+      47 símbolos escritos como caracteres desde una paleta, dibujados a pluma en una letra propia.
+      Diseño en `docs/superpowers/specs/2026-12-02-simbolos-design.md` y plan en
+      `docs/superpowers/plans/2026-12-02-simbolos.md`. **Se cierra cuando** las tareas 1–4 del plan
+      están comiteadas en `fase-13` y el usuario ve en el móvil, en la PWA y en la app, que el
+      zodiaco, ⚕ y 👁 salen con nuestra letra y no como emoji.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
