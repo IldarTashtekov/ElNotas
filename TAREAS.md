@@ -105,6 +105,12 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       `docs/superpowers/plans/2026-12-28-carrusel.md`. **Se cierra cuando** la tarea 1 del plan está
       comiteada en `fase-13` y el usuario lo ha probado con el dedo en el móvil.
       **Comiteado; falta probarlo en el móvil.**
+- [ ] **El sol y la luna junto al mes**, *pedidos por el usuario el 2026-12-28*: en la barra del mes,
+      el nombre entre un sol de oro y una luna de plata, más pequeña, sacados de dos grabados de
+      dominio público que trajo el usuario. Diseño en
+      `docs/superpowers/specs/2026-12-28-sol-y-luna-design.md` y plan en
+      `docs/superpowers/plans/2026-12-28-sol-y-luna.md`. **Se cierra cuando** la tarea 1 del plan
+      está comiteada en `fase-13` y el usuario lo ha visto en el móvil.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
