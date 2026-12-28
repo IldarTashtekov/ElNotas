@@ -99,6 +99,11 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       en `docs/superpowers/plans/2026-12-28-timpanos.md`. **Se cierra cuando** la tarea 1 del plan
       está comiteada en `fase-13` y el usuario ve en el móvil, sin conexión, la imagen de un mes.
       **Comiteada; falta verla en el móvil.**
+- [ ] **El mes en carrusel**, *pedido por el usuario el 2026-12-28*: al deslizar, el mes va con el
+      dedo y, al soltar, termina de pasar en 220 ms o vuelve a su sitio. Diseño en
+      `docs/superpowers/specs/2026-12-28-carrusel-design.md` y plan en
+      `docs/superpowers/plans/2026-12-28-carrusel.md`. **Se cierra cuando** la tarea 1 del plan está
+      comiteada en `fase-13` y el usuario lo ha probado con el dedo en el móvil.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
