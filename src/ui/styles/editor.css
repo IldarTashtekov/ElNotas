@@ -22,7 +22,10 @@
 }
 .contenido {
   flex: 1;
-  padding: 0.25rem 0 1rem;
+  /* Abajo, el alto de tres líneas vacías más 1rem de margen: con el teclado del móvil abierto, el
+     navegador tiene sitio para subir la última por encima de él. Una línea vacía: el `min-height`
+     de `.texto` (1.45em) más el relleno de arriba y abajo de `.linea` y de `.texto` (0.12rem cada uno). */
+  padding: 0.25rem 0 calc(3 * (1.45em + 0.48rem) + 1rem);
   /* La burbuja del enlace se coloca contra él. */
   position: relative;
 }

@@ -590,6 +590,16 @@ Una nota con la línea `Disolver  con` (dos espacios en medio).
   la tape, y al elegir, el teclado vuelve con el cursor detrás del símbolo. ♈, ⚕ y 👁 salen con nuestra letra, en tinta, **no como emoji de
   colores**, en la PWA y en la app de Android.
 
+## Y. Sitio bajo la última línea *(Fase 13, retoques)*
+
+- **Y1.** En una nota más larga que la pantalla (unas 60 líneas, como en A3b), al bajar del todo
+  quedan **unas tres líneas** vacías entre la última y la barra; en una nota que es ventana, igual.
+  (En una nota corta no se nota: el papel ya llega hasta la barra.) Tocar en ese hueco hace lo de
+  B5, y en una nota vacía, lo de B1.
+- **Y2.** *(móvil, el usuario, en la PWA y en la app de Android)* En una nota más larga que la
+  pantalla, escribir en la **última** línea con el teclado abierto, y pulsar Intro varias veces: la
+  línea en la que se escribe se ve siempre **por encima de la barra**, que va sobre el teclado.
+
 ## Comportamientos conocidos
 
 No son fallos; se anotan para que no se marquen como tales, y para decidir si se aguantan:
