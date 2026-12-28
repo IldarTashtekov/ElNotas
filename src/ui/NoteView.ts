@@ -13,6 +13,7 @@ import { createEditableTitle } from "./editableTitle.js"
 import { bastos } from "./iconos.js"
 import type { NoteEditor } from "./NoteEditor.js"
 import { createNoteEditor } from "./NoteEditor.js"
+import type { BackStack } from "./backStack.js"
 import type { Sheet } from "./sheet.js"
 import { textos } from "./textos/idioma.js"
 
@@ -30,6 +31,8 @@ export interface NoteViewDeps {
   readonly today: () => Day | null
   /** La hoja de la app, donde se elige a qué enlazar. */
   readonly sheet: Sheet
+  /** Para que el atrás salga de «Ordenar» antes que de la nota. */
+  readonly back: BackStack
 }
 
 /** Devuelve la función que la desmonta. */
@@ -46,6 +49,7 @@ export const mountNoteView = (
     onOpenRoutine,
     today,
     sheet,
+    back,
   }: NoteViewDeps,
 ): (() => void) => {
   const nota = (): Note | undefined => store.getState().notes[noteId]
@@ -68,15 +72,25 @@ export const mountNoteView = (
     onOpenRoutine,
     today,
     sheet,
+    back,
   })
 
+  /* Con «Ordenar» puesto, su capa está encima de la de la nota: se cierran las dos.
+     Una vez: si la nota desaparece, cada cambio del `Store` hasta el cierre volvería a pedirlo. */
+  let saliendo: boolean = false
+  const salirDeLaNota = (): void => {
+    if (saliendo) return
+    saliendo = true
+    if (editor.ordering()) onExit()
+    onExit()
+  }
   const salir: HTMLButtonElement = elemento("button")
   salir.append(bastos())
   salir.type = "button"
   salir.setAttribute("aria-label", textos.comun.salir)
   salir.title = textos.comun.salir
   salir.className = "salir"
-  salir.addEventListener("click", onExit)
+  salir.addEventListener("click", salirDeLaNota)
   const barra: HTMLElement = elemento("div")
   barra.className = "barra barra-modo"
   barra.append(...editor.modeButtons, salir)
@@ -85,7 +99,7 @@ export const mountNoteView = (
     const actual: Note | undefined = nota()
     /* Desde la vista nota no se puede borrar la nota, pero si no está, se sale. */
     if (actual === undefined) {
-      onExit()
+      salirDeLaNota()
       return
     }
     titulo.show(actual.name, true)

@@ -60,6 +60,7 @@ import { openLinkSheet } from "./linkSheet.js"
 import type { FormattedLine, LineLink, LineSpan, TextSpan } from "./markdownLine.js"
 import { rawOffset, readMarkdownLine } from "./markdownLine.js"
 import { lastLine, lineBeside, locate } from "./noteTree.js"
+import type { BackStack } from "./backStack.js"
 import type { OrderMode } from "./orderMode.js"
 import { createOrderMode } from "./orderMode.js"
 import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
@@ -90,6 +91,8 @@ export interface NoteEditorDeps {
   readonly today: () => Day | null
   /** La hoja donde se elige a qué enlazar. */
   readonly sheet: Sheet
+  /** Para que el atrás salga de «Ordenar». */
+  readonly back: BackStack
 }
 
 /** Lo que dura «El enlace ya no existe». */
@@ -128,6 +131,8 @@ export interface NoteEditor {
   readonly modeButtons: ReadonlyArray<HTMLElement>
   /** Repinta si la nota cambió. Lo llama quien escucha al `Store`. */
   readonly refresh: (nota: Note) => void
+  /** Si está puesto «Ordenar», que es una capa más que cerrar al salir. */
+  readonly ordering: () => boolean
   /** Suelta lo que se enganchó fuera de sus elementos. */
   readonly destroy: () => void
 }
@@ -481,6 +486,7 @@ export const createNoteEditor = ({
   onOpenRoutine,
   today,
   sheet,
+  back,
 }: NoteEditorDeps): NoteEditor => {
   const deps: EditorDeps = { useCases, noteId, note }
   /* La de la papelera de Ordenar: la misma hoja que la de los enlaces. */
@@ -647,6 +653,7 @@ export const createNoteEditor = ({
       }
       pintarBarra()
     },
+    back,
   })
 
   /* ── La línea activa: la única editable, y en crudo ── */
@@ -1564,6 +1571,7 @@ export const createNoteEditor = ({
     element,
     modeButtons: [casilla, anidar, enlazar, simbolos, orden.button, orden.trash],
     refresh,
+    ordering: orden.active,
     destroy: (): void => {
       document.removeEventListener("selectionchange", recordarCursor)
       document.removeEventListener("copy", copiar)

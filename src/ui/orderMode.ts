@@ -11,6 +11,7 @@
 
 import type { Content, ContentId, Position } from "#core/index"
 import { contentId } from "#core/index"
+import type { BackStack } from "./backStack.js"
 import { elemento } from "./dom.js"
 import { romanos } from "./iconos.js"
 import type { DropTarget, FlatLine } from "./lineOrder.js"
@@ -36,6 +37,8 @@ export interface OrderModeDeps {
   readonly onDelete: (ids: ReadonlyArray<ContentId>) => void
   /** Al entrar o salir del modo: el editor deja de escribir y apaga su barra. */
   readonly onToggle: (on: boolean) => void
+  /** El modo es una capa: el atrás sale de él antes que de la nota. */
+  readonly back: BackStack
 }
 
 export interface OrderMode {
@@ -82,7 +85,15 @@ const iconoPapelera = (): SVGSVGElement => {
   return icono
 }
 
-export const createOrderMode = ({ element, lines, content, onMove, onDelete, onToggle }: OrderModeDeps): OrderMode => {
+export const createOrderMode = ({
+  element,
+  lines,
+  content,
+  onMove,
+  onDelete,
+  onToggle,
+  back,
+}: OrderModeDeps): OrderMode => {
   let activo: boolean = false
   let elegidas: ReadonlySet<ContentId> = new Set<ContentId>()
   let arrastre: Arrastre | null = null
@@ -148,7 +159,28 @@ export const createOrderMode = ({ element, lines, content, onMove, onDelete, onT
     refresh()
   }
   button.setAttribute("aria-pressed", "false")
-  button.addEventListener("click", (): void => poner(!activo))
+  /* El modo es una capa: el atrás sale de él. Con el botón se sale AL MOMENTO, y su
+     entrada del historial se deshace después: así un segundo toque, o los bastos
+     justo detrás, ven el modo ya quitado. Cada vez que se pone lleva su número, y
+     el cierre que llega tarde de una vez anterior no quita el de ahora. */
+  let vuelta: number = 0
+  const quitarConElBoton = (): void => {
+    vuelta += 1
+    poner(false)
+    back.close()
+  }
+  button.addEventListener("click", (): void => {
+    if (activo) {
+      quitarConElBoton()
+      return
+    }
+    vuelta += 1
+    const esta: number = vuelta
+    poner(true)
+    back.open((): void => {
+      if (vuelta === esta) poner(false)
+    })
+  })
   trash.addEventListener("click", (): void => {
     const nota: ReadonlyArray<Content> | null = content()
     const borrar: ReadonlyArray<ContentId> = nota === null ? [] : linesToDelete(nota, elegidas)
@@ -309,6 +341,8 @@ export const createOrderMode = ({ element, lines, content, onMove, onDelete, onT
     active: (): boolean => activo,
     refresh,
     destroy: (): void => {
+      /* Al pasar a otra ventana con el modo puesto, su capa no se queda en el historial. */
+      if (activo) quitarConElBoton()
       acabar()
       element.removeEventListener("click", alTocar, true)
       element.removeEventListener("pointerdown", alBajar, true)

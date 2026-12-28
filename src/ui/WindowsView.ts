@@ -213,6 +213,7 @@ export const mountWindowsView = (
         onOpenRoutine,
         today,
         sheet: hoja,
+        back,
       })
       const barra: HTMLElement = elemento("div")
       barra.className = "barra barra-modo"

@@ -512,6 +512,19 @@ Una nota con: texto `Compra semanal`; casilla `Fruta` con hijas `Manzanas` y `Pe
   línea vuelve a escribir en ella.
 - **U10.** *(móvil, el usuario)* Arrastrar con el dedo desde la manícula **no** desplaza la página; desde el
   resto de la línea, sí. La barra, en un renglón a 375 px.
+- **U11.** *(Fase 13, retoques)* Con «Ordenar» puesto y una línea elegida, el **atrás** del navegador
+  sale del modo, como U9, y **sigue en la nota**. Otro atrás sale de la nota.
+- **U12.** Con «Ordenar» puesto, una línea elegida y la hoja de la papelera abierta: el primer atrás
+  cierra la hoja y el modo **sigue puesto**; el segundo quita el modo; el tercero sale de la nota.
+- **U13.** Con «Ordenar» puesto, los **bastos** salen de la nota de una vez, y el atrás de después no
+  vuelve a ella (vuelve a lo que hubiera debajo, o no hace nada).
+- **U14.** En una nota que es **ventana**, con «Ordenar» puesto, el atrás quita el modo. Con el modo
+  puesto, pasar a otra ventana y volver: el modo no sigue puesto, y un atrás después **no hace nada**:
+  se sigue en la misma pantalla, sin salir de la página.
+- **U15.** En la vista nota, tocar «Ordenar» tres veces seguidas, deprisa: el modo queda **puesto**, se
+  sigue en la nota, y un atrás lo quita.
+- **U16.** En una nota abierta desde un enlace de otra, poner «Ordenar», quitarlo con su botón y en
+  seguida pulsar los bastos: se vuelve a **la nota de antes**, no más atrás.
 
 ## V. La barra, sólo con símbolos
 

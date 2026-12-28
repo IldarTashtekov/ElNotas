@@ -153,6 +153,7 @@ export const mountApp = (raiz: HTMLElement, deps: AppDeps): MountedApp => {
         onOpenEvent: (id: EventId): void => abrirCalendario({ kind: "event", id }),
         onOpenRoutine: (id: RoutineId): void => abrirCalendario({ kind: "routine", id }),
         sheet: pregunta,
+        back,
       }),
     )
 
