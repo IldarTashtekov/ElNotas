@@ -93,6 +93,11 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       plan en `docs/superpowers/plans/2026-12-28-retoques.md`. **Se cierra cuando** las tareas 1–6
       del plan están comiteadas en `fase-13` (ya lo están, en `TERMINADAS.md`) y el usuario prueba en
       el móvil el teclado (tarea 2) y deslizar el mes (tarea 5): **eso es lo que falta**.
+- [ ] **Las páginas del calendario detrás de cada mes**, *pedidas por el usuario el 2026-12-28*:
+      detrás de la rejilla, la página del mes de *Las muy ricas horas del Duque de Berry*, desvaída,
+      con el tímpano arriba. Diseño en `docs/superpowers/specs/2026-12-28-timpanos-design.md` y plan
+      en `docs/superpowers/plans/2026-12-28-timpanos.md`. **Se cierra cuando** la tarea 1 del plan
+      está comiteada en `fase-13` y el usuario ve en el móvil, sin conexión, la imagen de un mes.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
