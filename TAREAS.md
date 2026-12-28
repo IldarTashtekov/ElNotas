@@ -86,6 +86,13 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       `docs/superpowers/plans/2026-12-02-simbolos.md`. **Se cierra cuando** las tareas 1–4 del plan
       están comiteadas en `fase-13` y el usuario ve en el móvil, en la PWA y en la app, que el
       zodiaco, ⚕ y 👁 salen con nuestra letra y no como emoji.
+- [ ] **Los retoques tras usar la app**, *pedidos por el usuario el 2026-12-28*: el atrás sale de
+      «⠿ Ordenar», espacio bajo la última línea, lo vacío con nombre por defecto se borra al salir,
+      la papelera de un contexto borra lo que sólo está ahí, el mes se pasa deslizando y
+      «Enlazar…» también crea. Diseño en `docs/superpowers/specs/2026-12-28-retoques-design.md` y
+      plan en `docs/superpowers/plans/2026-12-28-retoques.md`. **Se cierra cuando** las tareas 1–6
+      del plan están comiteadas en `fase-13` y el usuario prueba en el móvil el teclado (tarea 2) y
+      deslizar el mes (tarea 5).
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
