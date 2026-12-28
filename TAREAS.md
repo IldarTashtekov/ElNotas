@@ -181,6 +181,12 @@ escritorio lo dejarían viejo. **Sin plantear.**
       bastos se salen de la página. Opciones: dejarlo, o que `BackStack` cierre una capa concreta en
       vez de la de arriba. **Se cierra cuando** el usuario elige y la decisión queda escrita aquí.
 
+- [ ] **El icono del sabio, provisional** *(pedido por el usuario el 2026-12-28)*. El icono de la
+      web y de Android es ya el sabio bajo las estrellas (`assets/icono/sabio.png`), en lugar del
+      «nerd» (`assets/icono/nerd-recortado.png`). Falta: si se queda, y de dónde sale la miniatura
+      (su autor y su licencia, en un `LEEME.md` como el de `assets/meses`). **Se cierra cuando** el
+      usuario decide si se queda y, si se queda, su procedencia está escrita.
+
 - [ ] **Pasar de mes sin deslizar** *(salió en la tarea 5 de los retoques de la Fase 13,
       2026-12-28)*. Sin las manículas, el mes sólo cambia deslizando (o con «hoy»): con el teclado o
       con un lector de pantalla ya no se puede. Opciones: ←/→ o RePág/AvPág sobre la rejilla, o

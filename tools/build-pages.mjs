@@ -103,7 +103,7 @@ if (ANDROID) {
       ...sinApuntar.map(([atributo, valor]) => `    ${atributo}: ${valor}`),
     ])
   }
-  // La carga y el fondo del visor son el pergamino; el fondo del icono, el negro del nerd.
+  // La carga y el fondo del visor son el pergamino; el fondo del icono, negro, alrededor del sabio.
   // El sigilo de la carga, en la tinta y el carmín de la app.
   const variable = (nombre) =>
     readFileSync(BASE_CSS, "utf8").match(new RegExp(`--${nombre}:\\s*(#[0-9a-f]+)\\s*;`, "i"))?.[1]

@@ -658,7 +658,7 @@ export const ROTURAS = [
     caza: "build:android",
   },
   {
-    nombre: "build:android: la carga vuelve a enseñar el nerd en vez del sigilo",
+    nombre: "build:android: la carga vuelve a enseñar el icono en vez del sigilo",
     fichero: "android/app/src/main/res/values/styles.xml",
     buscar: '"windowSplashScreenAnimatedIcon">@drawable/carga_sigilo<',
     poner: '"windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground<',

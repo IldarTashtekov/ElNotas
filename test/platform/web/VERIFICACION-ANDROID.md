@@ -119,16 +119,16 @@ a otra app, así que dice «Copia enviada», no «guardada».
 
 ## D. El icono y la carga (Fase 12, tarea 9)
 
-- **D1. El icono es el «nerd», entero.** En la pantalla de inicio y en el cajón de apps, el icono
-  de ElNotas es el del «nerd» con la lluvia de letras, sobre negro; no el robot de Capacitor. Con
-  la forma de icono que traiga el móvil (redonda o cuadrada con esquinas), la cabeza y los libros se
-  ven enteros, y no sale el marco verde del icono de la PWA, ni cortado ni como un icono dentro de
-  otro. Si el lanzador deja cambiar la forma, probar también la redonda.
+- **D1. El icono es el sabio, entero.** En la pantalla de inicio y en el cajón de apps, el icono
+  de ElNotas es el círculo del sabio (un estudioso con gorro, ante un atril, bajo un cielo azul con
+  estrellas), sobre negro; no el robot de Capacitor. Con la forma de icono que traiga el móvil
+  (redonda o cuadrada con esquinas), el sabio y el atril se ven enteros, ni cortados ni como un
+  icono dentro de otro. Si el lanzador deja cambiar la forma, probar también la redonda.
 - **D2. Al abrir, pergamino.** *(Grimorio, Fase 13.)* Cerrar la app desde las recientes y abrirla:
   la pantalla de carga es del pergamino de la app, y no hay ningún destello blanco ni negro antes
   de que salga la app. En el centro, en cualquier versión de Android, sale el **sigilo de las notas en tinta**
   (un círculo con tres rayas que se cruzan) con un **punto carmín** en medio, entero; no el
-  «nerd», ni el icono genérico de Android, ni el robot de Capacitor.
+  sabio, ni el icono genérico de Android, ni el robot de Capacitor.
 
 ## E. La release, firmada con la clave del usuario (Fase 12, tarea 6)
 

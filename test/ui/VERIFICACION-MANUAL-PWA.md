@@ -46,9 +46,10 @@ la forma que tenga MIUI de cerrar y limpiar apps.
 
 - **A1.** Abrir la dirección en Chrome: la app carga y funciona como en casa.
 - **A2.** Menú **⋮ → «Instalar aplicación»** (o «Añadir a pantalla de inicio»): sale el diálogo
-  con **el nerd** y el nombre **«ElNotas»**.
-- **A3.** Tras instalarla, en la pantalla de inicio hay un icono **con el nerd y la lluvia de
-  letras verdes** y **«ElNotas»** debajo.
+  con **el sabio** (un estudioso con gorro, ante un atril, bajo un cielo azul con estrellas) y el
+  nombre **«ElNotas»**.
+- **A3.** Tras instalarla, en la pantalla de inicio hay un icono **redondo con el sabio y las
+  estrellas** y **«ElNotas»** debajo.
 
 ## B. Abrirla
 

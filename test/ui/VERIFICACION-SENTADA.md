@@ -79,10 +79,10 @@ comparten notas. Lo creado en uno no aparece en otro, y eso no es un fallo.
 ## 1. Instalar y abrir
 
 - **PWA-A1.** 📱 Abrir la dirección en Chrome: la app carga y funciona.
-- **PWA-A2.** 📱 Menú **⋮ → «Instalar aplicación»**: sale el diálogo con **el nerd** y **«ElNotas»**;
+- **PWA-A2.** 📱 Menú **⋮ → «Instalar aplicación»**: sale el diálogo con **el sabio** y **«ElNotas»**;
   hay que elegir **«Instalar»**, no «Crear acceso directo».
-- **PWA-A3.** 📱 En la pantalla de inicio hay un icono **con el nerd y la lluvia de letras
-  verdes** y **«ElNotas»** debajo.
+- **PWA-A3.** 📱 En la pantalla de inicio hay un icono **redondo con el sabio y las
+  estrellas** y **«ElNotas»** debajo.
 - **PWA-B1.** 📱 Al tocar el icono sale **la pantalla de carga**: fondo **negro**, el icono en el
   centro y «ElNotas» debajo.
 - **PWA-B2.** 📱 La app se abre **a pantalla completa**, sin la barra de direcciones.
