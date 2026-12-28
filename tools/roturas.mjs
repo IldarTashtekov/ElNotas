@@ -216,6 +216,14 @@ export const ROTURAS = [
     prueba: "deslizar el mes: corto, o más en vertical que en horizontal, no cambia",
   },
   {
+    nombre: "la página del mes: el número, en dos cifras",
+    fichero: "src/ui/calendarMonth.ts",
+    buscar: 'String(mes.month).padStart(2, "0")',
+    poner: "String(mes.month)",
+    caza: "pruebas",
+    prueba: "monthNumber: el mes en dos cifras, del 01 al 12",
+  },
+  {
     nombre: "crear y enlazar: lo nuevo, en el contexto de la ventana",
     fichero: "src/ui/noteActions.ts",
     buscar: "      ? createNoteIn(useCases, ventana, limpio",

@@ -12,7 +12,16 @@ import { emptyAppState } from "#core/domain/AppState"
 import { eventId } from "#core/domain/Ids"
 import { revision } from "#core/domain/Ids"
 import type { DayCell, MonthRef, MonthView } from "#ui/calendarMonth"
-import { dayTitle, eventsOfDay, monthOf, monthTitle, monthView, sameMonth, shiftMonth } from "#ui/calendarMonth"
+import {
+  dayTitle,
+  eventsOfDay,
+  monthNumber,
+  monthOf,
+  monthTitle,
+  monthView,
+  sameMonth,
+  shiftMonth,
+} from "#ui/calendarMonth"
 
 const dia = (texto: string): Day => {
   const d: Day | null = parseDay(texto)
@@ -106,4 +115,10 @@ test("monthOf, sameMonth y los títulos", (): void => {
   assert.equal(sameMonth({ year: 2026, month: 7 }, { year: 2025, month: 7 }), false)
   assert.equal(monthTitle({ year: 2026, month: 1 }), "enero de 2026")
   assert.equal(dayTitle(dia("2026-07-02")), "2 de julio de 2026")
+})
+
+test("monthNumber: el mes en dos cifras, del 01 al 12", (): void => {
+  assert.equal(monthNumber({ year: 2027, month: 1 }), "01")
+  assert.equal(monthNumber({ year: 2027, month: 9 }), "09")
+  assert.equal(monthNumber({ year: 2026, month: 12 }), "12")
 })

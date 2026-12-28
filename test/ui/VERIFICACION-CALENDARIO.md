@@ -61,6 +61,13 @@ Con la ventana o la vista del calendario abierta, en el mes de hoy.
   **en vertical** con el dedo sobre la rejilla, aunque se tuerza un poco, **no cambia de mes**.
   *(App de Android, con la navegación por gestos.)* Deslizar a la derecha empezando cerca del
   borde izquierdo: si el sistema lo toma por el atrás y cierra el calendario, se anota.
+- **B2c.** **Detrás de la rejilla, la página del mes** de *Las muy ricas horas*, desvaída: a lo
+  ancho, pegada arriba, con el **tímpano** (el semicírculo azul) arriba y el principio de la escena
+  debajo, que se **apaga** hacia abajo sin raya cortada. Deslizando por los **doce meses**, cada uno
+  lleva la suya (de diciembre a enero también). Los días se **leen** y se **tocan** igual que antes
+  (en enero, los del 18 al 31 cuestan algo más: aceptado). En **Rutinas con la gráfica** encima, la
+  imagen **no asoma**. A **375 px** igual. Y tras `npm run build:pages`, servida desde `dist/pages/`
+  en una subcarpeta, también se ve, **sin 404** en la consola.
 - **B3.** En la pestaña **Eventos**, pulsar un día abre una **hoja** con el día como título («2 de julio de 2026»). Sin eventos
   dice «Sin eventos este día.» y ofrece **+ Evento**.
 - **B4.** **+ Evento** abre el formulario con **Día** (el pulsado), **Hora** (vacía), **Motivo**
@@ -635,4 +642,21 @@ B2   ✅ — dic. 2026 → ene. 2027 y vuelta; «hoy» apagado en el mes de hoy
 B2b  ✅ — desde un día, cambia y no abre; 20 px no cambia. El vertical y el borde de Android, del usuario
 E6b  ✅ — en Rutinas el día no abre nada y deslizar sí cambia
 B3   ✅
+```
+
+```
+Fecha:        2026-12-28
+Quién:        el verificador, en el panel (Chrome 156), escritorio y emulando 375 px, con ratón
+Commit:       0e88964, con la página del mes sin comitear
+Origen:       localhost:8001/?depurar y localhost:8001/dist/pages/ (tras build:pages)
+Pasos:        los de la página del mes
+
+B1   ✅
+B2   ✅ — los doce meses de 2027, y de dic. 2026 a ene. 2027
+B2b  ✅ — desde un día cambia y no abre; el corto y el vertical, del usuario
+B2c  ✅ — cada mes, su NN.jpg con 200; tímpano arriba, difuminado abajo; el día se toca; en
+          Rutinas con gráfica no asoma; igual a 375 px; desde dist/pages/, sin 404
+B13  ✅ — a 375 px, scrollWidth 375; el teclado en pantalla, del usuario
+E6b  ✅
+E10  ✅ — el mes mide 385 px de 812; acaba en 449 por el título de encima (la imagen no cambia su tamaño)
 ```

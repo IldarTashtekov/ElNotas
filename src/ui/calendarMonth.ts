@@ -54,6 +54,9 @@ export const shiftMonth = (mes: MonthRef, n: number): MonthRef | null => {
 
 export const sameMonth = (a: MonthRef, b: MonthRef): boolean => a.year === b.year && a.month === b.month
 
+/** El mes en dos cifras, «01» a «12»: el nombre de su página del libro, detrás de la rejilla. */
+export const monthNumber = (mes: MonthRef): string => String(mes.month).padStart(2, "0")
+
 /** «octubre de 2026». */
 export const monthTitle = (mes: MonthRef): string => monthYearName(mes.year, mes.month)
 

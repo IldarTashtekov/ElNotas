@@ -28,7 +28,7 @@ import type { CalendarTab, CalendarTabSetting } from "./calendarTab.js"
 import type { ChartAxis } from "./chartAxis.js"
 import { DEFAULT_CALENDAR_TAB, daysOpenSheet } from "./calendarTab.js"
 import type { DayCell, MonthRef, MonthView } from "./calendarMonth.js"
-import { dayTitle, eventsOfDay, monthOf, monthView, sameMonth, shiftMonth } from "./calendarMonth.js"
+import { dayTitle, eventsOfDay, monthNumber, monthOf, monthView, sameMonth, shiftMonth } from "./calendarMonth.js"
 import { elemento } from "./dom.js"
 import { swipeMonths } from "./gestures.js"
 import type { EventFormResult } from "./eventForm.js"
@@ -243,6 +243,8 @@ export const createCalendarPanel = ({
     if (vista === null) return
     titulo.textContent = vista.title
     irAHoy.disabled = hoy === null || sameMonth(mes, monthOf(hoy))
+    /* Detrás de los días, la página de su mes en el libro: la pone el CSS, por el número. */
+    rejilla.dataset["mes"] = monthNumber(mes)
     rejilla.replaceChildren(...vista.weeks.flat().map(celda))
   }
 
