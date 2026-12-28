@@ -29,9 +29,10 @@ import {
   moveItems,
   moveTargets,
   reorderBefore,
-  trashDeletes,
   trashItems,
+  trashPlan,
 } from "./noteActions.js"
+import type { TrashPlan } from "./noteActions.js"
 import type { Selection } from "./selection.js"
 import { NO_SELECTION, itemKey, pruneSelected, toggleSelected } from "./selection.js"
 import type { ListItem } from "./windowView.js"
@@ -234,13 +235,16 @@ export const createItemList = ({
   const tirar = (): void => {
     if (ventana === null) return
     const donde: WindowRef = ventana
-    const refs: ReadonlyArray<ItemRef> = refsSeleccionadas()
+    const plan: TrashPlan = trashPlan(store.getState(), donde, refsSeleccionadas())
     const hacer = (): void => {
-      trashItems(useCases, donde, refs)
+      trashItems(useCases, donde, plan)
       salir()
     }
-    /* Sólo confirma la papelera del General: es la única que borra de verdad. */
-    if (trashDeletes(donde)) confirm(deleteQuestion(seleccionadas()), textos.comun.borrar, hacer)
+    /* Sólo confirma si algo se borra de verdad, y pregunta sólo por eso. */
+    const seBorran: ReadonlyArray<ListItem> = seleccionadas().filter((i: ListItem): boolean =>
+      plan.deletes.some((ref: ItemRef): boolean => itemKey(ref) === itemKey(i.ref)),
+    )
+    if (seBorran.length > 0) confirm(deleteQuestion(seBorran), textos.comun.borrar, hacer)
     else hacer()
   }
 
@@ -506,7 +510,9 @@ export const createItemList = ({
     barra.hidden = !seleccionando
     if (!seleccionando || ventana === null) return
     cuenta.textContent = textos.lista.seleccionadas(seleccion.size)
-    papelera.textContent = trashDeletes(ventana) ? textos.comun.borrar : textos.comun.quitar
+    /* «Borrar» si algo de lo elegido se va del todo; «Quitar» si todo sigue en otro contexto. */
+    const borra: boolean = trashPlan(store.getState(), ventana, refsSeleccionadas()).deletes.length > 0
+    papelera.textContent = borra ? textos.comun.borrar : textos.comun.quitar
     ocultar.hidden = ventana.kind !== "context"
     setTextIfChanged(textoOcultar, viendoOcultos ? textos.lista.mostrar : textos.lista.ocultar)
     ojoCerrado.toggleAttribute("hidden", viendoOcultos)

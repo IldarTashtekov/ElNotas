@@ -181,8 +181,13 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
 - **E6.** Se sale con **Escape** y con **atrás** (en Android, el del sistema), sin salir de la
   app.
 - **E7.** Durante la selección: abajo la barra con la cuenta, la papelera, *Mover a…* y, en un contexto, *Ocultar*; **los dos pergaminos de crear desaparecen**; **las cintas (con sus bastos), la cruz, el arco y el engranaje se desvaen** y no responden.
-- **E8.** En un contexto la papelera dice **«Quitar»**, **no pregunta**, y las notas **siguen en el
-  General**.
+- **E8.** En un contexto, con notas que **sólo están en él**, la papelera dice **«Borrar»**,
+  **pregunta** con la hoja y, con «Borrar», las notas **no quedan en el General**: se han borrado.
+- **E8b.** Desde el General, *Mover a…* otro contexto una nota de éste, para que esté en los dos.
+  De vuelta en el primero, elegida sola, la papelera dice **«Quitar»**, **no pregunta**, y la nota
+  **sigue en el otro contexto** y en el General. Elegida con otra que sólo está aquí: dice
+  **«Borrar»**, y la pregunta **nombra sólo la que se borra**; con «Borrar», la primera sigue en
+  el otro contexto y la segunda ya no está.
 - **E9.** En el General dice **«Borrar»** y **pregunta** con la hoja de abajo. Con *Cancelar*,
   Escape o el atrás, se cierra **sólo la pregunta** y la selección sigue; con «Borrar», se
   borran de todas partes.
@@ -259,8 +264,8 @@ Con Compra con cuatro notas y un diagrama, y una segunda ventana de contexto, Ca
   contexto.
 - **K6.** Una oculta en Compra, ***Mover a…* Casa** desde los ocultos: sale de Compra y en Casa
   se ve **en la lista, no oculta**. Lo mismo si ya estaba oculta en Casa.
-- **K7.** La papelera en los ocultos dice **«Quitar»**: la saca del contexto, y sigue en el
-  General.
+- **K7.** La papelera en los ocultos, con una oculta que **sólo está en este contexto**, dice
+  **«Borrar»** y pregunta; con «Borrar», ya no está en el General.
 - **K8.** Una nota oculta de Compra **sigue siendo del contexto**: desde un diagrama de Compra,
   *Enlazar…* la ofrece y un toque en su nodo la abre; de vuelta en Compra, sigue en «Ocultos».
 
@@ -306,6 +311,22 @@ siempre.
 
 Una tabla por pasada. En *Resultado*: ✅, ❌ con lo que pasó, o «no se puede probar aquí» y por
 qué.
+
+### Pasada 7 — escritorio, la papelera de un contexto (Fase 13)
+
+| | |
+|---|---|
+| Fecha | 2026-12-28 |
+| Quién | el verificador, en el panel (Chrome 156, escritorio) |
+| Commit | `1b65a4f`, con la papelera de un contexto sin comitear |
+| Origen | `localhost:8001`, la app en inglés |
+
+| Paso | Resultado |
+|---|---|
+| E8, E8b, K7 | ✅ |
+| E9 | ✅ — el atrás, con `history.back()` |
+
+Notas: en E8b, para la segunda parte, la nota común se volvió a añadir al contexto desde la consola. En la consola, un 404 sin recurso identificado y sin fallo a la vista.
 
 ### Pasada 6 — panel a 390 px, las cintas sobre el título (Fase 13)
 

@@ -203,7 +203,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
   `sessionStorage`), también en cadena (nota → nota por un enlace). Lo que ya no está se corta, y lo de encima con ello.
 - Ventanas en cintas que cuelgan, todas iguales (también el General y el calendario), de color estable por ventana: los bastos sólo
   en la activa, sin confirmar. Se deslizan y se reordena con pulsación larga. Su «+» (la cruz), al final: contexto, nota o diagrama (los dos últimos, sin contexto). ⚙, sólo contextos.
-- La papelera del General borra; la de un contexto, sólo quita. Confirmar, con hoja, no `window.confirm`.
+- La papelera del General borra; la de un contexto borra lo que sólo está en él y quita lo que está en otro. Confirma si borra, con hoja.
 - Selección por pulsación larga. «Mover a…» mueve y no confirma. Reordenar, con el `⠿` de la selección, no en el General.
 - Texto: subconjunto de Markdown; **sólo la línea activa se edita en crudo**. El enlace `[texto](#id)` (nota, diagrama,
   evento o rutina), en una nota o en un nodo, **no lo lee el core** (excepción a la integridad referencial): roto, se ve apagado y no falla. Una

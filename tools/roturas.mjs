@@ -200,6 +200,22 @@ export const ROTURAS = [
     prueba: "un fallo al guardar la lista queda en el registro",
   },
   {
+    nombre: "papelera de un contexto: no lo borra todo",
+    fichero: "src/ui/noteActions.ts",
+    buscar: "    deletes: refs.filter((ref: ItemRef): boolean => !enOtro(ref)),",
+    poner: "    deletes: refs,",
+    caza: "pruebas",
+    prueba: "la papelera de un contexto QUITA lo que está también en otro, que sigue allí",
+  },
+  {
+    nombre: "papelera de un contexto: lo que está en otro sólo se quita",
+    fichero: "src/ui/noteActions.ts",
+    buscar: "    removes: refs.filter(enOtro),",
+    poner: "    removes: [],",
+    caza: "pruebas",
+    prueba: "trashPlan: un contexto borra lo que sólo está en él y quita lo que está en otro",
+  },
+  {
     nombre: "vacía al salir: el nombre por defecto, en los dos idiomas",
     fichero: "src/ui/noteActions.ts",
     buscar: "? [es.nombres.nuevaNota, en.nombres.nuevaNota]",

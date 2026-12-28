@@ -38,9 +38,10 @@ import {
   moveItems,
   moveTargets,
   reorderBefore,
-  trashDeletes,
   trashItems,
+  trashPlan,
 } from "#ui/noteActions"
+import type { TrashPlan } from "#ui/noteActions"
 
 interface Escenario {
   readonly store: Store
@@ -120,22 +121,68 @@ test("+ Diagrama nuevo como ventana: un «Nuevo diagrama» sin contexto, y su ve
   assert.equal(itemsDe(store.getState(), casa).length, 0)
 })
 
-test("la papelera de un contexto QUITA de él, y la nota sigue existiendo", (): void => {
-  const { store, useCases, compra, leche, pan } = escenario()
-  assert.equal(trashDeletes({ kind: "context", id: compra }), false)
-  trashItems(useCases, { kind: "context", id: compra }, [noteRef(leche)])
+/** Tira a la papelera de la ventana, como la barra: primero el plan, luego aplicarlo. */
+const tirar = (e: Escenario, ventana: WindowRef, refs: ReadonlyArray<ItemRef>): void =>
+  trashItems(e.useCases, ventana, trashPlan(e.store.getState(), ventana, refs))
 
-  assert.deepEqual(itemsDe(store.getState(), compra), [pan])
-  assert.notEqual(store.getState().notes[leche], undefined)
+test("trashPlan: el General lo borra todo", (): void => {
+  const { store, leche, pan } = escenario()
+  const refs: ReadonlyArray<ItemRef> = [noteRef(leche), noteRef(pan)]
+  const plan: TrashPlan = trashPlan(store.getState(), GENERAL, refs)
+
+  assert.deepEqual(plan.deletes, refs)
+  assert.deepEqual(plan.removes, [])
+})
+
+test("trashPlan: un contexto borra lo que sólo está en él y quita lo que está en otro", (): void => {
+  const { store, useCases, compra, casa, leche, pan } = escenario()
+  moveItems(useCases, GENERAL, casa, [noteRef(leche)])
+  const plan: TrashPlan = trashPlan(store.getState(), { kind: "context", id: compra }, [noteRef(leche), noteRef(pan)])
+
+  assert.deepEqual(plan.deletes, [noteRef(pan)])
+  assert.deepEqual(plan.removes, [noteRef(leche)])
+})
+
+test("trashPlan: una ventana sin lista no tira nada", (): void => {
+  const { store, leche } = escenario()
+  const vacio: TrashPlan = { deletes: [], removes: [] }
+
+  assert.deepEqual(trashPlan(store.getState(), { kind: "note", id: leche }, [noteRef(leche)]), vacio)
+  assert.deepEqual(trashPlan(store.getState(), { kind: "calendar" }, [noteRef(leche)]), vacio)
+})
+
+test("con nada elegido, la papelera no toca nada", (): void => {
+  const e: Escenario = escenario()
+  const antes: AppState = e.store.getState()
+  tirar(e, { kind: "context", id: e.compra }, [])
+
+  assert.strictEqual(e.store.getState(), antes)
+})
+
+test("la papelera de un contexto BORRA lo que sólo está en él: no queda en el General", (): void => {
+  const e: Escenario = escenario()
+  tirar(e, { kind: "context", id: e.compra }, [noteRef(e.leche)])
+
+  assert.equal(e.store.getState().notes[e.leche], undefined)
+  assert.deepEqual(itemsDe(e.store.getState(), e.compra), [e.pan])
+})
+
+test("la papelera de un contexto QUITA lo que está también en otro, que sigue allí", (): void => {
+  const e: Escenario = escenario()
+  moveItems(e.useCases, GENERAL, e.casa, [noteRef(e.leche)])
+  tirar(e, { kind: "context", id: e.compra }, [noteRef(e.leche)])
+
+  assert.deepEqual(itemsDe(e.store.getState(), e.compra), [e.pan])
+  assert.deepEqual(itemsDe(e.store.getState(), e.casa), [e.leche])
+  assert.notEqual(e.store.getState().notes[e.leche], undefined)
 })
 
 test("la papelera del General BORRA de verdad, y de todos los contextos", (): void => {
-  const { store, useCases, compra, leche, pan } = escenario()
-  assert.equal(trashDeletes(GENERAL), true)
-  trashItems(useCases, GENERAL, [noteRef(leche)])
+  const e: Escenario = escenario()
+  tirar(e, GENERAL, [noteRef(e.leche)])
 
-  assert.equal(store.getState().notes[leche], undefined)
-  assert.deepEqual(itemsDe(store.getState(), compra), [pan])
+  assert.equal(e.store.getState().notes[e.leche], undefined)
+  assert.deepEqual(itemsDe(e.store.getState(), e.compra), [e.pan])
 })
 
 test("Mover a… desde un contexto MUEVE: quita de éste y añade al destino", (): void => {
@@ -182,7 +229,8 @@ test("la pregunta de borrar nombra lo que borra, o cuenta cuántas notas", (): v
 /* ──────────────────────────────── Diagramas ──────────────────────────────── */
 
 /** Un diagrama creado en Compra, para las pruebas de abajo. */
-const conDiagrama = (): Escenario & { readonly mudanza: DiagramId } => {
+type ConDiagrama = Escenario & { readonly mudanza: DiagramId }
+const conDiagrama = (): ConDiagrama => {
   const e: Escenario = escenario()
   const d: Diagram | null = createDiagramIn(e.useCases, { kind: "context", id: e.compra })
   if (d === null) assert.fail("el diagrama tenía que crearse")
@@ -205,23 +253,31 @@ test("+ Diagrama desde el General lo crea sin contexto", (): void => {
   assert.equal(refsDe(store.getState(), casa).length, 0)
 })
 
-test("la papelera de un contexto QUITA el diagrama de él, y sigue existiendo", (): void => {
-  const { store, useCases, compra, mudanza } = conDiagrama()
-  trashItems(useCases, { kind: "context", id: compra }, [diagramRef(mudanza)])
-  assert.equal(refsDe(store.getState(), compra).length, 2)
-  assert.notEqual(store.getState().diagrams[mudanza], undefined)
+test("la papelera de un contexto QUITA el diagrama que está en otro, y sigue existiendo", (): void => {
+  const e: ConDiagrama = conDiagrama()
+  moveItems(e.useCases, GENERAL, e.casa, [diagramRef(e.mudanza)])
+  tirar(e, { kind: "context", id: e.compra }, [diagramRef(e.mudanza)])
+  assert.equal(refsDe(e.store.getState(), e.compra).length, 2)
+  assert.notEqual(e.store.getState().diagrams[e.mudanza], undefined)
+})
+
+test("la papelera de un contexto BORRA el diagrama que sólo está en él", (): void => {
+  const e: ConDiagrama = conDiagrama()
+  tirar(e, { kind: "context", id: e.compra }, [diagramRef(e.mudanza)])
+  assert.equal(e.store.getState().diagrams[e.mudanza], undefined)
 })
 
 test("la papelera del General BORRA el diagrama de verdad, y lo quita de los contextos", (): void => {
-  const { store, useCases, compra, mudanza } = conDiagrama()
-  trashItems(useCases, GENERAL, [diagramRef(mudanza)])
-  assert.equal(store.getState().diagrams[mudanza], undefined)
-  assert.equal(refsDe(store.getState(), compra).length, 2)
+  const e: ConDiagrama = conDiagrama()
+  tirar(e, GENERAL, [diagramRef(e.mudanza)])
+  assert.equal(e.store.getState().diagrams[e.mudanza], undefined)
+  assert.equal(refsDe(e.store.getState(), e.compra).length, 2)
 })
 
 test("la papelera del General con una nota y un diagrama borra los dos", (): void => {
-  const { store, useCases, leche, mudanza } = conDiagrama()
-  trashItems(useCases, GENERAL, [noteRef(leche), diagramRef(mudanza)])
+  const e: ConDiagrama = conDiagrama()
+  const { store, leche, mudanza } = e
+  tirar(e, GENERAL, [noteRef(leche), diagramRef(mudanza)])
   assert.equal(store.getState().notes[leche], undefined)
   assert.equal(store.getState().diagrams[mudanza], undefined)
 })

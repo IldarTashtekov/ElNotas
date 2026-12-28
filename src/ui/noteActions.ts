@@ -5,8 +5,8 @@
  *
  * Cada una compone casos de uso que ya existen —crear y añadir, quitar y
  * añadir—, así que el core no se toca y cada acción sigue siendo una operación.
- * Lo que cambia según la ventana: en un contexto la papelera QUITA de él; en el
- * General, que no tiene de dónde quitar, BORRA de verdad.
+ * Lo que cambia según la ventana: en el General la papelera BORRA de verdad; en un
+ * contexto, borra lo que sólo está en él y QUITA de él lo que está también en otro.
  */
 
 import type { AppState, Content, Context, ContextId, Diagram, ItemRef, Note, UseCases } from "#core/index"
@@ -53,18 +53,36 @@ export const createAsWindow = (useCases: UseCases, kind: "context" | "note" | "d
   return diagrama === null ? null : { kind: "diagram", id: diagrama.id }
 }
 
-/** Si la papelera de esta ventana borra de verdad, que es cuando hay que confirmar. */
-export const trashDeletes = (ventana: WindowRef): boolean => ventana.kind === "general"
+/** Lo que la papelera hace con cada uno: borrarlo del todo, o sólo quitarlo de este contexto. */
+export interface TrashPlan {
+  readonly deletes: ReadonlyArray<ItemRef>
+  readonly removes: ReadonlyArray<ItemRef>
+}
 
-export const trashItems = (useCases: UseCases, ventana: WindowRef, refs: ReadonlyArray<ItemRef>): void => {
-  for (const ref of refs) {
-    if (ventana.kind === "general") {
-      if (ref.kind === "note") useCases.deleteNote(ref.id)
-      else useCases.deleteDiagram(ref.id)
-    }
-    /* Una ventana de nota no tiene lista, así que no hay nada que tirar. */
-    else if (ventana.kind === "context") useCases.removeItem(ventana.id, ref)
+/**
+ * Qué borra y qué quita la papelera de esta ventana. El General lo borra todo. Un
+ * contexto borra lo que sólo está en él, y quita lo que está también en otro. Una
+ * ventana sin lista no tira nada.
+ */
+export const trashPlan = (state: AppState, ventana: WindowRef, refs: ReadonlyArray<ItemRef>): TrashPlan => {
+  if (ventana.kind === "general") return { deletes: refs, removes: [] }
+  if (ventana.kind !== "context") return { deletes: [], removes: [] }
+  const enOtro = (ref: ItemRef): boolean =>
+    contextsWith(state, ref).some((ctx: Context): boolean => ctx.id !== ventana.id)
+  return {
+    deletes: refs.filter((ref: ItemRef): boolean => !enOtro(ref)),
+    removes: refs.filter(enOtro),
   }
+}
+
+/** Aplica el plan: borra del todo lo que se borra, y quita de este contexto lo que se quita. */
+export const trashItems = (useCases: UseCases, ventana: WindowRef, plan: TrashPlan): void => {
+  for (const ref of plan.deletes) {
+    if (ref.kind === "note") useCases.deleteNote(ref.id)
+    else useCases.deleteDiagram(ref.id)
+  }
+  if (ventana.kind !== "context") return
+  for (const ref of plan.removes) useCases.removeItem(ventana.id, ref)
 }
 
 /**
@@ -115,7 +133,7 @@ const cuantos = (items: ReadonlyArray<ListItem>): string => {
   return textos.lista.variosElementos(items.length)
 }
 
-/** La pregunta de la papelera del General, con uno o con varios. */
+/** La pregunta de la papelera cuando borra, con uno o con varios: sólo de lo que borra. */
 export const deleteQuestion = (items: ReadonlyArray<ListItem>): string => {
   const [uno] = items
   return items.length === 1 && uno !== undefined
@@ -166,5 +184,5 @@ export const discardIfBlank = (useCases: UseCases, state: AppState, windows: Win
   const comoVentana: WindowRef = ref.kind === "note" ? { kind: "note", id: ref.id } : { kind: "diagram", id: ref.id }
   if (windows.windows.some((w: WindowRef): boolean => sameWindow(w, comoVentana))) return
   if (!isBlankDefault(state, ref)) return
-  trashItems(useCases, GENERAL, [ref])
+  trashItems(useCases, GENERAL, trashPlan(state, GENERAL, [ref]))
 }
