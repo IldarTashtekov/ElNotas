@@ -34,13 +34,68 @@
   gap: 0.4rem;
 }
 .mes-titulo {
+  align-items: center;
+  display: flex;
   flex: 1;
   font-family: var(--letra-titulos);
   font-size: 1.35rem;
+  gap: 0.4rem;
+  justify-content: center;
+  min-width: 0;
   text-align: center;
+}
+.mes-nombre {
+  min-width: 0;
 
   &::first-letter {
     color: var(--carmin);
+  }
+}
+/* El sol y la luna, a los lados del nombre: el relleno debajo y la tinta del grabado encima, cada
+   uno una máscara sobre su color. La luna, más pequeña, con la proporción de su grabado. */
+.astro {
+  display: inline-block;
+  flex: none;
+  position: relative;
+
+  & > i {
+    inset: 0;
+    -webkit-mask-image: var(--mascara);
+    mask-image: var(--mascara);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    position: absolute;
+  }
+  & > .tinta {
+    background: var(--tinta);
+  }
+}
+.astro.sol {
+  height: 1.9rem;
+  width: 1.9rem;
+
+  & > .relleno {
+    --mascara: url("../../../assets/astros/sol-relleno.png");
+    background: var(--oro-suave);
+  }
+  & > .tinta {
+    --mascara: url("../../../assets/astros/sol-tinta.png");
+  }
+}
+.astro.luna {
+  aspect-ratio: 189 / 220;
+  height: 1.45rem;
+
+  & > .relleno {
+    --mascara: url("../../../assets/astros/luna-relleno.png");
+    background: color-mix(in srgb, var(--lapislazuli-claro) 45%, var(--papel));
+  }
+  & > .tinta {
+    --mascara: url("../../../assets/astros/luna-tinta.png");
   }
 }
 .mes-hoy {

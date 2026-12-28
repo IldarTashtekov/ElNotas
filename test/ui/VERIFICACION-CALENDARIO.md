@@ -80,6 +80,14 @@ Con la ventana o la vista del calendario abierta, en el mes de hoy.
   de hoy, no en su vecino. Un **toque con el dedo en un día** mientras el mes vuelve a su sitio abre
   ese día (con el ratón, en esos 220 ms, puede no abrirlo: aceptado). A **375 px**, igual.
   *(El borde del rango, del año 1 al 9999, lo cubre su prueba.)*
+- **B2e.** **El sol y la luna junto al mes.** En la barra, el nombre del mes entre un **sol** a la
+  izquierda y una **luna** creciente a la derecha, **más pequeña**, pegados a él: el sol de **oro** y
+  la luna de **plata** azulada, con el trazo del grabado en la tinta de la app y sin fondo blanco. La
+  **inicial carmín** sigue en la primera letra del nombre. Al **deslizar** el mes no se mueven; al
+  llegar, sólo cambia el nombre. A **375 px**, con **Septiembre de 2026** en español y **September
+  2026** en inglés, la barra no rebosa, **Hoy** se ve entero y el nombre va **en una línea**: la
+  barra mide lo mismo con **Mayo** que con **Septiembre**, y la rejilla no salta al pasar de uno a otro. Tras `npm run build:pages`, servida
+  desde `dist/pages/` en una subcarpeta, se ven igual, **sin 404** de `assets/astros` en la consola.
 - **B3.** En la pestaña **Eventos**, pulsar un día abre una **hoja** con el día como título («2 de julio de 2026»). Sin eventos
   dice «Sin eventos este día.» y ofrece **+ Evento**.
 - **B4.** **+ Evento** abre el formulario con **Día** (el pulsado), **Hora** (vacía), **Motivo**
@@ -696,4 +704,22 @@ E10  ✅ — a 375 px, scrollWidth 375; el mes acaba en 449 por el título de en
 
 Notas: el panel pinta a unos 6 fotogramas por segundo; siempre se asentó. Desde el mes de hoy, «hoy»
 está apagado mientras pasa al vecino, así que no lo detiene.
+```
+
+```
+Fecha:        2026-12-28
+Navegador:    Chrome 156 (panel de Claude), Linux
+Quién:        el verificador, en el panel, a 1024 px y emulando 375x812, con ratón
+Commit:       b2f4c35 + el sol y la luna, sin comitear
+Origen:       localhost:8001/?depurar y localhost:8001/dist/pages/ (tras build:pages)
+Pasos:        B1, B2c, B2d, B2e
+
+B1   ✅
+B2c  ✅ — diciembre, enero, septiembre y mayo; sin 404 desde dist/pages
+B2d  ✅ — arrastre a medias, soltar antes de la cuarta parte y pasar; el sol y la luna, quietos
+B2d  ⏭ no se puede aquí — «reducir movimiento»: el panel no lo emula
+B2e  ✅ — a 375 px, en español e inglés, la barra mide 38,2 px con mayo y con septiembre; las
+          cuatro máscaras con 200 desde dist/pages
+
+Notas: el español se puso cambiando el idioma en `elnotas:ui` y recargando, no desde ⚙.
 ```

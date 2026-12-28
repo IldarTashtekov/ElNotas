@@ -141,8 +141,24 @@ export const createCalendarPanel = ({
 
   /* ── El mes ── */
 
+  /* El nombre del mes, entre un sol y una luna de adorno: dos capas, el relleno y la tinta del
+     grabado, que el CSS pinta con sus máscaras. */
+  const astro = (cual: string): HTMLSpanElement => {
+    const span: HTMLSpanElement = elemento("span")
+    span.className = "astro " + cual
+    span.setAttribute("aria-hidden", "true")
+    const relleno: HTMLElement = elemento("i")
+    relleno.className = "relleno"
+    const tinta: HTMLElement = elemento("i")
+    tinta.className = "tinta"
+    span.append(relleno, tinta)
+    return span
+  }
+  const nombreMes: HTMLSpanElement = elemento("span")
+  nombreMes.className = "mes-nombre"
   const titulo: HTMLSpanElement = elemento("span")
   titulo.className = "mes-titulo"
+  titulo.append(astro("sol"), nombreMes, astro("luna"))
   const irAHoy: HTMLButtonElement = boton(
     textos.calendario.hoy,
     (): void => {
@@ -355,7 +371,7 @@ export const createCalendarPanel = ({
     tomarPendiente()
     const vista: MonthView | null = monthView(store.getState(), mes, hoy, rutinas.touched())
     if (vista === null) return
-    titulo.textContent = vista.title
+    nombreMes.textContent = vista.title
     irAHoy.disabled = hoy === null || sameMonth(mes, monthOf(hoy))
     pintarRejilla(anterior, shiftMonth(mes, -1))
     pintarRejilla(rejilla, mes)
