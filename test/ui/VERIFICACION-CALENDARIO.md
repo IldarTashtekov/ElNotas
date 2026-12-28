@@ -48,13 +48,19 @@ lista con **dos ventanas** como mínimo (el General y otra).
 
 Con la ventana o la vista del calendario abierta, en el mes de hoy.
 
-- **B1.** Arriba, **«mes de año»** en versalitas con la inicial en carmín, entre dos **manículas** que
-  señalan a cada lado, y un botón **hoy**; debajo, las iniciales **L M X J V S D** en carmín y la
+- **B1.** Arriba, **«mes de año»** en versalitas con la inicial en carmín, **sin manículas**, y un
+  botón **hoy**; debajo, las iniciales **L M X J V S D** en carmín y la
   rejilla de lunes a domingo, sin cajas: los días, sobre el papel, separados por un filete arriba.
   **Hoy** lleva un **círculo carmín** trazado a mano alrededor del número. Los días de los meses
   vecinos que completan la primera y la última fila salen **apagados**.
-- **B2.** La manícula de la **derecha** y la de la **izquierda** cambian de mes (también a través del fin de año). **hoy** vuelve al mes de
-  hoy y, estando ya en él, **no hace nada** (sale apagado).
+- **B2.** Deslizar sobre la rejilla **a la izquierda** pasa al mes **siguiente**, y **a la
+  derecha** al **anterior** (también a través del fin de año); con ratón, arrastrar y soltar. **hoy**
+  vuelve al mes de hoy y, estando ya en él, **no hace nada** (sale apagado).
+- **B2b.** Deslizar **empezando sobre un día** y soltar: cambia de mes y **no abre** ese día. Un
+  arrastre **corto** (menos de un dedo de ancho) no cambia de mes. *(Móvil.)* Desplazar la página
+  **en vertical** con el dedo sobre la rejilla, aunque se tuerza un poco, **no cambia de mes**.
+  *(App de Android, con la navegación por gestos.)* Deslizar a la derecha empezando cerca del
+  borde izquierdo: si el sistema lo toma por el atrás y cierra el calendario, se anota.
 - **B3.** En la pestaña **Eventos**, pulsar un día abre una **hoja** con el día como título («2 de julio de 2026»). Sin eventos
   dice «Sin eventos este día.» y ofrece **+ Evento**.
 - **B4.** **+ Evento** abre el formulario con **Día** (el pulsado), **Hora** (vacía), **Motivo**
@@ -162,7 +168,7 @@ y otra sin ella; hoy es miércoles 28 de octubre de 2026.
   sólo marca y desmarca, sin hoja. Un solo clic no abre nada. Con el teclado, **Intro** sobre el nombre abre la hoja. Cambiar la
   meta **recalcula** las semanas pasadas.
 - **E6b.** En la pestaña **Rutinas**, pulsar un día del **mes** no hace nada: ni hoja ni «+ Evento»,
-  y el puntero no es de mano. Las manículas, **hoy** y volver a **Eventos** siguen funcionando, y en Eventos
+  y el puntero no es de mano. Deslizar el mes, **hoy** y volver a **Eventos** siguen funcionando, y en Eventos
   pulsar un día vuelve a abrir su hoja.
 - **E6c.** Con una rutina tocada que tenga cumplido un día de **otro mes** que se ve en la rejilla
   (la primera o la última fila): ese día lleva el **borde de tinta**, pero su número sigue
@@ -616,4 +622,17 @@ Pasos:        sólo los de color
 B1   ✅ — iniciales, círculo de hoy y la inicial del mes en carmín (#b0182a)
 B5   ✅ — las crucecitas del 1 y el 5 de diciembre, en carmín
 E1   ✅ — la pestaña elegida, subrayada en carmín; la otra, en tinta suave
+```
+
+```
+Fecha:        2026-12-28
+Quién:        el verificador, en el panel (Chrome 156), escritorio y emulando 375 px, con ratón
+Commit:       abb859c, con deslizar el mes sin comitear (antes de user-select y pinch-zoom)
+Pasos:        los de deslizar el mes
+
+B1   ✅ — sin manículas; «hoy» a la derecha
+B2   ✅ — dic. 2026 → ene. 2027 y vuelta; «hoy» apagado en el mes de hoy
+B2b  ✅ — desde un día, cambia y no abre; 20 px no cambia. El vertical y el borde de Android, del usuario
+E6b  ✅ — en Rutinas el día no abre nada y deslizar sí cambia
+B3   ✅
 ```

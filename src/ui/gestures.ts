@@ -21,6 +21,20 @@ export const DOUBLE_TAP_DISTANCE_PX: number = 25
 export const movedBeyondTolerance = (from: Point, to: Point): boolean =>
   Math.abs(to.x - from.x) > MOVE_TOLERANCE_PX || Math.abs(to.y - from.y) > MOVE_TOLERANCE_PX
 
+/** Lo que tiene que correr el dedo, de lado, para pasar de mes. */
+export const SWIPE_PX: number = 50
+
+/**
+ * Cuántos meses pasa un deslizamiento sobre el mes: `1` (el siguiente) si el dedo fue
+ * a la izquierda más de `SWIPE_PX`, `-1` si a la derecha, y `0` si fue poco o más en
+ * vertical que en horizontal, que es desplazar la página.
+ */
+export const swipeMonths = (from: Point, to: Point): -1 | 0 | 1 => {
+  const dx: number = to.x - from.x
+  if (Math.abs(dx) <= SWIPE_PX || Math.abs(dx) <= Math.abs(to.y - from.y)) return 0
+  return dx < 0 ? 1 : -1
+}
+
 /**
  * Un toque terminado. `target` dice sobre qué cayó —un nodo, una relación, el
  * fondo—, para que dos toques en sitios distintos no cuenten como doble.

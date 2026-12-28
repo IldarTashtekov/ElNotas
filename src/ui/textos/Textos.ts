@@ -123,8 +123,6 @@ export interface Textos {
   }
   readonly calendario: {
     readonly salir: string
-    readonly mesAnterior: string
-    readonly mesSiguiente: string
     readonly hoy: string
     /** Lo que se lee de un día del mes; `hechas`, null si no se enseñan las rutinas. */
     readonly diaAria: (titulo: string, conEventos: boolean, hechas: number | null, total: number) => string

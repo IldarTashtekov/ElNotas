@@ -11,8 +11,10 @@ import {
   DOUBLE_TAP_DISTANCE_PX,
   DOUBLE_TAP_MS,
   MOVE_TOLERANCE_PX,
+  SWIPE_PX,
   isDoubleTap,
   movedBeyondTolerance,
+  swipeMonths,
 } from "#ui/gestures"
 
 const PRIMERO: Tap = { x: 100, y: 100, time: 1000, target: "nodo-a" }
@@ -45,4 +47,20 @@ test("el segundo puede caer un poco desplazado, pero no lejos", (): void => {
   const lejos: Tap = { ...PRIMERO, x: PRIMERO.x + DOUBLE_TAP_DISTANCE_PX + 1, time: PRIMERO.time + 50 }
   assert.equal(isDoubleTap(PRIMERO, cerca), true)
   assert.equal(isDoubleTap(PRIMERO, lejos), false)
+})
+
+test("deslizar el mes: a la izquierda, el siguiente; a la derecha, el anterior", (): void => {
+  const o: { readonly x: number; readonly y: number } = { x: 200, y: 200 }
+  assert.equal(swipeMonths(o, { x: 140, y: 200 }), 1)
+  assert.equal(swipeMonths(o, { x: 260, y: 200 }), -1)
+})
+
+test("deslizar el mes: corto, o más en vertical que en horizontal, no cambia", (): void => {
+  const o: { readonly x: number; readonly y: number } = { x: 200, y: 200 }
+  assert.equal(swipeMonths(o, { x: 160, y: 200 }), 0)
+  assert.equal(swipeMonths(o, { x: 200 - SWIPE_PX, y: 200 }), 0)
+  assert.equal(swipeMonths(o, { x: 200 + SWIPE_PX, y: 200 }), 0)
+  assert.equal(swipeMonths(o, { x: 140, y: 280 }), 0)
+  /* En diagonal exacta, no: tiene que mandar lo horizontal. */
+  assert.equal(swipeMonths(o, { x: 140, y: 140 }), 0)
 })

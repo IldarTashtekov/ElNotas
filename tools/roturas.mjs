@@ -200,6 +200,22 @@ export const ROTURAS = [
     prueba: "un fallo al guardar la lista queda en el registro",
   },
   {
+    nombre: "deslizar el mes: un arrastre corto no cambia",
+    fichero: "src/ui/gestures.ts",
+    buscar: "if (Math.abs(dx) <= SWIPE_PX ||",
+    poner: "if (Math.abs(dx) < SWIPE_PX ||",
+    caza: "pruebas",
+    prueba: "deslizar el mes: corto, o más en vertical que en horizontal, no cambia",
+  },
+  {
+    nombre: "deslizar el mes: el vertical es desplazar la página",
+    fichero: "src/ui/gestures.ts",
+    buscar: " || Math.abs(dx) <= Math.abs(to.y - from.y)) return 0",
+    poner: ") return 0",
+    caza: "pruebas",
+    prueba: "deslizar el mes: corto, o más en vertical que en horizontal, no cambia",
+  },
+  {
     nombre: "papelera de un contexto: no lo borra todo",
     fichero: "src/ui/noteActions.ts",
     buscar: "    deletes: refs.filter((ref: ItemRef): boolean => !enOtro(ref)),",

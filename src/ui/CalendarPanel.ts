@@ -30,6 +30,7 @@ import { DEFAULT_CALENDAR_TAB, daysOpenSheet } from "./calendarTab.js"
 import type { DayCell, MonthRef, MonthView } from "./calendarMonth.js"
 import { dayTitle, eventsOfDay, monthOf, monthView, sameMonth, shiftMonth } from "./calendarMonth.js"
 import { elemento } from "./dom.js"
+import { swipeMonths } from "./gestures.js"
 import type { EventFormResult } from "./eventForm.js"
 import { parseEventForm } from "./eventForm.js"
 import type { EventsPanel } from "./EventsPanel.js"
@@ -147,13 +148,6 @@ export const createCalendarPanel = ({
 
   const titulo: HTMLSpanElement = elemento("span")
   titulo.className = "mes-titulo"
-  /* El mes de antes y el de después: manículas que señalan a cada lado. */
-  const anterior: HTMLButtonElement = boton("", (): void => ir(-1), "flecha mes-flecha")
-  anterior.append(manicula("izquierda"))
-  anterior.setAttribute("aria-label", textos.calendario.mesAnterior)
-  const siguiente: HTMLButtonElement = boton("", (): void => ir(1), "flecha mes-flecha")
-  siguiente.append(manicula("derecha"))
-  siguiente.setAttribute("aria-label", textos.calendario.mesSiguiente)
   const irAHoy: HTMLButtonElement = boton(
     textos.calendario.hoy,
     (): void => {
@@ -165,7 +159,7 @@ export const createCalendarPanel = ({
   )
   const barra: HTMLElement = elemento("div")
   barra.className = "mes-barra"
-  barra.append(anterior, titulo, siguiente, irAHoy)
+  barra.append(titulo, irAHoy)
 
   const cabeza: HTMLElement = elemento("div")
   cabeza.className = "mes-semana mes-dias"
@@ -179,6 +173,42 @@ export const createCalendarPanel = ({
     mes = otro
     pintarMes()
   }
+
+  /* De mes en mes, deslizando sobre la rejilla: a la izquierda el siguiente, a la derecha el anterior. */
+  let desde: { readonly puntero: number; readonly x: number; readonly y: number } | null = null
+  /** Tras deslizar, el `click` que manda el navegador al soltar no abre el día. */
+  let tragarClick: boolean = false
+  rejilla.addEventListener("pointerdown", (e: PointerEvent): void => {
+    if (desde !== null && desde.puntero !== e.pointerId) return
+    tragarClick = false
+    desde = e.pointerType === "mouse" && e.button !== 0 ? null : { puntero: e.pointerId, x: e.clientX, y: e.clientY }
+  })
+  /* En la ventana: con el ratón se puede soltar fuera de la rejilla. */
+  const alSoltar = (e: PointerEvent): void => {
+    if (desde === null || desde.puntero !== e.pointerId) return
+    const n: -1 | 0 | 1 = e.type === "pointerup" ? swipeMonths(desde, { x: e.clientX, y: e.clientY }) : 0
+    desde = null
+    if (n === 0) return
+    tragarClick = true
+    /* El `click` llega enseguida o no llega: que no se trague uno de después. */
+    setTimeout((): void => {
+      tragarClick = false
+    }, 0)
+    ir(n)
+  }
+  window.addEventListener("pointerup", alSoltar)
+  window.addEventListener("pointercancel", alSoltar)
+  /* En la captura: antes de que el día lo vea. */
+  rejilla.addEventListener(
+    "click",
+    (e: MouseEvent): void => {
+      if (!tragarClick) return
+      tragarClick = false
+      e.stopPropagation()
+      e.preventDefault()
+    },
+    true,
+  )
 
   const celda = (c: DayCell): HTMLButtonElement => {
     const b: HTMLButtonElement = boton(
@@ -218,8 +248,6 @@ export const createCalendarPanel = ({
     const vista: MonthView | null = monthView(store.getState(), mes, hoy, rutinas.touched())
     if (vista === null) return
     titulo.textContent = vista.title
-    anterior.disabled = shiftMonth(mes, -1) === null
-    siguiente.disabled = shiftMonth(mes, 1) === null
     irAHoy.disabled = hoy === null || sameMonth(mes, monthOf(hoy))
     rejilla.replaceChildren(...vista.weeks.flat().map(celda))
   }
@@ -472,6 +500,8 @@ export const createCalendarPanel = ({
     },
     rewind: (): void => rutinas.rewind(),
     destroy: (): void => {
+      window.removeEventListener("pointerup", alSoltar)
+      window.removeEventListener("pointercancel", alSoltar)
       alCambiar()
       rutinas.destroy()
       grafica.destroy()

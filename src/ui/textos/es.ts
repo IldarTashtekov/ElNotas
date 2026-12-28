@@ -119,8 +119,6 @@ export const es: Textos = {
   },
   calendario: {
     salir: "Salir del calendario",
-    mesAnterior: "Mes anterior",
-    mesSiguiente: "Mes siguiente",
     hoy: "hoy",
     diaAria: (titulo: string, conEventos: boolean, hechas: number | null, total: number): string =>
       `${titulo}${conEventos ? ", con eventos" : ""}${hechas === null ? "" : `, rutinas ${hechas} de ${total}`}`,

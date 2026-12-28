@@ -162,6 +162,11 @@ escritorio lo dejarían viejo. **Sin plantear.**
       bastos se salen de la página. Opciones: dejarlo, o que `BackStack` cierre una capa concreta en
       vez de la de arriba. **Se cierra cuando** el usuario elige y la decisión queda escrita aquí.
 
+- [ ] **Pasar de mes sin deslizar** *(salió en la tarea 5 de los retoques de la Fase 13,
+      2026-12-28)*. Sin las manículas, el mes sólo cambia deslizando (o con «hoy»): con el teclado o
+      con un lector de pantalla ya no se puede. Opciones: ←/→ o RePág/AvPág sobre la rejilla, o
+      dejarlo así. **Se cierra cuando** el usuario elige y la decisión queda escrita aquí.
+
 - [ ] **Tres detalles de los enlaces y las marcas** *(salieron en la 6f y la 6g, 2026-10-27)*. ¿Al
       elegir una dirección web sin texto, el campo Texto lleva el dominio? ¿Un `[texto](destino)`
       escrito o pegado a mano en la línea activa se vuelve bloque al momento (hoy, al salir de la
