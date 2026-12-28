@@ -91,8 +91,8 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       la papelera de un contexto borra lo que sólo está ahí, el mes se pasa deslizando y
       «Enlazar…» también crea. Diseño en `docs/superpowers/specs/2026-12-28-retoques-design.md` y
       plan en `docs/superpowers/plans/2026-12-28-retoques.md`. **Se cierra cuando** las tareas 1–6
-      del plan están comiteadas en `fase-13` y el usuario prueba en el móvil el teclado (tarea 2) y
-      deslizar el mes (tarea 5).
+      del plan están comiteadas en `fase-13` (ya lo están, en `TERMINADAS.md`) y el usuario prueba en
+      el móvil el teclado (tarea 2) y deslizar el mes (tarea 5): **eso es lo que falta**.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el

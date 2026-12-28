@@ -408,6 +408,13 @@ atrás), `5b0095e` («Compartir»), `c3de6e7` y `3433866` (el icono), `6abcdda` 
   medida, como antes. Sin prueba en Node: el paso G1 de la lista del editor, ampliado. Donde una fila se
   parte, la Selection API no dice en cuál se pinta el cursor: se le pregunta al navegador con `modify`.
 
+- **Retoques tras usar la app, 1: el atrás quita «⠿ Ordenar»** (`493b986`, 2026-12-28, rama `fase-13`).
+- **Retoques tras usar la app, 2: espacio bajo la última línea**, para que el teclado no la tape (`6273136`).
+- **Retoques tras usar la app, 3: lo vacío con el nombre por defecto de cualquier idioma se borra al salir**, salvo si es ventana (`1b65a4f`).
+- **Retoques tras usar la app, 4: la papelera de un contexto borra lo que sólo está ahí** y quita lo que está en otro (`abb859c`).
+- **Retoques tras usar la app, 5: el mes del calendario se pasa deslizando** (`5dff83f`).
+- **Retoques tras usar la app, 6: «Enlazar» también crea** nota, diagrama, evento o rutina, en el contexto de la ventana activa (`ba85d02`). P16–P21 del editor, F14–F16 del lienzo.
+
 ## Descartadas
 
 - ❌ **Un guardián para la regla de tipos explícitos**: no caza ningún fallo, sólo hace que un
