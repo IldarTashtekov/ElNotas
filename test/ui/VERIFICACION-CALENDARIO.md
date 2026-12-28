@@ -57,8 +57,9 @@ Con la ventana o la vista del calendario abierta, en el mes de hoy.
   derecha** al **anterior** (también a través del fin de año); con ratón, arrastrar y soltar. **hoy**
   vuelve al mes de hoy y, estando ya en él, **no hace nada** (sale apagado).
 - **B2b.** Deslizar **empezando sobre un día** y soltar: cambia de mes y **no abre** ese día. Un
-  arrastre **corto** (menos de un dedo de ancho) no cambia de mes. *(Móvil.)* Desplazar la página
-  **en vertical** con el dedo sobre la rejilla, aunque se tuerza un poco, **no cambia de mes**.
+  arrastre **corto** y lento (menos de la cuarta parte del ancho) no cambia de mes: el mes **vuelve a
+  su sitio**. *(Móvil.)* Desplazar la página **en vertical** con el dedo sobre la rejilla, aunque
+  se tuerza un poco, **no cambia de mes** ni lo mueve de lado.
   *(App de Android, con la navegación por gestos.)* Deslizar a la derecha empezando cerca del
   borde izquierdo: si el sistema lo toma por el atrás y cierra el calendario, se anota.
 - **B2c.** **Detrás de la rejilla, la página del mes** de *Las muy ricas horas*, desvaída: a lo
@@ -68,6 +69,17 @@ Con la ventana o la vista del calendario abierta, en el mes de hoy.
   (en enero, los del 18 al 31 cuestan algo más: aceptado). En **Rutinas con la gráfica** encima, la
   imagen **no asoma**. A **375 px** igual. Y tras `npm run build:pages`, servida desde `dist/pages/`
   en una subcarpeta, también se ve, **sin 404** en la consola.
+- **B2d.** **El mes en carrusel.** Mientras se arrastra de lado, la rejilla **va con el dedo** y
+  asoma, por el lado del que viene, el **mes vecino** con sus días, sus marcas y su página del libro;
+  el **título** y las iniciales **no se mueven**. Al soltar pasada **la cuarta parte** del ancho,
+  **termina de pasar** sola, en un instante, frenando al final, y el título cambia al llegar; antes de
+  la cuarta parte y despacio, **vuelve a su sitio**. Un **golpe rápido** y corto también pasa. Un
+  arrastre **encima de otro** que aún pasa lo acaba de golpe y sigue. Arrastrar y, sin soltar, volver
+  al punto de partida: vuelve, no cambia. Con **reducir movimiento** emulado, al soltar cambia **de
+  golpe**. **hoy** sigue cambiando de golpe, también pulsado mientras el mes aún pasa: acaba en el mes
+  de hoy, no en su vecino. Un **toque con el dedo en un día** mientras el mes vuelve a su sitio abre
+  ese día (con el ratón, en esos 220 ms, puede no abrirlo: aceptado). A **375 px**, igual.
+  *(El borde del rango, del año 1 al 9999, lo cubre su prueba.)*
 - **B3.** En la pestaña **Eventos**, pulsar un día abre una **hoja** con el día como título («2 de julio de 2026»). Sin eventos
   dice «Sin eventos este día.» y ofrece **+ Evento**.
 - **B4.** **+ Evento** abre el formulario con **Día** (el pulsado), **Hora** (vacía), **Motivo**
@@ -659,4 +671,29 @@ B2c  ✅ — cada mes, su NN.jpg con 200; tímpano arriba, difuminado abajo; el 
 B13  ✅ — a 375 px, scrollWidth 375; el teclado en pantalla, del usuario
 E6b  ✅
 E10  ✅ — el mes mide 385 px de 812; acaba en 449 por el título de encima (la imagen no cambia su tamaño)
+```
+
+```
+Fecha:        2026-12-28
+Quién:        el verificador, en el panel (Chrome 156), escritorio y emulando 375 px; gestos con ratón y
+              con toques lanzados a mano, a mitad de camino y con la transición ralentizada
+Commit:       d49379e, con el mes en carrusel sin comitear (tras la revisión)
+Origen:       localhost:8001/?depurar
+Pasos:        los del mes en carrusel
+
+B1   ✅
+B2   ✅ — dic. 2026 → ene. 2027 y vuelta; «hoy» apagado en el mes de hoy
+B2b  ✅ — desde un día cambia y no abre; el corto y lento vuelve; el vertical no mueve nada. El borde de
+          Android, del usuario
+B2c  ✅ — cada mes, su NN.jpg; en Rutinas con la gráfica no asoma (dist/pages/, en la pasada anterior)
+B2d  ✅ — asoma el vecino con días, marcas y página; título e iniciales quietos; pasa con la cuarta
+          parte y con un golpe rápido; un gesto sobre otro no pierde ni salta un mes; «hoy» mientras
+          pasa acaba en el mes de hoy; un toque mientras vuelve abre el día; las de los lados, inert
+B2d  ⏭ no se puede aquí — «reducir movimiento»: el panel no lo emula
+B3   ✅
+E6b  ✅
+E10  ✅ — a 375 px, scrollWidth 375; el mes acaba en 449 por el título de encima, como antes
+
+Notas: el panel pinta a unos 6 fotogramas por segundo; siempre se asentó. Desde el mes de hoy, «hoy»
+está apagado mientras pasa al vecino, así que no lo detiene.
 ```

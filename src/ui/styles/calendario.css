@@ -63,11 +63,6 @@
   /* Sin hueco entre columnas: el filete de arriba de los días, corrido. */
   column-gap: 0;
   grid-template-rows: repeat(6, max(2rem, calc((50vh - 6.5rem) / 6)));
-  /* Se pasa de mes deslizando de lado: el navegador sólo desplaza en vertical y amplía.
-     Arrastrando con el ratón no se selecciona texto. */
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  -webkit-user-select: none;
   /* Detrás de los días, la página del mes de «Las muy ricas horas»: el tímpano arriba. */
   isolation: isolate;
   position: relative;
@@ -83,6 +78,32 @@
     pointer-events: none;
     position: absolute;
     z-index: -1;
+  }
+}
+/* ── El carrusel: una ventana que recorta y, dentro, el mes anterior, el que se ve y el siguiente ── */
+.mes-ventana {
+  overflow: hidden;
+  /* Se pasa de mes deslizando de lado: el navegador sólo desplaza en vertical y amplía.
+     Arrastrando con el ratón no se selecciona texto. */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mes-cinta {
+  display: flex;
+  transform: translateX(-100%);
+
+  & > .mes-rejilla {
+    flex: 0 0 100%;
+  }
+}
+/* Al soltar, termina de pasar o vuelve a su sitio, frenando al final. */
+.mes-cinta.pasando {
+  transition: transform 220ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mes-cinta.pasando {
+    transition: none;
   }
 }
 /* Cada mes, su página del libro. */

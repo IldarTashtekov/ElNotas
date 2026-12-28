@@ -1,6 +1,7 @@
 /**
- * Qué ha hecho el dedo (o el ratón) en el lienzo: un toque, un doble toque o una
- * pulsación larga. Puro, sin DOM: el lienzo le pasa dónde y cuándo.
+ * Qué ha hecho el dedo (o el ratón): en el lienzo, un toque, un doble toque o una
+ * pulsación larga; sobre el mes del calendario, deslizar de lado para pasar de mes.
+ * Puro, sin DOM: quien escucha le pasa dónde y cuándo.
  *
  * Los umbrales de la pulsación larga son los mismos que los del arrastre de las
  * pestañas de ventanas, para que los dos gestos se sientan igual.
@@ -21,19 +22,38 @@ export const DOUBLE_TAP_DISTANCE_PX: number = 25
 export const movedBeyondTolerance = (from: Point, to: Point): boolean =>
   Math.abs(to.x - from.x) > MOVE_TOLERANCE_PX || Math.abs(to.y - from.y) > MOVE_TOLERANCE_PX
 
-/** Lo que tiene que correr el dedo, de lado, para pasar de mes. */
-export const SWIPE_PX: number = 50
+/** Hacia dónde va un arrastre sobre el mes: aún sin saber, de lado (pasar de mes) o en vertical (la página). */
+export type SwipeAxis = "pending" | "horizontal" | "vertical"
+
+/** Un golpe rápido pasa de mes aunque sea corto: más de estos píxeles… */
+export const FLICK_PX: number = 30
+/** …y a más de estos píxeles por milisegundo. */
+export const FLICK_SPEED: number = 0.5
 
 /**
- * Cuántos meses pasa un deslizamiento sobre el mes: `1` (el siguiente) si el dedo fue
- * a la izquierda más de `SWIPE_PX`, `-1` si a la derecha, y `0` si fue poco o más en
- * vertical que en horizontal, que es desplazar la página.
+ * El eje de un arrastre sobre el mes. Mientras el dedo no pase de la tolerancia, aún no
+ * se sabe; luego, de lado sólo si lo horizontal manda: en diagonal exacta es la página.
  */
-export const swipeMonths = (from: Point, to: Point): -1 | 0 | 1 => {
-  const dx: number = to.x - from.x
-  if (Math.abs(dx) <= SWIPE_PX || Math.abs(dx) <= Math.abs(to.y - from.y)) return 0
+export const swipeAxis = (from: Point, to: Point): SwipeAxis => {
+  if (!movedBeyondTolerance(from, to)) return "pending"
+  return Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? "horizontal" : "vertical"
+}
+
+/**
+ * Al soltar un arrastre de lado: `1` (el mes siguiente) si fue a la izquierda, `-1` (el
+ * anterior) si a la derecha, y `0` (vuelve a su sitio) si no basta. Basta con correr más
+ * de la cuarta parte del ancho, o con un golpe rápido. `ms` es lo que duró el arrastre.
+ */
+export const swipeRelease = (dx: number, ms: number, width: number): -1 | 0 | 1 => {
+  const lejos: boolean = Math.abs(dx) > width / 4
+  const golpe: boolean = ms > 0 && Math.abs(dx) > FLICK_PX && Math.abs(dx) / ms > FLICK_SPEED
+  if (!lejos && !golpe) return 0
   return dx < 0 ? 1 : -1
 }
+
+/** Lo que se deja mover el mes: nada hacia un lado sin mes (fuera del rango del calendario). */
+export const clampSwipe = (dx: number, hasPrevious: boolean, hasNext: boolean): number =>
+  (dx < 0 && !hasNext) || (dx > 0 && !hasPrevious) ? 0 : dx
 
 /**
  * Un toque terminado. `target` dice sobre qué cayó —un nodo, una relación, el

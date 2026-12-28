@@ -30,7 +30,8 @@ import { DEFAULT_CALENDAR_TAB, daysOpenSheet } from "./calendarTab.js"
 import type { DayCell, MonthRef, MonthView } from "./calendarMonth.js"
 import { dayTitle, eventsOfDay, monthNumber, monthOf, monthView, sameMonth, shiftMonth } from "./calendarMonth.js"
 import { elemento } from "./dom.js"
-import { swipeMonths } from "./gestures.js"
+import type { SwipeAxis } from "./gestures.js"
+import { clampSwipe, swipeAxis, swipeRelease } from "./gestures.js"
 import type { EventFormResult } from "./eventForm.js"
 import { parseEventForm } from "./eventForm.js"
 import { eventField } from "./eventSheet.js"
@@ -145,9 +146,7 @@ export const createCalendarPanel = ({
   const irAHoy: HTMLButtonElement = boton(
     textos.calendario.hoy,
     (): void => {
-      if (hoy === null) return
-      mes = monthOf(hoy)
-      pintarMes()
+      if (hoy !== null) irA(monthOf(hoy))
     },
     "secundario mes-hoy",
   )
@@ -158,42 +157,142 @@ export const createCalendarPanel = ({
   const cabeza: HTMLElement = elemento("div")
   cabeza.className = "mes-semana mes-dias"
   cabeza.append(...weekdayInitials().map((d: string): HTMLSpanElement => elemento("span", d)))
-  const rejilla: HTMLElement = elemento("div")
-  rejilla.className = "mes-rejilla"
+  /* El mes y sus dos vecinos, en fila dentro de una ventana que recorta: al deslizar, la cinta
+     va con el dedo y asoma el de al lado. Los de los lados no se tocan ni reciben el foco. */
+  const nuevaRejilla = (lado: boolean): HTMLElement => {
+    const r: HTMLElement = elemento("div")
+    r.className = "mes-rejilla"
+    r.inert = lado
+    return r
+  }
+  const anterior: HTMLElement = nuevaRejilla(true)
+  const rejilla: HTMLElement = nuevaRejilla(false)
+  const siguiente: HTMLElement = nuevaRejilla(true)
+  const cinta: HTMLElement = elemento("div")
+  cinta.className = "mes-cinta"
+  cinta.append(anterior, rejilla, siguiente)
+  const ventanaMes: HTMLElement = elemento("div")
+  ventanaMes.className = "mes-ventana"
+  ventanaMes.append(cinta)
 
-  const ir = (n: number): void => {
-    const otro: MonthRef | null = shiftMonth(mes, n)
-    if (otro === null) return
+  /** Hacia dónde está terminando de pasar la cinta: al mes siguiente, al anterior, o a su sitio. */
+  let pasando: -1 | 0 | 1 | null = null
+  /** Si la animación no avisa al acabar (nada que mover, la app en segundo plano), se asienta igual. */
+  let respaldo: ReturnType<typeof setTimeout> | null = null
+  /** Algo más de lo que dura la animación en el CSS. */
+  const RESPALDO_MS: number = 400
+
+  /** Lo que estaba pasando, ya pasado: el mes cambia al vecino, sin repintar todavía. */
+  const tomarPendiente = (): void => {
+    if (respaldo !== null) clearTimeout(respaldo)
+    respaldo = null
+    const otro: MonthRef | null = pasando === null || pasando === 0 ? null : shiftMonth(mes, pasando)
+    pasando = null
+    if (otro !== null) mes = otro
+  }
+  /** La cinta en el centro y quieta. */
+  const centrar = (): void => {
+    cinta.classList.remove("pasando")
+    cinta.style.removeProperty("transform")
+  }
+  /**
+   * Acaba lo que estaba pasando: el mes nuevo, repintado en el centro. Si volvía a su sitio no
+   * se repinta: un toque sobre un día mientras vuelve sigue cayendo en ese día.
+   */
+  const asentar = (): void => {
+    if (pasando === null) return
+    if (pasando !== 0) {
+      pintarMes()
+      return
+    }
+    tomarPendiente()
+    centrar()
+  }
+  /** A otro mes de golpe («hoy», un evento enlazado): lo que estaba pasando, o arrastrándose, se acaba antes. */
+  const irA = (otro: MonthRef): void => {
+    tomarPendiente()
+    /* Un arrastre de lado cortado así no abre, al soltar, el día que haya debajo en el mes nuevo. */
+    if (arrastre !== null && arrastre.eje === "horizontal") tragarClick = true
+    arrastre = null
     mes = otro
     pintarMes()
   }
+  /** La cinta, desplazada `dx` píxeles desde el centro, siguiendo al dedo. */
+  const seguir = (dx: number): void => {
+    cinta.classList.remove("pasando")
+    cinta.style.transform = `translateX(calc(-100% + ${String(dx)}px))`
+  }
+  /**
+   * Al soltar, desde `dx`: la cinta termina de pasar al vecino, o vuelve; sin animación si se pidió
+   * menos movimiento, o si vuelve sin haberse movido (no habría nada que animar).
+   */
+  const pasar = (n: -1 | 0 | 1, dx: number): void => {
+    pasando = n
+    if ((n === 0 && dx === 0) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      asentar()
+      return
+    }
+    cinta.classList.add("pasando")
+    cinta.style.transform = `translateX(${String(-100 - n * 100)}%)`
+    respaldo = setTimeout(asentar, RESPALDO_MS)
+  }
+  cinta.addEventListener("transitionend", (e: TransitionEvent): void => {
+    if (e.target === cinta) asentar()
+  })
 
   /* De mes en mes, deslizando sobre la rejilla: a la izquierda el siguiente, a la derecha el anterior. */
-  let desde: { readonly puntero: number; readonly x: number; readonly y: number } | null = null
+  let arrastre: {
+    readonly puntero: number
+    readonly x: number
+    readonly y: number
+    readonly t: number
+    readonly eje: SwipeAxis
+    readonly dx: number
+  } | null = null
   /** Tras deslizar, el `click` que manda el navegador al soltar no abre el día. */
   let tragarClick: boolean = false
-  rejilla.addEventListener("pointerdown", (e: PointerEvent): void => {
-    if (desde !== null && desde.puntero !== e.pointerId) return
+  ventanaMes.addEventListener("pointerdown", (e: PointerEvent): void => {
+    if (arrastre !== null && arrastre.puntero !== e.pointerId) return
     tragarClick = false
-    desde = e.pointerType === "mouse" && e.button !== 0 ? null : { puntero: e.pointerId, x: e.clientX, y: e.clientY }
+    if (e.pointerType === "mouse" && e.button !== 0) {
+      arrastre = null
+      return
+    }
+    /* Con el anterior aún pasando, se acaba de golpe y empieza éste. */
+    asentar()
+    arrastre = { puntero: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, eje: "pending", dx: 0 }
   })
-  /* En la ventana: con el ratón se puede soltar fuera de la rejilla. */
+  /* En la ventana del navegador: con el ratón se puede arrastrar y soltar fuera de la rejilla. */
+  const alMover = (e: PointerEvent): void => {
+    if (arrastre === null || arrastre.puntero !== e.pointerId) return
+    if (arrastre.eje === "pending") {
+      const eje: SwipeAxis = swipeAxis(arrastre, { x: e.clientX, y: e.clientY })
+      if (eje === "pending") return
+      arrastre = { ...arrastre, eje }
+    }
+    /* En vertical es desplazar la página: el mes no se mueve. */
+    if (arrastre.eje !== "horizontal") return
+    const dx: number = clampSwipe(e.clientX - arrastre.x, shiftMonth(mes, -1) !== null, shiftMonth(mes, 1) !== null)
+    arrastre = { ...arrastre, dx }
+    seguir(dx)
+  }
   const alSoltar = (e: PointerEvent): void => {
-    if (desde === null || desde.puntero !== e.pointerId) return
-    const n: -1 | 0 | 1 = e.type === "pointerup" ? swipeMonths(desde, { x: e.clientX, y: e.clientY }) : 0
-    desde = null
-    if (n === 0) return
+    if (arrastre === null || arrastre.puntero !== e.pointerId) return
+    const hecho: typeof arrastre = arrastre
+    arrastre = null
+    if (hecho.eje !== "horizontal") return
     tragarClick = true
     /* El `click` llega enseguida o no llega: que no se trague uno de después. */
     setTimeout((): void => {
       tragarClick = false
     }, 0)
-    ir(n)
+    pasar(e.type === "pointerup" ? swipeRelease(hecho.dx, e.timeStamp - hecho.t, ventanaMes.clientWidth) : 0, hecho.dx)
   }
+  window.addEventListener("pointermove", alMover)
   window.addEventListener("pointerup", alSoltar)
   window.addEventListener("pointercancel", alSoltar)
   /* En la captura: antes de que el día lo vea. */
-  rejilla.addEventListener(
+  ventanaMes.addEventListener(
     "click",
     (e: MouseEvent): void => {
       if (!tragarClick) return
@@ -238,14 +337,30 @@ export const createCalendarPanel = ({
     return b
   }
 
+  /** Una de las tres rejillas; la de un vecino fuera del rango del calendario, vacía. */
+  const pintarRejilla = (r: HTMLElement, cual: MonthRef | null): void => {
+    const vista: MonthView | null = cual === null ? null : monthView(store.getState(), cual, hoy, rutinas.touched())
+    if (cual === null || vista === null) {
+      delete r.dataset["mes"]
+      r.replaceChildren()
+      return
+    }
+    /* Detrás de los días, la página de su mes en el libro: la pone el CSS, por el número. */
+    r.dataset["mes"] = monthNumber(cual)
+    r.replaceChildren(...vista.weeks.flat().map(celda))
+  }
+
+  /** El mes y sus vecinos. Lo que estaba pasando se asienta antes: un repintado no lo deja a medias. */
   const pintarMes = (): void => {
+    tomarPendiente()
     const vista: MonthView | null = monthView(store.getState(), mes, hoy, rutinas.touched())
     if (vista === null) return
     titulo.textContent = vista.title
     irAHoy.disabled = hoy === null || sameMonth(mes, monthOf(hoy))
-    /* Detrás de los días, la página de su mes en el libro: la pone el CSS, por el número. */
-    rejilla.dataset["mes"] = monthNumber(mes)
-    rejilla.replaceChildren(...vista.weeks.flat().map(celda))
+    pintarRejilla(anterior, shiftMonth(mes, -1))
+    pintarRejilla(rejilla, mes)
+    pintarRejilla(siguiente, shiftMonth(mes, 1))
+    centrar()
   }
 
   /* ── La hoja: los eventos de un día ── */
@@ -421,7 +536,7 @@ export const createCalendarPanel = ({
      sigue midiendo sus seis semanas: lo de debajo no se mueve al cambiar. */
   const bloqueMes: HTMLElement = elemento("div")
   bloqueMes.className = "mes"
-  bloqueMes.append(barra, cabeza, rejilla)
+  bloqueMes.append(barra, cabeza, ventanaMes)
   const sitio: HTMLElement = elemento("div")
   sitio.className = "mes-sitio"
   sitio.append(bloqueMes, grafica.element)
@@ -490,12 +605,13 @@ export const createCalendarPanel = ({
       const evento: CalendarEvent | undefined = store.getState().events[target.id]
       if (evento === undefined) return
       elegirPestana("events")
-      mes = monthOf(evento.day)
-      pintarMes()
+      irA(monthOf(evento.day))
       abrirEvento(evento)
     },
     rewind: (): void => rutinas.rewind(),
     destroy: (): void => {
+      if (respaldo !== null) clearTimeout(respaldo)
+      window.removeEventListener("pointermove", alMover)
       window.removeEventListener("pointerup", alSoltar)
       window.removeEventListener("pointercancel", alSoltar)
       alCambiar()
