@@ -47,6 +47,8 @@ import { mountSettingsView } from "./SettingsView.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { createConfirm, createSheet } from "./sheet.js"
 import { mountWindowsView } from "./WindowsView.js"
+import type { WindowRef } from "./windows.js"
+import { GENERAL } from "./windows.js"
 import type { WindowsModel } from "./windowsModel.js"
 import { textos } from "./textos/idioma.js"
 
@@ -145,6 +147,9 @@ export const mountApp = (raiz: HTMLElement, deps: AppDeps): MountedApp => {
         ...(target === undefined ? {} : { target }),
       }),
     )
+  /** La ventana en la que se está: a su contexto va lo que se crea desde «Enlazar». */
+  const ventanaActiva = (): WindowRef => deps.windows.getLayout().active ?? GENERAL
+
   /** Al salir de una nota o de un diagrama: si se queda vacío y con su nombre por defecto, se borra. */
   const yAlSalir =
     (ref: ItemRef, desmontar: () => void): (() => void) =>
@@ -167,6 +172,7 @@ export const mountApp = (raiz: HTMLElement, deps: AppDeps): MountedApp => {
           onOpenRoutine: (id: RoutineId): void => abrirCalendario({ kind: "routine", id }),
           sheet: pregunta,
           back,
+          activeWindow: ventanaActiva,
         }),
       ),
     )
@@ -185,6 +191,7 @@ export const mountApp = (raiz: HTMLElement, deps: AppDeps): MountedApp => {
           onOpenDiagram: (id: DiagramId): void => abrirDiagrama(id, false),
           onOpenEvent: (id: EventId): void => abrirCalendario({ kind: "event", id }),
           onOpenRoutine: (id: RoutineId): void => abrirCalendario({ kind: "routine", id }),
+          activeWindow: ventanaActiva,
         }),
       ),
     )

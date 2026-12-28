@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear y enlazar</title>
+<!-- Las hojas de la app, tal cual: las hojas salen como en la app. -->
+<link rel="stylesheet" href="../../../../src/ui/styles/base.css">
+<link rel="stylesheet" href="../../../../src/ui/styles/ajustes.css">
+<link rel="stylesheet" href="../../../../src/ui/styles/barras.css">
+<link rel="stylesheet" href="../../../../src/ui/styles/editor.css">
+<link rel="stylesheet" href="../../../../src/ui/styles/calendario.css">
+<link rel="stylesheet" href="../../../../src/ui/styles/hojas.css">
+<style>
+  body { margin: 0 auto; max-width: 820px; padding: 1rem; }
+  h1 { font-family: var(--letra-titulos); font-size: 1.4rem; margin: 0 0 0.5rem; }
+  h1::first-letter { color: var(--carmin); }
+  h2.seccion { font-family: var(--letra-titulos); font-size: 1.1rem; margin: 1.6rem 0 0.3rem; }
+  p { margin: 0.3rem 0; }
+  .nota { color: var(--tinta-suave); font-style: italic; font-size: 0.9rem; }
+  .pareja { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+  .movil { width: 375px; max-width: 100%; }
+  .movil > p { margin-bottom: 0.4rem; }
+  /* La hoja, sin el velo ni la animación: quieta en la página. */
+  .hoja { animation: none; max-height: none; }
+  .nuevo { outline: 1px dashed var(--carmin); outline-offset: 2px; }
+
+  /* Variante A: crear, en bloque de tinta, como «Crear o confirmar». */
+  .va .hoja .selector button.crear {
+    background: var(--tinta);
+    border: none;
+    color: var(--papel);
+    font-weight: 600;
+    &::before { content: none; }
+  }
+  /* Variante B: crear, con la cruz trebolada verde delante y sin caja, como «añadir». */
+  .vb .hoja .selector button.crear {
+    align-items: center;
+    background: none;
+    border: 1px dashed var(--filete-suave);
+    display: inline-flex;
+    gap: 0.35em;
+    &::before { content: none; }
+    & svg { height: 1em; width: 1em; }
+  }
+</style>
+</head>
+<body>
+<h1>Crear y enlazar a la vez</h1>
+<p>En «Enlazar…» (de la nota o del lienzo), cada grupo empieza por una fila que <b>crea algo nuevo y lo enlaza</b>. El grupo sale aunque esté vacío, para que su fila esté. Lo nuevo se llama como el <b>texto del enlace</b>; si va en blanco, con el nombre por defecto. Se crea, se enlaza y se sigue escribiendo: lo creado no se abre.</p>
+<p>La nota y el diagrama van al contexto de la ventana en la que se está (desde el General, sin contexto). La rutina, sin meta semanal: se le pone luego en el calendario.</p>
+<p class="nota">Lo nuevo va con la raya roja. Dos maneras de pintar la fila de crear: A sigue la regla «crear, en bloque de tinta»; B se parece al «+» de añadir.</p>
+
+<div class="pareja">
+  <div class="movil va">
+    <p><b>A</b> — bloque de tinta <i>(la que propongo)</i></p>
+    <div class="hoja" data-hoja></div>
+  </div>
+  <div class="movil vb">
+    <p><b>B</b> — cruz verde, sin caja</p>
+    <div class="hoja" data-hoja></div>
+  </div>
+</div>
+
+<h2 class="seccion">Un evento nuevo</h2>
+<p>Un evento necesita día. Al tocar «Nuevo evento» se cierra la de enlazar y sube esta: el día, hoy; el motivo, el texto del enlace. <b>Guardar</b> crea el evento y lo enlaza. Con el atrás o tocando fuera, no se crea ni se enlaza nada.</p>
+<div class="pareja">
+  <div class="movil">
+    <div class="hoja">
+      <h2 class="hoja-titulo">Evento nuevo</h2>
+      <div class="hoja-cuerpo">
+        <div class="evento-hoja nuevo">
+          <label class="campo"><span>Día</span><input type="date" value="2026-12-28"></label>
+          <label class="campo"><span>Hora</span><input type="time"></label>
+          <label class="campo"><span>Motivo</span><textarea rows="2">Cena con Ana</textarea></label>
+          <div class="hoja-nuevos"><button type="button" class="hoja-nuevo">Guardar</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { cruzTrebolada } from "../../../../dist/web/ui/iconos.js"
+
+  const el = (tag, texto, clase) => {
+    const e = document.createElement(tag)
+    if (texto !== undefined) e.textContent = texto
+    if (clase !== undefined) e.className = clase
+    return e
+  }
+  const GRUPOS = [
+    ["Notas", "Nueva nota", ["Lista de la compra", "Ideas"]],
+    ["Diagramas", "Nuevo diagrama", []],
+    ["Eventos", "Nuevo evento", ["30 dic. · Cena de fin de año"]],
+    ["Rutinas", "Nueva rutina", ["Correr"]],
+  ]
+  for (const hoja of document.querySelectorAll("[data-hoja]")) {
+    const conCruz = hoja.closest(".vb") !== null
+    const titulo = el("h2", "Enlazar", "hoja-titulo")
+    const cuerpo = el("div", undefined, "hoja-cuerpo")
+    const texto = el("input", undefined, "enlazar-texto")
+    texto.value = "Cena con Ana"
+    texto.placeholder = "Texto del enlace"
+    const pegar = el("div", undefined, "enlazar-direccion")
+    const campo = el("input")
+    campo.placeholder = "Pega una dirección"
+    pegar.append(campo, el("button", "Enlazar"))
+    const lista = el("div", undefined, "selector")
+    for (const [rotulo, crear, filas] of GRUPOS) {
+      lista.append(el("span", rotulo, "grupo"))
+      const b = el("button", crear, "crear nuevo")
+      if (conCruz) b.prepend(cruzTrebolada())
+      lista.append(b, ...filas.map((f) => el("button", f)))
+    }
+    cuerpo.append(texto, pegar, lista)
+    hoja.append(titulo, cuerpo)
+  }
+</script>
+</body>
+</html>

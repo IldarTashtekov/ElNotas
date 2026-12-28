@@ -51,6 +51,8 @@ export interface Textos {
     readonly nuevoDiagrama: string
     /** El motivo que se le pone a un evento sin motivo, como «Nueva Nota» a una nota. */
     readonly evento: string
+    /** El nombre de una rutina creada desde «Enlazar» con el texto en blanco. */
+    readonly rutina: string
     readonly sinNombre: string
   }
   readonly ventanas: {
@@ -97,6 +99,11 @@ export interface Textos {
     /** El plegable de los eventos ya pasados, con cuántos son. */
     readonly eventosPasados: (n: number) => string
     readonly grupoRutinas: string
+    /** Las filas que crean algo nuevo y lo enlazan, la primera de su grupo. */
+    readonly nuevaNota: string
+    readonly nuevoDiagrama: string
+    readonly nuevoEvento: string
+    readonly nuevaRutina: string
     readonly abrir: string
     readonly cambiar: string
     readonly textoPorDefecto: string

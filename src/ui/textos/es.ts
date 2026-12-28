@@ -51,6 +51,7 @@ export const es: Textos = {
     nuevaNota: "Nueva Nota",
     nuevoDiagrama: "Nuevo diagrama",
     evento: "Evento",
+    rutina: "Rutina",
     sinNombre: "Sin nombre",
   },
   ventanas: {
@@ -93,6 +94,10 @@ export const es: Textos = {
     grupoEventos: "Eventos",
     eventosPasados: (n: number): string => `Eventos pasados (${n})`,
     grupoRutinas: "Rutinas",
+    nuevaNota: "Nueva nota",
+    nuevoDiagrama: "Nuevo diagrama",
+    nuevoEvento: "Nuevo evento",
+    nuevaRutina: "Nueva rutina",
     abrir: "Abrir",
     cambiar: "Cambiar",
     textoPorDefecto: "enlace",

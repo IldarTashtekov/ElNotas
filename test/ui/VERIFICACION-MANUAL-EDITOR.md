@@ -332,7 +332,7 @@ diagrama.
   (I2) también.
 - **P2.** Al pulsarlo sale una **hoja** con un campo **«Pega una dirección»** y las listas
   **«Notas»** y **«Diagramas»**, por nombre: **sin la nota actual** y **sin contextos**. Sin
-  diagramas, no sale la lista de diagramas.
+  diagramas, la lista sale igual, con sólo su fila de crear (P16).
 - **P3.** Elegir una **nota**, con el cursor en una línea **sin selección**: se escribe
   `[nombre de la nota](#id)` **donde estaba el cursor**.
 - **P4.** Con una **selección** dentro de la línea: el enlace lleva **el texto seleccionado**
@@ -362,6 +362,30 @@ diagrama.
   como cualquier otro. Cerrar la hoja y volver a abrirla: **cerrada** otra vez. Sin eventos pasados,
   la fila **no sale**; con **sólo** pasados, el rótulo **«Eventos»** sale igual, con la fila debajo.
   En la hoja de enlazar del **lienzo**, igual.
+- **P16.** *(Fase 13, retoques.)* Bajo cada rótulo —**Notas, Diagramas, Eventos, Rutinas**— la
+  primera fila es **«Nueva nota»**, **«Nuevo diagrama»**, **«Nuevo evento»**, **«Nueva rutina»**:
+  en **bloque de tinta** (fondo de tinta, letra de papel, sin ❧). Los cuatro grupos salen **aunque
+  estén vacíos**, con su fila. En **«Cambiar»** (P11), igual. Con la app en inglés, «New note»…
+- **P17.** En una nota abierta desde un **contexto**: escribir **«Cena»** en el texto del enlace y
+  pulsar **«Nueva nota»**. La hoja se cierra, se escribe `[Cena](#id)` donde estaba el cursor
+  (como en P3, con el cursor tras él), **no se abre** nada, y al salir el **contexto** lista una
+  nota **«Cena»**. Desde el **General**, la nota nueva no está en **ningún contexto**. Con el texto
+  **en blanco**: la nota se llama **«Nueva Nota»** y el enlace lleva ese nombre. Tocar el enlace la
+  abre.
+- **P18.** **«Nuevo diagrama»**, igual que P17: con texto, se llama así; en blanco, «Nuevo
+  diagrama»; en el contexto de la ventana.
+- **P19.** **«Nueva rutina»** con **«Correr»**: enlaza `[Correr](#id)`; en el calendario, pestaña de
+  rutinas, está **«Correr»**, **sin meta**. En blanco, se llama **«Rutina»**. Una casilla cuyo texto
+  es sólo ese enlace es el atajo de T.
+- **P20.** **«Nuevo evento»** con **«Cena con Ana»**: se cierra la hoja de enlazar y sube **«Evento
+  nuevo»** con **Día** (hoy), **Hora** (vacía) y **Motivo** («Cena con Ana»). Cambiar la hora a
+  `21:00` y **Guardar**: se escribe `[Cena con Ana](#id)`, y en el calendario está el evento ese día
+  a esa hora. Con el texto en blanco y el motivo vacío, el evento se llama **«Evento»**.
+- **P21.** ⚠️ En «Evento nuevo», un **día vacío** dice por qué en rojo y **no se cierra**.
+  **Cancelar**, el **atrás** o tocar fuera la cierran y **no crean ni enlazan nada**: la línea, tal
+  cual, y el calendario sin evento nuevo. Al cancelarla, el **foco vuelve a la nota**, como al
+  cancelar sólo la de enlazar (P9): `document.activeElement` no es el `body`. Tras cancelarla, un
+  atrás más **sale de la nota** (no queda una capa colgada).
 
 ## Q. Capas en cadena y el atrás
 
@@ -1047,3 +1071,27 @@ Notas: sin errores en la consola.
 Notas: sin errores en la consola. La hoja tarda en asentarse al subir y un toque antes cae fuera de los
 botones. Una línea cambiada por consola mientras se edita sigue enseñando el texto viejo hasta reabrir
 la nota (de antes de esta tarea).
+
+### Pasada 19 — escritorio y 375 px, P2, P9, P11 y P16–P21: crear y enlazar a la vez (2026-12-28)
+
+| | |
+|---|---|
+| Fecha | 2026-12-28 |
+| Navegador y versión | el navegador del panel (Linux), Chrome 156 (Claude 6.28899.6), en escritorio (1024×768) y a 375×812 |
+| Quién | el verificador, en el panel |
+| Commit | `5dff83f`, más lo sin comitear (`CLAUDE.md`, `android/.idea/deploymentTargetSelector.xml`, `src/ui/{App,CalendarPanel,DiagramCanvas,DiagramView,NoteEditor,NoteView,WindowsView,linkSheet,noteActions,sheet,eventSheet}.ts`, `src/ui/styles/hojas.css`, `src/ui/textos/{Textos,en,es}.ts`, `test/ui/VERIFICACION-MANUAL-{EDITOR,LIENZO}.md`, `test/ui/noteActions.test.ts`, `tools/roturas.mjs`) |
+| Origen | `localhost:8001/?depurar`, en español; P16 también en inglés |
+
+| Paso | Resultado |
+|---|---|
+| P2 | ✅ la hoja con «Pega una dirección» y «Notas», «Diagramas», «Eventos» y «Rutinas»; sin la nota actual (7 notas en el almacén, 6 en la hoja) y sin contextos. Sin diagramas: no se pudo comprobar (había 3); con eventos y rutinas vacíos, los dos grupos salen con su fila de crear |
+| P9 | ✅ con Cancelar y con el atrás la hoja se cierra y la línea queda como estaba |
+| P11 | ✅ «Cambiar enlace» con los cuatro grupos y sus filas de crear; elegir otra nota (`Cena`) cambia sólo el destino: el texto sigue siendo `Cena2` y el cursor queda tras el enlace |
+| P16 | ✅ las cuatro filas de crear (`Nueva nota`, `Nuevo diagrama`, `Nuevo evento`, `Nueva rutina`) con fondo `rgb(43, 29, 14)`, letra `rgb(236, 220, 180)` y `::before` `none`; una fila normal: fondo `rgb(224, 204, 156)`, letra `rgb(43, 29, 14)`, `::before` `"❧ "`. Cuatro grupos aunque vacíos, la fila de crear la primera de cada uno. Igual en «Cambiar» y a 375 px (la hoja se desplaza, sin desborde horizontal). En inglés: «New note», «New diagram», «New event», «New routine» (hoja «Link to») |
+| P17 | ✅ con «Cena»: se escribe `[Cena](#id)`, el cursor queda tras él (un `X` tecleado cae detrás), no se abre nada, y `Alfa` lista «Cena». Desde el General, la nota nueva no está en ningún contexto. En blanco: «Nueva Nota», con el enlace `[Nueva Nota](#id)`. Tocar el enlace saca la burbuja (Abrir, Cambiar, Quitar) y «Abrir» abre la nota. A 375 px, igual con «Cena3» |
+| P18 | ✅ «Plano» desde el General: diagrama «Plano», en ningún contexto; en blanco: «Nuevo diagrama». Desde una nota de `Alfa`, «Mapa» queda en `Alfa` |
+| P19 | ✅ «Correr»: `[Correr](#id)`; en el calendario, pestaña Rutinas, está «Correr», sin meta (la rutina sólo lleva `days: []`). En blanco: «Rutina». La casilla-atajo, sin probar |
+| P20 | ✅ la hoja de enlazar se cierra y sube «Evento nuevo» con Día `2026-12-28`, Hora vacía y Motivo «Cena con Ana». Con `21:00` y Guardar: `[Cena con Ana](#id)`, y en el calendario, pestaña Eventos, «28 de diciembre de 2026 21:00 Cena con Ana». Con texto en blanco y motivo vacío: evento «Evento» (sin hora). A 375 px, «Cena con Luis» a las `20:00`: igual |
+| P21 | ✅ con el día vacío y Guardar: «Pon un día válido.» en rojo y la hoja no se cierra. Cancelar, el atrás y Escape la cierran sin crear nada (eventos antes y después: 2; la línea con la misma longitud) y `document.activeElement` es `SPAN.texto` (no el `body`) las tres veces. Tras Escape, un atrás más sale de la nota a la ventana (`history.state` `null`). «Tocar fuera»: sin probar |
+
+Notas: la consola, sólo `Failed to load resource: the server responded with a status of 404 (File not found)`, una vez por cada carga de la página (tres), con casi toda seguridad `/favicon.ico` (responde 404). La hoja tarda en asentarse al subir y un clic antes cae fuera de lo que se busca; en una hoja más alta que el panel, «Nuevo evento» y «Nueva rutina» quedan abajo y hay que desplazar. La hora, con `type`, no entra en el campo `time`: se puso con `form_input`. Una nota vacía con el nombre por defecto se borra al salir, así que el enlace a ella queda apagado (como dice la lista).

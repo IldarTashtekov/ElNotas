@@ -208,7 +208,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 - Texto: subconjunto de Markdown; **sólo la línea activa se edita en crudo**. El enlace `[texto](#id)` (nota, diagrama,
   evento o rutina), en una nota o en un nodo, **no lo lee el core** (excepción a la integridad referencial): roto, se ve apagado y no falla. Una
   casilla cuyo texto es sólo un enlace a rutina es un atajo: marca **hoy**, sin guardar nada en la nota.
-- Nota nueva en su contexto, «Nueva Nota»; nombres repetidos, sí. Título sólo en la cabecera, renombrable. Nota sin texto o diagrama
+- Nota nueva en su contexto (la de la ventana activa, también desde «Enlazar», que crea y enlaza sin abrir), «Nueva Nota»; nombres repetidos, sí. Título sólo en la cabecera, renombrable. Nota sin texto o diagrama
   sin nodos, con el nombre por defecto de cualquier idioma: se borra al salir, salvo si es ventana. `defaultView`, sin uso (*Sin decidir*).
 - El atrás del navegador cierra lo de encima; una capa sin entrada en el historial se cierra sin ir atrás.
 - `UiState` (idioma, ventanas, encuadres, orden y gráficas de rutinas, pestaña del calendario): un objeto en `elnotas:ui`, un
@@ -229,7 +229,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 - Nodos y relaciones en `Record`, sin `parents`/`children`. *Invertir* = `set-relation-ends`. Selección: un modo junto a la mira; su papelera confirma.
 - Un solo tipo de nodo: posición, «hecho» y texto. Sin Markdown en el lienzo: texto, o un enlace entero con el nombre de lo enlazado.
 - Gestos «doble = menú o crear»; mover guarda al soltar. Móvil = escritorio.
-- En el lienzo se crea un texto o un enlace; una nota, no. Un diagrama se borra como una nota.
+- En el lienzo se crea un texto o un enlace (que puede crear lo enlazado); una nota suelta, no. Un diagrama se borra como una nota.
 
 **PWA**
 - GitHub Pages, rutas relativas. Publica Actions al subir a `main`, sólo si `check` pasa.

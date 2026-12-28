@@ -15,6 +15,7 @@ import type { NoteEditor } from "./NoteEditor.js"
 import { createNoteEditor } from "./NoteEditor.js"
 import type { BackStack } from "./backStack.js"
 import type { Sheet } from "./sheet.js"
+import type { WindowRef } from "./windows.js"
 import { textos } from "./textos/idioma.js"
 
 export interface NoteViewDeps {
@@ -33,6 +34,8 @@ export interface NoteViewDeps {
   readonly sheet: Sheet
   /** Para que el atrás salga de «Ordenar» antes que de la nota. */
   readonly back: BackStack
+  /** La ventana en la que se está: lo que se crea desde «Enlazar» va a su contexto. */
+  readonly activeWindow: () => WindowRef
 }
 
 /** Devuelve la función que la desmonta. */
@@ -50,6 +53,7 @@ export const mountNoteView = (
     today,
     sheet,
     back,
+    activeWindow,
   }: NoteViewDeps,
 ): (() => void) => {
   const nota = (): Note | undefined => store.getState().notes[noteId]
@@ -73,6 +77,7 @@ export const mountNoteView = (
     today,
     sheet,
     back,
+    activeWindow,
   })
 
   /* Con «Ordenar» puesto, su capa está encima de la de la nota: se cierran las dos.

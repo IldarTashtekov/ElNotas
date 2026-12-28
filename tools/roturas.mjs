@@ -216,6 +216,22 @@ export const ROTURAS = [
     prueba: "deslizar el mes: corto, o más en vertical que en horizontal, no cambia",
   },
   {
+    nombre: "crear y enlazar: lo nuevo, en el contexto de la ventana",
+    fichero: "src/ui/noteActions.ts",
+    buscar: "      ? createNoteIn(useCases, ventana, limpio",
+    poner: "      ? createNoteIn(useCases, GENERAL, limpio",
+    caza: "pruebas",
+    prueba: "createLinked: desde un contexto, la nota y el diagrama quedan en él; desde el General, en ninguno",
+  },
+  {
+    nombre: "crear y enlazar: en blanco, el nombre por defecto",
+    fichero: "src/ui/noteActions.ts",
+    buscar: '        : useCases.createRoutine(limpio === "" ? textos.nombres.rutina : limpio, null)',
+    poner: "        : useCases.createRoutine(limpio, null)",
+    caza: "pruebas",
+    prueba: "createLinked: en blanco, con el nombre por defecto de cada tipo",
+  },
+  {
     nombre: "papelera de un contexto: no lo borra todo",
     fichero: "src/ui/noteActions.ts",
     buscar: "    deletes: refs.filter((ref: ItemRef): boolean => !enOtro(ref)),",

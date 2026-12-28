@@ -18,6 +18,7 @@ import { elemento } from "./dom.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
 import { bastos } from "./iconos.js"
+import type { WindowRef } from "./windows.js"
 import { textos } from "./textos/idioma.js"
 
 export interface DiagramViewDeps {
@@ -37,6 +38,8 @@ export interface DiagramViewDeps {
   readonly onOpenRoutine: (id: RoutineId) => void
   /** El día de hoy, para la hoja de enlazar un nodo. */
   readonly today: () => Day | null
+  /** La ventana en la que se está: lo que se crea desde «Enlazar» va a su contexto. */
+  readonly activeWindow: () => WindowRef
 }
 
 /** Devuelve la función que la desmonta. */
@@ -55,6 +58,7 @@ export const mountDiagramView = (
     onOpenEvent,
     onOpenRoutine,
     today,
+    activeWindow,
   }: DiagramViewDeps,
 ): (() => void) => {
   const diagrama = (): Diagram | undefined => store.getState().diagrams[diagramId]
@@ -79,6 +83,7 @@ export const mountDiagramView = (
     onOpenEvent,
     onOpenRoutine,
     today,
+    activeWindow,
   })
 
   const salir: HTMLButtonElement = elemento("button")

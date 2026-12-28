@@ -55,7 +55,7 @@ import type { Tap } from "./gestures.js"
 import { DOUBLE_TAP_MS, LONG_PRESS_MS, isDoubleTap, movedBeyondTolerance } from "./gestures.js"
 import type { LinkKind, ResolvedLink } from "./linkActions.js"
 import { linkChoices } from "./linkActions.js"
-import { openLinkSheet } from "./linkSheet.js"
+import { createToLink, openLinkSheet } from "./linkSheet.js"
 import type { NodeContent } from "./nodeContent.js"
 import {
   canEditNodeText,
@@ -76,6 +76,7 @@ import type { Simbolo } from "./simbolos.js"
 import { insertarSimbolo } from "./simbolos.js"
 import { openSymbolSheet } from "./symbolSheet.js"
 import type { Framing, Point, Viewport } from "./viewport.js"
+import type { WindowRef } from "./windows.js"
 import {
   centeredViewport,
   framingOf,
@@ -104,6 +105,8 @@ export interface DiagramCanvasDeps {
   readonly onOpenRoutine: (id: RoutineId) => void
   /** El día de hoy en este dispositivo, para ordenar los eventos de la hoja de enlazar. */
   readonly today: () => Day | null
+  /** La ventana en la que se está: lo que se crea desde «Enlazar» va a su contexto. */
+  readonly activeWindow: () => WindowRef
 }
 
 export interface DiagramCanvas {
@@ -181,6 +184,7 @@ export const createDiagramCanvas = ({
   onOpenEvent,
   onOpenRoutine,
   today,
+  activeWindow,
 }: DiagramCanvasDeps): DiagramCanvas => {
   const diagrama = (): Diagram | undefined => store.getState().diagrams[diagramId]
 
@@ -640,14 +644,17 @@ export const createDiagramCanvas = ({
     const si = (texto: string | null): void => {
       if (texto !== null) poner(texto)
     }
+    const elegir = (_tipo: LinkKind, destino: string, nombre: string, texto: string): void =>
+      si(linkNodeText(texto, `#${destino}`, nombre))
     openLinkSheet(hojaEnlace, {
       title: titulo,
       choices: linkChoices(estado, null, today()),
       initialText: linkSheetText(nodo),
       initialAddress: linkSheetAddress(nodo),
       onPickAddress: (direccion: string, texto: string): void => si(linkNodeText(texto, direccion)),
-      onPick: (_tipo: LinkKind, destino: string, nombre: string, texto: string): void =>
-        si(linkNodeText(texto, `#${destino}`, nombre)),
+      onPick: elegir,
+      onCreate: (tipo: LinkKind, texto: string): void =>
+        createToLink({ useCases, sheet: hojaEnlace, activeWindow, today }, tipo, texto, elegir),
     })
   }
 

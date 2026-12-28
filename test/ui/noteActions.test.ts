@@ -21,7 +21,7 @@ import type {
   Store,
   UseCases,
 } from "#core/index"
-import { createStore, createUseCases, diagramRef, noteId, noteRef, rootEnd } from "#core/index"
+import { createStore, createUseCases, diagramId, diagramRef, noteId, noteRef, rootEnd, routineId } from "#core/index"
 import { emptyAppState } from "#core/domain/AppState"
 import type { ListItem } from "#ui/windowView"
 import type { WindowRef, WindowsLayout } from "#ui/windows"
@@ -31,6 +31,7 @@ import {
   contextsWith,
   createAsWindow,
   createDiagramIn,
+  createLinked,
   createNoteIn,
   deleteQuestion,
   discardIfBlank,
@@ -41,7 +42,7 @@ import {
   trashItems,
   trashPlan,
 } from "#ui/noteActions"
-import type { TrashPlan } from "#ui/noteActions"
+import type { LinkedItem, TrashPlan } from "#ui/noteActions"
 
 interface Escenario {
   readonly store: Store
@@ -480,4 +481,55 @@ test("reorderBefore + reorder-items: soltar el bloque donde estaba no cambia nad
   const before: ItemRef | null = reorderBefore([noteRef(leche), noteRef(pan)], [noteRef(leche)], 0)
   assert.equal(useCases.reorderItems(compra, [noteRef(leche)], before), null)
   assert.strictEqual(store.getState().contexts[compra], antes)
+})
+
+/** Los contextos que listan algo con ese id, por id. */
+const dondeEsta = (state: AppState, id: string): ReadonlyArray<ContextId> =>
+  Object.values(state.contexts)
+    .filter((c: Context): boolean => c.items.some((i: ItemRef): boolean => i.id === id))
+    .map((c: Context): ContextId => c.id)
+
+test("createLinked: lo nuevo lleva el nombre escrito, sin los espacios de los lados", (): void => {
+  const { store, useCases } = escenario()
+  const nota: LinkedItem | null = createLinked(useCases, GENERAL, "note", "  Cena con Ana ")
+  const diagrama: LinkedItem | null = createLinked(useCases, GENERAL, "diagram", "Plano")
+  const rutina: LinkedItem | null = createLinked(useCases, GENERAL, "routine", "Correr")
+  if (nota === null || diagrama === null || rutina === null) assert.fail("tenían que crearse")
+  assert.deepEqual(nota, { id: nota.id, name: "Cena con Ana" })
+  assert.equal(store.getState().notes[noteId(nota.id)]?.name, "Cena con Ana")
+  assert.equal(store.getState().diagrams[diagramId(diagrama.id)]?.name, "Plano")
+  assert.equal(store.getState().routines[routineId(rutina.id)]?.name, "Correr")
+})
+
+test("createLinked: en blanco, con el nombre por defecto de cada tipo", (): void => {
+  const { store, useCases } = escenario()
+  const nota: LinkedItem | null = createLinked(useCases, GENERAL, "note", "   ")
+  const diagrama: LinkedItem | null = createLinked(useCases, GENERAL, "diagram", "")
+  const rutina: LinkedItem | null = createLinked(useCases, GENERAL, "routine", "")
+  assert.equal(nota?.name, textos.nombres.nuevaNota)
+  assert.equal(diagrama?.name, textos.nombres.nuevoDiagrama)
+  assert.equal(rutina?.name, textos.nombres.rutina)
+  assert.equal(store.getState().routines[routineId(rutina?.id ?? "")]?.name, textos.nombres.rutina)
+})
+
+test("createLinked: desde un contexto, la nota y el diagrama quedan en él; desde el General, en ninguno", (): void => {
+  const { store, useCases, compra } = escenario()
+  const enCompra: WindowRef = { kind: "context", id: compra }
+  const nota: LinkedItem | null = createLinked(useCases, enCompra, "note", "Dentro")
+  const diagrama: LinkedItem | null = createLinked(useCases, enCompra, "diagram", "Dentro")
+  const suelta: LinkedItem | null = createLinked(useCases, GENERAL, "note", "Fuera")
+  const deNota: LinkedItem | null = createLinked(useCases, { kind: "note", id: noteId("x") }, "note", "Fuera")
+  if (nota === null || diagrama === null || suelta === null || deNota === null) assert.fail("tenían que crearse")
+  assert.deepEqual(dondeEsta(store.getState(), nota.id), [compra])
+  assert.deepEqual(dondeEsta(store.getState(), diagrama.id), [compra])
+  assert.deepEqual(dondeEsta(store.getState(), suelta.id), [])
+  assert.deepEqual(dondeEsta(store.getState(), deNota.id), [])
+})
+
+test("createLinked: una rutina no entra en ningún contexto, y nace sin meta", (): void => {
+  const { store, useCases, compra } = escenario()
+  const rutina: LinkedItem | null = createLinked(useCases, { kind: "context", id: compra }, "routine", "Correr")
+  if (rutina === null) assert.fail("tenía que crearse")
+  assert.deepEqual(dondeEsta(store.getState(), rutina.id), [])
+  assert.equal(store.getState().routines[routineId(rutina.id)]?.weeklyGoal, undefined)
 })

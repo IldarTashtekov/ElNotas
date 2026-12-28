@@ -99,6 +99,21 @@
     content: "❧ " / "";
   }
 }
+/* Crear algo nuevo y enlazarlo, en la hoja de enlazar: crear, en bloque de tinta, sin ❧. */
+.hoja .selector button.enlazar-crear {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+  font-weight: 600;
+
+  &::before {
+    content: none;
+  }
+  &:hover {
+    background: var(--tinta);
+    border-color: var(--carmin);
+  }
+}
 /* El plegable de los eventos pasados, en la hoja de enlazar: una fila entera, sin caja. */
 .hoja .selector .selector-pasados {
   background: none;

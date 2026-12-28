@@ -57,6 +57,7 @@ export const en: Textos = {
     nuevaNota: "New Note",
     nuevoDiagrama: "New diagram",
     evento: "Event",
+    rutina: "Routine",
     sinNombre: "Untitled",
   },
   ventanas: {
@@ -99,6 +100,10 @@ export const en: Textos = {
     grupoEventos: "Events",
     eventosPasados: (n: number): string => `Past events (${n})`,
     grupoRutinas: "Routines",
+    nuevaNota: "New note",
+    nuevoDiagrama: "New diagram",
+    nuevoEvento: "New event",
+    nuevaRutina: "New routine",
     abrir: "Open",
     cambiar: "Change",
     textoPorDefecto: "link",

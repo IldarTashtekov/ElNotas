@@ -158,6 +158,17 @@ otro diagrama, un evento y una rutina, y nodos que los enlacen, uno a una web y 
 - **F12.** *Quitar enlace* lo deja como texto, con **lo que se veía**, sin la raya gruesa.
 - **F13.** El menú de un nodo de texto trae **Enlazar…**: la hoja llega con su texto, y elegir una
   rutina lo convierte en un nodo-enlace con el nombre de la rutina.
+- **F14.** *(Fase 13, retoques.)* En la hoja de *Enlazar…* (la de crear, F5, y la de un nodo, F13),
+  cada grupo empieza por su fila de crear en bloque de tinta, como en P16 de la lista del editor.
+  Desde el menú de crear, con el texto **«Plano B»**, **«Nuevo diagrama»**: sale un nodo-enlace
+  **«Plano B»** donde se tocó, **sin entrar**, y un toque en él abre el diagrama nuevo. Con el
+  diagrama abierto desde un **contexto**, lo nuevo queda en ese contexto.
+- **F15.** ⚠️ En un nodo de texto **«Correr»**, su menú → *Enlazar…* → **«Nueva rutina»**: **ese
+  mismo** nodo pasa a nodo-enlace «Correr», en su sitio; no sale otro nodo. Igual con **«Nuevo
+  evento»**: sube «Evento nuevo» con el motivo «Correr»; **Guardar** convierte el nodo, y
+  **Cancelar** lo deja como estaba, de texto, sin evento nuevo.
+- **F16.** En el **diagrama que es ventana** (G), «Nueva nota» con texto pone el nodo-enlace, y la
+  nota nueva **no queda en ningún contexto**: la ventana activa es el diagrama, no un contexto.
 
 ## G. El diagrama como ventana
 
@@ -377,3 +388,21 @@ Notas: el usuario las dio por buenas todas juntas («todo rula»), sin detalle p
 | K7 | ⏭ de móvil: lo pasa el usuario |
 
 Notas: sin errores en la consola. La hoja tarda en asentarse al subir; un clic antes no hace nada.
+
+### Pasada 7 — escritorio, F5, F13–F16: crear y enlazar a la vez (2026-12-28)
+
+| | |
+|---|---|
+| Fecha | 2026-12-28 |
+| Quién | el verificador, en el panel (Chrome 156, Claude 6.28899.6), a 1024×768 |
+| Commit | `5dff83f`, más lo sin comitear (`src/ui/{App,CalendarPanel,DiagramCanvas,DiagramView,NoteEditor,NoteView,WindowsView,linkSheet,noteActions,sheet,eventSheet}.ts`, `src/ui/styles/hojas.css`, `src/ui/textos/{Textos,en,es}.ts`, `test/ui/noteActions.test.ts`, `tools/roturas.mjs`, entre otros); `localhost:8001/?depurar`, en español |
+
+| Paso | Resultado |
+|---|---|
+| F5 | ✅ el menú de crear ofrece «Texto» y «Enlazar…»; con el texto en blanco, elegir la nota «Cena» pone un nodo `Cena` donde se tocó, sin entrar; la misma nota, otra vez, en un segundo nodo |
+| F13 | ✅ el menú de un nodo de texto «Correr» trae «Enlazar…»; la hoja llega con «Correr» en el texto; elegir la rutina «Rutina» lo convierte en un nodo-enlace que enseña «Rutina» (guardado `[Correr](#id)`) |
+| F14 | ✅ cada grupo de la hoja empieza por su fila de crear, con el mismo estilo que P16 (fondo `rgb(43, 29, 14)`, letra `rgb(236, 220, 180)`, sin ❧). Con «Plano B» y «Nuevo diagrama»: nodo-enlace «Plano B» donde se tocó, sin entrar; un toque lo abre (capa 2); el diagrama nuevo está en `Alfa`, el contexto del diagrama abierto |
+| F15 | ✅ en un nodo de texto «Correr»: «Nueva rutina» lo convierte en el mismo nodo-enlace (5 nodos antes y después, rutina nueva «Correr»). «Nuevo evento» sube «Evento nuevo» con motivo «Correr»; Cancelar lo deja de texto y sin evento nuevo; Guardar convierte ese mismo nodo en enlace al evento nuevo |
+| F16 | ✅ en «Mapa» como ventana, «Nueva nota» con «Nota de ventana» pone el nodo-enlace y no entra; la nota nueva no está en ningún contexto |
+
+Notas: la consola, sólo `Failed to load resource: the server responded with a status of 404 (File not found)`, una vez por carga de página, con casi toda seguridad `/favicon.ico`. La hoja de enlazar de un diagrama ofrece el propio diagrama («Mapa») en «Diagramas». La hoja tarda en asentarse al subir; en una más alta que el panel hay que desplazarla para llegar a «Nuevo evento» y «Nueva rutina».

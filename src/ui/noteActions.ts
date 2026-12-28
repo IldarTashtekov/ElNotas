@@ -1,7 +1,8 @@
 /**
  * Lo que se hace sobre lo que lista una ventana: crear una nota o un diagrama, la
  * papelera, «Mover a…» y ocultar; y crear un
- * contexto, una nota o un diagrama como ventana nueva.
+ * contexto, una nota o un diagrama como ventana nueva; y lo que «Enlazar» crea
+ * para enlazarlo.
  *
  * Cada una compone casos de uso que ya existen —crear y añadir, quitar y
  * añadir—, así que el core no se toca y cada acción sigue siendo una operación.
@@ -18,20 +19,58 @@ import { en } from "./textos/en.js"
 import { es } from "./textos/es.js"
 import { textos } from "./textos/idioma.js"
 
-/** Una «Nueva Nota» en la ventana: dentro del contexto, o sin contexto desde el General. */
-export const createNoteIn = (useCases: UseCases, ventana: WindowRef): Note | null => {
-  const nota: Note | null = useCases.createNote(textos.nombres.nuevaNota)
+/** Una nota en la ventana: dentro del contexto, o sin contexto desde el General. Sin nombre, «Nueva Nota». */
+export const createNoteIn = (
+  useCases: UseCases,
+  ventana: WindowRef,
+  nombre: string = textos.nombres.nuevaNota,
+): Note | null => {
+  const nota: Note | null = useCases.createNote(nombre)
   if (nota !== null && ventana.kind === "context") useCases.addItem(ventana.id, noteRef(nota.id))
   return nota
 }
 
-/** Un «Nuevo diagrama» en la ventana, igual que una nota. */
-export const createDiagramIn = (useCases: UseCases, ventana: WindowRef): Diagram | null => {
-  const diagrama: Diagram | null = useCases.createDiagram(textos.nombres.nuevoDiagrama)
+/** Un diagrama en la ventana, igual que una nota. Sin nombre, «Nuevo diagrama». */
+export const createDiagramIn = (
+  useCases: UseCases,
+  ventana: WindowRef,
+  nombre: string = textos.nombres.nuevoDiagrama,
+): Diagram | null => {
+  const diagrama: Diagram | null = useCases.createDiagram(nombre)
   if (diagrama !== null && ventana.kind === "context") {
     useCases.addItem(ventana.id, diagramRef(diagrama.id))
   }
   return diagrama
+}
+
+/** Lo que crea «Enlazar» sin pedir más que un nombre. El evento, no: necesita su día. */
+export type LinkedKind = "note" | "diagram" | "routine"
+
+/** Lo recién creado, con lo que hace falta para enlazarlo. */
+export interface LinkedItem {
+  readonly id: string
+  readonly name: string
+}
+
+/**
+ * Lo nuevo que «Enlazar» crea para enlazarlo: con el nombre escrito o, en blanco,
+ * el de por defecto. La nota y el diagrama, en la ventana como «+»; la rutina,
+ * que no va en contextos, sin meta. `null` si no se pudo crear.
+ */
+export const createLinked = (
+  useCases: UseCases,
+  ventana: WindowRef,
+  kind: LinkedKind,
+  nombre: string,
+): LinkedItem | null => {
+  const limpio: string = nombre.trim()
+  const creado: { readonly id: string; readonly name: string } | null =
+    kind === "note"
+      ? createNoteIn(useCases, ventana, limpio === "" ? textos.nombres.nuevaNota : limpio)
+      : kind === "diagram"
+        ? createDiagramIn(useCases, ventana, limpio === "" ? textos.nombres.nuevoDiagrama : limpio)
+        : useCases.createRoutine(limpio === "" ? textos.nombres.rutina : limpio, null)
+  return creado === null ? null : { id: creado.id, name: creado.name }
 }
 
 /**

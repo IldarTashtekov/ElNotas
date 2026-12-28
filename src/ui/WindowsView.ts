@@ -50,6 +50,7 @@ import { createSheet } from "./sheet.js"
 import type { WindowTab, WindowView } from "./windowView.js"
 import { windowTabs, windowView } from "./windowView.js"
 import type { WindowRef, WindowsLayout } from "./windows.js"
+import { GENERAL } from "./windows.js"
 import type { WindowsModel } from "./windowsModel.js"
 import { textos } from "./textos/idioma.js"
 
@@ -113,6 +114,9 @@ export const mountWindowsView = (
     onOpenRoutine,
   }: WindowsViewDeps,
 ): void => {
+  /** La ventana en la que se está: a su contexto va lo que se crea desde «Enlazar». */
+  const ventanaActiva = (): WindowRef => windows.getLayout().active ?? GENERAL
+
   /* La fila de pestañas: todas en su carril, que se desliza, y el «+». */
   const carril: HTMLOListElement = elemento("ol")
   carril.className = "pestanas-carril"
@@ -214,6 +218,7 @@ export const mountWindowsView = (
         today,
         sheet: hoja,
         back,
+        activeWindow: ventanaActiva,
       })
       const barra: HTMLElement = elemento("div")
       barra.className = "barra barra-modo"
@@ -254,6 +259,7 @@ export const mountWindowsView = (
       onOpenEvent,
       onOpenRoutine,
       today,
+      activeWindow: ventanaActiva,
     })
     zonaLienzo.append(instancia.element)
     lienzo = { diagrama: id, instancia }

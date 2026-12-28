@@ -56,7 +56,8 @@ import {
   resolveLink,
   routineShortcut,
 } from "./linkActions.js"
-import { openLinkSheet } from "./linkSheet.js"
+import type { CreateToLinkDeps } from "./linkSheet.js"
+import { createToLink, openLinkSheet } from "./linkSheet.js"
 import type { FormattedLine, LineLink, LineSpan, TextSpan } from "./markdownLine.js"
 import { rawOffset, readMarkdownLine } from "./markdownLine.js"
 import { lastLine, lineBeside, locate } from "./noteTree.js"
@@ -69,6 +70,7 @@ import { createConfirm } from "./sheet.js"
 import type { Simbolo } from "./simbolos.js"
 import { insertarSimbolo } from "./simbolos.js"
 import { openSymbolSheet } from "./symbolSheet.js"
+import type { WindowRef } from "./windows.js"
 import type { WritingMode } from "./writingMode.js"
 import { INITIAL_MODE, toggleNest } from "./writingMode.js"
 import { casillaPuesta, manicula, pentagrama } from "./iconos.js"
@@ -93,6 +95,8 @@ export interface NoteEditorDeps {
   readonly sheet: Sheet
   /** Para que el atrás salga de «Ordenar». */
   readonly back: BackStack
+  /** La ventana en la que se está: lo que se crea desde «Enlazar» va a su contexto. */
+  readonly activeWindow: () => WindowRef
 }
 
 /** Lo que dura «El enlace ya no existe». */
@@ -487,8 +491,10 @@ export const createNoteEditor = ({
   today,
   sheet,
   back,
+  activeWindow,
 }: NoteEditorDeps): NoteEditor => {
   const deps: EditorDeps = { useCases, noteId, note }
+  const paraCrear: CreateToLinkDeps = { useCases, sheet, activeWindow, today }
   /* La de la papelera de Ordenar: la misma hoja que la de los enlaces. */
   const confirmar: Confirm = createConfirm(sheet)
   /* Nace apagado al abrir la nota y muere con ella: no se guarda en ningún sitio. */
@@ -977,14 +983,16 @@ export const createNoteEditor = ({
     const actual: ActivePart | undefined = activeParts(raw).find(
       (p: ActivePart): boolean => p.kind === "link" && p.start === link.start && p.end === link.end,
     )
+    const elegir = (_tipo: LinkKind, destino: string, nombre: string, texto: string): void =>
+      poner(`#${destino}`, texto, nombre)
     openLinkSheet(sheet, {
       title: textos.enlaces.cambiarEnlace,
       choices: linkChoices(state(), noteId, today()),
       initialText: actual?.kind === "link" ? actual.label : "",
       initialAddress: link.target.kind === "web" ? link.target.href : "",
       onPickAddress: (direccion: string, texto: string): void => poner(direccion, texto),
-      onPick: (_tipo: LinkKind, destino: string, nombre: string, texto: string): void =>
-        poner(`#${destino}`, texto, nombre),
+      onPick: elegir,
+      onCreate: (tipo: LinkKind, texto: string): void => createToLink(paraCrear, tipo, texto, elegir),
     })
   }
 
@@ -1506,14 +1514,16 @@ export const createNoteEditor = ({
       }
       escribirLinea(sel.line, raw.slice(0, desde) + enlace + raw.slice(to), desde + enlace.length)
     }
+    const elegir = (_tipo: LinkKind, destino: string, nombre: string, texto: string): void =>
+      poner(buildLink(textoDelEnlace(texto, `#${destino}`, nombre), `#${destino}`))
     openLinkSheet(sheet, {
       title: textos.enlaces.tituloEnlazar,
       choices: linkChoices(state(), noteId, today()),
       initialText: usable ? elegido : "",
       onPickAddress: (direccion: string, texto: string): void =>
         poner(buildLink(textoDelEnlace(texto, direccion), direccion)),
-      onPick: (_tipo: LinkKind, destino: string, nombre: string, texto: string): void =>
-        poner(buildLink(textoDelEnlace(texto, `#${destino}`, nombre), `#${destino}`)),
+      onPick: elegir,
+      onCreate: (tipo: LinkKind, texto: string): void => createToLink(paraCrear, tipo, texto, elegir),
     })
   })
   enlazar.replaceChildren(iconoEnlace())

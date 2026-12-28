@@ -40,6 +40,12 @@ export const createSheet = (back: BackStack): Sheet => {
   /** Dónde estaba el foco al abrirla, y si hay que devolverlo al cerrar. */
   let volverA: HTMLElement | null = null
   let devolverFoco: boolean = true
+  /* Cuántas veces se ha abierto. Al elegir algo que abre otra hoja en ésta, el
+     `popstate` de la anterior llega después de abrir la nueva: sólo esconde la suya. */
+  let aperturas: number = 0
+  /* Las aperturas cuyo cierre aún no ha llegado. Con una, la nueva va encadenada: el
+     foco vuelve adonde estaba antes de la primera, no a la hoja que se fue. */
+  let sinCerrar: number = 0
 
   /* Lo llama el `popstate`, cierre quien la cierre. */
   const esconder = (): void => {
@@ -69,14 +75,22 @@ export const createSheet = (back: BackStack): Sheet => {
     element: fondo,
     open: (titulo: string, contenido: ReadonlyArray<HTMLElement>): void => {
       if (!fondo.hidden) return
-      volverA = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      if (sinCerrar === 0) {
+        volverA = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      }
       devolverFoco = true
       cabeza.textContent = titulo
       cabeza.hidden = titulo === ""
       cuerpo.replaceChildren(...contenido)
       hoja.setAttribute("aria-label", titulo !== "" ? titulo : (contenido[0]?.textContent ?? ""))
       fondo.hidden = false
-      back.open(esconder)
+      aperturas += 1
+      sinCerrar += 1
+      const esta: number = aperturas
+      back.open((): void => {
+        sinCerrar -= 1
+        if (esta === aperturas) esconder()
+      })
       hoja.querySelector<HTMLElement>("button")?.focus()
     },
     close: (): void => {

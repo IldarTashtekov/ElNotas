@@ -33,6 +33,7 @@ import { elemento } from "./dom.js"
 import { swipeMonths } from "./gestures.js"
 import type { EventFormResult } from "./eventForm.js"
 import { parseEventForm } from "./eventForm.js"
+import { eventField } from "./eventSheet.js"
 import type { EventsPanel } from "./EventsPanel.js"
 import { createEventsPanel } from "./EventsPanel.js"
 import type { RoutineChart } from "./RoutineChart.js"
@@ -114,13 +115,6 @@ const boton = (texto: string, alPulsar: () => void, clase?: string): HTMLButtonE
   if (clase !== undefined) b.className = clase
   b.addEventListener("click", alPulsar)
   return b
-}
-
-const campo = (rotulo: string, entrada: HTMLInputElement | HTMLTextAreaElement): HTMLLabelElement => {
-  const l: HTMLLabelElement = elemento("label")
-  l.className = "campo"
-  l.append(elemento("span", rotulo), entrada)
-  return l
 }
 
 export const createCalendarPanel = ({
@@ -368,9 +362,9 @@ export const createCalendarPanel = ({
       volver,
       /* El rótulo del formulario, como el del día: una rúbrica. */
       elemento("h2", evento === undefined ? textos.eventos.eventoNuevo : textos.eventos.editar),
-      campo(textos.eventos.dia, dia),
-      campo(textos.eventos.hora, hora),
-      campo(textos.eventos.motivo, motivo),
+      eventField(textos.eventos.dia, dia),
+      eventField(textos.eventos.hora, hora),
+      eventField(textos.eventos.motivo, motivo),
       problema,
       acciones,
     )
