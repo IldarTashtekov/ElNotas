@@ -101,8 +101,8 @@ En escritorio, «doble toque» es doble clic, y el **clic derecho** abre los mis
 
 ## Conocidos
 
-- **Con el modo de conectar activo, «✕ Salir» primero lo cancela** y hay que pulsarlo otra vez:
-  el modo es una capa del atrás, como una hoja.
+- **Con el modo de conectar activo, el atrás primero lo cancela** y hay que pulsarlo otra vez:
+  el modo es una capa del atrás, como una hoja. Los bastos, en cambio, salen de una vez.
 - **No se puede unir un pósit consigo mismo**: tocarlo como destino cancela. Es decisión.
 - **Las líneas no se manejan con teclado**: pendiente, como el resto del lienzo.
 

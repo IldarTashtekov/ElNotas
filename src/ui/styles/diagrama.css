@@ -1,6 +1,6 @@
 /*
  * El diagrama: el lienzo, pergamino limpio que se mueve y se acerca con las
- * cartelas encima, y la barra de abajo.
+ * cartelas encima, y sus botones sueltos.
  */
 
 .vista-diagrama {
@@ -125,10 +125,11 @@
     opacity: 0.4;
   }
 }
-/* En una ventana, que no tiene barra: flotando abajo a la derecha del lienzo. */
+/* Flotando abajo a la derecha del lienzo; los bastos, a la izquierda. */
 .lienzo > .mira,
 .lienzo > .seleccionar,
-.lienzo > .papelera-lienzo {
+.lienzo > .papelera-lienzo,
+.lienzo > .salir {
   background: var(--papel);
   border: 1px solid var(--filete);
   bottom: 0.75rem;
@@ -158,16 +159,13 @@
 .lienzo > .papelera-lienzo {
   right: 6.75rem;
 }
-.barra-diagrama .papelera-lienzo {
-  padding: 0.3rem 0.5rem;
-}
-.barra-diagrama .seleccionar {
-  padding: 0.3rem 0.5rem;
-
-  &[aria-pressed="true"] {
-    background: var(--papel);
-    color: var(--tinta);
-  }
+/* Los bastos, en la esquina contraria. */
+.lienzo > .salir {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  left: 0.75rem;
+  right: auto;
 }
 /* En el modo, el fondo no se agarra: se dibuja encima. */
 .lienzo.seleccionando {
@@ -329,22 +327,5 @@
 
   &:focus {
     outline: none;
-  }
-}
-.barra-diagrama {
-  margin-top: 0;
-
-  /* En la barra, a la izquierda y con su color, como los demás botones. */
-  & .mira {
-    padding: 0.3rem 0.5rem;
-  }
-
-  & .salir {
-    margin-left: auto;
-
-    /* Los bastos, separados de «Salir». */
-    & .dibujo {
-      margin-right: 0.35em;
-    }
   }
 }

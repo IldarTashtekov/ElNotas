@@ -137,7 +137,6 @@ export interface Textos {
     readonly pestanaRutinas: string
   }
   readonly diagrama: {
-    readonly salir: string
     readonly nombre: string
     readonly volverAlInicio: string
     readonly seleccionarNodos: string

@@ -1,12 +1,11 @@
 /**
- * Los botones del lienzo, que van flotando sobre él o en la barra de quien lo
- * monta: la mira, que vuelve al origen, el de seleccionar nodos y la papelera
- * de lo marcado. No son del
- * lienzo: tocarlos no arrastra el corcho ni abre ningún menú.
+ * Los botones del lienzo, que van flotando sobre él: la mira, que vuelve al
+ * origen, el de seleccionar nodos, la papelera de lo marcado y los bastos de
+ * salir. No son del lienzo: tocarlos no arrastra el corcho ni abre ningún menú.
  */
 
 import { elemento } from "./dom.js"
-import { svg } from "./iconos.js"
+import { bastos, svg } from "./iconos.js"
 import { textos } from "./textos/idioma.js"
 
 /** Un dibujo de 24 × 24, en el color del texto del botón. */
@@ -76,7 +75,7 @@ const botonDeLienzo = (
   return b
 }
 
-/** La mira, para el lienzo o para una barra. */
+/** La mira. */
 export const crosshairButton = (alPulsar: () => void): HTMLButtonElement =>
   botonDeLienzo("mira", textos.diagrama.volverAlInicio, dibujoMira(), alPulsar)
 
@@ -95,3 +94,7 @@ export const selectButton = (alPulsar: () => void): HTMLButtonElement => {
 /** La papelera de lo marcado. Quien la crea la enseña sólo en el modo de seleccionar. */
 export const trashButton = (alPulsar: () => void): HTMLButtonElement =>
   botonDeLienzo("papelera-lienzo", textos.diagrama.borrarMarcados, dibujoPapelera(), alPulsar)
+
+/** Los bastos, que salen de la vista: el mismo dibujo y el mismo nombre que en la nota. */
+export const exitButton = (alPulsar: () => void): HTMLButtonElement =>
+  botonDeLienzo("salir", textos.comun.salir, bastos(), alPulsar)

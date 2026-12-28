@@ -252,8 +252,8 @@ export const mountWindowsView = (
       back,
       diagramId: id,
       framing,
-      /* Una ventana no tiene barra: la mira va sobre el lienzo. */
-      floatingCrosshair: true,
+      /* Una ventana no se sale: sin bastos. */
+      onExit: null,
       onOpenNote,
       onOpenDiagram: (otro: DiagramId): void => onOpenDiagram(otro, false),
       onOpenEvent,

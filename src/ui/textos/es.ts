@@ -131,7 +131,6 @@ export const es: Textos = {
     pestanaRutinas: "Rutinas",
   },
   diagrama: {
-    salir: "Salir",
     nombre: "Nombre del diagrama",
     volverAlInicio: "Volver al inicio",
     seleccionarNodos: "Seleccionar nodos",

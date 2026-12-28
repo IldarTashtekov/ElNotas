@@ -51,7 +51,7 @@ directamente.
   esquina del grande. Tocarlo crea «Nuevo
   diagrama» y **entra** en él con el **nombre seleccionado**, listo para escribir encima. Escribir
   un nombre e Intro lo guarda.
-- **A2.** **✕ Salir** y el **atrás** vuelven a la ventana. El diagrama sale en la lista del
+- **A2.** **Los bastos** y el **atrás** vuelven a la ventana. El diagrama sale en la lista del
   contexto, **detrás** de las notas, con el **sigilo de diagrama** delante y
   «diagrama» en cursiva al final. Tocarlo lo abre, ya
   sin el nombre en edición.
@@ -76,16 +76,17 @@ directamente.
   saltos.
 - **B6.** No se acerca más de ×4 ni se aleja más de ×0,25.
 - **B7.** ⚠️ **Dónde se miraba se recuerda, en cada diagrama.** Mover el corcho y acercarlo; salir
-  —✕, el atrás o cambiar de ventana— y volver: se ve **igual**, mismo sitio y mismo zoom.
+  —los bastos, el atrás o cambiar de ventana— y volver: se ve **igual**, mismo sitio y mismo zoom.
   **Recargar**, y *(móvil)* **cerrar la app** del todo y abrirla: igual. Otro diagrama **no
   hereda** ese encuadre. En la **ventana y en la vista propia** del mismo diagrama, lo mismo en el
   centro y el mismo zoom. Tras «Borrar todo», todos vuelven al origen.
-- **B8.** La **mira** (un círculo con cuatro marcas): en la vista diagrama, **en la barra de
-  abajo, a la izquierda**, con «✕ Salir» a la derecha y sin otra encima del lienzo; en una
-  **ventana** de diagrama, que no tiene barra, **flotando abajo a la derecha** del lienzo, en el
-  trazo de tinta. Con el corcho movido y acercado, tocarla lo devuelve **al origen en el centro
-  y a ×1**, como un diagrama nuevo, y así se recuerda (B7). La flotante **no arrastra** el corcho
-  ni abre menús, tampoco con doble toque o *(escritorio)* clic derecho.
+- **B8.** La **mira** (un círculo con cuatro marcas), en trazo de tinta, **flotando abajo a la
+  derecha** del lienzo, igual en la vista diagrama y en una **ventana** de diagrama; **no hay
+  barra** abajo y el lienzo llega hasta el borde. En la vista diagrama, abajo a la **izquierda**,
+  los **bastos** sueltos, en un botón como la mira y sin texto, que salen del diagrama como el
+  atrás; en una ventana, no están. Con el corcho movido y acercado, tocar la mira lo devuelve **al
+  origen en el centro y a ×1**, como un diagrama nuevo, y así se recuerda (B7). Ni la mira ni
+  los bastos **arrastran** el corcho ni abren menús, tampoco con doble toque o *(escritorio)* clic derecho.
 
 ## C. Los pósits y sus menús
 
@@ -174,7 +175,7 @@ otro diagrama, un evento y una rutina, y nodos que los enlacen, uno a una web y 
 
 - **G1.** El **+** del final de la fila de pestañas ofrece los diagramas bajo el rótulo
   **«Diagramas:»**, detrás de «Notas:».
-- **G2.** Una ventana de diagrama enseña el **lienzo** bajo la cabecera, **sin ✕ Salir** y sin los
+- **G2.** Una ventana de diagrama enseña el **lienzo** bajo la cabecera, **sin bastos** y sin los
   **+**; las pestañas, ▦ y ⚙ siguen. Tocar el título lo renombra.
 - **G3.** Todo lo de B, C y D funciona igual dentro de la ventana.
 - **G4.** **Recargar** con la ventana de diagrama activa: sigue ahí.
@@ -192,9 +193,8 @@ otro diagrama, un evento y una rutina, y nodos que los enlacen, uno a una web y 
 
 Con un diagrama de cuatro pósits o más y alguna línea entre ellos.
 
-- **I1.** El botón de **seleccionar** (un rectángulo de trazos) está **junto a la mira**: en la
-  barra, en la vista diagrama; flotando a su izquierda, en una ventana. Pulsarlo lo pone en
-  **bloque** (crema sobre la barra de tinta; en una ventana, tinta).
+- **I1.** El botón de **seleccionar** (un rectángulo de trazos) está **junto a la mira**, flotando a
+  su izquierda, en la vista diagrama y en una ventana. Pulsarlo lo pone en **bloque** de tinta.
 - **I2.** En el modo, arrastrar sobre el fondo **dibuja un rectángulo de trazos**; al soltar
   desaparece y quedan **marcados** (fondo de oro) **todos los pósits que toca**, aunque sea
   con un borde. El corcho no se mueve.
@@ -209,10 +209,10 @@ Con un diagrama de cuatro pósits o más y alguna línea entre ellos.
   *(escritorio)*; Ctrl + rueda, o el pellizco del trackpad, acerca y aleja.
 - **I7.** **Volver a pulsar** el botón sale del modo y **quita las marcas**. El **atrás** también,
   y nada más: la vista sigue abierta.
-- **I8.** Con el modo puesto, **✕ Salir** sale de la vista **de una vez**. En una ventana, tocar
+- **I8.** Con el modo puesto, **los bastos** salen de la vista **de una vez**. En una ventana, tocar
   otra pestaña cambia de ventana, y luego **ningún atrás** se gasta sin hacer nada.
-- **I9.** Con el modo puesto sale una **papelera** junto al botón de seleccionar (en la barra; en
-  una ventana, flotando a su izquierda), **apagada** sin nada marcado; fuera del modo no se ve.
+- **I9.** Con el modo puesto sale una **papelera** flotando a la izquierda del botón de seleccionar,
+  sin pisar los bastos, **apagada** sin nada marcado; fuera del modo no se ve.
 - **I10.** Con dos marcados, la papelera pregunta **«¿Borrar 2 nodos?»** en una hoja; *Cancelar*
   no borra nada. **Borrar** los quita **con sus líneas**, en una sola acción (`n` vale **1**, como
   en I5), y se sigue en el modo con la papelera apagada.

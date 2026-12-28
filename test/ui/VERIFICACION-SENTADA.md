@@ -303,7 +303,7 @@ Hace falta **un contexto con alguna nota** y, para LZ-F2, **un segundo contexto*
   esquina del grande. Tocarlo crea «Nuevo
   diagrama» y **entra** en él con el **nombre seleccionado**, listo para escribir encima. Escribir
   un nombre e Intro lo guarda.
-- **LZ-A2.** **✕ Salir** y **el atrás** vuelven a la ventana. El diagrama sale en la lista del
+- **LZ-A2.** **Los bastos** y **el atrás** vuelven a la ventana. El diagrama sale en la lista del
   contexto, **detrás** de las notas, con el **sigilo de diagrama** delante y
   «diagrama» en cursiva al final. Tocarlo lo abre, ya sin
   el nombre en edición.
@@ -329,15 +329,16 @@ Hace falta **un contexto con alguna nota** y, para LZ-F2, **un segundo contexto*
   saltos.
 - **LZ-B6.** No se acerca más de ×4 ni se aleja más de ×0,25.
 - **LZ-B7.** ⚠️ **Dónde se miraba se recuerda, en cada diagrama.** Mover el corcho y acercarlo;
-  salir —✕, el atrás o cambiar de ventana— y volver: se ve **igual**, mismo sitio y mismo zoom.
+  salir —los bastos, el atrás o cambiar de ventana— y volver: se ve **igual**, mismo sitio y mismo zoom.
   **Recargar**, y 📱 **cerrar la app** del todo (quitarla de recientes) y abrirla: igual. Otro
   diagrama **no hereda** ese encuadre. Tras «Borrar todo», todos vuelven al origen.
-- **LZ-B8.** La **mira** (un círculo con cuatro marcas): en la vista diagrama, **en la barra de
-  abajo, a la izquierda**, con «✕ Salir» a la derecha y sin otra encima del lienzo; en una
-  **ventana** de diagrama, que no tiene barra, **flotando abajo a la derecha** del lienzo, en el
-  color del fósforo. Con el corcho movido y acercado, tocarla lo devuelve **al origen en el
-  centro y a ×1**, como un diagrama nuevo, y así se recuerda (LZ-B7). La flotante **no arrastra**
-  el corcho ni abre menús, tampoco con doble toque o clic derecho 💻.
+- **LZ-B8.** La **mira** (un círculo con cuatro marcas), en trazo de tinta, **flotando abajo a la
+  derecha** del lienzo, igual en la vista diagrama y en una **ventana** de diagrama; **no hay
+  barra** abajo y el lienzo llega hasta el borde. En la vista diagrama, abajo a la **izquierda**,
+  los **bastos** sueltos, en un botón como la mira y sin texto, que salen del diagrama como el
+  atrás; en una ventana, no están. Con el corcho movido y acercado, tocar la mira lo devuelve **al
+  origen en el centro y a ×1**, como un diagrama nuevo, y así se recuerda (LZ-B7). Ni la mira ni
+  los bastos **arrastran** el corcho ni abren menús, tampoco con doble toque o clic derecho 💻.
 
 ### Los pósits y sus menús
 
@@ -386,7 +387,7 @@ Hace falta **un contexto con alguna nota** y, para LZ-F2, **un segundo contexto*
 
 - **LZ-G1.** El **+** del final de la fila de pestañas ofrece los diagramas bajo **«Diagramas:»**,
   detrás de «Notas:».
-- **LZ-G2.** Una ventana de diagrama enseña el **lienzo** bajo la cabecera, **sin ✕ Salir** y sin
+- **LZ-G2.** Una ventana de diagrama enseña el **lienzo** bajo la cabecera, **sin bastos** y sin
   los **+**; las pestañas, ▦ y ⚙ siguen. Tocar el título lo renombra.
 - **LZ-G3.** Todo lo de LZ-B, LZ-C y LZ-D funciona igual dentro de la ventana.
 - **LZ-G4.** **Recargar** con la ventana de diagrama activa: sigue ahí.
@@ -615,8 +616,8 @@ No son fallos; se anotan para no marcarlos como tales, y para decidir si se agua
 **De la Fase 5:**
 
 - **El lienzo y las líneas no se manejan con teclado**: pendiente en `TAREAS.md`.
-- **Con el modo de conectar activo, «✕ Salir» primero lo cancela** y hay que pulsarlo otra vez: el
-  modo es una capa del atrás, como una hoja.
+- **Con el modo de conectar activo, el atrás primero lo cancela** y hay que pulsarlo otra vez: el
+  modo es una capa del atrás, como una hoja. Los bastos, en cambio, salen de una vez.
 - **No se puede unir un pósit consigo mismo**: tocarlo como destino cancela.
 
 **De la Fase 6:**

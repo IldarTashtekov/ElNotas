@@ -1,23 +1,21 @@
 /**
- * La vista diagrama: la cabecera con el nombre —que se renombra tocándolo—, el
- * lienzo, y abajo la barra con la mira, que lo devuelve al inicio, el botón de
- * seleccionar nodos y el exit.
+ * La vista diagrama: la cabecera con el nombre —que se renombra tocándolo— y el
+ * lienzo, con sus botones sueltos: abajo a la derecha, la mira y el de
+ * seleccionar nodos; abajo a la izquierda, los bastos, que salen.
  *
- * Se sale con el exit o con el atrás. Un nodo-enlace abre encima lo que enlaza,
+ * Se sale con los bastos o con el atrás. Un nodo-enlace abre encima lo que enlaza,
  * y al salir de ello se vuelve aquí. Un diagrama que es ventana enseña el mismo
- * lienzo en la vista ventanas, sin exit.
+ * lienzo en la vista ventanas, sin bastos.
  */
 
 import type { Day, Diagram, DiagramId, EventId, NoteId, RoutineId, Store, Unsubscribe, UseCases } from "#core/index"
 import type { BackStack } from "./backStack.js"
 import type { DiagramCanvas } from "./DiagramCanvas.js"
 import type { DiagramFraming } from "./diagramFraming.js"
-import { crosshairButton } from "./canvasButtons.js"
 import { createDiagramCanvas } from "./DiagramCanvas.js"
 import { elemento } from "./dom.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
-import { bastos } from "./iconos.js"
 import type { WindowRef } from "./windows.js"
 import { textos } from "./textos/idioma.js"
 
@@ -76,8 +74,7 @@ export const mountDiagramView = (
     back,
     diagramId,
     framing,
-    /* La mira va en la barra, con el exit. */
-    floatingCrosshair: false,
+    onExit,
     onOpenNote,
     onOpenDiagram,
     onOpenEvent,
@@ -85,18 +82,6 @@ export const mountDiagramView = (
     today,
     activeWindow,
   })
-
-  const salir: HTMLButtonElement = elemento("button")
-  salir.append(bastos(), textos.diagrama.salir)
-  salir.type = "button"
-  salir.className = "salir"
-  salir.addEventListener("click", (): void => {
-    lienzo.closeModes()
-    onExit()
-  })
-  const barra: HTMLElement = elemento("div")
-  barra.className = "barra barra-diagrama"
-  barra.append(crosshairButton(lienzo.recenter), lienzo.selectButton, lienzo.trashButton, salir)
 
   const pintar = (): void => {
     const actual: Diagram | undefined = diagrama()
@@ -108,10 +93,10 @@ export const mountDiagramView = (
     titulo.show(actual.name, true)
   }
 
-  /* Una columna que llena la pantalla: el lienzo ocupa lo que dejan cabecera y barra. */
+  /* Una columna que llena la pantalla: el lienzo ocupa lo que deja la cabecera. */
   const vista: HTMLElement = elemento("div")
   vista.className = "vista-diagrama"
-  vista.append(cabecera, lienzo.element, barra)
+  vista.append(cabecera, lienzo.element)
   raiz.replaceChildren(vista)
   pintar()
   if (editName) titulo.edit()

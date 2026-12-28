@@ -3,8 +3,8 @@
  * líneas de sus relaciones, que los siguen cuando se mueven. El corcho se
  * arrastra con un dedo o con el ratón y se acerca con dos dedos o con la rueda;
  * al montarse vuelve a donde se miraba la última vez, o enseña su origen en el
- * centro si nunca se movió. La mira lo devuelve al origen: abajo a la derecha del
- * lienzo, o en la barra de quien lo monta.
+ * centro si nunca se movió. La mira, abajo a la derecha del lienzo, lo devuelve
+ * al origen; abajo a la izquierda, si quien lo monta sabe salir, los bastos.
  *
  * Doble toque —o clic derecho— en el fondo abre el menú para crear: un texto o un
  * enlace (con la hoja de enlazar de las notas); en un pósit, el
@@ -45,7 +45,7 @@ import type {
 } from "#core/index"
 import { diagramNodeId, diagramRelationId } from "#core/index"
 import type { BackStack } from "./backStack.js"
-import { crosshairButton, selectButton, trashButton } from "./canvasButtons.js"
+import { crosshairButton, exitButton, selectButton, trashButton } from "./canvasButtons.js"
 import type { Rect } from "./canvasSelection.js"
 import { EDGE_SPEED_PX_S, boxesTouching, edgeDirection, rectBetween } from "./canvasSelection.js"
 import type { DiagramFraming } from "./diagramFraming.js"
@@ -96,8 +96,8 @@ export interface DiagramCanvasDeps {
   readonly diagramId: DiagramId
   /** Dónde se miraba cada diagrama: se lee al montarlo y se guarda al soltarlo. */
   readonly framing: DiagramFraming
-  /** Si pone su propia mira, flotando abajo a la derecha. Sin ella, quien lo monta usa `recenter`. */
-  readonly floatingCrosshair: boolean
+  /** Salir de la vista, con los bastos abajo a la izquierda; `null` en una ventana, que no se sale. */
+  readonly onExit: (() => void) | null
   /** Abrir lo que enlaza un nodo: se abre encima. */
   readonly onOpenNote: (id: NoteId) => void
   readonly onOpenDiagram: (id: DiagramId) => void
@@ -112,12 +112,6 @@ export interface DiagramCanvasDeps {
 export interface DiagramCanvas {
   /** El lienzo y su hoja de menús. Va dentro de una columna que le da el alto. */
   readonly element: HTMLElement
-  /** Vuelve al origen en el centro y a ×1, como un diagrama nuevo. Lo hace la mira. */
-  readonly recenter: () => void
-  /** El botón de seleccionar. Con la mira flotante ya va en el lienzo; si no, a la barra. */
-  readonly selectButton: HTMLButtonElement
-  /** La papelera de lo marcado, que sólo se ve en el modo. Va donde el de seleccionar. */
-  readonly trashButton: HTMLButtonElement
   /**
    * Cierra sus modos —seleccionar, conectar—, que son capas del atrás. Antes de
    * salir de la vista o de cambiar de ventana: si no, lo primero que cerraría el
@@ -178,7 +172,7 @@ export const createDiagramCanvas = ({
   back,
   diagramId,
   framing,
-  floatingCrosshair,
+  onExit,
   onOpenNote,
   onOpenDiagram,
   onOpenEvent,
@@ -257,8 +251,8 @@ export const createDiagramCanvas = ({
   }
 
   const recenter = (): void => encuadrar(centeredViewport(lienzo.clientWidth, lienzo.clientHeight))
-  /* La flotante, sobre el lienzo y fuera de la capa, como el aviso. */
-  if (floatingCrosshair) lienzo.append(crosshairButton(recenter))
+  /* La mira, sobre el lienzo y fuera de la capa, como el aviso. */
+  lienzo.append(crosshairButton(recenter))
 
   const medida: ResizeObserver = new ResizeObserver((): void => {
     if (centrado || lienzo.clientWidth === 0) return
@@ -771,8 +765,22 @@ export const createDiagramCanvas = ({
   const botonSeleccion: HTMLButtonElement = selectButton(alternarSeleccion)
   const botonPapelera: HTMLButtonElement = trashButton(borrarMarcados)
   pintarPapelera()
-  /* Con la mira flotante, junto a ella; si no, quien monta el lienzo los pone en su barra. */
-  if (floatingCrosshair) lienzo.append(botonSeleccion, botonPapelera)
+  /* Junto a la mira. */
+  lienzo.append(botonSeleccion, botonPapelera)
+
+  /* Los dos no pueden estar a la vez: entrar a seleccionar acaba con *Conectar*. */
+  const cerrarModos = (): void => {
+    if (seleccionando || conectando !== null) back.close()
+  }
+  /* Salir con un modo puesto lo cierra antes: si no, lo primero que cerraría sería el modo. */
+  if (onExit !== null) {
+    lienzo.append(
+      exitButton((): void => {
+        cerrarModos()
+        onExit()
+      }),
+    )
+  }
 
   const dibujarRectangulo = (a: Point, b: Point): void => {
     const r: Rect = rectBetween(a, b)
@@ -1288,13 +1296,7 @@ export const createDiagramCanvas = ({
 
   return {
     element: marco,
-    recenter,
-    selectButton: botonSeleccion,
-    trashButton: botonPapelera,
-    /* Los dos no pueden estar a la vez: entrar a seleccionar acaba con *Conectar*. */
-    closeModes: (): void => {
-      if (seleccionando || conectando !== null) back.close()
-    },
+    closeModes: cerrarModos,
     destroy: (): void => {
       framing.save()
       baja()
