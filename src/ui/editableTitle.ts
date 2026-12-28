@@ -14,6 +14,8 @@ export interface EditableTitle {
   readonly show: (titulo: string, renombrable: boolean) => void
   /** Lo pone a editar sin tocarlo, como si se hubiera tocado. Nada si no se puede renombrar. */
   readonly edit: () => void
+  /** Guarda lo que se está escribiendo, si se escribe. Al salir: quitar el campo no siempre lanza su `blur`. */
+  readonly commit: () => void
 }
 
 export const createEditableTitle = (etiqueta: string, onRename: (nombre: string) => void): EditableTitle => {
@@ -72,5 +74,6 @@ export const createEditableTitle = (etiqueta: string, onRename: (nombre: string)
       else titulo.removeAttribute("role")
     },
     edit: empezar,
+    commit: (): void => terminar(true),
   }
 }

@@ -16,6 +16,7 @@ import type {
   Day,
   DiagramId,
   EventId,
+  ItemRef,
   Logger,
   NoteId,
   Result,
@@ -24,6 +25,7 @@ import type {
   Store,
   UseCases,
 } from "#core/index"
+import { diagramRef, noteRef } from "#core/index"
 import type { BackStack } from "./backStack.js"
 import type { BackupActions } from "./backup.js"
 import { createBackStack } from "./backStack.js"
@@ -36,6 +38,7 @@ import type { DiagramFraming } from "./diagramFraming.js"
 import { mountDiagramView } from "./DiagramView.js"
 import { elemento } from "./dom.js"
 import { describeStorageError } from "./messages.js"
+import { discardIfBlank } from "./noteActions.js"
 import { mountNoteView } from "./NoteView.js"
 import type { OpenLayer, OpenLayersPersistence } from "./openLayers.js"
 import { layersToRestore } from "./openLayers.js"
@@ -142,34 +145,48 @@ export const mountApp = (raiz: HTMLElement, deps: AppDeps): MountedApp => {
         ...(target === undefined ? {} : { target }),
       }),
     )
+  /** Al salir de una nota o de un diagrama: si se queda vacío y con su nombre por defecto, se borra. */
+  const yAlSalir =
+    (ref: ItemRef, desmontar: () => void): (() => void) =>
+    (): void => {
+      desmontar()
+      discardIfBlank(deps.useCases, deps.store.getState(), deps.windows.getLayout(), ref)
+    }
+
   const abrirNota = (noteId: NoteId): void =>
     abrirEncima({ kind: "note", id: noteId }, (raiz: HTMLElement): (() => void) =>
-      mountNoteView(raiz, {
-        ...deps,
-        noteId,
-        onExit: back.close,
-        onOpenNote: abrirNota,
-        onOpenDiagram: (id: DiagramId): void => abrirDiagrama(id, false),
-        onOpenEvent: (id: EventId): void => abrirCalendario({ kind: "event", id }),
-        onOpenRoutine: (id: RoutineId): void => abrirCalendario({ kind: "routine", id }),
-        sheet: pregunta,
-        back,
-      }),
+      yAlSalir(
+        noteRef(noteId),
+        mountNoteView(raiz, {
+          ...deps,
+          noteId,
+          onExit: back.close,
+          onOpenNote: abrirNota,
+          onOpenDiagram: (id: DiagramId): void => abrirDiagrama(id, false),
+          onOpenEvent: (id: EventId): void => abrirCalendario({ kind: "event", id }),
+          onOpenRoutine: (id: RoutineId): void => abrirCalendario({ kind: "routine", id }),
+          sheet: pregunta,
+          back,
+        }),
+      ),
     )
 
   const abrirDiagrama = (diagramId: DiagramId, editName: boolean): void =>
     abrirEncima({ kind: "diagram", id: diagramId }, (raiz: HTMLElement): (() => void) =>
-      mountDiagramView(raiz, {
-        ...deps,
-        back,
-        diagramId,
-        editName,
-        onExit: back.close,
-        onOpenNote: abrirNota,
-        onOpenDiagram: (id: DiagramId): void => abrirDiagrama(id, false),
-        onOpenEvent: (id: EventId): void => abrirCalendario({ kind: "event", id }),
-        onOpenRoutine: (id: RoutineId): void => abrirCalendario({ kind: "routine", id }),
-      }),
+      yAlSalir(
+        diagramRef(diagramId),
+        mountDiagramView(raiz, {
+          ...deps,
+          back,
+          diagramId,
+          editName,
+          onExit: back.close,
+          onOpenNote: abrirNota,
+          onOpenDiagram: (id: DiagramId): void => abrirDiagrama(id, false),
+          onOpenEvent: (id: EventId): void => abrirCalendario({ kind: "event", id }),
+          onOpenRoutine: (id: RoutineId): void => abrirCalendario({ kind: "routine", id }),
+        }),
+      ),
     )
 
   raiz.replaceChildren(aviso, principal, pregunta.element)

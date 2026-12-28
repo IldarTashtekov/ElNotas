@@ -114,6 +114,8 @@ export const mountDiagramView = (
 
   return (): void => {
     baja()
+    /* El nombre a medio escribir se guarda: al salir se mira si el diagrama se quedó con el de por defecto. */
+    titulo.commit()
     lienzo.destroy()
     raiz.replaceChildren()
   }

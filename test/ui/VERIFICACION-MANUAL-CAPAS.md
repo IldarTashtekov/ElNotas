@@ -51,6 +51,28 @@ ventana con una nota** en la lista y **un diagrama con un nodo que enlaza a una 
 - **C7.** Con la nota abierta, borrarla desde otra pestaña y recargar esta. Se abre lo de debajo
   (el diagrama, o la ventana), **sin aviso ni fallo**.
 
+## D. Lo vacío se borra al salir
+
+Salir es con los bastos, salvo donde se diga el atrás del navegador.
+
+- **D1.** En una ventana de contexto, crear una nota con el «+» y **salir** sin escribir nada. La
+  nota **no está** en la lista del contexto ni en la del General. Otra vez, saliendo con **el
+  atrás**: tampoco está.
+- **D2.** Lo mismo, escribiendo una línea antes de salir. La nota **sigue** en las dos listas.
+- **D3.** Lo mismo, sin escribir pero **renombrándola** antes de salir. Sigue.
+- **D4.** Crear un diagrama y salir sin poner nodos: **no está**. Con un nodo: sigue.
+- **D5.** Una nota vacía y con su nombre por defecto puesta **como ventana** (con el «+» de las
+  cintas): abrirla encima desde la lista del General y salir. **Sigue** en la lista y en su cinta.
+  Lo mismo con un diagrama vacío como ventana: sigue.
+- **D6.** Crear una nota y, sin escribir, **recargar**: vuelve abierta. Salir: **no está**.
+- **D7.** Crear un diagrama (se abre con el nombre en edición), teclear un nombre y, **sin Intro
+  ni tocar fuera**, salir con **el atrás**. El diagrama **sigue**, con el nombre tecleado. Lo
+  mismo en una nota, tocando su título para renombrarla.
+- **D8.** Una «Nueva Nota» vacía que sobreviva: crearla como ventana con el «+» de las cintas y
+  cerrar su cinta. En una nota con texto, una línea con un enlace a ella. Abrir el
+  enlace y salir: se vuelve a la primera nota, **sin cerrarla**, con el enlace **apagado** y sin
+  fallo en la consola.
+
 ---
 
 ## Pasadas
@@ -58,3 +80,6 @@ ventana con una nota** en la lista y **un diagrama con un nodo que enlaza a una 
 - **2026-10-13**, sin commit todavía (árbol con el cambio a medio comitear). Validado por el
   usuario en el móvil, por la red de casa (`http://<IP>:8000`, sin instalar): «validado». No se
   anotó paso a paso.
+- **2026-12-28**, sobre `6273136` con la tarea «lo vacío se borra al salir» sin comitear. El
+  verificador, en el panel (Chrome 156, escritorio, `localhost:8001`): D1–D8 ✅ y C5 ✅. El atrás,
+  con `history.back()`. Un 404 en la consola sin recurso identificado ni fallo a la vista.

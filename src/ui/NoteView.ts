@@ -116,6 +116,8 @@ export const mountNoteView = (
 
   return (): void => {
     baja()
+    /* El nombre a medio escribir se guarda: al salir se mira si la nota se quedó con el de por defecto. */
+    titulo.commit()
     editor.destroy()
     raiz.replaceChildren()
   }

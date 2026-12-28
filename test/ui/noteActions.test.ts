@@ -9,6 +9,7 @@ import assert from "node:assert/strict"
 
 import type {
   AppState,
+  ContentDraft,
   Context,
   ContextId,
   Diagram,
@@ -20,11 +21,11 @@ import type {
   Store,
   UseCases,
 } from "#core/index"
-import { createStore, createUseCases, diagramRef, noteId, noteRef } from "#core/index"
+import { createStore, createUseCases, diagramRef, noteId, noteRef, rootEnd } from "#core/index"
 import { emptyAppState } from "#core/domain/AppState"
 import type { ListItem } from "#ui/windowView"
-import type { WindowRef } from "#ui/windows"
-import { GENERAL } from "#ui/windows"
+import type { WindowRef, WindowsLayout } from "#ui/windows"
+import { DEFAULT_LAYOUT, GENERAL } from "#ui/windows"
 import { textos } from "#ui/textos/idioma"
 import {
   contextsWith,
@@ -32,6 +33,8 @@ import {
   createDiagramIn,
   createNoteIn,
   deleteQuestion,
+  discardIfBlank,
+  isBlankDefault,
   moveItems,
   moveTargets,
   reorderBefore,
@@ -285,6 +288,133 @@ test("reorderBefore: el hueco cuenta sólo las filas que no se mueven", (): void
   assert.deepEqual(reorderBefore(visibles, [b, d], 0), a)
   assert.deepEqual(reorderBefore(visibles, [b, d], 1), c)
   assert.equal(reorderBefore(visibles, [b, d], 2), null, "por debajo de todas: al final")
+})
+
+/* ── Lo vacío con su nombre por defecto, que se borra al salir ── */
+
+/** Una nota suelta con ese nombre y esas líneas, por los casos de uso. */
+const notaCon = (useCases: UseCases, nombre: string, lineas: ReadonlyArray<ContentDraft>): NoteId => {
+  const creada: Note | null = useCases.createNote(nombre)
+  if (creada === null) return assert.fail("la nota tenía que crearse")
+  if (lineas.length > 0) useCases.insertLines(creada.id, lineas, rootEnd)
+  return creada.id
+}
+
+test("isBlankDefault: «Nueva Nota» sin líneas, o con sólo líneas en blanco, está vacía", (): void => {
+  const { store, useCases } = escenario()
+  const sinNada: NoteId = notaCon(useCases, "Nueva Nota", [])
+  const enBlanco: NoteId = notaCon(useCases, "Nueva Nota", [
+    { type: "text", text: "" },
+    { type: "text", text: "   " },
+  ])
+  const casillaVacia: NoteId = notaCon(useCases, "Nueva Nota", [
+    {
+      type: "checkbox",
+      text: "",
+      checked: false,
+      children: [{ type: "checkbox", text: " ", checked: true, children: [] }],
+    },
+  ])
+
+  assert.equal(isBlankDefault(store.getState(), noteRef(sinNada)), true)
+  assert.equal(isBlankDefault(store.getState(), noteRef(enBlanco)), true)
+  assert.equal(isBlankDefault(store.getState(), noteRef(casillaVacia)), true)
+})
+
+test("isBlankDefault: el nombre por defecto vale en los dos idiomas, y sólo tal cual", (): void => {
+  const { store, useCases } = escenario()
+  const inglesa: NoteId = notaCon(useCases, "New Note", [])
+  const conEspacio: NoteId = notaCon(useCases, "Nueva Nota ", [])
+  const otra: NoteId = notaCon(useCases, "Compra", [])
+
+  assert.equal(isBlankDefault(store.getState(), noteRef(inglesa)), true, "creada con la app en inglés")
+  assert.equal(isBlankDefault(store.getState(), noteRef(conEspacio)), false)
+  assert.equal(isBlankDefault(store.getState(), noteRef(otra)), false)
+})
+
+test("isBlankDefault: un solo símbolo, o el texto de una hija, ya no es vacía", (): void => {
+  const { store, useCases } = escenario()
+  const simbolo: NoteId = notaCon(useCases, "Nueva Nota", [{ type: "text", text: "⚗" }])
+  const hija: NoteId = notaCon(useCases, "Nueva Nota", [
+    {
+      type: "checkbox",
+      text: "",
+      checked: false,
+      children: [{ type: "checkbox", text: "pan", checked: false, children: [] }],
+    },
+  ])
+
+  assert.equal(isBlankDefault(store.getState(), noteRef(simbolo)), false)
+  assert.equal(isBlankDefault(store.getState(), noteRef(hija)), false)
+})
+
+test("isBlankDefault: un diagrama por defecto sin nodos está vacío; con un nodo, aunque vacío, no", (): void => {
+  const { store, useCases } = escenario()
+  const crear = (nombre: string): DiagramId => {
+    const d: Diagram | null = useCases.createDiagram(nombre)
+    if (d === null) return assert.fail("el diagrama tenía que crearse")
+    return d.id
+  }
+  const nuevo: DiagramId = crear("Nuevo diagrama")
+  const ingles: DiagramId = crear("New diagram")
+  const conNodo: DiagramId = crear("Nuevo diagrama")
+  useCases.addTextNode(conNodo, "", 0, 0)
+  const otro: DiagramId = crear("Plano")
+
+  assert.equal(isBlankDefault(store.getState(), diagramRef(nuevo)), true)
+  assert.equal(isBlankDefault(store.getState(), diagramRef(ingles)), true)
+  assert.equal(isBlankDefault(store.getState(), diagramRef(conNodo)), false)
+  assert.equal(isBlankDefault(store.getState(), diagramRef(otro)), false)
+})
+
+test("isBlankDefault: lo que no está en el estado no está vacío", (): void => {
+  const { store } = escenario()
+  assert.equal(isBlankDefault(store.getState(), noteRef(noteId("no-existe"))), false)
+})
+
+test("discardIfBlank borra la nota vacía, y la quita de su contexto", (): void => {
+  const { store, useCases, compra, leche, pan } = escenario()
+  discardIfBlank(useCases, store.getState(), DEFAULT_LAYOUT, noteRef(leche))
+
+  assert.equal(store.getState().notes[leche], undefined)
+  assert.deepEqual(itemsDe(store.getState(), compra), [pan])
+})
+
+test("discardIfBlank no toca una nota con texto", (): void => {
+  const { store, useCases, leche } = escenario()
+  useCases.insertText(leche, "leche entera", rootEnd)
+  const antes: AppState = store.getState()
+  discardIfBlank(useCases, antes, DEFAULT_LAYOUT, noteRef(leche))
+
+  assert.strictEqual(store.getState(), antes)
+})
+
+test("discardIfBlank no borra la nota vacía que es una ventana", (): void => {
+  const { store, useCases, leche } = escenario()
+  const conVentana: WindowsLayout = { windows: [GENERAL, { kind: "note", id: leche }], active: GENERAL }
+  const antes: AppState = store.getState()
+  discardIfBlank(useCases, antes, conVentana, noteRef(leche))
+
+  assert.strictEqual(store.getState(), antes)
+})
+
+test("discardIfBlank borra el diagrama vacío, salvo si es una ventana", (): void => {
+  const { store, useCases } = escenario()
+  const crear = (): DiagramId => {
+    const d: Diagram | null = useCases.createDiagram("Nuevo diagrama")
+    if (d === null) return assert.fail("el diagrama tenía que crearse")
+    return d.id
+  }
+  const suelto: DiagramId = crear()
+  const ventana: DiagramId = crear()
+  const conVentana: WindowsLayout = { windows: [GENERAL, { kind: "diagram", id: ventana }], active: GENERAL }
+
+  discardIfBlank(useCases, store.getState(), conVentana, diagramRef(suelto))
+  assert.equal(store.getState().diagrams[suelto], undefined)
+
+  const antes: AppState = store.getState()
+  discardIfBlank(useCases, antes, conVentana, diagramRef(ventana))
+  assert.strictEqual(store.getState(), antes)
 })
 
 test("reorderBefore + reorder-items: soltar el bloque donde estaba no cambia nada", (): void => {

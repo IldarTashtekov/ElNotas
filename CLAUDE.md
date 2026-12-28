@@ -208,8 +208,8 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 - Texto: subconjunto de Markdown; **sólo la línea activa se edita en crudo**. El enlace `[texto](#id)` (nota, diagrama,
   evento o rutina), en una nota o en un nodo, **no lo lee el core** (excepción a la integridad referencial): roto, se ve apagado y no falla. Una
   casilla cuyo texto es sólo un enlace a rutina es un atajo: marca **hoy**, sin guardar nada en la nota.
-- Nota nueva en su contexto, «Nueva Nota»; vacía se mantiene; nombres repetidos, sí. Título sólo en la cabecera,
-  renombrable. `defaultView`, sin uso (en `TAREAS.md` → *Sin decidir*).
+- Nota nueva en su contexto, «Nueva Nota»; nombres repetidos, sí. Título sólo en la cabecera, renombrable. Nota sin texto o diagrama
+  sin nodos, con el nombre por defecto de cualquier idioma: se borra al salir, salvo si es ventana. `defaultView`, sin uso (*Sin decidir*).
 - El atrás del navegador cierra lo de encima; una capa sin entrada en el historial se cierra sin ir atrás.
 - `UiState` (idioma, ventanas, encuadres, orden y gráficas de rutinas, pestaña del calendario): un objeto en `elnotas:ui`, un
   adaptador, sin core ni versión; guardar una sección no pisa las otras. Las capas, fuera: dónde se está, no cómo se ve.

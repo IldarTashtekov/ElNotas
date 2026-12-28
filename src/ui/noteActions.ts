@@ -9,11 +9,13 @@
  * General, que no tiene de dónde quitar, BORRA de verdad.
  */
 
-import type { AppState, Context, ContextId, Diagram, ItemRef, Note, UseCases } from "#core/index"
+import type { AppState, Content, Context, ContextId, Diagram, ItemRef, Note, UseCases } from "#core/index"
 import { diagramRef, noteRef } from "#core/index"
 import type { ListItem } from "./windowView.js"
-import type { WindowRef } from "./windows.js"
-import { GENERAL } from "./windows.js"
+import type { WindowRef, WindowsLayout } from "./windows.js"
+import { GENERAL, sameWindow } from "./windows.js"
+import { en } from "./textos/en.js"
+import { es } from "./textos/es.js"
 import { textos } from "./textos/idioma.js"
 
 /** Una «Nueva Nota» en la ventana: dentro del contexto, o sin contexto desde el General. */
@@ -126,3 +128,43 @@ export const contextsWith = (state: AppState, ref: ItemRef): ReadonlyArray<Conte
   [...Object.values<Context>(state.contexts)]
     .filter((ctx: Context): boolean => ctx.items.some((i: ItemRef): boolean => i.kind === ref.kind && i.id === ref.id))
     .sort((a: Context, b: Context): number => a.name.localeCompare(b.name))
+
+/* ── Lo vacío con su nombre por defecto, que se borra al salir ── */
+
+/** El nombre con que nace, en los dos idiomas: lo creado antes de cambiar de idioma también cuenta.
+    Por eso se leen `es` y `en` y no `textos`: no se enseñan, se comparan. */
+const nombresPorDefecto = (kind: ItemRef["kind"]): ReadonlyArray<string> =>
+  kind === "note" ? [es.nombres.nuevaNota, en.nombres.nuevaNota] : [es.nombres.nuevoDiagrama, en.nombres.nuevoDiagrama]
+
+/** Una línea sin nada escrito, ni ella ni sus hijas. */
+const sinTexto = (linea: Content): boolean =>
+  linea.text.trim() === "" && (linea.type === "text" || linea.children.every(sinTexto))
+
+/**
+ * Si es una nota sin nada escrito, o un diagrama sin nodos, con el nombre con que
+ * nació, tal cual. Lo que no está, no.
+ */
+export const isBlankDefault = (state: AppState, ref: ItemRef): boolean => {
+  if (ref.kind === "note") {
+    const nota: Note | undefined = state.notes[ref.id]
+    return nota !== undefined && nombresPorDefecto("note").includes(nota.name) && nota.content.every(sinTexto)
+  }
+  const diagrama: Diagram | undefined = state.diagrams[ref.id]
+  return (
+    diagrama !== undefined &&
+    nombresPorDefecto("diagram").includes(diagrama.name) &&
+    Object.keys(diagrama.nodes).length === 0
+  )
+}
+
+/**
+ * Al salir de una nota o de un diagrama: si está vacío y con su nombre por defecto,
+ * se borra como desde la papelera del General. Lo que es ventana se queda: de una
+ * ventana no se sale.
+ */
+export const discardIfBlank = (useCases: UseCases, state: AppState, windows: WindowsLayout, ref: ItemRef): void => {
+  const comoVentana: WindowRef = ref.kind === "note" ? { kind: "note", id: ref.id } : { kind: "diagram", id: ref.id }
+  if (windows.windows.some((w: WindowRef): boolean => sameWindow(w, comoVentana))) return
+  if (!isBlankDefault(state, ref)) return
+  trashItems(useCases, GENERAL, [ref])
+}
