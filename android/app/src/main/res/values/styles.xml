@@ -19,8 +19,8 @@
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <!-- La carga, en el pergamino de la app (la variable papel de base.css), que guarda carga.xml. -->
         <item name="android:background">@color/carga_fondo</item>
-        <!-- La librería de la carga (también antes de Android 12): el mismo fondo, y en el centro el sigilo de carga_sigilo.xml. -->
+        <!-- La librería de la carga (también antes de Android 12): el mismo fondo, y en el centro el sabio del icono, del mismo primer plano. -->
         <item name="windowSplashScreenBackground">@color/carga_fondo</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/carga_sigilo</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
     </style>
 </resources>

@@ -604,8 +604,8 @@ export const ROTURAS = [
   {
     nombre: "build:android: un comentario XML de Android con «-» pegado al cierre",
     fichero: "android/app/src/main/res/values/styles.xml",
-    buscar: "el sigilo de carga_sigilo.xml. -->",
-    poner: "el sigilo de carga_sigilo.xml --->",
+    buscar: "del mismo primer plano. -->",
+    poner: "del mismo primer plano --->",
     caza: "build:android",
   },
   {
@@ -630,38 +630,10 @@ export const ROTURAS = [
     caza: "build:android",
   },
   {
-    nombre: "build:android: el sigilo de la carga no va en la tinta de la app",
-    fichero: "android/app/src/main/res/drawable/carga_sigilo.xml",
-    buscar: 'L11,22"\n        android:strokeColor="#2b1d0e"',
-    poner: 'L11,22"\n        android:strokeColor="#000000"',
-    caza: "build:android",
-  },
-  {
-    nombre: "build:android: el punto del sigilo no va en el carmín de la app",
-    fichero: "android/app/src/main/res/drawable/carga_sigilo.xml",
-    buscar: 'android:fillColor="#b0182a"',
-    poner: 'android:fillColor="#ff0000"',
-    caza: "build:android",
-  },
-  {
-    nombre: "build:android: el sigilo sin relleno en color no tiene nada que comparar",
-    fichero: "android/app/src/main/res/drawable/carga_sigilo.xml",
-    buscar: '\n        android:fillColor="#b0182a"',
-    poner: "",
-    caza: "build:android",
-  },
-  {
-    nombre: "build:android: el punto del sigilo, en un color que no se compara",
-    fichero: "android/app/src/main/res/drawable/carga_sigilo.xml",
-    buscar: 'android:fillColor="#b0182a"',
-    poner: 'android:fillColor="@color/carga_fondo"',
-    caza: "build:android",
-  },
-  {
-    nombre: "build:android: la carga vuelve a enseñar el icono en vez del sigilo",
+    nombre: "build:android: la carga apunta al icono entero, que Android recorta",
     fichero: "android/app/src/main/res/values/styles.xml",
-    buscar: '"windowSplashScreenAnimatedIcon">@drawable/carga_sigilo<',
-    poner: '"windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground<',
+    buscar: '"windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground<',
+    poner: '"windowSplashScreenAnimatedIcon">@mipmap/ic_launcher<',
     caza: "build:android",
   },
   {

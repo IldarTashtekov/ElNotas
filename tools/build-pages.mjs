@@ -93,21 +93,19 @@ if (ANDROID) {
   const sinApuntar = [
     ["android:background", "@color/carga_fondo"],
     ["windowSplashScreenBackground", "@color/carga_fondo"],
-    ["windowSplashScreenAnimatedIcon", "@drawable/carga_sigilo"],
+    ["windowSplashScreenAnimatedIcon", "@mipmap/ic_launcher_foreground"],
   ].filter(([atributo, valor]) => !estilos.includes(`"${atributo}">${valor}<`))
   if (sinApuntar.length > 0) {
     fallar([
-      "La pantalla de carga de Android no toma su fondo de carga_fondo o su dibujo de",
-      `  carga_sigilo. Se vería otra cosa al abrir la app. En ${RES}/styles.xml,`,
+      "La pantalla de carga de Android no toma su fondo de carga_fondo o su dibujo del",
+      `  primer plano del icono. Se vería otra cosa al abrir la app. En ${RES}/styles.xml,`,
       "  AppTheme.NoActionBarLaunch tiene que poner:",
       ...sinApuntar.map(([atributo, valor]) => `    ${atributo}: ${valor}`),
     ])
   }
   // La carga y el fondo del visor son el pergamino; el fondo del icono, negro, alrededor del sabio.
-  // El sigilo de la carga, en la tinta y el carmín de la app.
   const variable = (nombre) =>
     readFileSync(BASE_CSS, "utf8").match(new RegExp(`--${nombre}:\\s*(#[0-9a-f]+)\\s*;`, "i"))?.[1]
-  const sigilo = readFileSync("android/app/src/main/res/drawable/carga_sigilo.xml", "utf8")
   const copias = [
     [
       "capacitor.config.json  backgroundColor",
@@ -124,23 +122,7 @@ if (ANDROID) {
       readFileSync(`${RES}/ic_launcher_background.xml`, "utf8").match(/"ic_launcher_background">\s*(#[0-9a-f]+)/i)?.[1],
       "ground",
     ],
-    // Cada color del sigilo se compara: el trazo, con la tinta; el relleno, con el carmín.
-    // Sólo se salta el relleno transparente. Algo que no sea «#» y seis cifras (un
-    // @color, ocho cifras opacas) no se puede comparar, y cae como distinto.
-    ...[...sigilo.matchAll(/android:(stroke|fill)Color="([^"]*)"/g)]
-      .filter((m) => !(m[1] === "fill" && m[2] === "#00000000"))
-      .map((m) => [
-        `drawable/carga_sigilo.xml  ${m[1]}Color`,
-        /^#[0-9a-f]{6}$/i.test(m[2]) ? m[2] : `${m[2]} (no se compara)`,
-        m[1] === "stroke" ? "tinta" : "carmin",
-      ]),
   ]
-  // Un sigilo sin trazo o sin relleno en color no tendría nada que comparar: pasaría en falso.
-  for (const tipo of ["strokeColor", "fillColor"]) {
-    if (!copias.some(([donde]) => donde === `drawable/carga_sigilo.xml  ${tipo}`)) {
-      copias.push([`drawable/carga_sigilo.xml  ${tipo}`, undefined, tipo === "strokeColor" ? "tinta" : "carmin"])
-    }
-  }
   // Una variable que falte en base.css no se da por igual a una copia que también falte.
   const distintas = copias.filter(
     ([, color, nombre]) => variable(nombre) === undefined || color?.toLowerCase() !== variable(nombre).toLowerCase(),

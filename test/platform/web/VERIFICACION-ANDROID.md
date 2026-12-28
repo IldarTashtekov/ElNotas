@@ -126,9 +126,9 @@ a otra app, así que dice «Copia enviada», no «guardada».
   icono dentro de otro. Si el lanzador deja cambiar la forma, probar también la redonda.
 - **D2. Al abrir, pergamino.** *(Grimorio, Fase 13.)* Cerrar la app desde las recientes y abrirla:
   la pantalla de carga es del pergamino de la app, y no hay ningún destello blanco ni negro antes
-  de que salga la app. En el centro, en cualquier versión de Android, sale el **sigilo de las notas en tinta**
-  (un círculo con tres rayas que se cruzan) con un **punto carmín** en medio, entero; no el
-  sabio, ni el icono genérico de Android, ni el robot de Capacitor.
+  de que salga la app. En el centro, en cualquier versión de Android, sale **el sabio del icono**,
+  redondo y entero, sin cortar por los bordes y nítido, no borroso; no el sigilo de
+  las notas (un círculo con tres rayas), ni el icono genérico de Android, ni el robot de Capacitor.
 
 ## E. La release, firmada con la clave del usuario (Fase 12, tarea 6)
 
