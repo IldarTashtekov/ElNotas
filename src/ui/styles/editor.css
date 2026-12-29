@@ -20,6 +20,12 @@
     }
   }
 }
+/* Con la nota abierta, al llevar la línea que se escribe a la vista, el navegador deja abajo el
+   alto de la barra (unos 4,3rem) y algo de aire: si no, la sube sólo hasta el borde y la barra la tapa.
+   Vale mientras haya una nota montada, aunque quede escondida bajo otra capa: ahí sólo deja más aire. */
+html:has(.barra-modo) {
+  scroll-padding-bottom: 5rem;
+}
 .contenido {
   flex: 1;
   /* Abajo, el alto de tres líneas vacías más 1rem de margen: con el teclado del móvil abierto, el

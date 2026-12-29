@@ -414,6 +414,7 @@ atrás), `5b0095e` («Compartir»), `c3de6e7` y `3433866` (el icono), `6abcdda` 
 - **Retoques tras usar la app, 4: la papelera de un contexto borra lo que sólo está ahí** y quita lo que está en otro (`abb859c`).
 - **Retoques tras usar la app, 5: el mes del calendario se pasa deslizando** (`5dff83f`).
 - **Retoques tras usar la app, 6: «Enlazar» también crea** nota, diagrama, evento o rutina, en el contexto de la ventana activa (`ba85d02`). P16–P21 del editor, F14–F16 del lienzo.
+- **La línea que se escribe, por encima de la barra de la nota** (2026-12-29): al bajar solo, el navegador la dejaba tras la barra; Y3 del editor.
 
 ## Descartadas
 

@@ -623,6 +623,10 @@ Una nota con la línea `Disolver  con` (dos espacios en medio).
 - **Y2.** *(móvil, el usuario, en la PWA y en la app de Android)* En una nota más larga que la
   pantalla, escribir en la **última** línea con el teclado abierto, y pulsar Intro varias veces: la
   línea en la que se escribe se ve siempre **por encima de la barra**, que va sobre el teclado.
+- **Y3.** En la nota de Y1, con la **última** línea activa, subir la página del todo (sin tocar
+  ninguna línea) y escribir una letra: la página baja sola y la línea queda **entera por encima de
+  la barra**, no debajo; en una nota que es ventana, igual. *(móvil, el usuario)* Lo mismo con el
+  teclado abierto.
 
 ## Comportamientos conocidos
 
