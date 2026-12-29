@@ -124,6 +124,11 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       `docs/superpowers/plans/2026-12-28-diagrama-sin-barra.md`. **Se cierra cuando** la tarea 1 del
       plan está comiteada en `fase-13` y el usuario lo ha visto en el móvil.
       **Comiteado; falta verlo en el móvil.**
+- [ ] **Los símbolos en los títulos**, *pedidos por el usuario el 2026-12-29*: mientras se renombra
+      una nota, un diagrama o un contexto, el pentagrama junto al campo abre la paleta. Diseño en
+      `docs/superpowers/specs/2026-12-29-simbolos-en-titulos-design.md` y plan en
+      `docs/superpowers/plans/2026-12-29-simbolos-en-titulos.md`. **Se cierra cuando** la tarea 1
+      del plan está comiteada en `fase-13` y el usuario lo ha visto en el móvil.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
