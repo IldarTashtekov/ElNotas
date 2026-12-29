@@ -271,7 +271,7 @@ mira [la web](https://example.com) o www.example.com.
 - **N1.** Al abrir la nota, ninguna línea está activa y todas se ven formateadas: la **negrita**
   **más gruesa**, la *cursiva* inclinada, **sin ver los `**` ni los `*`**; el título
   (`# `) en **versalitas, con la inicial en carmín**, algo mayor, con una **raya debajo** y sin el `# `; los enlaces
-  **en carmín, subrayados de puntos**, y sin los corchetes ni el paréntesis; uno roto, apagado.
+  **en el azul de siempre, subrayados de raya continua**, y sin los corchetes ni el paréntesis; uno roto, apagado.
 - **N2.** `www.example.com.` se detecta **solo** como enlace, **sin el punto final** (el punto
   queda fuera del subrayado).
 - **N3.** Con `\*suelta\*` se ve `*suelta*`, con los asteriscos, **sin cursiva**: la barra invertida
@@ -1099,3 +1099,17 @@ la nota (de antes de esta tarea).
 | P21 | ✅ con el día vacío y Guardar: «Pon un día válido.» en rojo y la hoja no se cierra. Cancelar, el atrás y Escape la cierran sin crear nada (eventos antes y después: 2; la línea con la misma longitud) y `document.activeElement` es `SPAN.texto` (no el `body`) las tres veces. Tras Escape, un atrás más sale de la nota a la ventana (`history.state` `null`). «Tocar fuera»: sin probar |
 
 Notas: la consola, sólo `Failed to load resource: the server responded with a status of 404 (File not found)`, una vez por cada carga de la página (tres), con casi toda seguridad `/favicon.ico` (responde 404). La hoja tarda en asentarse al subir y un clic antes cae fuera de lo que se busca; en una hoja más alta que el panel, «Nuevo evento» y «Nueva rutina» quedan abajo y hay que desplazar. La hora, con `type`, no entra en el campo `time`: se puso con `form_input`. Una nota vacía con el nombre por defecto se borra al salir, así que el enlace a ella queda apagado (como dice la lista).
+
+### Pasada 20 — escritorio, N1: el enlace en azul (2026-12-30)
+
+| | |
+|---|---|
+| Fecha | 2026-12-30 |
+| Navegador y versión | el navegador del panel (Linux), Chrome 156 (Claude 6.28899.6), en escritorio |
+| Quién | el verificador, en el panel |
+| Commit | `85b597a`, más lo sin comitear (`src/ui/styles/{base,editor}.css`, `test/ui/VERIFICACION-MANUAL-EDITOR.md`) |
+| Origen | `localhost:8001/?depurar`, en español |
+
+| Paso | Resultado |
+|---|---|
+| N1 | ✅ sólo los enlaces: el vivo, `rgb(0, 0, 238)` con subrayado continuo, sin corchetes ni paréntesis; el roto, apagado (`rgb(122, 101, 70)`). Igual con la línea activa, donde el enlace es un bloque que no se edita por dentro. Negrita, cursiva y título, sin probar |

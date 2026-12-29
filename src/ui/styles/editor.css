@@ -60,10 +60,10 @@ html:has(.barra-modo) {
     & .md-cursiva {
       font-style: italic;
     }
-    /* El enlace, en carmín y subrayado de puntos. */
+    /* El enlace, en el azul de siempre y subrayado. */
     & .md-enlace {
-      color: var(--carmin);
-      text-decoration: underline dotted;
+      color: var(--enlace);
+      text-decoration: underline;
       text-underline-offset: 0.2em;
     }
     /* Las marcas de negrita y cursiva de la línea activa: texto real, escondido

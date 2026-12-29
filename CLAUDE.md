@@ -215,7 +215,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
   adaptador, sin core ni versión; guardar una sección no pisa las otras. Las capas, fuera: dónde se está, no cómo se ve.
 
 **Aspecto**
-- **Grimorio de mago antes que medieval:** pergamino, tinta, carmín, oro, lapislázuli, verde y violeta; cuero alrededor. **Siempre en claro.**
+- **Grimorio de mago antes que medieval:** pergamino, tinta, carmín, oro, lapislázuli, verde y violeta; cuero alrededor. Los enlaces de las notas, en el azul de siempre. **Siempre en claro.**
 - Dos letras **en la app** (`assets/letras/`, OFL): IM Fell English SC en los títulos, inicial carmín; IM Fell en lo demás; y una tercera, nuestra, para los símbolos (`unicode-range`). Sin esquinas ni sombras. Nada se mueve solo: el mes, al deslizar, en carrusel.
 - Crear o confirmar, en **bloque de tinta**; borrar, en **carmín lleno**; añadir, la cruz trebolada verde.
 - Iconos dibujados en SVG, propios; **nunca un carácter que Android pinte como emoji**.
