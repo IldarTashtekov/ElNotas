@@ -1,6 +1,6 @@
 /**
  * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el engranaje,
- * la cruz de añadir, el arco del calendario, los pergaminos, el ojo, el ojo turco, la manícula,
+ * la cruz de añadir, el arco del calendario, los pergaminos (los de crear, con sigilos y con el árbol de la vida, y el de plegar), el ojo, el ojo turco, la manícula,
  * los sigilos de las viñetas, la casilla puesta, los romanos de «Ordenar», el pentagrama de los símbolos, lo del almanaque y la calavera.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
@@ -183,43 +183,143 @@ const pliego = (...escrito: ReadonlyArray<SVGElement>): ReadonlyArray<SVGElement
   ...rodillo(82),
 ]
 
-/** El sello de «nuevo», en la esquina: un disco de papel con la cruz trebolada. */
-const sello = (): SVGGElement => {
+/** Un número con dos decimales como mucho, para que el dibujo no lleve colas de coma flotante. */
+const dosDecimales = (n: number): number => Math.round(n * 100) / 100
+
+/** Un rodillo de los pergaminos de crear, a la altura `y`, de `x1` a `x2`: el cilindro, su boca y la espiral. */
+const rodilloCrear = (y: number, x1: number, x2: number): ReadonlyArray<SVGElement> => {
+  const r: number = 6.5
+  return [
+    trazo(`M${x1},${y - r} L${x2 - 2},${y - r} Q${x2 + 2},${y} ${x2 - 2},${y + r} L${x1},${y + r} Z`, "rodillo-crear"),
+    disco(x1, y, r, "rodillo-crear"),
+    trazo(`M${x1 + 0.5},${y} a1.6,1.6 0 1,1 -2.4,-1.2 a3,3 0 1,1 4.6,3.4 a4.6,4.6 0 1,1 -7.2,-5.2`, "espiral"),
+  ]
+}
+
+/** La hoja o los rodillos, en un espejo: así las espirales quedan a la derecha y el pergamino abre hacia la izquierda. */
+const espejado = (...partes: ReadonlyArray<SVGElement>): SVGGElement => {
   const g: SVGGElement = svg("g")
-  const cruz: SVGGElement = svg("g")
-  cruz.setAttribute("transform", "translate(66 66) scale(0.28)")
-  cruz.append(...brazos())
-  g.append(disco(80, 80, 17, "sello"), cruz)
+  g.setAttribute("transform", "translate(104 0) scale(-1 1)")
+  g.append(...partes)
   return g
 }
 
-/** Nota nueva: un pergamino con renglones y la primera letra en rojo, y el sello de «nuevo». */
-export const pergaminoNota = (): SVGSVGElement =>
-  lienzo(
-    "pergamino",
-    "0 0 100 100",
-    ...pliego(
-      trazo("M30 46 L36 30 L42 46 M32.5 40 H39.5", "inicial"),
-      ...[32, 41].map((y: number): SVGLineElement => raya(46, y, 70, y, 2, "renglon")),
-      ...[51, 60, 69].map((y: number): SVGLineElement => raya(30, y, y === 69 ? 56 : 70, y, 2, "renglon")),
-    ),
-    sello(),
-  )
+/** La hoja vertical de los pergaminos de crear, con lo que lleve dentro entre ella y sus dos rodillos. */
+const hojaCrear = (...dentro: ReadonlyArray<SVGElement>): ReadonlyArray<SVGElement> => [
+  espejado(
+    trazo("M24,14 C28,28 21,40 25,54 C28,66 22,76 26,86 L80,86 C76,72 83,58 79,44 C76,32 82,22 78,12 Z", "hoja-crear"),
+  ),
+  ...dentro,
+  espejado(...rodilloCrear(12, 22, 82), ...rodilloCrear(87, 24, 84)),
+]
 
-/** Diagrama nuevo: un pergamino con tres cartelas unidas, la de arriba de lapislázuli, y el sello. */
-export const pergaminoDiagrama = (): SVGSVGElement =>
-  lienzo(
-    "pergamino",
-    "0 0 100 100",
-    ...pliego(
-      raya(50, 40, 36, 58, 3, "union"),
-      raya(50, 40, 64, 58, 3, "union"),
-      caja(38, 28, 24, 12, "cartela cartela-azul"),
-      caja(26, 58, 20, 11, "cartela"),
-      caja(54, 58, 20, 11, "cartela"),
-    ),
-    sello(),
+/** Las diez sefirot: su columna (0, 1, 2) y su fila, de Kéter arriba a Maljut abajo. */
+const SEFIROT: Readonly<Record<string, readonly [number, number]>> = {
+  K: [1, 0],
+  Ch: [2, 1],
+  B: [0, 1],
+  Che: [2, 3],
+  G: [0, 3],
+  T: [1, 4],
+  N: [2, 6],
+  H: [0, 6],
+  Y: [1, 7],
+  M: [1, 9],
+}
+
+/** Los veintidós senderos que unen las sefirot. */
+const SENDEROS: ReadonlyArray<readonly [string, string]> = [
+  ["K", "Ch"],
+  ["K", "B"],
+  ["K", "T"],
+  ["Ch", "B"],
+  ["Ch", "T"],
+  ["Ch", "Che"],
+  ["B", "T"],
+  ["B", "G"],
+  ["Che", "G"],
+  ["Che", "T"],
+  ["Che", "N"],
+  ["G", "T"],
+  ["G", "H"],
+  ["T", "N"],
+  ["T", "H"],
+  ["T", "Y"],
+  ["N", "H"],
+  ["N", "Y"],
+  ["N", "M"],
+  ["H", "Y"],
+  ["H", "M"],
+  ["Y", "M"],
+]
+
+/** El árbol de la vida: los senderos debajo y las sefirot encima; Kéter, de lapislázuli, y Tiféret, de oro. */
+const arbolDeLaVida = (): ReadonlyArray<SVGElement> => {
+  const columnas: ReadonlyArray<number> = [40, 52, 64]
+  const posicion = (clave: string): readonly [number, number] => {
+    const [columna, fila]: readonly [number, number] = SEFIROT[clave] ?? [0, 0]
+    return [columnas[columna] ?? 0, dosDecimales(22 + fila * 5.7)]
+  }
+  const senderos: ReadonlyArray<SVGLineElement> = SENDEROS.map(([a, b]: readonly [string, string]): SVGLineElement => {
+    const [x1, y1]: readonly [number, number] = posicion(a)
+    const [x2, y2]: readonly [number, number] = posicion(b)
+    return raya(x1, y1, x2, y2, 1.1, "sendero")
+  })
+  const sefirot: ReadonlyArray<SVGCircleElement> = Object.keys(SEFIROT).map((clave: string): SVGCircleElement => {
+    const [cx, cy]: readonly [number, number] = posicion(clave)
+    const color: string = clave === "K" ? " sefira-keter" : clave === "T" ? " sefira-tiferet" : ""
+    return disco(cx, cy, 3.3, `sefira${color}`)
+  })
+  return [...senderos, ...sefirot]
+}
+
+/** Los ocho sigilos con que se escribe en el pergamino de nota, cada uno en una caja de 6 × 7. */
+const GLIFOS: ReadonlyArray<string> = [
+  "M0,7 L3,0 L6,7 M1,4.5 H5",
+  "M3,0 V7 M0,2 H6 M1,7 L3,5 L5,7",
+  "M0,0 L6,7 M6,0 L0,7 M3,0 V2.5",
+  "M0,3.5 H6 M3,0 V7 M0,0 L1.5,1.5 M6,7 L4.5,5.5",
+  "M0,7 V0 L6,3.5 Z",
+  "M1,0 C6,1 0,6 5,7 M0,3.5 H2.5",
+  "M3,0 L6,3.5 L3,7 L0,3.5 Z M3,2.5 V4.5",
+  "M0,0 H6 L0,7 H6",
+]
+
+/** Los renglones del pergamino de nota: dónde empieza cada uno, a qué altura y cuántos sigilos lleva. */
+const RENGLONES: ReadonlyArray<readonly [number, number, number]> = [
+  [46, 21, 3],
+  [46, 31, 3],
+  [32, 41, 5],
+  [32, 51, 5],
+  [32, 61, 5],
+  [32, 71, 3],
+]
+
+/** Lo escrito: la inicial carmín y, detrás, renglones de sigilos en tinta. */
+const sigilosEscritos = (): ReadonlyArray<SVGElement> => {
+  const glifos: ReadonlyArray<SVGGElement> = RENGLONES.flatMap(
+    ([x0, y, cuantos]: readonly [number, number, number], renglon: number): ReadonlyArray<SVGGElement> => {
+      const antes: number = RENGLONES.slice(0, renglon).reduce(
+        (suma: number, r: readonly [number, number, number]): number => suma + r[2],
+        0,
+      )
+      return Array.from({ length: cuantos }, (_: unknown, i: number): SVGGElement => {
+        const n: number = antes + i
+        const g: SVGGElement = svg("g")
+        g.setAttribute("transform", `translate(${dosDecimales(x0 + i * 8.2)} ${y})`)
+        g.append(trazo(GLIFOS[(n * 5 + 3) % GLIFOS.length] ?? "", "sigilo-escrito"))
+        return g
+      })
+    },
   )
+  return [trazo("M33,30 L37.5,19 L42,30 M34.6,26 H40.4 M37.5,19 V16", "inicial-crear"), ...glifos]
+}
+
+/** Nota nueva: un pergamino de hoja vertical entre dos rodillos, escrito con sigilos tras una inicial carmín. */
+export const pergaminoNota = (): SVGSVGElement => lienzo("crear", "0 0 100 100", ...hojaCrear(...sigilosEscritos()))
+
+/** Diagrama nuevo: el mismo pergamino, con el árbol de la vida de la cábala. */
+export const pergaminoDiagrama = (): SVGSVGElement => lienzo("crear", "0 0 100 100", ...hojaCrear(...arbolDeLaVida()))
 
 /** Plegar y desplegar: el pergamino enrollado, cerrado con su cinta, o abierto con renglones. */
 export const pergaminoPlegado = (abierto: boolean): SVGSVGElement =>

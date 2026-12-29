@@ -157,9 +157,12 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
   cursiva al final; un nombre largo se corta con «…» y el tipo sigue a la vista. Cada sigilo lleva un
   color (verde, lapislázuli, violeta o carmín) que es **siempre el mismo para ese elemento**: no cambia
   al reordenar, al recargar ni en otra ventana donde esté. Abajo a la
-  derecha, en vez de dos «+», **dos pergaminos** de crear (renglones con la primera letra en rojo, y
-  tres cartelas, la de arriba azul), cada uno con un **sello con la cruz verde**; el pequeño
-  (diagrama), montado sobre la esquina de abajo a la izquierda del grande (nota).
+  derecha, en vez de dos «+», **dos pergaminos** de crear: hojas verticales entre dos rodillos, con
+  la espiral de cada rodillo a la derecha; el de nota, **escrito con sigilos** tras una inicial
+  carmín; el de diagrama, con el **árbol de la vida** (diez círculos unidos por rayas, el de arriba
+  azul y el del centro de oro). **Sin sello** en ninguno. El pequeño (diagrama), montado sobre la
+  esquina de abajo a la izquierda del grande (nota), más solapado que antes. A 375 px, el de nota
+  mide unos **70 px** de lado y el de diagrama unos **54 px**: un tercio más que antes (52 y 40).
 - **E0b.** **Los márgenes:** por el borde izquierdo de la página sube una **enredadera verde** con
   hojas, y por el derecho van **sigilos sueltos**, más tenues (un círculo con su raya, una cruz con
   un aspa). Están en el hueco de cada lado: **ninguna fila de la lista ni línea de una nota se monta
@@ -171,6 +174,9 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
   ventana más ancha que la página, van en el borde de la página, no en el del cuero.
 - **E1.** El **pergamino grande** crea una «Nueva Nota» **en ese contexto** y entra en ella (desde
   Fase 4 · Notas). Desde el General la crea sin contexto: sale en el General y en ningún contexto.
+- **E1b.** A 375 px y a 320 px, el pergamino de nota **se toca por su parte de arriba**, la que
+  asoma sobre el de diagrama, y crea una nota, no un diagrama; el de diagrama, por su centro, crea
+  un diagrama.
 - **E2.** **Pulsación larga** (medio segundo) sobre una nota entra en modo selección y la marca.
   **Un toque corto no.** Si el dedo **se mueve** durante la pulsación, tampoco.
 - **E3.** En el móvil, la pulsación larga **no** selecciona el texto, **no** saca el menú

@@ -299,7 +299,7 @@ Hace falta **un contexto con alguna nota** y, para LZ-F2, **un segundo contexto*
 ### Crear, listar y tirar un diagrama
 
 - **LZ-A1.** En la ventana de un contexto, abajo a la derecha, **debajo y a la izquierda** del
-  **pergamino** grande (el de nota), hay otro **más pequeño**, con tres cartelas, por encima de la
+  **pergamino** grande (el de nota), hay otro **más pequeño**, con el árbol de la vida, por encima de la
   esquina del grande. Tocarlo crea «Nuevo
   diagrama» y **entra** en él con el **nombre seleccionado**, listo para escribir encima. Escribir
   un nombre e Intro lo guarda.

@@ -29,9 +29,10 @@ escritura, o un esquema.
   tinta; Kéter, arriba, de lapislázuli; Tiféret, en el centro, de oro. (Se probó todo en tinta y el
   usuario se quedó con los colores.)
 - **Sin sello** en ninguno de los dos.
-- Mismo tamaño y sitio que hoy (nota 3.25rem, diagrama 2.5rem montado encima de su esquina de
-  abajo), pero **más solapados**: el de diagrama, a unos 1.4rem a la izquierda del borde del de nota
-  (hoy 1.9rem), y el de nota, unos 0.9rem por encima del de diagrama (hoy 1.35rem).
+- Un tercio más grandes que hoy, en el mismo sitio (nota 4.35rem, diagrama 3.35rem montado encima
+  de su esquina de abajo), y **más solapados**: el de diagrama, a unos 1.85rem a la izquierda del
+  borde del de nota, y el de nota, unos 1.2rem por encima del de diagrama. (Se probaron al tamaño de
+  antes, 3.25rem y 2.5rem, y el usuario los pidió un tercio más grandes.)
 
 ## Cómo se hace *(propuesta de Claude)*
 

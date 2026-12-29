@@ -48,7 +48,8 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
   y **nada se mueve ni parpadea**.
 - **T3.** Lo que crea o confirma va en **bloque de tinta** (fondo de tinta, letra crema): «+ Contexto»,
   «+ Nota nueva» y las barras de abajo. Nota nueva y diagrama nuevo, abajo a la derecha, son **dos
-  pergaminos** dibujados, no bloques.
+  pergaminos** dibujados, no bloques: hojas verticales entre dos rodillos, el de nota escrito con
+  sigilos y el de diagrama con el árbol de la vida, sin sello.
 - **T4.** Lo de borrar es un **bloque carmín** con letra crema: «Borrar» en ⚙, «Borrar todo», el
   botón de la pregunta antes de borrar y la opción de borrar de una hoja. El aviso de guardado
   detenido lleva el borde carmín.
