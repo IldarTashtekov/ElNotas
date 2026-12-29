@@ -1,6 +1,6 @@
 /**
  * La gráfica de una rutina, sin DOM: cuántos días se cumplieron cada semana,
- * desde la primera con alguno hasta la de hoy, y lo que se recuerda de ella en
+ * desde la primera con alguno hasta la pasada, y lo que se recuerda de ella en
  * este dispositivo: si en la pestaña Rutinas se ve el mes o la gráfica, y el
  * tramo que se miraba de cada rutina.
  *
@@ -21,11 +21,13 @@ export interface WeekCount {
 const lunesDe = (day: Day): Day | null => addDays(day, -dayOfWeek(day))
 
 /**
- * Las semanas de la rutina, de la primera con algún día cumplido a la de hoy;
- * sin ninguno, sólo la de hoy. Las que no tienen ninguno cuentan 0.
+ * Las semanas de la rutina, de la primera con algún día cumplido a la pasada;
+ * sin ninguno, sólo la pasada. Las que no tienen ninguno cuentan 0. La de hoy
+ * no entra: está a medias, y la línea caería siempre al final.
  */
 export const routineWeeks = (routine: Routine, hoy: Day): ReadonlyArray<WeekCount> => {
-  const ultima: Day | null = lunesDe(hoy)
+  const haceUnaSemana: Day | null = addDays(hoy, -7)
+  const ultima: Day | null = haceUnaSemana === null ? null : lunesDe(haceUnaSemana)
   if (ultima === null) return []
   const fin: Day | null = addDays(ultima, 6)
   const dias: ReadonlyArray<Day> = routine.days.filter((d: Day): boolean => fin !== null && compareDays(d, fin) <= 0)

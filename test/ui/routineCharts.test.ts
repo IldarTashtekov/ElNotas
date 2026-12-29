@@ -38,15 +38,15 @@ const estado = (...rs: ReadonlyArray<Routine>): AppState =>
   }) as unknown as AppState
 const almacenDe = (e: AppState): Store => ({ getState: (): AppState => e }) as unknown as Store
 
-/* 2026-11-03 es martes: su semana empieza el lunes 2 de noviembre. */
+/* 2026-11-03 es martes: su semana empieza el lunes 2 de noviembre, y la pasada, el 26 de octubre. */
 const HOY: Day = d("2026-11-03")
 
 describe("routineWeeks", (): void => {
-  it("sin días cumplidos, sólo la semana de hoy, a 0", (): void => {
-    assert.deepEqual(routineWeeks(rutina("a", []), HOY), [{ monday: d("2026-11-02"), done: 0 }])
+  it("sin días cumplidos, sólo la semana pasada, a 0", (): void => {
+    assert.deepEqual(routineWeeks(rutina("a", []), HOY), [{ monday: d("2026-10-26"), done: 0 }])
   })
 
-  it("de la primera semana con algún día a la de hoy, con las vacías a 0", (): void => {
+  it("de la primera semana con algún día a la pasada, con las vacías a 0", (): void => {
     const semanas: ReadonlyArray<WeekCount> = routineWeeks(
       rutina("a", ["2026-10-14", "2026-10-12", "2026-10-18", "2026-11-03"]),
       HOY,
@@ -55,22 +55,24 @@ describe("routineWeeks", (): void => {
       { monday: d("2026-10-12"), done: 3 },
       { monday: d("2026-10-19"), done: 0 },
       { monday: d("2026-10-26"), done: 0 },
-      { monday: d("2026-11-02"), done: 1 },
     ])
   })
 
   it("el domingo cuenta en su semana, de lunes a domingo", (): void => {
-    const semanas: ReadonlyArray<WeekCount> = routineWeeks(rutina("a", ["2026-11-01", "2026-11-02"]), HOY)
+    const semanas: ReadonlyArray<WeekCount> = routineWeeks(rutina("a", ["2026-10-25", "2026-10-26", "2026-11-01"]), HOY)
     assert.deepEqual(
       semanas.map((s: WeekCount): number => s.done),
-      [1, 1],
+      [1, 2],
     )
   })
 
-  it("lo que pase de la semana de hoy no cuenta", (): void => {
-    const semanas: ReadonlyArray<WeekCount> = routineWeeks(rutina("a", ["2026-11-02", "2026-11-12"]), HOY)
-    assert.deepEqual(semanas, [{ monday: d("2026-11-02"), done: 1 }])
-    assert.deepEqual(routineWeeks(rutina("a", ["2026-11-12"]), HOY), [{ monday: d("2026-11-02"), done: 0 }])
+  it("la semana de hoy, a medias, no cuenta, ni lo que venga después", (): void => {
+    const semanas: ReadonlyArray<WeekCount> = routineWeeks(
+      rutina("a", ["2026-10-27", "2026-11-02", "2026-11-03", "2026-11-12"]),
+      HOY,
+    )
+    assert.deepEqual(semanas, [{ monday: d("2026-10-26"), done: 1 }])
+    assert.deepEqual(routineWeeks(rutina("a", ["2026-11-03"]), HOY), [{ monday: d("2026-10-26"), done: 0 }])
   })
 })
 

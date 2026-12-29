@@ -56,7 +56,7 @@ describe("arrastrar", (): void => {
     assert.deepEqual(panAxis({ span: 10, fromEnd: 38 }, 50, 0.5), { span: 10, fromEnd: 40 })
   })
 
-  it("hacia la izquierda, no se pasa de hoy", (): void => {
+  it("hacia la izquierda, no se pasa de la última semana", (): void => {
     assert.deepEqual(panAxis({ span: 10, fromEnd: 2 }, 50, -0.5), { span: 10, fromEnd: 0 })
   })
 })

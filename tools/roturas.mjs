@@ -740,12 +740,20 @@ export const ROTURAS = [
     prueba: "separar los dedos el doble acerca al doble, alrededor del punto medio",
   },
   {
-    nombre: "gráfica: cuentan los días posteriores a la semana de hoy",
+    nombre: "gráfica: cuenta la semana de hoy, a medias",
+    fichero: "src/ui/routineCharts.ts",
+    buscar: "addDays(hoy, -7)",
+    poner: "addDays(hoy, 0)",
+    caza: "pruebas",
+    prueba: "la semana de hoy, a medias, no cuenta, ni lo que venga después",
+  },
+  {
+    nombre: "gráfica: los días de después de la semana pasada eligen la primera semana",
     fichero: "src/ui/routineCharts.ts",
     buscar: "compareDays(d, fin) <= 0)",
     poner: "compareDays(d, fin) <= 1)",
     caza: "pruebas",
-    prueba: "lo que pase de la semana de hoy no cuenta",
+    prueba: "la semana de hoy, a medias, no cuenta, ni lo que venga después",
   },
   {
     nombre: "gráfica: guardar los tramos sin sobrantes da un objeto nuevo",

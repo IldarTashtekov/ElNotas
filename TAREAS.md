@@ -143,6 +143,10 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       `estrellas-05-amarillas.html` (la 6) y `paleta-02-sobria.html`, en
       `docs/superpowers/specs/grimorio-maquetas/`. **Se cierra cuando** está comiteado en `fase-13` y
       el usuario lo ha visto en el móvil.
+- [ ] **La gráfica de rutinas, sin la semana de hoy**, *pedida por el usuario el 2026-12-29*: la
+      semana en curso, a medias, hacía caer siempre la línea; el último punto es ahora la semana
+      pasada, y una rutina con días sólo de ésta enseña la pasada, a 0. **Se cierra cuando** está
+      comiteado en `fase-13` y el usuario lo ha visto en el móvil.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el

@@ -220,12 +220,14 @@ En la pestaña **Rutinas**, con alguna rutina con meta y días cumplidos en vari
 - **G2.** En la gráfica y sin ninguna rutina tocada, se lee **«Elige una rutina»**. Al tocar una,
   la gráfica es la suya; tocar otra la cambia.
 - **G3.** Un punto por semana, de lunes a domingo, desde la primera con algún día cumplido hasta
-  la de hoy; las vacías, a 0. A la izquierda 0, 7 y la meta; la meta, una **línea discontinua**, y
-  los puntos que la alcanzan, rellenos. Abajo, el lunes de algunas semanas («d/m»), el de hoy siempre.
+  la **pasada**; las vacías, a 0. **La de hoy no sale**: marcar un día de esta semana no mueve la
+  gráfica, y una rutina con días sólo de esta semana enseña un punto, la pasada, a 0. A la izquierda
+  0, 7 y la meta; la meta, una **línea discontinua**, y los puntos que la alcanzan, rellenos. Abajo,
+  el lunes de algunas semanas («d/m»), el de la pasada siempre.
 - **G4.** La **rueda** sobre la gráfica acerca o aleja **sólo a lo ancho**, sin mover la semana bajo
   el puntero y sin desplazar la página; no se acerca a menos de unas 4 semanas ni se aleja más
   allá de toda la historia. **Arrastrar** con el ratón va a semanas anteriores o vuelve, sin pasar
-  de hoy ni de la primera.
+  de la semana pasada ni de la primera.
 - **G5.** Tras **recargar**, la pestaña Rutinas sigue en la gráfica y, al tocar la rutina, enseña el
   tramo que se dejó; otra rutina tiene el suyo.
 - **G6.** Pasar a **Eventos** enseña siempre el **mes**; volver a **Rutinas** deja el modo en que

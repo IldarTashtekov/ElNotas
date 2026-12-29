@@ -4,7 +4,7 @@
  * gráfica le pasa dónde está el puntero, como fracción de su ancho.
  *
  * La semana `i` ocupa el hueco de `i` a `i + 1`. El tramo se cuenta desde el
- * final, desde la semana de hoy, para que la que va entrando siga a la vista.
+ * final, desde la última semana, para que la que va entrando siga a la vista.
  */
 
 /** Lo que se ve: cuántas semanas caben en el ancho y cuántas quedan a la derecha, sin ver. */

@@ -156,7 +156,7 @@ export const createRoutineChart = ({ store, today, charts }: RoutineChartDeps): 
 
     /* Los rótulos de las semanas, en otro lienzo de todo el ancho: van bajo los
        de los días, así que pueden salirse del dibujo sin cortarse. Cada cuántas
-       semanas cabe uno; la de hoy, siempre. */
+       semanas cabe uno; la última, siempre. */
     const rotulos: SVGSVGElement = svg("svg")
     rotulos.setAttribute("width", String(ancho))
     rotulos.setAttribute("height", String(alto))
