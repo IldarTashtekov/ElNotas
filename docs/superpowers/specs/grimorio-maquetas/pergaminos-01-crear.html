@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pergaminos de crear</title>
+<!-- Los dos pergaminos de crear: el de nota, con sigilos; el de diagrama, con el árbol de la vida.
+     Girados a la izquierda, sin sello y con el solape intermedio. Se abre sola, sin servidor. -->
+<style>
+body { background: #ecdcb4; color: #2b1d0e; font-family: Georgia, serif; margin: 0; padding: 16px; }
+.fila { display: flex; gap: 40px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 24px; }
+.pie { font-size: 13px; color: #5e4126; text-align: center; margin-top: 6px; }
+.app { position: relative; width: 110px; height: 100px; }
+.app .n { position: absolute; right: 0; bottom: 18px; width: 52px; height: 52px; }
+.app .d { position: absolute; right: 22px; bottom: 4px; width: 40px; height: 40px; }
+.zoom { transform: scale(2); transform-origin: bottom center; margin-top: 110px; }
+</style>
+</head>
+<body>
+<div class="fila" id="f"></div>
+<script>
+const C = { papel: "#ecdcb4", hondo: "#e0cc9c", borde: "#8c6a3c", tinta: "#2b1d0e", carmin: "#b0182a", lapis: "#1b3a9c", oro: "#c9a13b" }
+function rollo(y, x1, x2) {
+  const cx = x1, r = 6.5
+  return `<path d="M${cx},${y - r} L${x2 - 2},${y - r} Q${x2 + 2},${y} ${x2 - 2},${y + r} L${cx},${y + r} Z" fill="${C.hondo}" stroke="${C.borde}" stroke-width="1.8" stroke-linejoin="round"/>` +
+    `<circle cx="${cx}" cy="${y}" r="${r}" fill="${C.hondo}" stroke="${C.borde}" stroke-width="1.8"/>` +
+    `<path d="M${cx + 0.5},${y} a1.6,1.6 0 1,1 -2.4,-1.2 a3,3 0 1,1 4.6,3.4 a4.6,4.6 0 1,1 -7.2,-5.2" fill="none" stroke="${C.borde}" stroke-width="1.3" stroke-linecap="round"/>`
+}
+const cuerpo = `<path d="M24,14 C28,28 21,40 25,54 C28,66 22,76 26,86 L80,86 C76,72 83,58 79,44 C76,32 82,22 78,12 Z" fill="${C.papel}" stroke="${C.borde}" stroke-width="1.8" stroke-linejoin="round"/>`
+const espejo = (s) => `<g transform="translate(104 0) scale(-1 1)">${s}</g>`
+const hoja = (d) => espejo(cuerpo) + d + espejo(rollo(12, 22, 82) + rollo(87, 24, 84))
+function arbol() {
+  const x = [40, 52, 64], y0 = 22, p = 5.7
+  const S = { K: [1, 0], Ch: [2, 1], B: [0, 1], Che: [2, 3], G: [0, 3], T: [1, 4], N: [2, 6], H: [0, 6], Y: [1, 7], M: [1, 9] }
+  const pos = (k) => [x[S[k][0]], y0 + S[k][1] * p]
+  let s = ""
+  for (const e of ["K-Ch", "K-B", "K-T", "Ch-B", "Ch-T", "Ch-Che", "B-T", "B-G", "Che-G", "Che-T", "Che-N", "G-T", "G-H", "T-N", "T-H", "T-Y", "N-H", "N-Y", "N-M", "H-Y", "H-M", "Y-M"]) {
+    const [a, b] = e.split("-").map(pos)
+    s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C.tinta}" stroke-width="1.1"/>`
+  }
+  for (const k in S) {
+    const [cx, cy] = pos(k)
+    const f = k === "K" ? C.lapis : k === "T" ? C.oro : C.papel
+    s += `<circle cx="${cx}" cy="${cy}" r="3.3" fill="${f}" stroke="${C.tinta}" stroke-width="1.3"/>`
+  }
+  return s
+}
+const G = ["M0,7 L3,0 L6,7 M1,4.5 H5", "M3,0 V7 M0,2 H6 M1,7 L3,5 L5,7", "M0,0 L6,7 M6,0 L0,7 M3,0 V2.5", "M0,3.5 H6 M3,0 V7 M0,0 L1.5,1.5 M6,7 L4.5,5.5", "M0,7 V0 L6,3.5 Z", "M1,0 C6,1 0,6 5,7 M0,3.5 H2.5", "M3,0 L6,3.5 L3,7 L0,3.5 Z M3,2.5 V4.5", "M0,0 H6 L0,7 H6"]
+function sigilos() {
+  let s = `<path d="M33,30 L37.5,19 L42,30 M34.6,26 H40.4 M37.5,19 V16" fill="none" stroke="${C.carmin}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`, n = 0
+  for (const [x0, y, k] of [[46, 21, 3], [46, 31, 3], [32, 41, 5], [32, 51, 5], [32, 61, 5], [32, 71, 3]])
+    for (let i = 0; i < k; i++)
+      s += `<path transform="translate(${x0 + i * 8.2} ${y})" d="${G[(n++ * 5 + 3) % G.length]}" fill="none" stroke="${C.tinta}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>`
+  return s
+}
+const svg = (i) => `<svg viewBox="0 0 100 100" width="100%" height="100%">${i}</svg>`
+const N = svg(hoja(sigilos())), D = svg(hoja(arbol()))
+const una = (z) => `<div><div class="app ${z ? "zoom" : ""}"><div class="n">${N}</div><div class="d">${D}</div></div><div class="pie">${z ? "al doble" : "tamaño real"}</div></div>`
+document.getElementById("f").innerHTML = una(false) + una(true) +
+  `<div><div style="width:180px;height:180px">${N}</div><div class="pie">nota, en grande</div></div>` +
+  `<div><div style="width:180px;height:180px">${D}</div><div class="pie">diagrama, en grande</div></div>`
+</script>
+</body>
+</html>
