@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrellas amarillas</title>
+<!-- Las estrellas del margen derecho con la forma y los tamaños de la app, todas amarillas, en varios amarillos,
+     sobre la app de verdad; se pisa sólo el body::after de base.css. Se abre servida desde la raíz del proyecto
+     (python3 -m http.server 8000). -->
+<style>
+@font-face { font-family: "IM Fell English SC"; src: url("../../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English"; src: url("../../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 16px 40px; background: #2a1d12; color: #ecdcb4; font-family: "IM Fell English", serif; }
+h1 { font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 30px; margin: 0 0 6px; }
+p { max-width: 860px; font-size: 15px; line-height: 1.5; color: #d9c79c; margin: 0 0 18px; }
+.fila { display: flex; gap: 22px; flex-wrap: wrap; }
+.tel { width: 360px; max-width: 100%; }
+.tel h2 { font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 20px; margin: 0; text-align: center; display: flex; gap: 8px; justify-content: center; align-items: center; }
+.tel h2 i { width: 14px; height: 14px; border: 1px solid #ecdcb4; display: inline-block; }
+.tel small { display: block; text-align: center; font-size: 13px; color: #b8a67c; margin: 0 0 6px; min-height: 2.6em; }
+iframe { width: 360px; max-width: 100%; height: 740px; border: 6px solid #0b0705; border-radius: 26px; background: #ecdcb4; display: block; }
+</style>
+</head>
+<body>
+<h1>Las estrellas de oro, más pequeñas</h1>
+<p>La misma forma y los mismos tamaños que ya tiene la app (una grande y una pequeña, por turnos), pero todas de oro y sin borde. Cambia sólo el tamaño. (Los otros amarillos siguen en el código, en <code>amarillos</code>.)</p>
+<div class="fila" id="fila"></div>
+<script>
+  // Más gruesa que la de antes, para que el amarillo quepa dentro del borde.
+  const chispa = r => {
+    const k = (r * 0.22).toFixed(2)
+    return `M0 -${r}Q${k} -${k} ${r} 0Q${k} ${k} 0 ${r}Q-${k} ${k} -${r} 0Q-${k} -${k} 0 -${r}Z`
+  }
+  const CARMIN = "#b0182a", LAPIS = "#1b3a9c", ORO = "#e8b62c", LIMON = "#f4d23a"
+  // Un tramo del margen: su alto y sus chispas, cada una [altura, tamaño, relleno, borde]; el grosor, del tramo.
+  const fondo = (alto, grosor, chispas) =>
+    `url("data:image/svg+xml,${encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='16' height='${alto}' stroke-width='${grosor}' stroke-linejoin='round'>` +
+        chispas.map(([y, r, c, b]) => `<path transform='translate(8 ${y})' fill='${c}' stroke='${b}' d='${chispa(r)}'/>`).join("") +
+        `</svg>`
+    )}")`
+
+  const AMBAR = "#e3912a", OCRE = "#a87d1e"
+  const opciones = [
+    { titulo: "1 · Oro, como antes", nota: "El tamaño de la maqueta anterior, para comparar.",
+      alto: 200, grosor: 0, chispas: [[40, 6.8, ORO, "none"], [140, 4.6, ORO, "none"]] },
+    { titulo: "2 · Algo más pequeñas", nota: "Un quinto menos: la grande, como una letra minúscula.",
+      alto: 200, grosor: 0, chispas: [[40, 5.5, ORO, "none"], [140, 3.7, ORO, "none"]] },
+    { titulo: "3 · Pequeñas", nota: "Un tercio menos: chispitas sueltas.",
+      alto: 200, grosor: 0, chispas: [[40, 4.5, ORO, "none"], [140, 3, ORO, "none"]] },
+    { titulo: "4 · Pequeñas y más juntas", nota: "Como la 3, pero más a menudo, para que no se queden solas.",
+      alto: 140, grosor: 0, chispas: [[30, 4.5, ORO, "none"], [100, 3, ORO, "none"]] },
+    { titulo: "5 · Pequeñas y juntas, en ámbar", nota: "Como la 4, en el amarillo que tira a naranja.",
+      alto: 140, grosor: 0, chispas: [[30, 4.5, AMBAR, "none"], [100, 3, AMBAR, "none"]] },
+    { titulo: "6 · Oro con borde ámbar", nota: "Como la 4, de oro por dentro y con un filete ámbar alrededor.",
+      alto: 140, grosor: 0.9, chispas: [[30, 4.5, ORO, AMBAR], [100, 3, ORO, AMBAR]] },
+  ]
+  const amarillos = [
+    { titulo: "1 · Oro", nota: "Las dos de oro, sin borde: la grande y la pequeña del mismo amarillo.",
+      alto: 200, grosor: 0, chispas: [[40, 6.8, ORO, "none"], [140, 4.6, ORO, "none"]] },
+    { titulo: "2 · Limón", nota: "Un amarillo más claro y vivo, el más «amarillo».",
+      alto: 200, grosor: 0, chispas: [[40, 6.8, LIMON, "none"], [140, 4.6, LIMON, "none"]] },
+    { titulo: "3 · Oro y limón", nota: "La grande de oro y la pequeña de limón: dos amarillos que alternan.",
+      alto: 200, grosor: 0, chispas: [[40, 6.8, ORO, "none"], [140, 4.6, LIMON, "none"]] },
+    { titulo: "4 · Oro con borde de oro oscuro", nota: "Amarillas, con un filete ocre que las recorta del pergamino.",
+      alto: 200, grosor: 1, chispas: [[40, 6.8, ORO, OCRE], [140, 4.6, ORO, OCRE]] },
+    { titulo: "5 · Ámbar", nota: "Un amarillo que tira a naranja, como una vela.",
+      alto: 200, grosor: 0, chispas: [[40, 6.8, AMBAR, "none"], [140, 4.6, AMBAR, "none"]] },
+  ]
+  const descartadas = [
+    { titulo: "1 · Oro, borde fino", nota: "La grande con borde azul, la pequeña con borde carmín; filete fino.",
+      alto: 200, grosor: 0.8, chispas: [[40, 7, ORO, LAPIS], [140, 4.5, ORO, CARMIN]] },
+    { titulo: "2 · Oro, borde grueso", nota: "Lo mismo con más tinta: el borde se ve como un dibujo de cómic.",
+      alto: 200, grosor: 1.4, chispas: [[40, 6.8, ORO, LAPIS], [140, 4.6, ORO, CARMIN]] },
+    { titulo: "3 · Limón, borde fino", nota: "Un amarillo más claro, que contrasta más con los bordes.",
+      alto: 200, grosor: 0.9, chispas: [[40, 7, LIMON, LAPIS], [140, 4.5, LIMON, CARMIN]] },
+    { titulo: "4 · Todas iguales", nota: "Del mismo tamaño, así el azul y el carmín pesan lo mismo.",
+      alto: 200, grosor: 1.1, chispas: [[40, 6.2, ORO, LAPIS], [140, 6.2, ORO, CARMIN]] },
+    { titulo: "5 · La 2, pequeñas carmín", nota: "Las grandes, amarillas con borde azul grueso; las pequeñas, enteras de carmín.",
+      alto: 200, grosor: 1.4, chispas: [[40, 6.8, ORO, LAPIS], [140, 4.6, CARMIN, CARMIN]] },
+    { titulo: "6 · Igual, pequeñas más grandes", nota: "Lo mismo que la 5, con las pequeñas un poco mayores para que se vean.",
+      alto: 200, grosor: 1.4, chispas: [[40, 6.8, ORO, LAPIS], [140, 5.4, CARMIN, CARMIN]] },
+  ]
+
+  const fila = document.getElementById("fila")
+  for (const o of opciones) {
+    const muestras = [...new Set(o.chispas.map(([, , c]) => c))].map(c => `<i style="background:${c}"></i>`).join("")
+    const tel = document.createElement("div")
+    tel.className = "tel"
+    tel.innerHTML = `<h2>${muestras}${o.titulo}</h2><small>${o.nota}</small><iframe src="../../../../index.html"></iframe>`
+    fila.append(tel)
+    const marco = tel.querySelector("iframe")
+    marco.addEventListener("load", () => {
+      const estilo = marco.contentDocument.createElement("style")
+      estilo.textContent = `body::after {
+        background: ${fondo(o.alto, o.grosor, o.chispas)} repeat-y 0 0 / 1rem ${o.alto / 16}rem;
+        mask-image: none;
+        opacity: 1;
+      }`
+      marco.contentDocument.head.append(estilo)
+    })
+  }
+</script>
+</body>
+</html>

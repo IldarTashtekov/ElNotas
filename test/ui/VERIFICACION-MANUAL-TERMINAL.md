@@ -37,7 +37,7 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
 
 ## T. El aspecto
 
-- **T1.** Todo es **tinta sobre pergamino**, más tostado hacia los bordes, con una aguada verde arriba a la derecha y otra violeta abajo a la izquierda, y **cuero** a los lados cuando la ventana es más
+- **T1.** Todo es **tinta sobre pergamino**, más tostado hacia los bordes, **sin aguadas de color** (ni verde ni violeta), y **cuero** a los lados cuando la ventana es más
   ancha que la página; **sin esquinas redondeadas ni sombras**. Con el sistema en **modo oscuro**,
   igual: no hay versión oscura.
 - **T2.** Las dos letras **están cargadas**: en la consola,

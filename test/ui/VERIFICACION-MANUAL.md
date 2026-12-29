@@ -164,8 +164,8 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
   esquina de abajo a la izquierda del grande (nota), más solapado que antes. A 375 px, el de nota
   mide unos **70 px** de lado y el de diagrama unos **54 px**: un tercio más que antes (52 y 40).
 - **E0b.** **Los márgenes:** por el borde izquierdo de la página sube una **enredadera verde** con
-  hojas, y por el derecho van **sigilos sueltos**, más tenues (un círculo con su raya, una cruz con
-  un aspa). Están en el hueco de cada lado: **ninguna fila de la lista ni línea de una nota se monta
+  hojas, y por el derecho van **estrellitas de cuatro puntas**, de oro con un filete ámbar, una algo
+  mayor y otra menor, por turnos. Están en el hueco de cada lado: **ninguna fila de la lista ni línea de una nota se monta
   sobre ellos**. Lo que llega hasta el borde pasa **por encima** de ellos, y se toca como siempre:
   las cintas, la raya de la cabecera, el arco y ⚙ (tocarlos por su lado del borde los abre), y los
   pósits del lienzo al desplazarlo. Con una **nota**, un **diagrama** o **⚙** abiertos encima siguen

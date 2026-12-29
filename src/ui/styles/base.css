@@ -101,11 +101,8 @@
     background: var(--cuero);
   }
   body {
-    /* El pergamino, más tostado hacia los bordes, con dos aguadas (verde arriba a la derecha, violeta abajo a
-       la izquierda) y una mancha vieja. Baja con la página. */
+    /* El pergamino, más tostado hacia los bordes, con una mancha vieja. Baja con la página. */
     background:
-      radial-gradient(ellipse 60% 35% at 86% 12%, color-mix(in srgb, var(--verde) 25%, transparent), transparent 70%),
-      radial-gradient(ellipse 65% 40% at 8% 88%, color-mix(in srgb, var(--violeta) 22%, transparent), transparent 70%),
       radial-gradient(
         circle 9rem at 45% 55%,
         color-mix(in srgb, var(--madera-oscura) 7%, transparent),
@@ -129,35 +126,37 @@
     z-index: 0;
   }
   /* Los márgenes iluminados, dentro del hueco de 1rem de cada lado: una enredadera verde con
-     hojas sube por la izquierda, y por la derecha, sigilos sueltos. Son adorno: ni se tocan ni
-     se mueven. La forma es una máscara; el color, el de la variable. */
+     hojas sube por la izquierda, y por la derecha, estrellas de cuatro puntas. Son adorno: ni se
+     tocan ni se mueven. La enredadera es una máscara con el color de la variable; las estrellas,
+     un dibujo con sus colores dentro. */
   body::before,
   body::after {
     bottom: 0;
     content: "";
-    mask-repeat: repeat-y;
     pointer-events: none;
     position: absolute;
     top: 0;
     width: 1rem;
     z-index: -1;
   }
-  /* Sin máscara, el color saldría en dos franjas macizas: mejor sin márgenes. */
+  /* Sin máscara, el color saldría en una franja maciza: mejor sin enredadera. */
   @supports (mask-image: none) {
-    body::before,
-    body::after {
+    body::before {
       background-color: var(--verde);
     }
   }
   body::before {
     left: 0;
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='160' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M8 160 S14 120 8 80 S2 40 8 0'/%3E%3Cpath d='M9.5 112 q6 -10 6 -2 q-2 5 -6 2Z M6.5 34 q-6 -10 -6 -2 q2 5 6 2Z' fill='%23000' fill-opacity='.5' stroke-width='1'/%3E%3C/svg%3E");
+    mask-repeat: repeat-y;
     mask-size: 1rem 10rem;
   }
+  /* Estrellitas de oro con un filete ámbar, una algo mayor y otra menor, por turnos. Dentro de
+     un dibujo no llegan las variables, y los dos amarillos, más vivos que el oro de arriba, sólo
+     están aquí. */
   body::after {
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='220' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'%3E%3Ccircle cx='8' cy='70' r='4.5'/%3E%3Cpath d='M8 65.5v9 M3 180h10 M8 175v10 M4 176l8 8'/%3E%3C/svg%3E");
-    mask-size: 1rem 13.75rem;
-    opacity: 0.65;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='140' fill='%23e8b62c' stroke='%23e3912a' stroke-width='.9' stroke-linejoin='round'%3E%3Cpath transform='translate(8 30)' d='M0 -4.5Q.99 -.99 4.5 0Q.99 .99 0 4.5Q-.99 .99 -4.5 0Q-.99 -.99 0 -4.5Z'/%3E%3Cpath transform='translate(8 100)' d='M0 -3Q.66 -.66 3 0Q.66 .66 0 3Q-.66 .66 -3 0Q-.66 -.66 0 -3Z'/%3E%3C/svg%3E")
+      repeat-y 0 0 / 1rem 8.75rem;
     right: 0;
   }
   /* El foco del teclado, recto y en carmín: el del navegador es azul y redondo. */
