@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La paleta de la cinta</title>
+<!-- Maqueta: lo que sale al tocar dos veces una cinta, a 375 px. Los ocho lisos y los dos estampados elegidos. -->
+<style>
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IM Fell English SC";
+  src: url("../../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2");
+}
+:root {
+  --papel: #ecdcb4;
+  --tinta: #2b1d0e;
+  --carmin: #b0182a;
+  --oro: #c9a13b;
+  --cuero: #4a2a10;
+}
+body {
+  background: #2a2016;
+  color: var(--tinta);
+  font-family: "IM Fell English", serif;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.nota { color: var(--papel); max-width: 22rem; }
+.movil {
+  background: var(--papel);
+  height: 720px;
+  overflow: hidden;
+  position: relative;
+  width: 375px;
+}
+.carril { display: flex; gap: 0.3rem; padding: 0 0.6rem; }
+.cinta {
+  align-items: center;
+  background-color: var(--c);
+  box-sizing: border-box;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
+  color: var(--t, var(--papel));
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: 4.75rem;
+  opacity: 0.85;
+  padding: 0.4rem 0 0.8rem;
+  width: 2.25rem;
+}
+.cinta.activa { height: 6.5rem; opacity: 1; }
+.cinta span {
+  font-size: 0.8rem;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+.cielo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30'%3E%3Cg fill='%23c9a13b'%3E%3Cpath d='M6 2 L7.2 5.8 L11 7 L7.2 8.2 L6 12 L4.8 8.2 L1 7 L4.8 5.8Z'/%3E%3Cpath d='M18 17 L18.7 19.3 L21 20 L18.7 20.7 L18 23 L17.3 20.7 L15 20 L17.3 19.3Z'/%3E%3Ccircle cx='19' cy='5' r='0.8'/%3E%3Ccircle cx='5' cy='24' r='0.8'/%3E%3Ccircle cx='12' cy='15' r='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 24px 30px;
+}
+.titulo-nota {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.6rem;
+  margin: 1rem 1rem 0.5rem;
+}
+.titulo-nota::first-letter { color: var(--carmin); }
+.renglon { border-bottom: 1px solid rgba(43,29,14,0.15); margin: 0 1rem; padding: 0.4rem 0; }
+.velo { background: rgba(20, 12, 4, 0.45); inset: 0; position: absolute; }
+.hoja {
+  background: var(--papel);
+  border-top: 2px solid var(--tinta);
+  bottom: 0;
+  box-sizing: border-box;
+  left: 0;
+  outline: 1px solid var(--tinta);
+  outline-offset: -6px;
+  padding: 1rem 1.1rem 1.4rem;
+  position: absolute;
+  width: 100%;
+}
+.hoja h2 {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin: 0 0 0.6rem;
+}
+.hoja h2::first-letter { color: var(--carmin); }
+.hoja h3 {
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 400;
+  margin: 0.5rem 0 0.35rem;
+}
+.muestras { display: grid; gap: 0.6rem 0.9rem; grid-template-columns: repeat(5, auto); justify-content: center; padding: 0.3rem 0 0.2rem; }
+.muestras .cinta { height: 3.6rem; opacity: 1; padding: 0; width: 2.1rem; }
+/* La elegida: más larga, con un filete de oro debajo. */
+.muestra { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.muestra::after { content: ""; height: 3px; width: 1.6rem; }
+.muestra.elegida .cinta { height: 4.3rem; }
+.muestra.elegida::after { background: var(--oro); }
+.muestras-fila { align-items: flex-start; min-height: 4.6rem; }
+</style>
+</head>
+<body>
+<p class="nota">Al tocar dos veces la cinta de «Ideas», sube una hoja con los marcadores disponibles, mezclados y sin rótulos. Tocar uno lo pone al
+momento y cierra la hoja; tocar fuera, o atrás, la cierra sin cambiar nada. La elegida, más larga y con un
+filete de oro debajo.</p>
+
+<div class="movil">
+  <div class="carril" id="carril"></div>
+  <div class="titulo-nota">Ideas</div>
+  <div class="renglon">Una casilla</div>
+  <div class="renglon">Otra línea</div>
+  <div class="velo"></div>
+  <div class="hoja">
+    <h2>Marcadores disponibles</h2>
+    <div class="muestras" id="marcadores"></div>
+  </div>
+</div>
+
+<script>
+const LIS = '<path d="M50 4 C57 16 64 30 62 46 C61 56 57 63 54 68 L46 68 C43 63 39 56 38 46 C36 30 43 16 50 4Z"/>' +
+  '<path id="p" d="M45 68 C43 54 37 42 27 36 C17 31 5 35 5 47 C5 56 13 61 19 56 C14 53 14 48 19 46 C25 44 31 51 35 59 C37 63 38 66 38 68Z"/>' +
+  '<use href="#p" transform="translate(100 0) scale(-1 1)"/>' +
+  '<path d="M31 69 H69 C71 69 71 77 69 77 H31 C29 77 29 69 31 69Z"/>' +
+  '<path id="f" d="M46 78 C42 87 35 92 28 91 C23 90 22 85 26 83 C29 86 33 85 36 82 C39 80 40 78 41 78Z"/>' +
+  '<use href="#f" transform="translate(100 0) scale(-1 1)"/>' +
+  '<path d="M45 78 L55 78 C55 87 53 93 50 98 C47 93 45 87 45 78Z"/>'
+const lis = (color) => 'url("data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" viewBox="0 0 200 240">' +
+  '<defs><g id="l" fill="' + color + '">' + LIS + '</g></defs>' +
+  '<use href="#l" x="0" y="10"/><use href="#l" x="100" y="130"/></svg>') + '")'
+
+const cinta = (c, nombre, extra = "", estilo = "") => {
+  const d = document.createElement("div")
+  d.className = "cinta " + extra
+  d.style.cssText = `--c:${c};${estilo}`
+  if (nombre) { const s = document.createElement("span"); s.textContent = nombre; d.append(s) }
+  return d
+}
+const lisNegra = (d) => { d.style.backgroundImage = lis("#e0b520"); d.style.backgroundSize = "22px 26px"; return d }
+
+/* Las cintas de arriba: General, calendario, Compra y la de Ideas, activa, ya en negro con lis amarillas. */
+const carril = document.getElementById("carril")
+carril.append(cinta("#7a1a16", "General"), cinta("#1b3a9c", "Calendario"), cinta("#1f4a3a", "Compra"),
+  lisNegra(cinta("#1a1410", "Ideas", "activa")), cinta("#142a5c", "Viajes", "cielo"))
+
+const muestra = (d, elegida = false) => {
+  const m = document.createElement("div")
+  m.className = "muestra" + (elegida ? " elegida" : "")
+  m.append(d)
+  return m
+}
+/* Mezcladas: los estampados entre los lisos, sin grupos. */
+document.getElementById("marcadores").append(
+  muestra(cinta("#7a1a16", "")),
+  muestra(cinta("#1f4a3a", "")),
+  muestra(cinta("#142a5c", "", "cielo")),
+  muestra(cinta("#6b4a12", "")),
+  muestra(cinta("#4b2a52", "")),
+  muestra(cinta("#1b3a9c", "")),
+  muestra(cinta("#4a4f55", "")),
+  muestra(lisNegra(cinta("#1a1410", "")), true),
+  muestra(cinta("#8a3f1f", "")),
+  muestra(cinta("#4f5a22", "")),
+)
+</script>
+</body>
+</html>

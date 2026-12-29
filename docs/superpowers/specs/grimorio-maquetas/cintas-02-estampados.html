@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las cintas, con estampados</title>
+<!-- Maqueta: los estampados posibles de las cintas, sobre los ocho colores de hoy, con el nombre encima. -->
+<style>
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IM Fell English SC";
+  src: url("../../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2");
+}
+:root {
+  --papel: #ecdcb4;
+  --tinta: #2b1d0e;
+  --oro: #c9a13b;
+  --oro-t: rgba(201, 161, 59, 0.55);
+  --luz: rgba(236, 220, 180, 0.16);
+  --sombra: rgba(0, 0, 0, 0.22);
+}
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "IM Fell English", serif;
+  margin: 0;
+  padding: 1rem;
+}
+h1 {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin: 0 0 0.3rem;
+}
+p.nota {
+  margin: 0 0 1rem;
+  max-width: 44rem;
+}
+.fila {
+  align-items: flex-start;
+  border-top: 1px solid rgba(43, 29, 14, 0.2);
+  display: flex;
+  gap: 1rem;
+  padding: 0.7rem 0;
+}
+.rotulo {
+  flex: none;
+  width: 9rem;
+}
+.rotulo b {
+  font-family: "IM Fell English SC", serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+.rotulo small {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.cintas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.cinta {
+  align-items: center;
+  background-color: var(--c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
+  color: var(--papel);
+  display: flex;
+  flex-direction: column;
+  height: 6.5rem;
+  padding: 0.4rem 0 0.8rem;
+  box-sizing: border-box;
+  width: 2.25rem;
+}
+.cinta span {
+  font-size: 0.8rem;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+/* Los estampados: sólo dibujo encima del color, de oro o de luz y sombra. */
+.galon {
+  background-image: linear-gradient(90deg, var(--oro) 0 2px, transparent 2px 4px, var(--oro) 4px 5px,
+      transparent 5px calc(100% - 5px), var(--oro) calc(100% - 5px) calc(100% - 4px),
+      transparent calc(100% - 4px) calc(100% - 2px), var(--oro) calc(100% - 2px));
+}
+.rayado {
+  background-image: repeating-linear-gradient(90deg, var(--luz) 0 2px, transparent 2px 6px);
+}
+.bandado {
+  background-image: repeating-linear-gradient(135deg, var(--luz) 0 4px, transparent 4px 9px);
+}
+.jaquelado {
+  background-image: conic-gradient(var(--sombra) 25%, transparent 0 50%, var(--sombra) 0 75%, transparent 0);
+  background-size: 12px 12px;
+}
+.losanjado {
+  background-image: repeating-linear-gradient(45deg, var(--oro-t) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-45deg, var(--oro-t) 0 1px, transparent 1px 10px);
+}
+.sembrado {
+  background-image: radial-gradient(circle, var(--oro) 0 1.3px, transparent 1.8px),
+    radial-gradient(circle, var(--oro) 0 1.3px, transparent 1.8px);
+  background-position: 0 0, 6px 6px;
+  background-size: 12px 12px;
+}
+.estrellado {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M5 1 L6 4 L9 5 L6 6 L5 9 L4 6 L1 5 L4 4Z M14 10 L15 13 L18 14 L15 15 L14 18 L13 15 L10 14 L13 13Z' fill='%23c9a13b'/%3E%3C/svg%3E");
+  background-size: 18px 18px;
+}
+.ondado {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 4 Q3 0 6 4 T12 4' fill='none' stroke='rgba(236,220,180,0.3)' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 12px 8px;
+}
+.escamas {
+  background-image: radial-gradient(circle at 50% 0, transparent 5px, var(--oro-t) 5px 6px, transparent 6px);
+  background-size: 12px 7px;
+}
+.cosido {
+  background-image: repeating-linear-gradient(180deg, var(--papel) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(180deg, var(--papel) 0 4px, transparent 4px 8px);
+  background-position: 4px 0, calc(100% - 4px) 0;
+  background-repeat: repeat-y;
+  background-size: 1px 100%;
+}
+.flores {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cg fill='%23c9a13b'%3E%3Ccircle cx='4' cy='2.6' r='1.3'/%3E%3Ccircle cx='4' cy='5.4' r='1.3'/%3E%3Ccircle cx='2.6' cy='4' r='1.3'/%3E%3Ccircle cx='5.4' cy='4' r='1.3'/%3E%3Ccircle cx='12' cy='10.6' r='1.3'/%3E%3Ccircle cx='12' cy='13.4' r='1.3'/%3E%3Ccircle cx='10.6' cy='12' r='1.3'/%3E%3Ccircle cx='13.4' cy='12' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 16px 16px;
+}
+</style>
+</head>
+<body>
+<h1>Las cintas, con estampados</h1>
+<p class="nota">Cada fila, un estampado; cada columna, uno de los ocho colores de hoy (verde, ocre, violeta,
+pizarra, teja, oliva, granate y lapislázuli). Todas a lo largo de la activa, con un nombre encima para ver si se
+lee. Los nombres de los estampados son los de los escudos.</p>
+<div id="filas"></div>
+<script>
+const colores = ["#1f4a3a", "#6b4a12", "#4b2a52", "#4a4f55", "#8a3f1f", "#4f5a22", "#7a1a16", "#1b3a9c"]
+const estampados = [
+  ["", "Liso", "como hoy"],
+  ["galon", "Galón", "dos filetes de oro a cada lado"],
+  ["cosido", "Cosido", "una puntada clara a cada lado"],
+  ["rayado", "Rayado", "rayas finas a lo largo"],
+  ["bandado", "Bandado", "bandas en diagonal"],
+  ["jaquelado", "Jaquelado", "un ajedrez en sombra"],
+  ["losanjado", "Losanjado", "rombos de hilo de oro"],
+  ["sembrado", "Sembrado", "puntos de oro al tresbolillo"],
+  ["estrellado", "Estrellado", "estrellitas de cuatro puntas"],
+  ["flores", "Florido", "florecillas de cuatro pétalos"],
+  ["escamas", "Escamado", "escamas de oro"],
+  ["ondado", "Ondado", "ondas claras"],
+]
+const nombres = ["Compra", "Trabajo", "Ideas", "Viajes", "Casa", "Huerto", "General", "Calendario"]
+const filas = document.getElementById("filas")
+for (const [clase, nombre, explica] of estampados) {
+  const fila = document.createElement("div")
+  fila.className = "fila"
+  const rotulo = document.createElement("div")
+  rotulo.className = "rotulo"
+  rotulo.innerHTML = `<b>${nombre}</b><small>${explica}</small>`
+  const cintas = document.createElement("div")
+  cintas.className = "cintas"
+  colores.forEach((c, i) => {
+    const cinta = document.createElement("div")
+    cinta.className = `cinta ${clase}`
+    cinta.style.setProperty("--c", c)
+    const span = document.createElement("span")
+    span.textContent = nombres[i]
+    cinta.append(span)
+    cintas.append(cinta)
+  })
+  fila.append(rotulo, cintas)
+  filas.append(fila)
+}
+</script>
+</body>
+</html>

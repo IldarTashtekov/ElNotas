@@ -147,6 +147,11 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       semana en curso, a medias, hacía caer siempre la línea; el último punto es ahora la semana
       pasada, y una rutina con días sólo de ésta enseña la pasada, a 0. **Se cierra cuando** está
       comiteado en `fase-13` y el usuario lo ha visto en el móvil.
+- [ ] **Los marcadores de las cintas**, *pedidos por el usuario el 2026-12-29*: tocar dos veces una
+      cinta abre «Marcadores disponibles», los ocho lisos y dos estampados (cielo y lis); diseño en
+      `docs/superpowers/specs/2026-12-29-marcadores-design.md` y plan en
+      `docs/superpowers/plans/2026-12-29-marcadores.md`. **Se cierra cuando** la tarea 1 está
+      comiteada en `fase-13` y el usuario lo ha visto en el móvil.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
