@@ -95,7 +95,8 @@ y recargar. En el móvil, borrar los datos del sitio desde los ajustes del naveg
 
 ## B. La vista ventanas
 
-- **B1.** Tocar una cinta lleva a su ventana y la alarga; sólo la activa lleva los **bastos**.
+- **B1.** Tocar una cinta lleva a su ventana y la alarga; sólo la activa lleva los **bastos**. El **color no cambia** al
+  tocarla ni al dejarla: la activa y las demás, igual de vivas.
   Tocar la activa no hace nada.
 - **B2.** Tocar el título de un contexto lo convierte en un campo. **Intro** guarda; **Escape**
   cancela; **tocar fuera** guarda. El nombre nuevo sobrevive a recargar.
