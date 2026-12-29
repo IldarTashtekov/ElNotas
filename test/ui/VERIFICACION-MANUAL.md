@@ -23,6 +23,7 @@ la página al borrar—.
 - al tocar `src/ui/ItemList.ts`, `src/ui/backStack.ts`, `src/ui/sheet.ts`, `src/ui/dragReorder.ts`,
   `src/ui/SettingsView.ts` o `src/ui/App.ts`, que es donde viven los
   gestos y el historial;
+- la sección M, al tocar `src/ui/editableTitle.ts`;
 - al probar un navegador nuevo.
 
 **Cada pasada se anota abajo, en la hoja de resultados, debajo de la anterior.** No se
@@ -293,6 +294,31 @@ Con Compra con cinco elementos, alguno oculto:
 - **L7.** En el móvil, arrastrar la manícula **no desliza la página** ni selecciona texto; con la
   lista más larga que la pantalla, llevar el dedo al borde de arriba o de abajo **la desliza
   sola**.
+
+## M. Los símbolos en los títulos *(Fase 13)*
+
+Con una nota, un diagrama y un contexto con ventana, y la nota abierta encima:
+
+- **M1.** Tocar el título para renombrarlo: a la **derecha del campo**, pegado a él, sale un
+  **pentagrama** en un cuadrado de pergamino con filete de tinta, con el nombre **«Símbolos»** al
+  pasar el ratón. Sin renombrar no se ve; tras Intro, Escape o tocar fuera, **se va**.
+- **M2.** Con el cursor a mitad del nombre, tocar el pentagrama abre **«Elige un símbolo»** y el
+  título **sigue en edición** (no se guarda ni se cierra el campo). Elegir ☿: entra **en el
+  cursor**, la hoja se cierra y se sigue escribiendo **detrás del ☿**. Con un trozo seleccionado,
+  lo sustituye.
+- **M3.** Abrir la hoja y cerrarla sin elegir —*Cancelar*, Escape, tocando fuera o con el atrás—:
+  el título **sigue en edición** con el nombre tal cual.
+- **M4.** Tras elegir, **Intro** guarda el nombre con el símbolo, y el título lo enseña en tinta
+  con **nuestra letra** (no como emoji). **Escape** en el campo, en cambio, descarta también el
+  símbolo. Tras M2 y M3, tocar fuera **guarda y cierra**, como siempre.
+- **M5.** Lo mismo con el **diagrama** abierto encima, y con el título de la **ventana** de un
+  contexto, de una nota y de un diagrama. En la del contexto, el pentagrama va **entre el campo y
+  el calendario**, que no se mueven. En el General y en el calendario el título no se renombra:
+  no sale.
+- **M6.** A **320 px**, renombrando en la ventana de un contexto: el campo encoge y el pentagrama,
+  el calendario y el engranaje se ven enteros; la página **no se desplaza** a lo ancho.
+- **M7.** *(móvil, lo pasa el usuario)* Con el teclado abierto, tocar el pentagrama abre la hoja
+  entera y el título **sigue en edición**; tras elegir, el teclado vuelve y se sigue escribiendo.
 
 ## H. No se pierde nada al salir
 

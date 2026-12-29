@@ -58,7 +58,7 @@ export const mountNoteView = (
 ): (() => void) => {
   const nota = (): Note | undefined => store.getState().notes[noteId]
 
-  const titulo: EditableTitle = createEditableTitle(textos.nota.nombre, (nombre: string): void => {
+  const titulo: EditableTitle = createEditableTitle(textos.nota.nombre, sheet, (nombre: string): void => {
     useCases.renameNote(noteId, nombre)
   })
   const cabecera: HTMLElement = elemento("header")

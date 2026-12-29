@@ -16,6 +16,8 @@ import { createDiagramCanvas } from "./DiagramCanvas.js"
 import { elemento } from "./dom.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
+import type { Sheet } from "./sheet.js"
+import { createSheet } from "./sheet.js"
 import type { WindowRef } from "./windows.js"
 import { textos } from "./textos/idioma.js"
 
@@ -61,7 +63,9 @@ export const mountDiagramView = (
 ): (() => void) => {
   const diagrama = (): Diagram | undefined => store.getState().diagrams[diagramId]
 
-  const titulo: EditableTitle = createEditableTitle(textos.diagrama.nombre, (nombre: string): void => {
+  /* La de los símbolos del título: la del lienzo es suya. */
+  const hojaSimbolos: Sheet = createSheet(back)
+  const titulo: EditableTitle = createEditableTitle(textos.diagrama.nombre, hojaSimbolos, (nombre: string): void => {
     useCases.renameDiagram(diagramId, nombre)
   })
   const cabecera: HTMLElement = elemento("header")
@@ -96,7 +100,7 @@ export const mountDiagramView = (
   /* Una columna que llena la pantalla: el lienzo ocupa lo que deja la cabecera. */
   const vista: HTMLElement = elemento("div")
   vista.className = "vista-diagrama"
-  vista.append(cabecera, lienzo.element)
+  vista.append(cabecera, lienzo.element, hojaSimbolos.element)
   raiz.replaceChildren(vista)
   pintar()
   if (editName) titulo.edit()

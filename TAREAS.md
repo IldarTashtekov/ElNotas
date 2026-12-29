@@ -129,6 +129,7 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       `docs/superpowers/specs/2026-12-29-simbolos-en-titulos-design.md` y plan en
       `docs/superpowers/plans/2026-12-29-simbolos-en-titulos.md`. **Se cierra cuando** la tarea 1
       del plan está comiteada en `fase-13` y el usuario lo ha visto en el móvil.
+      **Comiteado; falta verlo en el móvil.**
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
@@ -197,6 +198,13 @@ escritorio lo dejarían viejo. **Sin plantear.**
       la nota se abrió sin entrada en el historial (límite de `pushState`) y el modo sí la tiene, los
       bastos se salen de la página. Opciones: dejarlo, o que `BackStack` cierre una capa concreta en
       vez de la de arriba. **Se cierra cuando** el usuario elige y la decisión queda escrita aquí.
+
+- [ ] **El pentagrama del título justo tras el «+»** *(salió en la revisión de los símbolos en los
+      títulos, 2026-12-29)*. Al crear con el «+», la hoja se cierra y el título se pone a editar; si
+      se toca el pentagrama antes de que el navegador acabe de ir atrás y luego se cancela la paleta,
+      el foco vuelve al «+» en vez de al campo, y el título se queda editándose sin foco (tocar fuera
+      ya no lo guarda). Nadie lo ha visto pasar. Opciones: dejarlo, o que el título recupere el foco
+      él mismo al cancelar. **Se cierra cuando** el usuario elige y la decisión queda escrita aquí.
 
 - [ ] **El icono del sabio, provisional** *(pedido por el usuario el 2026-12-28)*. El icono de la
       web y de Android es ya el sabio bajo las estrellas (`assets/icono/sabio.png`), en lugar del

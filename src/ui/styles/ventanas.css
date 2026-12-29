@@ -218,6 +218,29 @@ input.titulo {
 .titulo.renombrable {
   cursor: text;
 }
+/* El pentagrama de los símbolos mientras se renombra: pegado al campo, como el del pósit. */
+.titulo-simbolos {
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  color: var(--tinta);
+  cursor: pointer;
+  flex: none;
+  height: 2rem;
+  padding: 0;
+  width: 2rem;
+
+  & .dibujo-pentagrama {
+    display: block;
+    fill: none;
+    height: 1.3rem;
+    margin: auto;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+    width: 1.3rem;
+  }
+}
 
 /* ── Las listas: las notas aquí, como un índice; los contextos en ⚙, como tarjetas ── */
 .notas,

@@ -127,7 +127,9 @@ export const mountWindowsView = (
   pestanas.className = "pestanas"
   pestanas.setAttribute("aria-label", textos.ventanas.pestanas)
   pestanas.append(carril, agregar)
-  const titulo: EditableTitle = createEditableTitle(textos.comun.nombre, (nombre: string): void => {
+  /* La del «+», la de los símbolos del título y la del editor de una ventana de nota. */
+  const hoja: Sheet = createSheet(back)
+  const titulo: EditableTitle = createEditableTitle(textos.comun.nombre, hoja, (nombre: string): void => {
     /* Se lee al guardar: es la ventana en la que se empezó a escribir. */
     if (vista.kind !== "window") return
     if (vista.editsNote !== null) useCases.renameNote(vista.editsNote, nombre)
@@ -336,8 +338,6 @@ export const mountWindowsView = (
   }
 
   /* ── El «+»: añadir una ventana al final, e ir a ella ── */
-
-  const hoja: Sheet = createSheet(back)
 
   const anadir = (ref: WindowRef): void => {
     hoja.close()

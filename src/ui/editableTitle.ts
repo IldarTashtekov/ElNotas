@@ -1,12 +1,19 @@
 /**
  * Un título que se renombra tocándolo: se convierte en un campo, Intro o tocar
- * fuera guardan, Escape cancela.
+ * fuera guardan, Escape cancela. Mientras se edita, un pentagrama junto al campo
+ * abre la paleta de los símbolos y escribe el elegido en el cursor.
  *
- * Lo usan la ventana de un contexto y la vista nota. Mientras se escribe, el
- * título no se repinta: ahí manda lo que se teclea.
+ * Lo usan la vista ventanas (contexto, nota o diagrama), la vista nota y la vista diagrama. Mientras
+ * se escribe, el título no se repinta: ahí manda lo que se teclea.
  */
 
 import { elemento } from "./dom.js"
+import { pentagrama } from "./iconos.js"
+import type { Sheet } from "./sheet.js"
+import type { Simbolo } from "./simbolos.js"
+import { insertarSimbolo } from "./simbolos.js"
+import { openSymbolSheet } from "./symbolSheet.js"
+import { textos } from "./textos/idioma.js"
 
 export interface EditableTitle {
   readonly element: HTMLElement
@@ -18,12 +25,17 @@ export interface EditableTitle {
   readonly commit: () => void
 }
 
-export const createEditableTitle = (etiqueta: string, onRename: (nombre: string) => void): EditableTitle => {
+export const createEditableTitle = (
+  etiqueta: string,
+  hoja: Sheet,
+  onRename: (nombre: string) => void,
+): EditableTitle => {
   const titulo: HTMLHeadingElement = elemento("h1")
   titulo.className = "titulo"
   let actual: string = ""
   let renombrable: boolean = false
   let campo: HTMLInputElement | null = null
+  let simbolos: HTMLButtonElement | null = null
 
   const terminar = (guardar: boolean): void => {
     if (campo === null) return
@@ -31,9 +43,47 @@ export const createEditableTitle = (etiqueta: string, onRename: (nombre: string)
     /* Se suelta ANTES de tocar el DOM: quitar el campo dispara su `blur`, que
        vuelve a llamar aquí y tiene que encontrarse con que ya no hay nada. */
     campo = null
+    simbolos?.remove()
+    simbolos = null
     const nombre: string = editado.value.trim()
     editado.replaceWith(titulo)
     if (guardar && nombre !== "" && nombre !== actual) onRename(nombre)
+  }
+
+  /** El pentagrama de ese campo: abre la paleta sin cerrar la edición. */
+  const botonSimbolos = (nuevo: HTMLInputElement, alAbrir: () => void): HTMLButtonElement => {
+    const boton: HTMLButtonElement = elemento("button")
+    boton.type = "button"
+    boton.className = "titulo-simbolos"
+    boton.setAttribute("aria-label", textos.simbolos.boton)
+    boton.title = textos.simbolos.boton
+    /* Con Tab el foco saldría del campo y terminaría la edición antes de llegar aquí. */
+    boton.tabIndex = -1
+    boton.append(pentagrama())
+    /* Sin quitar el foco al campo, que guarda dónde está el cursor. */
+    boton.addEventListener("pointerdown", (evento: PointerEvent): void => evento.preventDefault())
+    /* La pulsación larga tampoco abre el menú del sistema, que se llevaría el foco y cerraría la edición. */
+    boton.addEventListener("contextmenu", (evento: MouseEvent): void => evento.preventDefault())
+    boton.addEventListener("click", (): void => {
+      if (campo !== nuevo) return
+      const desde: number = nuevo.selectionStart ?? nuevo.value.length
+      const hasta: number = nuevo.selectionEnd ?? desde
+      alAbrir()
+      openSymbolSheet(hoja, (simbolo: Simbolo): void => {
+        /* Con la hoja abierta la edición pudo terminar por otro lado: entonces no se escribe. */
+        if (campo !== nuevo) return
+        const escrito: { readonly texto: string; readonly cursor: number } = insertarSimbolo(
+          nuevo.value,
+          desde,
+          hasta,
+          simbolo.texto,
+        )
+        nuevo.value = escrito.texto
+        nuevo.focus()
+        nuevo.setSelectionRange(escrito.cursor, escrito.cursor)
+      })
+    })
+    return boton
   }
 
   const empezar = (): void => {
@@ -42,13 +92,26 @@ export const createEditableTitle = (etiqueta: string, onRename: (nombre: string)
     nuevo.className = "titulo"
     nuevo.value = actual
     nuevo.setAttribute("aria-label", etiqueta)
+    /* Con la paleta abierta, el foco está en la hoja: ese `blur` no termina la edición. Al volver
+       el foco al campo —se elija o se cancele— vuelve a contar. */
+    let enPaleta: boolean = false
     nuevo.addEventListener("keydown", (evento: KeyboardEvent): void => {
       if (evento.key === "Enter") terminar(true)
       if (evento.key === "Escape") terminar(false)
     })
-    nuevo.addEventListener("blur", (): void => terminar(true))
+    nuevo.addEventListener("focus", (): void => {
+      enPaleta = false
+    })
+    nuevo.addEventListener("blur", (): void => {
+      if (!enPaleta) terminar(true)
+    })
+    const boton: HTMLButtonElement = botonSimbolos(nuevo, (): void => {
+      enPaleta = true
+    })
     campo = nuevo
+    simbolos = boton
     titulo.replaceWith(nuevo)
+    nuevo.after(boton)
     nuevo.focus()
     nuevo.select()
   }
