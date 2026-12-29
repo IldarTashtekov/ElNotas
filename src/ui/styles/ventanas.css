@@ -41,26 +41,10 @@
     opacity: 0.4;
   }
 }
-.pestana-ventana {
-  align-items: center;
+/* El color de una cinta, el mismo en el carril y en la hoja de los marcadores. */
+.pestana-ventana,
+.muestra-cinta {
   background: var(--cinta-1);
-  /* La punta en V: el corte sube por el centro. */
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
-  color: var(--papel);
-  cursor: pointer;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 0.3rem;
-  height: 4.75rem;
-  opacity: 0.85;
-  padding: 0.4rem 0 0.8rem;
-  pointer-events: auto;
-  transition: transform 0.15s ease;
-  width: 2.25rem;
-  /* La pulsación larga arrastra: ni seleccionar texto ni el menú de iOS. */
-  -webkit-touch-callout: none;
-  user-select: none;
 
   &[data-tinte="general"] {
     background: var(--cinta-general);
@@ -83,6 +67,35 @@
   &[data-tinte="6"] {
     background: var(--cinta-6);
   }
+  &[data-tinte="starry"] {
+    background: var(--cinta-cielo-dibujo), var(--cinta-cielo);
+  }
+  &[data-tinte="lilies"] {
+    background: var(--cinta-lis-dibujo), var(--cinta-lis);
+  }
+}
+.pestana-ventana {
+  align-items: center;
+  /* La punta en V: el corte sube por el centro. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
+  color: var(--papel);
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 4.75rem;
+  opacity: 0.85;
+  padding: 0.4rem 0 0.8rem;
+  pointer-events: auto;
+  transition: transform 0.15s ease;
+  width: 2.25rem;
+  /* El doble toque abre los marcadores: que el navegador no lo tome por zoom. */
+  touch-action: manipulation;
+  /* La pulsación larga arrastra: ni seleccionar texto ni el menú de iOS. */
+  -webkit-touch-callout: none;
+  user-select: none;
+
   /* El nombre, de arriba abajo, cortado con «…» si no cabe. */
   & span.nombre {
     flex: 1;

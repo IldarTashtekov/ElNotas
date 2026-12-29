@@ -15,6 +15,7 @@ import { createDirectoryHandleBlobStore, createLocalStorageBlobStore } from "#st
 import type {
   BackupActions,
   CalendarTabSetting,
+  RibbonMarksSetting,
   RoutineChartsSetting,
   DiagramFraming,
   ExportResult,
@@ -28,6 +29,7 @@ import type {
 } from "#ui/index"
 import {
   createCalendarTabSetting,
+  createRibbonMarksSetting,
   createRoutineChartsSetting,
   createDiagramFraming,
   createLanguageSetting,
@@ -271,6 +273,11 @@ const iniciar = async (): Promise<void> => {
     persistence: uiStateSection(estadoUi, "routineCharts"),
     logger: consoleLogger,
   })
+  const ribbonMarks: RibbonMarksSetting = createRibbonMarksSetting({
+    store: app.store,
+    persistence: uiStateSection(estadoUi, "ribbonMarks"),
+    logger: consoleLogger,
+  })
   /* En la app, la copia automática en Documentos; en el navegador no hay dónde. */
   const automatica: AutoBackup | null = dentroDeLaApp(window) ? copiaAutomatica(app, blobs, estadoUi, almacen) : null
   /* La copia lee lo guardado, no lo de la pantalla: así van también los ficheros ilegibles. */
@@ -308,6 +315,7 @@ const iniciar = async (): Promise<void> => {
     calendarOrder: uiStateSection(estadoUi, "calendarOrder"),
     calendarTab,
     routineCharts,
+    ribbonMarks,
     language,
     openLayers: createLocalStorageOpenLayers(almacen),
     corrupt: app.corrupt,

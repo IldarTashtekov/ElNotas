@@ -2,7 +2,8 @@
  * Qué enseña la vista ventanas ahora mismo: la fila de cintas, cada una con su
  * color, y de la ventana activa, su título, si
  * se puede renombrar y sus notas y diagramas —o la nota o el diagrama que enseña,
- * si es una ventana de nota o de diagrama—.
+ * si es una ventana de nota o de diagrama—. Y qué hace un toque en una cinta, según
+ * el anterior: ir a ella, cerrarla, abrir sus marcadores o nada.
  *
  * Es un cálculo puro sobre el estado y la lista de ventanas, así que todo lo que
  * decide la pantalla se prueba en Node; al DOM sólo le queda pintarlo.
@@ -10,10 +11,13 @@
 
 import type { AppState, Context, ContextId, Diagram, DiagramId, ItemRef, Note, NoteId } from "#core/index"
 import { diagramRef, noteRef } from "#core/index"
+import type { RibbonMarks } from "./ribbonMarks.js"
 import type { WindowRef, WindowsLayout } from "./windows.js"
 import { sameWindow } from "./windows.js"
 import { textos } from "./textos/idioma.js"
 import { tinteDe } from "./tinte.js"
+import type { Tap } from "./gestures.js"
+import { isDoubleTap } from "./gestures.js"
 
 /** Una fila de la lista de una ventana: una nota o un diagrama, con su nombre. */
 export interface ListItem {
@@ -69,8 +73,11 @@ export const windowTitle = (ref: WindowRef, state: AppState): string => {
   }
 }
 
-/** El color de la cinta de una ventana: el del General, el del calendario o uno de la rueda de seis. */
-export type RibbonTint = "general" | "calendar" | 1 | 2 | 3 | 4 | 5 | 6
+/**
+ * El color de la cinta de una ventana: el del General, el del calendario, uno de
+ * la rueda de seis o, si se eligió con doble toque, uno de los dos estampados.
+ */
+export type RibbonTint = "general" | "calendar" | 1 | 2 | 3 | 4 | 5 | 6 | "starry" | "lilies"
 
 const RUEDA: ReadonlyArray<RibbonTint> = [1, 2, 3, 4, 5, 6]
 
@@ -81,15 +88,46 @@ const RUEDA: ReadonlyArray<RibbonTint> = [1, 2, 3, 4, 5, 6]
  */
 export const ribbonTint = (ref: WindowRef): RibbonTint => {
   if (ref.kind === "general" || ref.kind === "calendar") return ref.kind
-  return RUEDA[tinteDe(`${ref.kind}:${ref.id}`, RUEDA.length) - 1] ?? 1
+  return RUEDA[tinteDe(ribbonKey(ref), RUEDA.length) - 1] ?? 1
 }
 
-export const windowTabs = (layout: WindowsLayout, state: AppState): ReadonlyArray<WindowTab> =>
+/** Qué ventana es, sin su puesto: así se recuerda su marcador. */
+export const ribbonKey = (ref: WindowRef): string =>
+  ref.kind === "general" || ref.kind === "calendar" ? ref.kind : `${ref.kind}:${ref.id}`
+
+/** Qué hace un toque en una cinta: abrir sus marcadores, cerrarla, ir a ella o nada. */
+export type RibbonTapAction = "marks" | "close" | "activate" | "none"
+
+export interface RibbonTap {
+  readonly action: RibbonTapAction
+  /** El toque que se recuerda para el siguiente. */
+  readonly remember: Tap | null
+}
+
+/** Lo que se recuerda de un toque en los bastos: no es de ninguna cinta. */
+const BASTOS: string = "bastos"
+
+/**
+ * Un toque en una cinta, con `actual.target` su clave y `enBastos` si cayó en
+ * ellos. El segundo de un doble abre los marcadores aunque caiga en los bastos:
+ * al ir a ella con el primero, le salen bajo el dedo. Y el toque que sigue a
+ * cerrar con los bastos no cierra otra: la de al lado ocupa el hueco.
+ */
+export const ribbonTap = (previo: Tap | null, actual: Tap, enBastos: boolean): RibbonTap => {
+  if (previo !== null && previo.target === BASTOS && isDoubleTap(previo, { ...actual, target: BASTOS }))
+    return { action: "none", remember: null }
+  if (isDoubleTap(previo, actual)) return { action: "marks", remember: null }
+  if (enBastos) return { action: "close", remember: { ...actual, target: BASTOS } }
+  return { action: "activate", remember: actual }
+}
+
+/** Las pestañas, cada una con el marcador que se le eligió o, si no, con el suyo. */
+export const windowTabs = (layout: WindowsLayout, state: AppState, marks: RibbonMarks): ReadonlyArray<WindowTab> =>
   layout.windows.map((ref: WindowRef, index: number): WindowTab => ({
     ref,
     index,
     title: windowTitle(ref, state),
-    tint: ribbonTint(ref),
+    tint: marks[ribbonKey(ref)] ?? ribbonTint(ref),
     active: layout.active !== null && sameWindow(ref, layout.active),
   }))
 

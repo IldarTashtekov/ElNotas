@@ -1,7 +1,8 @@
 /**
  * El estado de la UI de este dispositivo, en un solo objeto: el
  * idioma, las ventanas, los encuadres de los diagramas, el orden de las rutinas,
- * la pestaña del calendario y la gráfica de las rutinas. No viaja con las notas.
+ * la pestaña del calendario, la gráfica de las rutinas y los marcadores de las
+ * cintas. No viaja con las notas.
  *
  * Cada sección se da a quien la usa como la persistencia de siempre: su lectura
  * saca su parte, y su guardado cambia sólo su parte. Dónde se guarda el objeto
@@ -19,6 +20,8 @@ import type { Framings } from "./diagramFraming.js"
 import { parseFramings } from "./diagramFraming.js"
 import type { Language } from "./language.js"
 import { parseLanguage } from "./language.js"
+import type { RibbonMarks } from "./ribbonMarks.js"
+import { parseRibbonMarks } from "./ribbonMarks.js"
 import type { RoutineCharts } from "./routineCharts.js"
 import { parseRoutineCharts } from "./routineCharts.js"
 import type { WindowsLayout } from "./windows.js"
@@ -32,6 +35,7 @@ export interface UiState {
   readonly calendarOrder: CalendarOrder
   readonly calendarTab: CalendarTab
   readonly routineCharts: RoutineCharts
+  readonly ribbonMarks: RibbonMarks
 }
 
 /** Lo guardado, sección a sección y sin validar: cada una la valida quien la usa. */
@@ -65,6 +69,7 @@ export const parseUiState = (guardado: unknown): UiState => {
     calendarOrder: parseCalendarOrder(r["calendarOrder"]),
     calendarTab: parseCalendarTab(r["calendarTab"]),
     routineCharts: parseRoutineCharts(r["routineCharts"]),
+    ribbonMarks: parseRibbonMarks(r["ribbonMarks"]),
   }
 }
 

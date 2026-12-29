@@ -201,7 +201,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
   guardado, el General. Una ventana repetida, no: añadirla la activa. Un fallo al guardar no avisa.
 - Al recargar, vuelve lo abierto encima: la nota, el diagrama o ⚙ (`elnotas:capas`, en `localStorage`, no
   `sessionStorage`), también en cadena (nota → nota por un enlace). Lo que ya no está se corta, y lo de encima con ello.
-- Ventanas en cintas que cuelgan, todas iguales (también el General y el calendario), de color estable por ventana: los bastos sólo
+- Ventanas en cintas que cuelgan, todas iguales (también el General y el calendario), del color que sale de su nombre o del que se elija con doble toque (ocho lisos, cielo y lis): los bastos sólo
   en la activa, sin confirmar. Se deslizan y se reordena con pulsación larga. Su «+» (la cruz), al final: contexto, nota o diagrama (los dos últimos, sin contexto). ⚙, sólo contextos.
 - La papelera del General borra; la de un contexto borra lo que sólo está en él y quita lo que está en otro. Confirma si borra, con hoja.
 - Selección por pulsación larga. «Mover a…» mueve y no confirma. Reordenar, con el `⠿` de la selección, no en el General.
@@ -211,7 +211,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 - Nota nueva en su contexto (la de la ventana activa, también desde «Enlazar», que crea y enlaza sin abrir), «Nueva Nota»; nombres repetidos, sí. Título sólo en la cabecera, renombrable. Nota sin texto o diagrama
   sin nodos, con el nombre por defecto de cualquier idioma: se borra al salir, salvo si es ventana. `defaultView`, sin uso (*Sin decidir*).
 - El atrás del navegador cierra lo de encima; una capa sin entrada en el historial se cierra sin ir atrás.
-- `UiState` (idioma, ventanas, encuadres, orden y gráficas de rutinas, pestaña del calendario): un objeto en `elnotas:ui`, un
+- `UiState` (idioma, ventanas, encuadres, orden y gráficas de rutinas, pestaña del calendario, marcadores de las cintas): un objeto en `elnotas:ui`, un
   adaptador, sin core ni versión; guardar una sección no pisa las otras. Las capas, fuera: dónde se está, no cómo se ve.
 
 **Aspecto**

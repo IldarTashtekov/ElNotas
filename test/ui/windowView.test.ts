@@ -15,7 +15,9 @@ import type { WindowRef } from "#ui/windows"
 import type { WindowsLayout } from "#ui/windows"
 import { CALENDAR, GENERAL } from "#ui/windows"
 import { textos } from "#ui/textos/idioma"
-import { ribbonTint, windowTabs, windowView } from "#ui/windowView"
+import type { RibbonTap } from "#ui/windowView"
+import { ribbonTap, ribbonTint, windowTabs, windowView } from "#ui/windowView"
+import type { Tap } from "#ui/gestures"
 
 const nota = (id: string, name: string): Note => ({
   id: noteId(id),
@@ -74,6 +76,7 @@ test("las pestañas: todas iguales, el General y el calendario también, cada un
   const tabs: ReadonlyArray<WindowTab> = windowTabs(
     { windows: [CALENDAR, COMPRA, GENERAL, deNota], active: COMPRA },
     ESTADO,
+    {},
   )
   assert.deepEqual(pestanas(tabs), ["0:Calendario", "1:Compra *", "2:General", "3:Leche"])
   assert.deepEqual(
@@ -83,11 +86,11 @@ test("las pestañas: todas iguales, el General y el calendario también, cada un
 })
 
 test("sin ventanas, ninguna pestaña", (): void => {
-  assert.deepEqual(pestanas(windowTabs({ windows: [COMPRA, TRABAJO], active: TRABAJO }, ESTADO)), [
+  assert.deepEqual(pestanas(windowTabs({ windows: [COMPRA, TRABAJO], active: TRABAJO }, ESTADO, {})), [
     "0:Compra",
     "1:Trabajo *",
   ])
-  assert.deepEqual(windowTabs({ windows: [], active: null }, ESTADO), [])
+  assert.deepEqual(windowTabs({ windows: [], active: null }, ESTADO, {}), [])
 })
 
 test("el General y el calendario llevan su tinte fijo, fuera de la rueda", (): void => {
@@ -113,12 +116,12 @@ test("el tinte de una nota, un contexto o un diagrama está en la rueda, del 1 a
 test("el tinte de una ventana no cambia al moverla ni al cerrar otra", (): void => {
   const deNota: WindowRef = { kind: "note", id: LECHE.id }
   const antes: ReadonlyArray<string> = tintes(
-    windowTabs({ windows: [GENERAL, COMPRA, TRABAJO, deNota], active: GENERAL }, ESTADO),
+    windowTabs({ windows: [GENERAL, COMPRA, TRABAJO, deNota], active: GENERAL }, ESTADO, {}),
   )
   const movidas: ReadonlyArray<string> = tintes(
-    windowTabs({ windows: [deNota, TRABAJO, GENERAL, COMPRA], active: GENERAL }, ESTADO),
+    windowTabs({ windows: [deNota, TRABAJO, GENERAL, COMPRA], active: GENERAL }, ESTADO, {}),
   )
-  const sinUna: ReadonlyArray<string> = tintes(windowTabs({ windows: [TRABAJO, deNota], active: TRABAJO }, ESTADO))
+  const sinUna: ReadonlyArray<string> = tintes(windowTabs({ windows: [TRABAJO, deNota], active: TRABAJO }, ESTADO, {}))
   assert.deepEqual([...movidas].sort(), [...antes].sort())
   for (const t of sinUna) assert.ok(antes.includes(t), t)
 })
@@ -309,4 +312,40 @@ test("la ventana del calendario: se titula «Calendario», no se renombra, no ll
 test("en una ventana que no es la del calendario no se enseña el calendario", (): void => {
   assert.equal(ventanaDe({ windows: TRES, active: GENERAL }).showsCalendar, false)
   assert.equal(ventanaDe({ windows: TRES, active: COMPRA }).showsCalendar, false)
+})
+
+/* ── El toque en una cinta ── */
+
+const toque = (target: string, time: number, y: number = 10): Tap => ({ x: 10, y, time, target })
+
+test("un toque va a la cinta; el segundo, seguido y en la misma, abre sus marcadores", (): void => {
+  const primero: RibbonTap = ribbonTap(null, toque("context:compra", 0), false)
+  assert.equal(primero.action, "activate")
+  const segundo: RibbonTap = ribbonTap(primero.remember, toque("context:compra", 200), false)
+  assert.equal(segundo.action, "marks")
+  assert.equal(segundo.remember, null)
+})
+
+test("el segundo toque de un doble abre los marcadores aunque caiga en los bastos que acaban de salir", (): void => {
+  const primero: RibbonTap = ribbonTap(null, toque("note:leche", 0, 60), false)
+  assert.equal(ribbonTap(primero.remember, toque("note:leche", 150, 70), true).action, "marks")
+})
+
+test("dos toques seguidos en dos cintas distintas no abren nada: van a la segunda", (): void => {
+  const primero: RibbonTap = ribbonTap(null, toque("context:compra", 0), false)
+  assert.equal(ribbonTap(primero.remember, toque("context:trabajo", 100), false).action, "activate")
+})
+
+test("despacio, dos toques en la misma cinta son dos idas a ella", (): void => {
+  const primero: RibbonTap = ribbonTap(null, toque("general", 0), false)
+  assert.equal(ribbonTap(primero.remember, toque("general", 1000), false).action, "activate")
+})
+
+test("los bastos, de primeras, cierran; el toque seguido que cae en la de al lado no cierra otra", (): void => {
+  const primero: RibbonTap = ribbonTap(null, toque("context:compra", 0, 70), true)
+  assert.equal(primero.action, "close")
+  const segundo: RibbonTap = ribbonTap(primero.remember, toque("context:trabajo", 150, 70), true)
+  assert.equal(segundo.action, "none")
+  assert.equal(segundo.remember, null)
+  assert.equal(ribbonTap(primero.remember, toque("context:trabajo", 1000, 70), true).action, "close")
 })

@@ -68,6 +68,7 @@ const PANTALLA: unknown = {
   calendarOrder: { routines: ["r1", "r2"], archived: [] },
   calendarTab: "routines",
   routineCharts: { view: "chart", axes: { r1: { span: 8, fromEnd: 1 } } },
+  ribbonMarks: { general: "starry" },
 }
 
 const pantallaDe = (almacen: Storage): unknown => JSON.parse(almacen.getItem(UI_STATE_KEY) ?? "null")

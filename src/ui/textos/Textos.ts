@@ -67,6 +67,12 @@ export interface Textos {
     readonly contextoNuevo: string
     readonly notaNueva: string
     readonly diagramaNuevo: string
+    /** El título de la hoja que sale al tocar dos veces una cinta. */
+    readonly marcadores: string
+    /** El nombre de cada marcador, para los lectores de pantalla, por su tinte. */
+    readonly nombresMarcadores: Readonly<
+      Record<"general" | "calendar" | "1" | "2" | "3" | "4" | "5" | "6" | "starry" | "lilies", string>
+    >
   }
   readonly lista: {
     readonly vacia: string

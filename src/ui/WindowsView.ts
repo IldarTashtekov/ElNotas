@@ -27,6 +27,8 @@ import type { BackStack } from "./backStack.js"
 import type { CalendarOrderPersistence } from "./calendarOrder.js"
 import type { CalendarPanel } from "./CalendarPanel.js"
 import type { CalendarTabSetting } from "./calendarTab.js"
+import type { RibbonMarksSetting } from "./ribbonMarks.js"
+import { openRibbonSheet } from "./ribbonSheet.js"
 import type { RoutineChartsSetting } from "./routineCharts.js"
 import { createCalendarPanel } from "./CalendarPanel.js"
 import type { DiagramCanvas } from "./DiagramCanvas.js"
@@ -47,8 +49,9 @@ import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
 import type { WindowRow } from "./settingsContent.js"
 import { addWindowChoices, choiceGroupLabel } from "./settingsContent.js"
 import { createSheet } from "./sheet.js"
-import type { WindowTab, WindowView } from "./windowView.js"
-import { windowTabs, windowView } from "./windowView.js"
+import type { Tap } from "./gestures.js"
+import type { RibbonTap, RibbonTint, WindowTab, WindowView } from "./windowView.js"
+import { ribbonKey, ribbonTap, windowTabs, windowView } from "./windowView.js"
 import type { WindowRef, WindowsLayout } from "./windows.js"
 import { GENERAL } from "./windows.js"
 import type { WindowsModel } from "./windowsModel.js"
@@ -70,6 +73,8 @@ export interface WindowsViewDeps {
   readonly calendarTab: CalendarTabSetting
   /** La gráfica de las rutinas, compartida con su vista. */
   readonly routineCharts: RoutineChartsSetting
+  /** El marcador que se eligió para cada cinta, con doble toque. */
+  readonly ribbonMarks: RibbonMarksSetting
   readonly logger: Logger
   readonly back: BackStack
   readonly confirm: Confirm
@@ -105,6 +110,7 @@ export const mountWindowsView = (
     calendarOrder,
     calendarTab,
     routineCharts,
+    ribbonMarks,
     logger,
     back,
     confirm,
@@ -272,15 +278,34 @@ export const mountWindowsView = (
   /** La pestaña que se pintó en cada `li`, para saber cuál se toca. */
   const pintadas: WeakMap<Element, WindowTab> = new WeakMap<Element, WindowTab>()
 
-  /* Cambiar de ventana rehace el lienzo: los modos del que se va, cerrados antes. */
+  /** El último toque en una cinta, para ver si el siguiente hace doble. */
+  let toquePrevio: Tap | null = null
+
+  /* Cambiar de ventana rehace el lienzo: los modos del que se va, cerrados antes.
+     El segundo toque de un doble abre los marcadores de esa cinta. */
   const alTocarPestana = (evento: MouseEvent): void => {
-    if (!(evento.target instanceof Element) || pestanas.classList.contains("apagadas")) return
+    if (!(evento.target instanceof Element)) return
+    /* Apagado, no cuenta, ni como primero de un doble. */
+    if (pestanas.classList.contains("apagadas")) {
+      toquePrevio = null
+      return
+    }
     const li: Element | null = evento.target.closest("li.pestana-ventana")
     const tab: WindowTab | undefined = li === null ? undefined : pintadas.get(li)
     if (tab === undefined) return
+    const toque: Tap = { x: evento.clientX, y: evento.clientY, time: evento.timeStamp, target: ribbonKey(tab.ref) }
+    const r: RibbonTap = ribbonTap(toquePrevio, toque, evento.target.closest(".cerrar") !== null)
+    toquePrevio = r.remember
+    if (r.action === "none") return
     lienzo?.instancia.closeModes()
+    if (r.action === "marks")
+      openRibbonSheet(hoja, tab.tint, (tinte: RibbonTint): void => {
+        ribbonMarks.choose(tab.ref, tinte)
+        /* Ni el estado ni las ventanas cambian: sin forzar, no se repintaría. */
+        pintar(true)
+      })
     /* Sin confirmar: sólo quita la referencia, y se vuelve a abrir con el «+». */
-    if (evento.target.closest(".cerrar") !== null) windows.close(tab.index)
+    else if (r.action === "close") windows.close(tab.index)
     else windows.setActive(tab.ref)
   }
   pestanas.addEventListener("click", alTocarPestana)
@@ -394,7 +419,7 @@ export const mountWindowsView = (
     pintadoLayout = layout
     vista = windowView(layout, estado)
 
-    reconcile<WindowTab, Element>(carril, windowTabs(layout, estado), {
+    reconcile<WindowTab, Element>(carril, windowTabs(layout, estado, ribbonMarks.marks()), {
       key: claveDe,
       keyOf: (el: Element): string | null => el.getAttribute("data-key"),
       create: crearPestana,

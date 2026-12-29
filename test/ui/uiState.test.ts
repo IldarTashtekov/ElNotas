@@ -43,6 +43,7 @@ test("sin nada guardado, cada sección es la de siempre", (): void => {
     calendarOrder: { routines: [], archived: [] },
     calendarTab: "events",
     routineCharts: { view: "month", axes: {} },
+    ribbonMarks: {},
   })
 })
 

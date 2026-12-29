@@ -32,6 +32,7 @@ import { createBackStack } from "./backStack.js"
 import type { CalendarOrderPersistence } from "./calendarOrder.js"
 import type { CalendarTarget } from "./CalendarPanel.js"
 import type { CalendarTabSetting } from "./calendarTab.js"
+import type { RibbonMarksSetting } from "./ribbonMarks.js"
 import type { RoutineChartsSetting } from "./routineCharts.js"
 import { mountCalendarView } from "./CalendarView.js"
 import type { DiagramFraming } from "./diagramFraming.js"
@@ -78,6 +79,8 @@ export interface AppDeps {
   readonly calendarTab: CalendarTabSetting
   /** La gráfica de las rutinas, compartida por su vista y su ventana. */
   readonly routineCharts: RoutineChartsSetting
+  /** El marcador que se eligió para cada cinta, con doble toque. */
+  readonly ribbonMarks: RibbonMarksSetting
 }
 
 /** Lo que la app ofrece a quien la monta. */

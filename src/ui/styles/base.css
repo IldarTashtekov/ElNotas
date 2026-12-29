@@ -84,6 +84,15 @@
     --cinta-4: #4a4f55;
     --cinta-5: #8a3f1f;
     --cinta-6: #4f5a22;
+    /* Los dos estampados que se eligen con doble toque: el cielo, estrellas de oro de dos
+       tamaños sobre azul noche, y la lis, lis amarillas sobre negro. Dentro de un dibujo no
+       llegan las variables: sus colores van en él. */
+    --cinta-cielo: #142a5c;
+    --cinta-cielo-dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30'%3E%3Cg fill='%23c9a13b'%3E%3Cpath d='M6 2 L7.2 5.8 L11 7 L7.2 8.2 L6 12 L4.8 8.2 L1 7 L4.8 5.8Z'/%3E%3Cpath d='M18 17 L18.7 19.3 L21 20 L18.7 20.7 L18 23 L17.3 20.7 L15 20 L17.3 19.3Z'/%3E%3Ccircle cx='19' cy='5' r='0.8'/%3E%3Ccircle cx='5' cy='24' r='0.8'/%3E%3Ccircle cx='12' cy='15' r='0.6'/%3E%3C/g%3E%3C/svg%3E")
+      0 0 / 24px 30px;
+    --cinta-lis: #1a1410;
+    --cinta-lis-dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cdefs%3E%3Cg id='l' fill='%23e0b520'%3E%3Cpath d='M50 4 C57 16 64 30 62 46 C61 56 57 63 54 68 L46 68 C43 63 39 56 38 46 C36 30 43 16 50 4Z'/%3E%3Cpath id='p' d='M45 68 C43 54 37 42 27 36 C17 31 5 35 5 47 C5 56 13 61 19 56 C14 53 14 48 19 46 C25 44 31 51 35 59 C37 63 38 66 38 68Z'/%3E%3Cuse href='%23p' transform='translate(100 0) scale(-1 1)'/%3E%3Cpath d='M31 69 H69 C71 69 71 77 69 77 H31 C29 77 29 69 31 69Z'/%3E%3Cpath id='f' d='M46 78 C42 87 35 92 28 91 C23 90 22 85 26 83 C29 86 33 85 36 82 C39 80 40 78 41 78Z'/%3E%3Cuse href='%23f' transform='translate(100 0) scale(-1 1)'/%3E%3Cpath d='M45 78 L55 78 C55 87 53 93 50 98 C47 93 45 87 45 78Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23l' x='0' y='10'/%3E%3Cuse href='%23l' x='100' y='130'/%3E%3C/svg%3E")
+      0 0 / 22px 26px;
     /* Lo que oscurece la página bajo una hoja. */
     --velo: rgb(43 29 14 / 0.45);
     --letra-libro: "ElNotas Simbolos", "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;

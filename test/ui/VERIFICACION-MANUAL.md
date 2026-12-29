@@ -147,6 +147,26 @@ Con el General, el calendario y tres o cuatro contextos de ventana:
   1»…), cada uno en su cinta, en un móvil de 375 px: las cintas se deslizan, cada nombre se corta
   con «…», la página **no se desliza de lado** y la cruz sigue a la vista. El color de cada cinta
   **no cambia** al reordenarlas, al cerrar otra ni al recargar.
+- **D8.** **Tocar dos veces** una cinta de contexto sube la hoja **«Marcadores disponibles»**: diez
+  cintas en una rejilla de cinco, **sin rótulos**, mezcladas (granate, verde, cielo estrellado,
+  ocre, violeta, lapislázuli, pizarra, lis amarillas sobre negro, teja y oliva), y **Cancelar**. La
+  que lleva ahora la cinta sale **más larga y con un filete de oro** debajo. Un solo toque, como
+  siempre, sólo va a la ventana. Dos toques seguidos en **dos cintas distintas** no abren nada.
+  Con una cinta **que no es la activa**, tocarla dos veces por su **mitad de abajo** (donde le
+  salen los bastos al activarse) abre la hoja y **no la cierra**. Con el ratón, igual (doble clic).
+- **D9.** Tocar el **cielo**: la hoja se cierra y la cinta queda azul noche con **estrellas de oro
+  de dos tamaños**; su nombre se lee. Otra vez con doble toque, ahora el cielo es el señalado;
+  tocar la **lis**: negra con **lis amarillas**, y su nombre se lee, también activa (a 375 px).
+- **D10.** Con la hoja abierta, **Cancelar**, tocar **fuera** o el **atrás** la cierran **sin
+  cambiar** la cinta.
+- **D11.** El **General** y el **calendario** también: doble toque, elegir **verde** para el General
+  y **teja** para el calendario; cambian. **Recargar**: todas siguen con lo elegido. **Cerrar** la
+  cinta de contexto con sus bastos y **volverla a abrir** con la cruz: vuelve con su marcador. Las
+  demás, las no tocadas, siguen con su color de siempre.
+- **D12.** Tocar dos veces seguidas los **bastos** de la activa cierra **sólo ésa**: la que ocupa su
+  hueco sigue abierta, y no se abre la hoja de ninguna.
+- **D13.** Seleccionando en una lista (pulsación larga en una fila), el doble toque en una cinta
+  **no** abre la hoja.
 
 ## E. La lista de un contexto
 
