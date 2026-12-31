@@ -188,7 +188,7 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
   la nota, el diagrama, el calendario y ⚙, la imagen de la madera con brotes, mientras los de la
   **punta de la cinta** siguen siendo el dibujo liso del color del papel; la **manícula** de «Abrir»
   en la burbuja de un enlace y la del asa de la nota (U1), **hacia la derecha**, y la de «Volver al
-  día» y la del asa de la fila (L1), **hacia la izquierda**; la **calavera** en «Borrar todo» de ⚙.
+  día» y la del asa de la fila (L1), **hacia la izquierda**; la **calavera** en «Borrar todo» de ⚙, algo mayor que la letra y centrada con el texto.
   Servido `dist/pages` (tras `npm run build:pages`), ningún 404 de `assets/iconos`.
 - **E0b.** **Los márgenes:** por el borde izquierdo de la página sube una **enredadera verde** con
   hojas, y por el derecho van **estrellitas de cuatro puntas**, de oro con un filete ámbar, una algo

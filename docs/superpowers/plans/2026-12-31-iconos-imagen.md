@@ -24,7 +24,7 @@ sobre el diseño).
   con `Image.LANCZOS`: `cruz-mascara.png` → `cruz.png`, `bastos.png`, `manicula-b.png` →
   `manicula.png`, `calavera.png`, `vineta-detalle-flor.png` → `vineta-nota.png` y `vineta-pez.png` →
   `vineta-diagrama.png` (ya caben).
-- **Medidas:** la cruz y la calavera, las de `.dibujo` (1,2 em); los bastos de salir, 1,45 em; la
+- **Medidas:** la cruz, la de `.dibujo` (1,2 em); la calavera, 1,5 em (la pidió mayor el usuario); los bastos de salir, 1,45 em; la
   manícula, 2,4 em de ancho por 1,2 em de alto; la viñeta, 1,7 em.
 - **Ningún color en TypeScript**; el de la cruz, `--verde`, en la hoja.
 - **Adorno:** `aria-hidden="true"`, sin texto nuevo en `textos`.

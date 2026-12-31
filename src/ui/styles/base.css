@@ -214,8 +214,11 @@
   .dibujo-bastos {
     background-image: url("../../../assets/iconos/bastos.png");
   }
+  /* La calavera, algo mayor que los demás iconos. */
   .dibujo-calavera {
     background-image: url("../../../assets/iconos/calavera.png");
+    height: 1.5em;
+    width: 1.5em;
   }
   /* La cruz trebolada: la imagen, de máscara sobre el verde de añadir. */
   .dibujo-cruz {

@@ -14,4 +14,6 @@ Lo que se les hizo aquí, además de reducirlas a 128 px por su lado mayor:
   papel del borde. El CSS la pinta del verde de añadir, así que la imagen no lleva color.
 - **`manicula.png`**: más clara y saturada que la original (brillo ×1,3, color ×1,5, contraste
   ×1,05). Señala a la izquierda; la que apunta a la derecha es la misma, volteada por el CSS.
+- **`bastos.png`**: la versión «mini» que el usuario rehízo el 2026-12-31 (`bastos_mini.png`), más
+  fina y limpia que la primera; sólo recortada a lo dibujado.
 - Las demás, tal cual, con sus colores.
