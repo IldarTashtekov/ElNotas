@@ -157,6 +157,11 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       `docs/superpowers/specs/2026-12-31-iconos-imagen-design.md` y plan en
       `docs/superpowers/plans/2026-12-31-iconos-imagen.md`. **Se cierra cuando** la tarea 1 está
       comiteada en `fase-13` y el usuario lo ha visto en el móvil.
+- [ ] **Las imágenes en la paleta de símbolos**, *pedidas por el usuario el 2026-12-31*: diez
+      imágenes, en color, como caracteres propios; diseño en
+      `docs/superpowers/specs/2026-12-31-emojis-propios-design.md` y plan en
+      `docs/superpowers/plans/2026-12-31-emojis-propios.md`. **Se cierra cuando** la tarea 1 está
+      comiteada en `fase-13` y el usuario lo ha visto en el móvil.
 - [ ] **Ajustes a la correa larga, de la prueba de la Fase 10** *(pensar)*. *Propuestos el
       2026-10-29* al cerrar la 10; `CLAUDE.md` → *Cómo se trabaja* cambia sólo si el usuario lo
       acepta. Dos: (1) **una parada tras plantear una *(pensar)* de UI**, enseñando el
@@ -218,9 +223,9 @@ escritorio lo dejarían viejo. **Sin plantear.**
 **No las resuelva por su cuenta quien implemente.** Si te topas con una, pregunta.
 
 - [ ] **De dónde salen las imágenes de los iconos** *(salió en los iconos con imagen, 2026-12-31)*.
-      Las de `assets/iconos/` las trajo el usuario, editadas por él, sin decir su origen ni su
-      licencia; publicarlas es juntar la rama con `main`. **Se cierra cuando** el usuario lo dice y
-      queda escrito en `assets/iconos/LEEME.md`.
+      Las de `assets/iconos/` y las de la paleta (las imágenes en la paleta de símbolos) las trajo
+      el usuario, editadas por él, sin decir su origen ni su licencia; publicarlas es juntar la rama
+      con `main`. **Se cierra cuando** el usuario lo dice y queda escrito en `assets/iconos/LEEME.md`.
 
 - [ ] **Los toques muy rápidos con «Ordenar» y el atrás** *(salió en la tarea 1 de los retoques de la
       Fase 13, 2026-12-28)*. Tres casos límite que nadie ha visto pasar: (1) poner, quitar y volver a

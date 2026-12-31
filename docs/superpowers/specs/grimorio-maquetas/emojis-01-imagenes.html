@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emojis propios — maqueta</title>
+<style>
+  @font-face { font-family: "IM Fell English"; src: url("../../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "IM Fell English SC"; src: url("../../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "ElNotas Simbolos"; src: url("../../../../assets/letras/ElNotasSimbolos.woff2") format("woff2");
+    unicode-range: U+221E, U+2609, U+263D-2653, U+E000; }
+  /* La prueba: las diez imágenes, como letras de color en U+E001–E00A. */
+  @font-face { font-family: "Prueba Emojis"; src: url("emojis-prueba/prueba-sbix.woff2") format("woff2");
+    unicode-range: U+E001-E00A; }
+  :root { --papel: #ecdcb4; --papel-hondo: #e0cc9c; --tinta: #2b1d0e; --filete: #8c6a3c; --carmin: #b0182a; --verde: #2f5d34; }
+  body { background: var(--papel); color: var(--tinta); margin: 0; padding: 1rem;
+    font-family: "Prueba Emojis", "ElNotas Simbolos", "IM Fell English", serif; font-size: 18px; }
+  h1, h2 { font-family: "Prueba Emojis", "ElNotas Simbolos", "IM Fell English SC", serif; font-weight: 400; }
+  h1::first-letter, h2::first-letter { color: var(--carmin); }
+  h2 { border-bottom: 1px solid var(--filete); font-size: 1.15rem; margin-top: 1.6rem; }
+  .nota { line-height: 1.45; }
+  .nota p { margin: 0.25rem 0; }
+  .activa { background: color-mix(in srgb, var(--papel-hondo) 60%, transparent); outline: none; padding: 0.1rem 0.2rem; }
+  .fila { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+  .cinta { writing-mode: vertical-rl; background: #7a2f2a; color: var(--papel); padding: 0.6rem 0.3rem; font-family: "Prueba Emojis", "IM Fell English SC", serif; }
+  .nodo { border: 1px solid var(--filete); background: #f4e8c8; padding: 0.4rem 0.6rem; max-width: 12rem; }
+  .hoja { border: 1px solid var(--filete); background: var(--papel-hondo); padding: 0.6rem; max-width: 22rem; }
+  .hoja h3 { font-family: "IM Fell English SC", serif; font-weight: 400; margin: 0.4rem 0; font-size: 1rem; }
+  .rejilla { display: grid; gap: 0.3rem; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); }
+  .rejilla button { background: none; border: 1px solid var(--filete); font: inherit; font-size: 1.5rem; height: 2.6rem; color: var(--tinta); }
+  .grande { font-size: 2.4rem; }
+  small { color: #6b5636; }
+</style>
+</head>
+<body>
+<h1>Emojis propios, en color</h1>
+<p><small>Cada imagen es una letra más de la app, en la zona de «uso privado» (U+E001–E00A): se escribe y se borra como un carácter, y la pinta la letra, a todo color.</small></p>
+<p class="grande">&#xE001; &#xE002; &#xE003; &#xE004; &#xE005; &#xE006; &#xE007; &#xE008; &#xE009; &#xE00A;</p>
+
+<h2>En una nota</h2>
+<div class="nota">
+  <p>Comprar &#xE002; granadas y &#xE005; fresas para el domingo</p>
+  <p class="activa" contenteditable="true">La línea que se escribe &#xE006; con el cursor &#xE001; aquí</p>
+  <p>&#xE003; Regar las flores ☽ por la noche</p>
+  <p>&#xE008; Setas, &#xE009; nabos y &#xE00A; una mandrágora &#xE007;</p>
+</div>
+
+<h2>&#xE004; Un título con imagen</h2>
+
+<h2>En una cinta y en un nodo</h2>
+<div class="fila">
+  <div class="cinta">&#xE006; Pesca</div>
+  <div class="cinta">Huerto &#xE002;</div>
+  <div class="nodo">&#xE001; Memento mori, al lado del texto de un nodo</div>
+</div>
+
+<h2>En la paleta de símbolos</h2>
+<div class="hoja">
+  <h3>Imágenes</h3>
+  <div class="rejilla">
+    <button>&#xE001;</button><button>&#xE002;</button><button>&#xE003;</button>
+    <button>&#xE004;</button><button>&#xE005;</button><button>&#xE006;</button>
+    <button>&#xE007;</button><button>&#xE008;</button><button>&#xE009;</button><button>&#xE00A;</button>
+  </div>
+  <h3>Planetas</h3>
+  <div class="rejilla"><button>☉</button><button>☽</button><button>♀</button><button>♂</button></div>
+</div>
+</body>
+</html>
