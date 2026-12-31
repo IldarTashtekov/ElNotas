@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los iconos, con las imágenes del usuario</title>
+<!-- Maqueta: la cruz, los bastos, la manícula y la calavera sustituidos por las imágenes que trajo el usuario, a su tamaño y en su sitio. -->
+<style>
+@font-face { font-family: "IM Fell English"; src: url("../../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English SC"; src: url("../../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2"); }
+:root { --papel: #ecdcb4; --papel-hondo: #e0cc9c; --tinta: #2b1d0e; --cuero: #3b2416; --verde: #2f6b3a; --carmin: #b0182a; --filete: #8c6a3c; }
+body { background: var(--papel); color: var(--tinta); font-family: "IM Fell English", serif; margin: 0; padding: 1rem; font-size: 18px; }
+h1 { font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 1.4rem; margin: 0 0 0.3rem; }
+h2 { font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 1.15rem; margin: 1.2rem 0 0.4rem; }
+p { margin: 0 0 0.6rem; max-width: 40rem; }
+.muestra { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+
+/* La cruz: la imagen como máscara, así el color lo pone la hoja (el verde de añadir). */
+.cruz { display: inline-block; width: 1.6em; height: 1.6em; background: var(--verde);
+  -webkit-mask: url("iconos-imagen/cruz-mascara.png") center / contain no-repeat;
+  mask: url("iconos-imagen/cruz-mascara.png") center / contain no-repeat; }
+.cruz.grande { width: 6em; height: 6em; }
+.carril { align-items: flex-start; background: var(--cuero); display: flex; gap: 0.35rem; padding: 0 0.6rem 0.6rem; width: 20rem; }
+.cinta { width: 2.25rem; height: 4.75rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%); }
+.mas { align-self: center; margin-top: 0.6rem; background: none; border: 0; padding: 0.3rem; }
+
+.img { display: inline-block; background: center / contain no-repeat; }
+.bastos { width: 1.45em; height: 1.45em; background-image: url("iconos-imagen/bastos.png"); }
+.bastos.grande { width: 6em; height: 6em; margin: 0.3em 0; }
+.cabecera { align-items: center; border-bottom: 1px solid var(--filete); display: flex; justify-content: space-between; padding: 0.4rem 0.6rem; width: 20rem; }
+.titulo { font-family: "IM Fell English SC", serif; font-size: 1.3rem; }
+.titulo::first-letter { color: var(--carmin); }
+
+.manicula { width: 2.4em; height: 1.3em; background-image: url("iconos-imagen/manicula.png"); }
+.manicula.grande { width: 10em; height: 5.4em; }
+.burbuja { align-items: center; background: var(--papel-hondo); border: 1px solid var(--filete); display: inline-flex; gap: 1rem; padding: 0.4rem 0.8rem; }
+.burbuja span { align-items: center; display: inline-flex; gap: 0.4rem; }
+
+.calavera { width: 1.4em; height: 1.6em; background-image: url("iconos-imagen/calavera.png"); }
+.calavera.grande { width: 5em; height: 6em; }
+.borrar { align-items: center; background: var(--carmin); border: 0; color: var(--papel); display: inline-flex; font: inherit; gap: 0.5rem; padding: 0.5rem 1rem; }
+</style>
+</head>
+<body>
+<h1>Los iconos, con tus imágenes</h1>
+<p>Cada uno, en su sitio y a su tamaño de verdad; al lado, grande, para ver el dibujo.</p>
+
+<h2>La cruz de añadir, en verde</h2>
+<p>Tu cruz, pero el color lo pone la app: sale en el verde de añadir, y se apagaría con el carril como ahora.</p>
+<div class="muestra">
+  <div class="carril">
+    <div class="cinta" style="background:#7a1a16"></div>
+    <div class="cinta" style="background:#1b3a9c"></div>
+    <div class="cinta" style="background:#1f4a3a"></div>
+    <button class="mas"><span class="cruz"></span></button>
+  </div>
+  <span class="cruz grande"></span>
+</div>
+
+<h2>Los bastos de cerrar</h2>
+<p>Con sus colores y sus brotes verdes, en la cabecera de una nota; tal cual, de momento.</p>
+<div class="muestra">
+  <div class="cabecera"><span class="titulo">Recetas</span><span class="img bastos"></span></div>
+  <span class="img bastos grande"></span>
+</div>
+
+<h2>La manícula</h2>
+<p>En la burbuja de un enlace, junto a «Abrir». A, tal cual; B, C y D, cada vez más clara y con más color.</p>
+<div class="muestra"><b>A</b>
+  <div class="burbuja"><span><span class="img manicula"></span>Abrir</span><span>Cambiar</span><span>Quitar</span></div>
+  <span class="img manicula grande"></span>
+</div>
+<div class="muestra"><b>B</b>
+  <div class="burbuja"><span><span class="img manicula" style="background-image:url('iconos-imagen/manicula-b.png')"></span>Abrir</span><span>Cambiar</span><span>Quitar</span></div>
+  <span class="img manicula grande" style="background-image:url('iconos-imagen/manicula-b.png')"></span>
+</div>
+<div class="muestra"><b>C</b>
+  <div class="burbuja"><span><span class="img manicula" style="background-image:url('iconos-imagen/manicula-c.png')"></span>Abrir</span><span>Cambiar</span><span>Quitar</span></div>
+  <span class="img manicula grande" style="background-image:url('iconos-imagen/manicula-c.png')"></span>
+</div>
+<div class="muestra"><b>D</b>
+  <div class="burbuja"><span><span class="img manicula" style="background-image:url('iconos-imagen/manicula-d.png')"></span>Abrir</span><span>Cambiar</span><span>Quitar</span></div>
+  <span class="img manicula grande" style="background-image:url('iconos-imagen/manicula-d.png')"></span>
+</div>
+
+<h2>La calavera de «Borrar todo»</h2>
+<p>En el botón carmín de la configuración.</p>
+<div class="muestra">
+  <button class="borrar"><span class="img calavera"></span>Borrar todo</button>
+  <span class="img calavera grande"></span>
+</div>
+</body>
+</html>

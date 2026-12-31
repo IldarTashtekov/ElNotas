@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las viñetas, con las imágenes del usuario</title>
+<!-- Maqueta: las ocho imágenes del usuario como viñetas de las filas de un contexto, a tres tamaños. -->
+<style>
+@font-face { font-family: "IM Fell English"; src: url("../../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-style: italic; src: url("../../../../assets/letras/IMFellEnglish-Italic.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English SC"; src: url("../../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2"); }
+:root { --papel: #ecdcb4; --tinta: #2b1d0e; --tinta-suave: #5e4126; --filete-suave: #cdb07a; --carmin: #b0182a; }
+body { background: var(--papel); color: var(--tinta); font-family: "IM Fell English", serif; margin: 0; padding: 1rem; }
+h1 { font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 1.4rem; margin: 0 0 0.3rem; }
+h2 { font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 1.15rem; margin: 1.2rem 0 0.4rem; }
+p { margin: 0 0 0.6rem; max-width: 40rem; }
+.columnas { display: flex; flex-wrap: wrap; gap: 2rem; }
+.notas { list-style: none; margin: 0; padding: 0; width: 22rem; }
+.notas li { align-items: center; border-bottom: 1px solid var(--filete-suave); display: flex; gap: 0.5rem; padding: 0.55rem 0.4rem; }
+.vineta { background: center / contain no-repeat; flex: none; }
+.nombre { white-space: nowrap; }
+.puntos { border-bottom: 1px dotted var(--tinta-suave); flex: 1; margin-bottom: 0.2em; align-self: flex-end; }
+.tipo { color: var(--tinta-suave); font-size: 0.8em; font-style: italic; }
+.a .vineta { width: 1.2em; height: 1.2em; }
+.b .vineta { width: 1.7em; height: 1.7em; }
+.c .vineta { width: 2.3em; height: 2.3em; }
+</style>
+</head>
+<body>
+<h1>Las viñetas, con tus imágenes</h1>
+<p>Las cinco (sin la seta, el nabo ni la mandrágora), una por fila; desde la sexta se repiten, como pasará en la app, sacada de la propia nota o diagrama: no cambia nunca. A, del tamaño de los
+sigilos de ahora; B, algo mayor; C, mayor aún, y la fila crece con ella.</p>
+<div class="columnas" id="columnas"></div>
+<script>
+const imagenes = ["granada", "flor", "detalle-flor", "fresas", "pez", "granada", "flor", "detalle-flor"]
+const filas = [["Recetas de invierno", "nota"], ["La compra", "nota"], ["Plano de la casa", "diagrama"],
+  ["Huerto", "nota"], ["Ideas del libro", "diagrama"], ["Médico", "nota"], ["Viaje a Toledo", "nota"], ["Lecturas", "nota"]]
+for (const [clase, titulo] of [["a", "A. Como ahora"], ["b", "B. Algo mayor"], ["c", "C. Mayor"]]) {
+  const col = document.createElement("div")
+  col.innerHTML = `<h2>${titulo}</h2>`
+  const ul = document.createElement("ul")
+  ul.className = "notas " + clase
+  filas.forEach(([nombre, tipo], i) => {
+    const li = document.createElement("li")
+    li.innerHTML = `<span class="vineta" style="background-image:url('iconos-imagen/vineta-${imagenes[i]}.png')"></span>` +
+      `<span class="nombre">${nombre}</span><span class="puntos"></span><span class="tipo">${tipo}</span>`
+    ul.append(li)
+  })
+  col.append(ul)
+  document.getElementById("columnas").append(col)
+}
+</script>
+</body>
+</html>
