@@ -1,5 +1,5 @@
 /*
- * La vista ventanas: las cintas, la cabecera con el título, el arco y el engranaje, las notas
+ * La vista ventanas: las cintas, la cabecera con el título, la rueda del calendario y el engranaje, las notas
  * como entradas de un índice, el modo selección, y los vacíos y los avisos de arriba.
  */
 
@@ -149,7 +149,7 @@
 }
 
 /* Las cintas cuelgan por encima de la cabecera. Sólo ellas y la cruz recogen toques: el
-   hueco entre dos deja pasar el dedo al título, al arco y a ⚙. Con `nav`, porque las
+   hueco entre dos deja pasar el dedo al título, a la rueda del calendario y a ⚙. Con `nav`, porque las
    pestañas Eventos / Rutinas del calendario comparten la clase. */
 nav.pestanas {
   pointer-events: none;
@@ -185,7 +185,7 @@ nav.pestanas + .cabecera {
     background: var(--papel-hondo);
   }
 }
-/* El arco del calendario, algo mayor que las demás flechas (1.15rem): es medio círculo. */
+/* El botón del calendario, de letra mayor que las demás flechas (1.15rem): la rueda se mide con ella. */
 .flecha.icono-calendario {
   font-size: 1.65rem;
 }
@@ -195,7 +195,8 @@ nav.pestanas + .cabecera {
 
   /* Los dibujos de color no siguen a `color`: se desvaen enteros. */
   & .dibujo-cruz,
-  & .dibujo-arco {
+  & .dibujo-arco,
+  & .dibujo-calendario {
     opacity: 0.4;
   }
 }

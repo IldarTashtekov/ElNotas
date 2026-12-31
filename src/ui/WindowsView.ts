@@ -37,7 +37,7 @@ import { createDiagramCanvas } from "./DiagramCanvas.js"
 import { attachDragReorder } from "./dragReorder.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { corruptNotice, elemento } from "./dom.js"
-import { arcoIluminado, bastosCinta, cruzTrebolada, engranaje } from "./iconos.js"
+import { arcoIluminado, bastosCinta, cruzTrebolada, engranaje, ruedaCalendario } from "./iconos.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
 import type { NoteEditor } from "./NoteEditor.js"
@@ -152,7 +152,7 @@ export const mountWindowsView = (
   }
   const ajustes: HTMLButtonElement = botonAjustes()
   const calendario: HTMLButtonElement = flecha("", textos.ventanas.calendario)
-  calendario.append(arcoIluminado())
+  calendario.append(ruedaCalendario())
   calendario.classList.add("icono-calendario")
   calendario.addEventListener("click", onOpenCalendar)
   cabecera.append(titulo.element, calendario, ajustes)

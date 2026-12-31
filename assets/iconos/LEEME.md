@@ -1,8 +1,9 @@
 # Los iconos con imagen
 
 Imágenes de aire de códice para los iconos más vistos: la cruz de añadir (`cruz.png`), los bastos de
-salir (`bastos.png`), la manícula (`manicula.png`), la calavera de «Borrar todo» (`calavera.png`) y
-las viñetas de las filas: una flor naranja para las notas (`vineta-nota.png`) y un pez para los
+salir (`bastos.png`), la manícula (`manicula.png`), la calavera de «Borrar todo» (`calavera.png`),
+la rueda del calendario de la cabecera (`calendario.png`, la `calendar_circulo` del usuario) y las
+viñetas de las filas: una flor naranja para las notas (`vineta-nota.png`) y un pez para los
 diagramas (`vineta-diagrama.png`).
 
 **Las trajo el usuario el 2026-12-31, editadas por él.** De dónde salen y con qué licencia, sin

@@ -1,8 +1,9 @@
 /**
  * Los iconos de la app. Dibujados aquí, en SVG: los bastos de la punta de las cintas, el engranaje,
- * el arco del calendario, los pergaminos (los de crear, con sigilos y con el árbol de la vida, y el de plegar), el ojo, el ojo turco,
+ * el arco de la cinta del calendario, los pergaminos (los de crear, con sigilos y con el árbol de la vida, y el de plegar), el ojo, el ojo turco,
  * la casilla puesta, los romanos de «Ordenar», el pentagrama de los símbolos y lo del almanaque. Con las
- * imágenes que trajo el usuario (`assets/iconos/`): los bastos de salir, la cruz de añadir, la manícula y la calavera.
+ * imágenes que trajo el usuario (`assets/iconos/`): los bastos de salir, la cruz de añadir, la manícula, la calavera
+ * y la rueda del calendario.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un elemento nuevo, oculto a los lectores de pantalla (el nombre lo
  * lleva el botón), con la clase `dibujo dibujo-<nombre>`. Sus colores, y las imágenes, los pone
@@ -423,6 +424,9 @@ export const aspa = (): SVGSVGElement =>
 
 /** «Borrar todo»: una calavera. Sólo ahí: es lo único que no tiene vuelta atrás. */
 export const calavera = (): HTMLSpanElement => imagen("calavera")
+
+/** El calendario de la cabecera: la rueda del usuario, con el sol en el centro. */
+export const ruedaCalendario = (): HTMLSpanElement => imagen("calendario")
 
 /** La configuración: un engranaje de ocho dientes, hueco en el centro. */
 export const engranaje = (): SVGSVGElement => {

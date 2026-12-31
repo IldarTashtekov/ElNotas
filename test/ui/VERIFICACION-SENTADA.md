@@ -178,7 +178,7 @@ Con dos o tres notas en Compra (el **pergamino grande**, varias veces):
   **Espacio** entra o alterna.
 - **CTX-E6.** Se sale con Escape 💻 y con **el atrás**, sin salir de la app.
 - **CTX-E7.** Durante la selección: abajo la barra con la cuenta, la papelera y *Mover a…*; **los
-  dos pergaminos de crear desaparecen**; **las cintas, la cruz, el arco y el engranaje se apagan** y no responden.
+  dos pergaminos de crear desaparecen**; **las cintas, la cruz, la rueda del calendario y el engranaje se apagan** y no responden.
 - **CTX-E8.** En un contexto la papelera dice **«Quitar»**, **no pregunta**, y las notas **siguen
   en el General**.
 - **CTX-E9.** En el General dice **«Borrar»** y **pregunta** con la hoja de abajo. Con *Cancelar*,

@@ -84,8 +84,8 @@ y recargar. En el móvil, borrar los datos del sitio desde los ajustes del naveg
 
 - **A1.** Recién limpio, al abrir se ve **una ventana: el General**, vacía: arriba, colgando del
   borde, sólo la **cinta granate del General** (activa: más larga, con los bastos abajo) y la **cruz
-  trebolada verde**; debajo, el título, el arco del calendario y el engranaje. Las cintas **cuelgan
-  sobre el título** y pueden taparlo un poco; el título, el arco y ⚙ responden igual al toque por
+  trebolada verde**; debajo, el título, la rueda del calendario y el engranaje. Las cintas **cuelgan
+  sobre el título** y pueden taparlo un poco; el título, la rueda y ⚙ responden igual al toque por
   donde no los tapa una cinta.
 - **A2.** ⚙ → *Contextos* → crear «Compra». Vuelve a la ventana: **Compra no tiene ventana
   todavía** (crear un contexto no se la da).
@@ -188,13 +188,15 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
   la nota, el diagrama, el calendario y ⚙, la imagen de la madera con brotes, mientras los de la
   **punta de la cinta** siguen siendo el dibujo liso del color del papel; la **manícula** de «Abrir»
   en la burbuja de un enlace y la del asa de la nota (U1), **hacia la derecha**, y la de «Volver al
-  día» y la del asa de la fila (L1), **hacia la izquierda**; la **calavera** en «Borrar todo» de ⚙, algo mayor que la letra y centrada con el texto.
+  día» y la del asa de la fila (L1), **hacia la izquierda**; la **calavera** en «Borrar todo» de ⚙, algo mayor que la letra y centrada con el texto; junto a ⚙,
+  la **rueda del calendario** (la imagen redonda con el sol), casi el doble que el engranaje, mientras la
+  cinta del calendario sigue con el **arco** dibujado.
   Servido `dist/pages` (tras `npm run build:pages`), ningún 404 de `assets/iconos`.
 - **E0b.** **Los márgenes:** por el borde izquierdo de la página sube una **enredadera verde** con
   hojas, y por el derecho van **estrellitas de cuatro puntas**, de oro con un filete ámbar, una algo
   mayor y otra menor, por turnos. Están en el hueco de cada lado: **ninguna fila de la lista ni línea de una nota se monta
   sobre ellos**. Lo que llega hasta el borde pasa **por encima** de ellos, y se toca como siempre:
-  las cintas, la raya de la cabecera, el arco y ⚙ (tocarlos por su lado del borde los abre), y los
+  las cintas, la raya de la cabecera, la rueda del calendario y ⚙ (tocarlos por su lado del borde los abre), y los
   pósits del lienzo al desplazarlo. Con una **nota**, un **diagrama** o **⚙** abiertos encima siguen
   ahí, salvo al pie, donde la barra de abajo los tapa (también la de la selección); con una **hoja**
   abierta, el velo los oscurece como al resto. Con la
@@ -214,7 +216,7 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
   (Tab), **Espacio** entra o alterna.
 - **E6.** Se sale con **Escape** y con **atrás** (en Android, el del sistema), sin salir de la
   app.
-- **E7.** Durante la selección: abajo la barra con la cuenta, la papelera, *Mover a…* y, en un contexto, *Ocultar*; **los dos pergaminos de crear desaparecen**; **las cintas (con sus bastos), la cruz, el arco y el engranaje se desvaen** y no responden.
+- **E7.** Durante la selección: abajo la barra con la cuenta, la papelera, *Mover a…* y, en un contexto, *Ocultar*; **los dos pergaminos de crear desaparecen**; **las cintas (con sus bastos), la cruz, la rueda del calendario y el engranaje se desvaen** y no responden.
 - **E8.** En un contexto, con notas que **sólo están en él**, la papelera dice **«Borrar»**,
   **pregunta** con la hoja y, con «Borrar», las notas **no quedan en el General**: se han borrado.
 - **E8b.** Desde el General, *Mover a…* otro contexto una nota de éste, para que esté en los dos.
@@ -263,7 +265,7 @@ el navegador **resalta en color los nodos que cambian**.
   Intro le pone el nombre.
 - **I5.** La hoja se cierra **sin cambiar nada** con *Cancelar*, con **Escape**, **tocando fuera**
   y con el **atrás** (en Android, el del sistema), y en ningún caso se sale de la app.
-- **I6.** Durante el modo selección, la cruz se desvae como las cintas, el arco y el engranaje.
+- **I6.** Durante el modo selección, la cruz se desvae como las cintas, la rueda del calendario y el engranaje.
 - **I7.** «+ Nota nueva» crea una «Nueva Nota» y llega a ella **con el título ya en edición**, como
   I4; «+ Diagrama nuevo», lo mismo con «Nuevo diagrama» y su lienzo. Los dos nacen **sin
   contexto**: salen en el General y en ningún contexto. Sobreviven a recargar, en su ventana.

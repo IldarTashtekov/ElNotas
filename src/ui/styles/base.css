@@ -217,12 +217,19 @@
   /* Los iconos que son imágenes del usuario: la imagen, de fondo, entera y centrada en su caja. */
   .dibujo-bastos,
   .dibujo-manicula,
-  .dibujo-calavera {
+  .dibujo-calavera,
+  .dibujo-calendario {
     background: center / contain no-repeat;
     display: inline-block;
   }
   .dibujo-bastos {
     background-image: url("../../../assets/iconos/bastos.png");
+  }
+  /* La rueda del calendario, bastante mayor que los demás iconos: su dibujo es menudo. */
+  .dibujo-calendario {
+    background-image: url("../../../assets/iconos/calendario.png");
+    height: 1.6em;
+    width: 1.6em;
   }
   /* La calavera, algo mayor que los demás iconos. */
   .dibujo-calavera {
