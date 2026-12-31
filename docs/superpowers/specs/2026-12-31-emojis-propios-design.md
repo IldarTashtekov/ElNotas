@@ -26,8 +26,12 @@ de nota, en un título, en un nodo del lienzo, con su color.
 - **En la paleta**, un grupo nuevo, **«Imágenes» / «Images»**, **el primero**, delante de los
   planetas, con las diez: calavera, granada, flor rosa, flor naranja, fresas y caracol, pez, ángel,
   seta, nabo y mandrágora. Cada botón dice su nombre al pasar el ratón, como los demás.
-- **En el texto**, cada imagen mide 1,25 veces el alto de la letra, centrada con ella, y ocupa el
-  ancho que pide su dibujo (el pez es estrecho; el ángel, ancho). No cambia el alto de la línea.
+- **En el texto**, cada imagen mide 2,5 veces el alto de la letra (al principio, 1,25; el usuario
+  las pidió el doble), centrada con ella, y ocupa el ancho que pide su dibujo (el pez es estrecho;
+  el ángel, ancho). No cambia el alto de la línea: la imagen se monta sobre la de arriba y la de
+  abajo *(elegido por el usuario, frente a que la línea crezca)*.
+- **En los nombres** de una nota, un diagrama o un contexto, la paleta va sin las imágenes
+  *(pedido por el usuario)*.
 
 ## Cómo
 

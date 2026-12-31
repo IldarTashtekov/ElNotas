@@ -23,6 +23,7 @@ export const openSymbolSheet = (
   const contenido: ReadonlyArray<HTMLElement> = grupos(simbolos).map((grupo: GrupoSimbolos): HTMLElement => {
     const seccion: HTMLElement = elemento("section")
     seccion.className = "simbolos-grupo"
+    seccion.dataset["grupo"] = grupo
     const nombre: HTMLHeadingElement = elemento("h3", textos.simbolos.grupos[grupo])
     const fila: HTMLDivElement = elemento("div")
     fila.className = "simbolos-fila"

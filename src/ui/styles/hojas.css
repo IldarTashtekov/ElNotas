@@ -158,6 +158,10 @@
     }
   }
 }
+/* Las imágenes miden 2,5 veces la letra: en sus botones, a la mitad, para que quepan como antes. */
+.simbolos-grupo[data-grupo="imagenes"] .simbolos-fila button {
+  font-size: 0.75rem;
+}
 /* Los marcadores de una cinta: diez, en una rejilla de cinco, con la punta en V de la cinta. */
 .marcadores {
   display: grid;

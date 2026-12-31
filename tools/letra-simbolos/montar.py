@@ -52,11 +52,11 @@ BORDE_FINO = 0.7
 # Las imágenes, en el orden de su código, desde U+E001: el uroboros, de la otra letra, va en U+E000.
 CLAVES_IMAGENES = ["calavera", "granada", "florRosa", "florNaranja", "fresas", "pez", "angel", "seta", "nabo", "mandragora"]
 PRIMERA_IMAGEN = 0xE001
-# Cada imagen, de 1,25 eme de alto, con aire a los lados y bajada 0,3 eme: centrada con la letra.
-ESTAMPA = 128
+# Cada imagen, de 2,5 eme de alto, con aire a los lados y bajada 0,925 eme: centrada con la letra.
+ESTAMPA = 64
 ALTO_IMAGEN = 160
-AIRE_IMAGEN = 10
-BAJADA_IMAGEN = 0.3
+AIRE_IMAGEN = 5
+BAJADA_IMAGEN = 0.925
 
 # La caja de 24 ocupa un eme, y cae 0,14 eme bajo la línea base, como `svg.s` en la maqueta.
 EME = 1000

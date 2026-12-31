@@ -615,9 +615,10 @@ Una nota con la línea `Disolver  con` (dos espacios en medio).
   la tape, y al elegir, el teclado vuelve con el cursor detrás del símbolo. ♈, ⚕ y 👁 salen con nuestra letra, en tinta, **no como emoji de
   colores**, en la PWA y en la app de Android.
 - **X9.** *(las imágenes)* En la línea, elegir la granada, la seta y el ángel del grupo «Imágenes»:
-  salen **en color**, algo más altas que la letra y centradas con ella, cada una con su ancho (el
-  ángel, ancho), y **la línea no crece**. Igual con la línea ya sin el cursor y, en el título de la
-  nota y en un nodo del lienzo, escritas desde su paleta. Un **retroceso** detrás de una la borra
+  salen **en color**, de unas **dos veces y media** el alto de la letra y centradas con ella, cada
+  una con su ancho (el ángel, ancho), y **la línea no crece**: la imagen se monta sobre la de arriba
+  y la de abajo. Igual con la línea ya sin el cursor y en un nodo del lienzo, escritas desde su
+  paleta (la del título no las lleva: M2 de `VERIFICACION-MANUAL.md`). Un **retroceso** detrás de una la borra
   entera, y la flecha la cruza de una vez. *(móvil, el usuario)* En color también en la PWA y en la
   app de Android.
 
