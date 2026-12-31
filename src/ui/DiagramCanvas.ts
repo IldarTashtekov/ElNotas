@@ -73,7 +73,7 @@ import { curveMidpoint, curvePath, fanOffsets, labelPath, relationCurve, relatio
 import type { Confirm, Sheet } from "./sheet.js"
 import { createConfirm, createSheet } from "./sheet.js"
 import type { Simbolo } from "./simbolos.js"
-import { insertarSimbolo } from "./simbolos.js"
+import { insertarSimbolo, SIMBOLOS } from "./simbolos.js"
 import { openSymbolSheet } from "./symbolSheet.js"
 import type { Framing, Point, Viewport } from "./viewport.js"
 import type { WindowRef } from "./windows.js"
@@ -543,7 +543,7 @@ export const createDiagramCanvas = ({
       const desde: number = campo.selectionStart
       const hasta: number = campo.selectionEnd
       enPaleta = true
-      openSymbolSheet(hojaSimbolos, (simbolo: Simbolo): void => {
+      openSymbolSheet(hojaSimbolos, SIMBOLOS, (simbolo: Simbolo): void => {
         if (hecho) return
         const escrito: { readonly texto: string; readonly cursor: number } = insertarSimbolo(
           campo.value,

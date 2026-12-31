@@ -1,14 +1,15 @@
 /**
  * Los 56 símbolos de la paleta: que estén todos, con su código y su selector
  * de texto, que las dos letras y sus `unicode-range` lleven esos mismos y ninguno más,
- * que tengan nombre en los dos idiomas, y cómo se escriben en la línea.
+ * que tengan nombre en los dos idiomas, que en los nombres no salgan las imágenes, y cómo se
+ * escriben en la línea.
  */
 
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 
-import { SIMBOLOS, insertarSimbolo, type GrupoSimbolos, type Simbolo } from "#ui/simbolos"
+import { SIMBOLOS, SIMBOLOS_DE_NOMBRES, insertarSimbolo, type GrupoSimbolos, type Simbolo } from "#ui/simbolos"
 import { es } from "#ui/textos/es"
 import { en } from "#ui/textos/en"
 
@@ -68,6 +69,15 @@ test("van por grupos, 10, 12, 12, 12 y 10, en ese orden", (): void => {
     ...Array<GrupoSimbolos>(10).fill("magicos"),
   ]
   assert.deepEqual(grupos, esperados)
+})
+
+test("la paleta de los nombres lleva los 46 que no son imágenes, en el mismo orden", (): void => {
+  // Las imágenes son las diez primeras (lo fija la prueba de los grupos): los nombres llevan el resto.
+  assert.ok(SIMBOLOS_DE_NOMBRES.every((s: Simbolo): boolean => s.grupo !== "imagenes"))
+  assert.deepEqual(
+    SIMBOLOS_DE_NOMBRES.map((s: Simbolo): string => s.clave),
+    SIMBOLOS.slice(10).map((s: Simbolo): string => s.clave),
+  )
 })
 
 test("el uroboros, sin código en Unicode, va en la zona de uso privado", (): void => {

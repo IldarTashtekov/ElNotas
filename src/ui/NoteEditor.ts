@@ -68,7 +68,7 @@ import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { createConfirm } from "./sheet.js"
 import type { Simbolo } from "./simbolos.js"
-import { insertarSimbolo } from "./simbolos.js"
+import { insertarSimbolo, SIMBOLOS } from "./simbolos.js"
 import { openSymbolSheet } from "./symbolSheet.js"
 import type { WindowRef } from "./windows.js"
 import type { WritingMode } from "./writingMode.js"
@@ -1535,7 +1535,7 @@ export const createNoteEditor = ({
     if (sel === null || raw === undefined) return
     const from: number = Math.min(sel.from, raw.length)
     const to: number = Math.min(sel.to, raw.length)
-    openSymbolSheet(sheet, (simbolo: Simbolo): void => {
+    openSymbolSheet(sheet, SIMBOLOS, (simbolo: Simbolo): void => {
       /* Con la hoja abierta la línea pudo borrarse o cambiar: entonces no se escribe. */
       if (textoDe(sel.line) !== raw) return
       const escrito: { readonly texto: string; readonly cursor: number } = insertarSimbolo(raw, from, to, simbolo.texto)

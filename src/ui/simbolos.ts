@@ -153,6 +153,11 @@ export const SIMBOLOS: ReadonlyArray<Simbolo> = [
   simbolo("infinito", "magicos", 0x221e),
 ]
 
+/** Los de la paleta de los nombres (de una nota, un diagrama o un contexto): todos menos las imágenes. */
+export const SIMBOLOS_DE_NOMBRES: ReadonlyArray<Simbolo> = SIMBOLOS.filter(
+  (s: Simbolo): boolean => s.grupo !== "imagenes",
+)
+
 /**
  * La línea con el símbolo escrito en el cursor, o en lugar de lo seleccionado
  * (de `from` a `to`), y dónde queda el cursor: justo detrás, selector incluido.

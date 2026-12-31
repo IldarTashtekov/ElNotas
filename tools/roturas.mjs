@@ -2689,6 +2689,14 @@ export const ROTURAS = [
     prueba: "son 56, sin claves ni códigos repetidos",
   },
   {
+    nombre: "símbolos: la paleta de los nombres lleva también las imágenes",
+    fichero: "src/ui/simbolos.ts",
+    buscar: '(s: Simbolo): boolean => s.grupo !== "imagenes",',
+    poner: "(s: Simbolo): boolean => s.grupo !== undefined,",
+    caza: "pruebas",
+    prueba: "la paleta de los nombres lleva los 46 que no son imágenes, en el mismo orden",
+  },
+  {
     nombre: "símbolos: uno de los que Android pinta como emoji, sin su selector de texto",
     fichero: "src/ui/simbolos.ts",
     buscar: "0x2653,\n  0x2695,",

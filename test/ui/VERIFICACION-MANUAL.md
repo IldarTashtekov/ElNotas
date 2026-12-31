@@ -337,7 +337,8 @@ Con una nota, un diagrama y un contexto con ventana, y la nota abierta encima:
 - **M1.** Tocar el título para renombrarlo: a la **derecha del campo**, pegado a él, sale un
   **pentagrama** en un cuadrado de pergamino con filete de tinta, con el nombre **«Símbolos»** al
   pasar el ratón. Sin renombrar no se ve; tras Intro, Escape o tocar fuera, **se va**.
-- **M2.** Con el cursor a mitad del nombre, tocar el pentagrama abre **«Elige un símbolo»** y el
+- **M2.** Con el cursor a mitad del nombre, tocar el pentagrama abre **«Elige un símbolo»**, que
+  empieza por los **planetas**: **sin el grupo «Imágenes»**, que sí sale en la nota y en el lienzo. El
   título **sigue en edición** (no se guarda ni se cierra el campo). Elegir ☿: entra **en el
   cursor**, la hoja se cierra y se sigue escribiendo **detrás del ☿**. Con un trozo seleccionado,
   lo sustituye.

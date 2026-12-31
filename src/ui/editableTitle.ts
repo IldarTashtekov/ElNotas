@@ -1,7 +1,7 @@
 /**
  * Un título que se renombra tocándolo: se convierte en un campo, Intro o tocar
  * fuera guardan, Escape cancela. Mientras se edita, un pentagrama junto al campo
- * abre la paleta de los símbolos y escribe el elegido en el cursor.
+ * abre la paleta de los símbolos, sin las imágenes, y escribe el elegido en el cursor.
  *
  * Lo usan la vista ventanas (contexto, nota o diagrama), la vista nota y la vista diagrama. Mientras
  * se escribe, el título no se repinta: ahí manda lo que se teclea.
@@ -11,7 +11,7 @@ import { elemento } from "./dom.js"
 import { pentagrama } from "./iconos.js"
 import type { Sheet } from "./sheet.js"
 import type { Simbolo } from "./simbolos.js"
-import { insertarSimbolo } from "./simbolos.js"
+import { insertarSimbolo, SIMBOLOS_DE_NOMBRES } from "./simbolos.js"
 import { openSymbolSheet } from "./symbolSheet.js"
 import { textos } from "./textos/idioma.js"
 
@@ -69,7 +69,7 @@ export const createEditableTitle = (
       const desde: number = nuevo.selectionStart ?? nuevo.value.length
       const hasta: number = nuevo.selectionEnd ?? desde
       alAbrir()
-      openSymbolSheet(hoja, (simbolo: Simbolo): void => {
+      openSymbolSheet(hoja, SIMBOLOS_DE_NOMBRES, (simbolo: Simbolo): void => {
         /* Con la hoja abierta la edición pudo terminar por otro lado: entonces no se escribe. */
         if (campo !== nuevo) return
         const escrito: { readonly texto: string; readonly cursor: number } = insertarSimbolo(
