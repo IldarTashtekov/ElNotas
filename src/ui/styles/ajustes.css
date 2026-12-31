@@ -174,7 +174,7 @@ ul.ajustes .secundario {
   font-size: 0.9rem;
   margin: 0 0 1.2rem;
 }
-/* En carmín lleno, con la calavera del color del papel a la izquierda. */
+/* En carmín lleno, con la calavera a la izquierda. */
 .borrar-todo {
   align-items: center;
   background: var(--carmin);

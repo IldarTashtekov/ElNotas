@@ -57,12 +57,7 @@ const dibujoPapelera = (): SVGSVGElement =>
   )
 
 /** Un botón con dibujo y sin texto, que no deja pasar su toque al lienzo. */
-const botonDeLienzo = (
-  clase: string,
-  nombre: string,
-  dibujado: SVGSVGElement,
-  alPulsar: () => void,
-): HTMLButtonElement => {
+const botonDeLienzo = (clase: string, nombre: string, dibujado: Element, alPulsar: () => void): HTMLButtonElement => {
   const b: HTMLButtonElement = elemento("button")
   b.type = "button"
   b.className = clase

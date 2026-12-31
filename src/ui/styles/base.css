@@ -73,7 +73,7 @@
     /* El azul de siempre de los enlaces. */
     --enlace: #0000ee;
     --verde: #2f6b3a;
-    /* La madera de los bastos de cerrar, con su contorno. */
+    /* La madera, con su contorno: el fondo de alrededor del papel. */
     --madera: #d39a4e;
     --madera-oscura: #4a2a10;
     /* Las cintas de las ventanas: el General granate, el calendario lapislázuli,
@@ -189,7 +189,7 @@
     font: inherit;
     white-space: nowrap;
   }
-  /* Los dibujos de los botones (los bastos, el engranaje): del tamaño de la
+  /* Los iconos de los botones (los bastos, el engranaje): del tamaño de la
      letra, y en línea con el texto que los acompañe. */
   .dibujo {
     flex: none;
@@ -204,15 +204,25 @@
     height: 1.45em;
     width: 1.45em;
   }
-  .dibujo-bastos .madera {
-    fill: var(--madera);
-    stroke: var(--madera-oscura);
-    stroke-linejoin: round;
-    stroke-width: 2.5;
+  /* Los iconos que son imágenes del usuario: la imagen, de fondo, entera y centrada en su caja. */
+  .dibujo-bastos,
+  .dibujo-manicula,
+  .dibujo-calavera {
+    background: center / contain no-repeat;
+    display: inline-block;
   }
-  /* La cruz trebolada. */
-  .dibujo .lobulo {
-    fill: var(--verde);
+  .dibujo-bastos {
+    background-image: url("../../../assets/iconos/bastos.png");
+  }
+  .dibujo-calavera {
+    background-image: url("../../../assets/iconos/calavera.png");
+  }
+  /* La cruz trebolada: la imagen, de máscara sobre el verde de añadir. */
+  .dibujo-cruz {
+    background: var(--verde);
+    display: inline-block;
+    -webkit-mask: url("../../../assets/iconos/cruz.png") center / contain no-repeat;
+    mask: url("../../../assets/iconos/cruz.png") center / contain no-repeat;
   }
   /* El pergamino de plegar, iluminado: pliego claro con borde de oro, rodillos y pomos de oro. */
   .dibujo-plegado {
@@ -293,20 +303,6 @@
       stroke-width: 2;
     }
   }
-  /* Los sigilos de las viñetas, de trazo y en el color de la viñeta. */
-  .dibujo-sigilo-nota,
-  .dibujo-sigilo-diagrama {
-    & .sigilo-trazo {
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 1.6;
-    }
-    & .sigilo-punto {
-      fill: currentColor;
-    }
-  }
   /* El ojo, de trazo y en el color del texto. */
   .dibujo-ojo {
     & .ojo-trazo {
@@ -340,20 +336,13 @@
       fill: var(--tinta);
     }
   }
-  /* La manícula: mano de papel con el contorno en el color del texto. Es el doble de ancha que alta. */
+  /* La manícula: el doble de ancha que alta. La imagen señala a la izquierda; a la derecha, volteada. */
   .dibujo-manicula {
+    background-image: url("../../../assets/iconos/manicula.png");
     width: 2.4em;
 
-    & .mano,
-    & .pliegue {
-      fill: var(--papel);
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 2.4;
-    }
-    & .pliegue {
-      fill: none;
+    &.hacia-derecha {
+      transform: scaleX(-1);
     }
   }
   /* El arco es medio círculo: más ancho que alto, centrado en la altura de los demás. */
@@ -378,18 +367,6 @@
     }
     & .oro {
       stroke: var(--oro);
-    }
-  }
-  /* La calavera: el cráneo del color del texto, las cuencas del carmín del botón. */
-  .dibujo-calavera {
-    & .craneo {
-      fill: currentColor;
-    }
-    & .cuenca {
-      fill: var(--carmin);
-    }
-    & .cuenca-raya {
-      stroke: var(--carmin);
     }
   }
   /* La casilla puesta y los romanos de «Ordenar», en el color del texto. */

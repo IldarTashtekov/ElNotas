@@ -173,17 +173,23 @@ Con el General, el calendario y tres o cuatro contextos de ventana:
 
 Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
 
-- **E0.** La lista es **un índice**: cada fila, sin caja, con un **sigilo** delante (de nota, un
-  círculo con un asterisco; de diagrama, un círculo con un triángulo y un punto), el nombre, una **línea de puntos** y el tipo («nota», «diagrama») en
-  cursiva al final; un nombre largo se corta con «…» y el tipo sigue a la vista. Cada sigilo lleva un
-  color (verde, lapislázuli, violeta o carmín) que es **siempre el mismo para ese elemento**: no cambia
-  al reordenar, al recargar ni en otra ventana donde esté. Abajo a la
+- **E0.** La lista es **un índice**: cada fila, sin caja, con una **viñeta** delante (una imagen
+  pequeña: una **flor naranja** si es nota, un **pez** si es diagrama), el nombre, una **línea de puntos** y el tipo («nota», «diagrama») en
+  cursiva al final; un nombre largo se corta con «…» y el tipo sigue a la vista. Abajo a la
   derecha, en vez de dos «+», **dos pergaminos** de crear: hojas verticales entre dos rodillos, con
   la espiral de cada rodillo a la derecha; el de nota, **escrito con sigilos** tras una inicial
   carmín; el de diagrama, con el **árbol de la vida** (diez círculos unidos por rayas, el de arriba
   azul y el del centro de oro). **Sin sello** en ninguno. El pequeño (diagrama), montado sobre la
   esquina de abajo a la izquierda del grande (nota), más solapado que antes. A 375 px, el de nota
   mide unos **70 px** de lado y el de diagrama unos **54 px**: un tercio más que antes (52 y 40).
+- **E0c.** Los iconos con las **imágenes del usuario**: la viñeta de E0, de algo más que la altura
+  de la letra (1,7 em), centrada en la fila, que crece un poco, como en la maqueta B, sin descolocarse; la **cruz de añadir**, en
+  **verde**, y desvaída con el carril apagado (durante la selección, E7); los **bastos de salir** de
+  la nota, el diagrama, el calendario y ⚙, la imagen de la madera con brotes, mientras los de la
+  **punta de la cinta** siguen siendo el dibujo liso del color del papel; la **manícula** de «Abrir»
+  en la burbuja de un enlace y la del asa de la nota (U1), **hacia la derecha**, y la de «Volver al
+  día» y la del asa de la fila (L1), **hacia la izquierda**; la **calavera** en «Borrar todo» de ⚙.
+  Servido `dist/pages` (tras `npm run build:pages`), ningún 404 de `assets/iconos`.
 - **E0b.** **Los márgenes:** por el borde izquierdo de la página sube una **enredadera verde** con
   hojas, y por el derecho van **estrellitas de cuatro puntas**, de oro con un filete ámbar, una algo
   mayor y otra menor, por turnos. Están en el hueco de cada lado: **ninguna fila de la lista ni línea de una nota se monta
@@ -302,8 +308,8 @@ Con Compra con cuatro notas y un diagrama, y una segunda ventana de contexto, Ca
 Con Compra con cinco elementos, alguno oculto:
 
 - **L1.** En la selección de un contexto, **cada fila** lleva una **manícula** (la mano que
-  señala de los códices) a la derecha, apuntando a la fila; la de una fila elegida, sobre oro, en
-  **carmín**. Fuera de la
+  señala de los códices) a la derecha, apuntando a la fila; la de una fila elegida, igual, sobre el
+  oro de la fila. Fuera de la
   selección, no. En la selección del **General** y en la lista de los **ocultos**, tampoco.
 - **L2.** Con la selección, la fila «Ocultos (n)» **se queda en su sitio**, apagada: la lista
   **no sube** al entrar en la selección.
@@ -364,6 +370,18 @@ siempre.
 
 Una tabla por pasada. En *Resultado*: ✅, ❌ con lo que pasó, o «no se puede probar aquí» y por
 qué.
+
+### Pasada 8 — panel a 375 px, los iconos con imagen (Fase 13, 2026-12-31)
+
+```
+E0   ✅ — flor naranja en las notas y pez en los diagramas, 1,7 em, centrados; el corte con «…», sólo por CSS
+E0c  ✅ — cruz verde y desvaída en la selección; bastos de imagen al salir y de dibujo en la cinta; manículas
+         a la derecha («Abrir», asa de la nota) y a la izquierda («Volver al día», asa de la fila); calavera;
+         sin 404 de assets/iconos en dist/pages
+L1   ✅ — con Ctrl+clic, no con pulsación larga; sin ocultos en el contexto
+U2   ✅ — la manícula, igual, junto al oro de la línea
+```
+Consola sin errores.
 
 ### Pasada 7 — escritorio, la papelera de un contexto (Fase 13)
 

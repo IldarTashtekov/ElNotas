@@ -271,7 +271,7 @@ input.titulo {
 .notas {
   gap: 0;
 }
-/* Cada entrada: el sigilo, el nombre, una línea de puntos y el tipo en cursiva. */
+/* Cada entrada: la viñeta, el nombre, una línea de puntos y el tipo en cursiva. */
 .notas li {
   align-items: baseline;
   border-bottom: 1px solid var(--filete-suave);
@@ -294,22 +294,16 @@ input.titulo {
     outline: 2px solid var(--carmin);
     outline-offset: -2px;
   }
-  /* El sigilo, de un color fijo por elemento: verde, lapislázuli, violeta o carmín. */
+  /* La viñeta, centrada en la fila (vacía, no tiene línea base): la flor naranja de una nota, el pez de un diagrama. */
   & .vineta {
-    color: var(--verde);
+    align-self: center;
+    background: url("../../../assets/iconos/vineta-nota.png") center / contain no-repeat;
     flex: none;
-    text-align: center;
-    width: 1.2em;
-
-    &[data-tinte="2"] {
-      color: var(--lapislazuli);
-    }
-    &[data-tinte="3"] {
-      color: var(--violeta);
-    }
-    &[data-tinte="4"] {
-      color: var(--carmin);
-    }
+    height: 1.7em;
+    width: 1.7em;
+  }
+  &.diagrama .vineta {
+    background-image: url("../../../assets/iconos/vineta-diagrama.png");
   }
   & .puntos {
     border-bottom: 1px dotted var(--tinta-suave);
@@ -358,7 +352,6 @@ input.titulo {
 }
 .notas.reordenable li .asa {
   align-self: center;
-  color: var(--tinta);
   cursor: grab;
   display: block;
   line-height: 1;
@@ -366,9 +359,6 @@ input.titulo {
   padding: 0.55rem 0.4rem;
   /* El dedo sobre la manícula arrastra la fila, no la página. */
   touch-action: none;
-}
-.notas.reordenable li.seleccionada .asa {
-  color: var(--carmin);
 }
 .notas li.levantada {
   background: var(--oro-suave);

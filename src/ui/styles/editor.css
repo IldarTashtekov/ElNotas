@@ -141,7 +141,6 @@ html:has(.barra-modo) {
   }
   & .asa {
     align-self: flex-start;
-    color: var(--tinta-suave);
     cursor: grab;
     display: block;
     flex: none;
@@ -151,9 +150,6 @@ html:has(.barra-modo) {
   }
   & .linea.elegida > .texto {
     background: var(--oro-suave);
-  }
-  & .linea.elegida > .asa {
-    color: var(--carmin);
   }
   & .linea.moviendo {
     opacity: 0.4;

@@ -23,7 +23,9 @@ calavera de «Borrar todo» y las viñetas de las filas.
 - **Las viñetas:** las ocho imágenes que no son iconos, en las filas de los contextos y del General.
   El usuario quitó el ángel, la seta, el nabo y la mandrágora: quedan **cinco** (granada, flor,
   detalle de flor, fresas y pez), **las mismas para notas y diagramas**. Tamaño: A, el de ahora
-  (1,2 em); B, 1,7 em; C, 2,3 em. *Elegida: **la B**.*
+  (1,2 em); B, 1,7 em; C, 2,3 em. *Elegida: **la B**.* Ya con el cambio hecho, el usuario lo
+  cambió: **la flor naranja** (la del detalle de flor) **para las notas y el pez para los
+  diagramas**; las otras tres, fuera.
 
 ## Lo que se ve
 
@@ -39,9 +41,8 @@ calavera de «Borrar todo» y las viñetas de las filas.
 - **El asa elegida ya no se pone carmín** *(propuesta de Claude)*: la imagen no se tiñe, y la línea o
   la fila elegida ya lleva su fondo de oro.
 - **La calavera**, la imagen del usuario, en el botón carmín de «Borrar todo».
-- **Las viñetas**: cada fila lleva una de las cinco imágenes, de **1,7 em**, centrada en la fila.
-  Cuál, sale de la clave del elemento como hoy el color del sigilo: **siempre la misma** para esa
-  nota o diagrama, al reordenar, al recargar y en otra ventana. Desaparecen los sigilos y sus colores.
+- **Las viñetas**: cada fila lleva, de **1,7 em** y centrada en la fila, la flor naranja si es
+  nota y el pez si es diagrama. Desaparecen los sigilos y sus colores.
 - Todas son adorno: **ni se leen** (`aria-hidden`); el nombre sigue en el botón.
 
 ## Cómo se pinta *(propuesta de Claude)*
@@ -55,9 +56,8 @@ calavera de «Borrar todo» y las viñetas de las filas.
   la hoja: de **fondo** (`background-image`) los bastos, la manícula y la calavera; de **máscara**
   (`mask-image` y `-webkit-mask-image`) sobre `var(--verde)` la cruz. El dibujo SVG de los bastos se
   queda, como `bastosCinta`, sólo para la punta de la cinta.
-- Las viñetas: la fila lleva un `span.vineta` vacío con **`data-vineta`** (`granada`, `flor`,
-  `detalle-flor`, `fresas` o `pez`), elegido con `tinteDe(clave, 5)`. `sigiloNota` y
-  `sigiloDiagrama`, y su CSS, se van.
+- Las viñetas: la fila lleva un `span.vineta` vacío; la hoja le pone `vineta-nota.png`, o
+  `vineta-diagrama.png` si la fila es `.diagrama`. `sigiloNota` y `sigiloDiagrama`, y su CSS, se van.
 - `assets/iconos` entra en lo que se publica y en lo que se mete en la app de Android, como
   `assets/astros`.
 
@@ -75,10 +75,10 @@ resolverla antes de juntar la rama con `main`, que es publicar.
 
 ## Cómo se comprueba
 
-- Nada que decidir en lógica: `tinteDe` ya tiene sus pruebas; sin pruebas nuevas ni roturas nuevas.
+- Nada que decidir en lógica: sin pruebas nuevas ni roturas nuevas.
 - En `VERIFICACION-MANUAL.md`, los pasos que hablan de sigilos y del asa carmín (E0, L1), al día, y
-  uno nuevo, **E0b**: cada icono con su imagen en su sitio, la cruz verde y desvaída con el carril
-  apagado, las manículas hacia donde tocan, las viñetas fijas por elemento, y sin 404 al servir
+  uno nuevo, **E0c**: cada icono con su imagen en su sitio, la cruz verde y desvaída con el carril
+  apagado, las manículas hacia donde tocan, la flor en las notas y el pez en los diagramas, y sin 404 al servir
   `dist/pages`. En `VERIFICACION-MANUAL-EDITOR.md`, U2 sin el carmín; en las de lienzo, la viñeta
   del diagrama en vez del sigilo.
 - En el móvil, lo mira el usuario.

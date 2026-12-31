@@ -218,7 +218,7 @@ el navegador ya lo hacen. Cero de runtime. **Sin bundler ni servidor de desarrol
 - **Grimorio de mago antes que medieval:** pergamino, tinta, carmín, oro, lapislázuli, verde y violeta; cuero alrededor. Los enlaces de las notas, en el azul de siempre. **Siempre en claro.**
 - Dos letras **en la app** (`assets/letras/`, OFL): IM Fell English SC en los títulos, inicial carmín; IM Fell en lo demás; y una tercera, nuestra, para los símbolos (`unicode-range`). Sin esquinas ni sombras. Nada se mueve solo: el mes, al deslizar, en carrusel.
 - Crear o confirmar, en **bloque de tinta**; borrar, en **carmín lleno**; añadir, la cruz trebolada verde.
-- Iconos dibujados en SVG, propios; **nunca un carácter que Android pinte como emoji**.
+- Iconos dibujados en SVG, propios, o imágenes que trae el usuario (`assets/iconos/`); **nunca un carácter que Android pinte como emoji**.
 - **Español o inglés, en ⚙**; de partida, el del navegador. Cambiarlo recarga. Los nombres por defecto, en el elegido
   («New Note»); lo ya creado no cambia. Días y meses con `Intl`. El `manifest`, sin traducir.
 

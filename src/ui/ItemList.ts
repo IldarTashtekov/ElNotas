@@ -20,7 +20,7 @@ import type { BackStack } from "./backStack.js"
 import type { Confirm } from "./sheet.js"
 import { elemento } from "./dom.js"
 import { dropIndex } from "./dropIndex.js"
-import { manicula, nazar, ojo, pergaminoDiagrama, pergaminoNota, sigiloDiagrama, sigiloNota } from "./iconos.js"
+import { manicula, nazar, ojo, pergaminoDiagrama, pergaminoNota } from "./iconos.js"
 import { reconcile, setAttrIfChanged, setTextIfChanged } from "./reconcile.js"
 import {
   createDiagramIn,
@@ -39,7 +39,6 @@ import type { ListItem } from "./windowView.js"
 import type { WindowRef } from "./windows.js"
 import { sameWindow } from "./windows.js"
 import { textos } from "./textos/idioma.js"
-import { tinteDe } from "./tinte.js"
 
 export interface ItemListDeps {
   readonly store: Store
@@ -459,15 +458,12 @@ export const createItemList = ({
         fila.dataset["key"] = itemKey(item.ref)
         fila.tabIndex = 0
         fila.setAttribute("role", "option")
-        /* Una entrada de índice: la viñeta, un sigilo de un color fijo por elemento,
-           el nombre, los puntos y el tipo. No cambian: la clave lleva dentro si es
-           nota o diagrama. */
+        /* Una entrada de índice: la viñeta (la flor de una nota, el pez de un
+           diagrama), el nombre, los puntos y el tipo. No cambian: la clave lleva dentro si es nota o diagrama. */
         const esDiagrama: boolean = item.ref.kind === "diagram"
         if (esDiagrama) fila.classList.add("diagrama")
         const vineta: HTMLSpanElement = elemento("span")
         vineta.className = "vineta"
-        vineta.dataset["tinte"] = String(tinteDe(itemKey(item.ref), 4))
-        vineta.append(esDiagrama ? sigiloDiagrama() : sigiloNota())
         vineta.setAttribute("aria-hidden", "true")
         const nombre: HTMLSpanElement = elemento("span")
         nombre.className = "nombre"

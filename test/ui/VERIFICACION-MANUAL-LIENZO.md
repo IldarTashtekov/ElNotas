@@ -52,7 +52,7 @@ directamente.
   diagrama» y **entra** en él con el **nombre seleccionado**, listo para escribir encima. Escribir
   un nombre e Intro lo guarda.
 - **A2.** **Los bastos** y el **atrás** vuelven a la ventana. El diagrama sale en la lista del
-  contexto, **detrás** de las notas, con el **sigilo de diagrama** delante y
+  contexto, **detrás** de las notas, con su **viñeta** delante y
   «diagrama» en cursiva al final. Tocarlo lo abre, ya
   sin el nombre en edición.
 - **A3.** En el **General**, el diagrama sale **mezclado con las notas, por nombre**.

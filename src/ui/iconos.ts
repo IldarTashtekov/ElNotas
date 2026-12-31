@@ -1,12 +1,15 @@
 /**
- * Los dibujos de la app, en SVG y hechos aquí: los bastos de cerrar, el engranaje,
- * la cruz de añadir, el arco del calendario, los pergaminos (los de crear, con sigilos y con el árbol de la vida, y el de plegar), el ojo, el ojo turco, la manícula,
- * los sigilos de las viñetas, la casilla puesta, los romanos de «Ordenar», el pentagrama de los símbolos, lo del almanaque y la calavera.
+ * Los iconos de la app. Dibujados aquí, en SVG: los bastos de la punta de las cintas, el engranaje,
+ * el arco del calendario, los pergaminos (los de crear, con sigilos y con el árbol de la vida, y el de plegar), el ojo, el ojo turco,
+ * la casilla puesta, los romanos de «Ordenar», el pentagrama de los símbolos y lo del almanaque. Con las
+ * imágenes que trajo el usuario (`assets/iconos/`): los bastos de salir, la cruz de añadir, la manícula y la calavera.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
- * Cada uno es un `<svg>` nuevo, oculto a los lectores de pantalla (el nombre lo
- * lleva el botón), con la clase `dibujo dibujo-<nombre>`. Sus colores los pone
- * la hoja de estilo, nunca el dibujo.
+ * Cada uno es un elemento nuevo, oculto a los lectores de pantalla (el nombre lo
+ * lleva el botón), con la clase `dibujo dibujo-<nombre>`. Sus colores, y las imágenes, los pone
+ * la hoja de estilo, nunca el código.
  */
+
+import { elemento } from "./dom.js"
 
 /** Un elemento SVG: `elemento` crea los de HTML, y éstos van en otro espacio de nombres. */
 export const svg = <K extends keyof SVGElementTagNameMap>(etiqueta: K): SVGElementTagNameMap[K] =>
@@ -45,8 +48,22 @@ const basto = (giro: number): SVGGElement => {
   return g
 }
 
-/** Cerrar: dos bastos en aspa, de madera lisa. */
-export const bastos = (): SVGSVGElement => lienzo("bastos", "0 0 100 100", basto(-45), basto(45))
+/** Cerrar, en la punta de las cintas: dos bastos en aspa, de madera lisa, que la hoja tiñe del color del papel. */
+export const bastosCinta = (): SVGSVGElement => lienzo("bastos-cinta", "0 0 100 100", basto(-45), basto(45))
+
+/** Un icono que es una imagen traída por el usuario: un `span` vacío; la imagen la pone la hoja, de fondo o de máscara. */
+const imagen = (nombre: string): HTMLSpanElement => {
+  const el: HTMLSpanElement = elemento("span")
+  el.setAttribute("aria-hidden", "true")
+  el.className = `dibujo dibujo-${nombre}`
+  return el
+}
+
+/** Cerrar: los bastos en aspa, con brotes. */
+export const bastos = (): HTMLSpanElement => imagen("bastos")
+
+/** Añadir: la cruz trebolada, en el verde de añadir. */
+export const cruzTrebolada = (): HTMLSpanElement => imagen("cruz")
 
 /** Un círculo con su clase. */
 const disco = (cx: number, cy: number, r: number, clase: string): SVGCircleElement => {
@@ -72,24 +89,6 @@ const raya = (x1: number, y1: number, x2: number, y2: number, grosor: number, cl
   l.setAttribute("class", clase)
   return l
 }
-
-/** Los cuatro brazos de la cruz trebolada, cada uno acabado en tres lóbulos, en una caja de 100. */
-const brazos = (): ReadonlyArray<SVGGElement> =>
-  [0, 90, 180, 270].map((giro: number): SVGGElement => {
-    const brazo: SVGGElement = svg("g")
-    brazo.setAttribute("transform", `rotate(${giro} 50 50)`)
-    const palo: SVGRectElement = svg("rect")
-    palo.setAttribute("x", "45")
-    palo.setAttribute("y", "22")
-    palo.setAttribute("width", "10")
-    palo.setAttribute("height", "28")
-    palo.setAttribute("class", "lobulo")
-    brazo.append(palo, disco(50, 12, 8, "lobulo"), disco(40.5, 21, 7, "lobulo"), disco(59.5, 21, 7, "lobulo"))
-    return brazo
-  })
-
-/** Añadir: la cruz trebolada. */
-export const cruzTrebolada = (): SVGSVGElement => lienzo("cruz", "0 0 100 100", ...brazos())
 
 /** Medio anillo sobre la raya de abajo, de radio exterior `R` e interior `r`. */
 const media = (R: number, r: number, clase: string): SVGPathElement =>
@@ -367,39 +366,11 @@ export const nazar = (): SVGSVGElement =>
     disco(12, 12, 1.9, "nazar-pupila"),
   )
 
-/** Las viñetas de las filas: un sigilo de nota, un círculo con un asterisco de tres trazos. */
-export const sigiloNota = (): SVGSVGElement =>
-  lienzo(
-    "sigilo-nota",
-    "0 0 24 24",
-    disco(12, 12, 9, "sigilo-trazo"),
-    trazo("M12 3v18M5 8l14 8M19 8 5 16", "sigilo-trazo"),
-  )
-
-/** Y el de diagrama: un círculo con un triángulo y un punto en medio. */
-export const sigiloDiagrama = (): SVGSVGElement =>
-  lienzo(
-    "sigilo-diagrama",
-    "0 0 24 24",
-    disco(12, 12, 9, "sigilo-trazo"),
-    trazo("M12 4.5 19 17H5Z", "sigilo-trazo"),
-    disco(12, 12.5, 1.6, "sigilo-punto"),
-  )
-
-/** La manícula de los márgenes de los códices: puño de camisa, mano cerrada y el índice estirado. */
-export const manicula = (hacia: "izquierda" | "derecha"): SVGSVGElement => {
-  const mano: SVGGElement = svg("g")
-  if (hacia === "izquierda") mano.setAttribute("transform", "translate(64 0) scale(-1 1)")
-  mano.append(
-    trazo("M3 9 L13 8 L13 25 L3 24 Z", "mano"),
-    trazo("M7 9 L7 24 M10 8.5 L10 24.5", "pliegue"),
-    trazo(
-      "M13 9 C17 7 22 7 26 9 L56 9 C60 9 60 15 56 15 L34 15 C36 17 36 19 34 20 C36 21 36 24 33 25 C34 27 33 29 30 29 L18 29 C15 29 13 27 13 25 Z",
-      "mano",
-    ),
-    trazo("M33 20 L24 20 M33 25 L24 25 M34 15 L26 15 M18 9 C20 4 26 4 30 9", "pliegue"),
-  )
-  return lienzo("manicula", "0 0 64 32", mano)
+/** La manícula de los márgenes de los códices: la imagen señala a la izquierda; a la derecha, la voltea la hoja. */
+export const manicula = (hacia: "izquierda" | "derecha"): HTMLSpanElement => {
+  const el: HTMLSpanElement = imagen("manicula")
+  if (hacia === "derecha") el.classList.add("hacia-derecha")
+  return el
 }
 
 /** El botón «Casilla» puesto: la caja con el visto dentro, a trazo y en el color del texto. */
@@ -450,21 +421,8 @@ export const pentagrama = (): SVGSVGElement =>
 export const aspa = (): SVGSVGElement =>
   lienzo("aspa", "0 0 24 24", trazo("M6 6.5C10 10 14 14 18 18M17.5 6C13 10 10 14 6.5 18", "aspa-trazo"))
 
-/**
- * «Borrar todo»: una calavera, el cráneo en el color del texto y las cuencas
- * huecas, del color del botón. Sólo ahí: es lo único que no tiene vuelta atrás.
- */
-export const calavera = (): SVGSVGElement =>
-  lienzo(
-    "calavera",
-    "0 0 24 24",
-    trazo("M12 2.5c-5 0-8.5 3.4-8.5 8 0 2.7 1.3 4.6 3 5.6v2.4h11v-2.4c1.7-1 3-2.9 3-5.6 0-4.6-3.5-8-8.5-8z", "craneo"),
-    caja(8.5, 18, 7, 3.5, "craneo"),
-    disco(8.6, 11, 2.3, "cuenca"),
-    disco(15.4, 11, 2.3, "cuenca"),
-    trazo("M12 13.4 10.7 16h2.6z", "cuenca"),
-    ...[10.5, 12, 13.5].map((x: number): SVGLineElement => raya(x, 18.4, x, 21.5, 0.9, "cuenca-raya")),
-  )
+/** «Borrar todo»: una calavera. Sólo ahí: es lo único que no tiene vuelta atrás. */
+export const calavera = (): HTMLSpanElement => imagen("calavera")
 
 /** La configuración: un engranaje de ocho dientes, hueco en el centro. */
 export const engranaje = (): SVGSVGElement => {

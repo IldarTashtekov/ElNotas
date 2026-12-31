@@ -37,7 +37,7 @@ import { createDiagramCanvas } from "./DiagramCanvas.js"
 import { attachDragReorder } from "./dragReorder.js"
 import type { Confirm, Sheet } from "./sheet.js"
 import { corruptNotice, elemento } from "./dom.js"
-import { arcoIluminado, bastos, cruzTrebolada, engranaje } from "./iconos.js"
+import { arcoIluminado, bastosCinta, cruzTrebolada, engranaje } from "./iconos.js"
 import type { EditableTitle } from "./editableTitle.js"
 import { createEditableTitle } from "./editableTitle.js"
 import type { NoteEditor } from "./NoteEditor.js"
@@ -320,7 +320,7 @@ export const mountWindowsView = (
     const nombre: Element = tab.ref.kind === "calendar" ? arcoIluminado() : elemento("span")
     nombre.classList.add("nombre")
     const cerrar: HTMLButtonElement = elemento("button")
-    cerrar.append(bastos())
+    cerrar.append(bastosCinta())
     cerrar.type = "button"
     cerrar.className = "cerrar"
     li.append(nombre, cerrar)

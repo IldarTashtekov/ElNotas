@@ -516,7 +516,7 @@ Una nota con: texto `Compra semanal`; casilla `Fruta` con hijas `Manzanas` y `Pe
   barra**, sin que el dibujo se mueva, cada línea enseña a su izquierda una **manícula** que la señala, y
   «☐ Casilla», «↳ Anidar», «Enlazar…» y «Símbolos» se apagan. Tocar una línea **no** pone el cursor ni abre el
   teclado, y no se selecciona texto.
-- **U2.** Tocar `Manzanas` y `Pagar luz` las elige (fondo de oro, la manícula en carmín); tocar otra vez una la
+- **U2.** Tocar `Manzanas` y `Pagar luz` las elige (fondo de oro; la manícula, igual); tocar otra vez una la
   suelta. Tocar la caja de una casilla elige la línea, **no** la marca.
 - **U3.** Arrastrar la manícula de `Pagar luz` (elegida) hasta debajo de `Compra semanal`, sin irse a la
   derecha: mientras se arrastra, las elegidas se ven apagadas y una **raya** enseña dónde caerán; al

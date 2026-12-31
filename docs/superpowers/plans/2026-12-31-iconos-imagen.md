@@ -9,7 +9,8 @@
 con las imágenes del usuario.
 
 **Cómo:** cada icono, un `span` con la imagen puesta por CSS, de fondo o, la cruz, de máscara sobre
-el verde. Las viñetas, una de cinco por `data-vineta`, sacada de la clave con `tinteDe`.
+el verde. Las viñetas, la flor naranja en las notas y el pez en los diagramas (cambio del usuario
+sobre el diseño).
 
 **Con qué:** `background-image` y `mask-image`; nada nuevo en `package.json`.
 
@@ -21,7 +22,8 @@ el verde. Las viñetas, una de cinco por `data-vineta`, sacada de la clave con `
 
 - **Las imágenes, las de `grimorio-maquetas/iconos-imagen/`**, reducidas a 128 px por su lado mayor
   con `Image.LANCZOS`: `cruz-mascara.png` → `cruz.png`, `bastos.png`, `manicula-b.png` →
-  `manicula.png`, `calavera.png`, y las cinco `vineta-*.png` (ya caben).
+  `manicula.png`, `calavera.png`, `vineta-detalle-flor.png` → `vineta-nota.png` y `vineta-pez.png` →
+  `vineta-diagrama.png` (ya caben).
 - **Medidas:** la cruz y la calavera, las de `.dibujo` (1,2 em); los bastos de salir, 1,45 em; la
   manícula, 2,4 em de ancho por 1,2 em de alto; la viñeta, 1,7 em.
 - **Ningún color en TypeScript**; el de la cruz, `--verde`, en la hoja.
@@ -72,22 +74,20 @@ el verde. Las viñetas, una de cinco por `data-vineta`, sacada de la clave con `
   `manicula(hacia)` también, con la clase `hacia-derecha` si es «derecha». El SVG de los bastos pasa
   a `bastosCinta`, que usa sólo `WindowsView` en la punta de la cinta. Fuera `sigiloNota`,
   `sigiloDiagrama` y lo que sólo ellos usaban; la cabecera, al día.
-- [ ] **Paso 3:** en `ItemList.ts`, la viñeta sin hijos y con
-  `data-vineta = VINETAS[tinteDe(itemKey(item.ref), VINETAS.length) - 1]`, con
-  `VINETAS = ["granada", "flor", "detalle-flor", "fresas", "pez"]`.
+- [ ] **Paso 3:** en `ItemList.ts`, la viñeta sin hijos; la imagen, por la clase `.diagrama` de la fila.
 - [ ] **Paso 4:** CSS. En `base.css`: `.dibujo-cruz` con la máscara sobre `var(--verde)`;
   `.dibujo-bastos`, `.dibujo-manicula` y `.dibujo-calavera`, `background: center / contain no-repeat`
   con su imagen; `.dibujo-manicula.hacia-derecha { scale: -1 1 }`; fuera lo de los sigilos, `.lobulo`,
   `.mano`/`.pliegue`, `.craneo`/`.cuenca` y `.dibujo-bastos .madera` (la `.madera` de la cinta, en
   `ventanas.css`, se queda). En `ventanas.css`, la viñeta: 1,7 em de lado, `align-self: center`, la
-  imagen por `data-vineta`, sin los colores de `data-tinte`; fuera el carmín de
+  flor naranja y, en `.diagrama`, el pez, sin los colores de `data-tinte`; fuera el carmín de
   `.seleccionada .asa`. En `editor.css`, fuera el carmín de `.linea.elegida > .asa`.
 - [ ] **Paso 5:** `assets/iconos` en `CARPETAS` de `tools/build-pages.mjs`. En `CLAUDE.md` →
   *Aspecto*, la regla de los iconos como dice el diseño.
 - [ ] **Paso 6:** las listas. `VERIFICACION-MANUAL.md`: E0 con las viñetas de imagen, L1 sin el
-  carmín, y el paso nuevo **E0b** del diseño. `VERIFICACION-MANUAL-EDITOR.md`, U2 sin el carmín.
+  carmín, y el paso nuevo **E0c** del diseño. `VERIFICACION-MANUAL-EDITOR.md`, U2 sin el carmín.
   `VERIFICACION-MANUAL-LIENZO.md` A2 y `VERIFICACION-SENTADA.md` LZ-A2, la viñeta en vez del sigilo.
-- [ ] **Paso 7:** `npm run check` (salida 0) → revisor → `build:web` y verificador sobre E0, E0b, L1
+- [ ] **Paso 7:** `npm run check` (salida 0) → revisor → `build:web` y verificador sobre E0, E0c, L1
   y U2 → `check:roturas` en segundo plano (sin roturas nuevas: no hay lógica).
 - [ ] **Paso 8:** commit `feat: los iconos y las viñetas, con las imágenes del usuario`, con todo lo
   de arriba por nombre.

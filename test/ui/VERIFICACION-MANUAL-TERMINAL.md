@@ -71,7 +71,7 @@ en el móvil, por la IP del ordenador. Hace falta **un contexto con alguna nota 
 - **T12.** En ⚙, cada sección lleva su **rótulo en carmín y versalitas** (Contextos, Idioma,
   Datos) con un **filete rojo que se desvanece** hacia la derecha. El campo de «Nuevo contexto» es
   **una línea** para escribir encima, sin caja, con el texto de ayuda en cursiva. **«Borrar todo»**,
-  en carmín lleno, lleva a su izquierda una **calavera** dibujada en crema; ningún otro botón la
+  en carmín lleno, lleva a su izquierda una **calavera** (la imagen del usuario); ningún otro botón la
   lleva.
 - **T13.** Las **hojas** que suben desde abajo (la cruz de las cintas, la pregunta antes de borrar,
   el ⋮ de un nodo) son pergamino con **doble filete de tinta**: uno grueso arriba y otro fino por
