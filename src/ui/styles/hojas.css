@@ -148,8 +148,9 @@
     font-size: 1.5rem;
     height: 2.75rem;
     line-height: 1;
+    /* Al menos un cuadrado; una imagen ancha, como el ángel, lo ensancha en vez de salirse. */
+    min-width: 2.75rem;
     padding: 0;
-    width: 2.75rem;
 
     &:hover,
     &:focus-visible {

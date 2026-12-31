@@ -3,12 +3,16 @@ Monta la letra de los símbolos del grimorio, «ElNotas Simbolos», a partir de 
 dibujos de glifos.py: cada trazo, de grosor uniforme con las puntas rectas y las
 esquinas en ángulo (el estilo «Anguloso» de la maqueta); los rellenos y los huecos,
 unidos y restados en su orden hasta dejar una sola silueta por símbolo. Escribe assets/letras/ElNotasSimbolos.woff2 y, al lado de este
-programa, codigos.json con los códigos que lleva la letra.
+programa, codigos.json con los códigos que llevan las dos letras.
+
+Monta también assets/letras/ElNotasImagenes.woff2: las imágenes de imagenes/, en color, como los
+emojis (una tabla sbix), cada una en su código de la zona de uso privado.
 
 Se lanza desde la raíz del repo: python3 tools/letra-simbolos/montar.py
-Necesita fonttools, brotli y skia-pathops; la app no.
+Necesita fonttools, brotli, skia-pathops y Pillow; la app no.
 """
 
+import io
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -21,6 +25,10 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.misc.timeTools import timestampFromString
 from fontTools.svgLib.path import parse_path
+from fontTools.ttLib.tables._s_b_i_x import table__s_b_i_x
+from fontTools.ttLib.tables.sbixGlyph import Glyph as GlifoSbix
+from fontTools.ttLib.tables.sbixStrike import Strike
+from PIL import Image
 
 # Sin dejar __pycache__ junto a los dibujos.
 sys.dont_write_bytecode = True
@@ -30,6 +38,8 @@ from glifos import GLIFOS  # noqa: E402
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = "assets/letras/ElNotasSimbolos.woff2"
 CODIGOS = os.path.join(AQUI, "codigos.json")
+SALIDA_IMAGENES = "assets/letras/ElNotasImagenes.woff2"
+IMAGENES = os.path.join(AQUI, "imagenes")
 
 FAMILIA = "ElNotas Simbolos"
 FECHA = timestampFromString("Wed Dec  2 00:00:00 2026")
@@ -38,6 +48,15 @@ SELECTOR_DE_TEXTO = 0xFE0E
 # Los grosores de la maqueta: el de los trazos y de «r», y el fino de «m», «h» y «k».
 BORDE_GRUESO = 1.9
 BORDE_FINO = 0.7
+
+# Las imágenes, en el orden de su código, desde U+E001: el uroboros, de la otra letra, va en U+E000.
+CLAVES_IMAGENES = ["calavera", "granada", "florRosa", "florNaranja", "fresas", "pez", "angel", "seta", "nabo", "mandragora"]
+PRIMERA_IMAGEN = 0xE001
+# Cada imagen, de 1,25 eme de alto, con aire a los lados y bajada 0,3 eme: centrada con la letra.
+ESTAMPA = 128
+ALTO_IMAGEN = 160
+AIRE_IMAGEN = 10
+BAJADA_IMAGEN = 0.3
 
 # La caja de 24 ocupa un eme, y cae 0,14 eme bajo la línea base, como `svg.s` en la maqueta.
 EME = 1000
@@ -142,6 +161,102 @@ def glifo(forma):
     return tt.glyph()
 
 
+def guardar(fb, salida):
+    """La letra, en woff2 y con fechas fijas: montar dos veces sin tocar nada da el mismo fichero."""
+    fb.font["head"].created = FECHA
+    fb.font["head"].modified = FECHA
+    fb.font.recalcTimestamp = False
+    fb.font.flavor = "woff2"
+    fb.save(salida)
+
+
+def nombrar(fb, nombre_completo, ps, licencia):
+    """Los nombres de la letra: las dos, de la misma familia; cada una, con su nombre completo."""
+    fb.setupNameTable(
+        {
+            "familyName": FAMILIA,
+            "styleName": "Regular",
+            "uniqueFontIdentifier": nombre_completo,
+            "fullName": nombre_completo,
+            "psName": ps,
+            "version": "Version 1.000",
+            **licencia,
+        }
+    )
+
+
+def medir(fb):
+    """Las medidas de línea, las de IM Fell: la línea no crece."""
+    fb.setupHorizontalHeader(ascent=ASCENSO, descent=DESCENSO)
+    fb.setupOS2(
+        sTypoAscender=ASCENSO,
+        sTypoDescender=DESCENSO,
+        sTypoLineGap=0,
+        usWinAscent=ASCENSO,
+        usWinDescent=-DESCENSO,
+        fsType=0,
+        fsSelection=0x40,
+    )
+
+
+def imagen(clave):
+    """La imagen como PNG de ALTO_IMAGEN de alto, centrada con aire a los lados, y su ancho en la letra."""
+    im = Image.open(os.path.join(IMAGENES, f"{clave}.png")).convert("RGBA")
+    im = im.crop(im.getbbox())
+    alto = ALTO_IMAGEN - 4
+    im = im.resize((max(1, round(im.width * alto / im.height)), alto), Image.LANCZOS)
+    lienzo = Image.new("RGBA", (im.width + 2 * AIRE_IMAGEN, ALTO_IMAGEN), (0, 0, 0, 0))
+    lienzo.paste(im, (AIRE_IMAGEN, (ALTO_IMAGEN - im.height) // 2))
+    datos = io.BytesIO()
+    lienzo.save(datos, "PNG", optimize=True)
+    return datos.getvalue(), round(lienzo.width * EME / ESTAMPA)
+
+
+def montar_imagenes():
+    """La letra de las imágenes: glifos vacíos con el ancho de cada una y su PNG en la tabla sbix."""
+    nombres = [".notdef"] + CLAVES_IMAGENES
+    # El navegador rechaza una letra sin ningún contorno: el de .notdef, una caja.
+    pluma = TTGlyphPen(None)
+    pluma.moveTo((50, 0))
+    pluma.lineTo((50, 700))
+    pluma.lineTo((450, 700))
+    pluma.lineTo((450, 0))
+    pluma.closePath()
+    glifos = {".notdef": pluma.glyph()}
+    anchos = {".notdef": (EME // 2, 50)}
+    pngs = {}
+    for clave in CLAVES_IMAGENES:
+        pngs[clave], ancho = imagen(clave)
+        glifos[clave] = TTGlyphPen(None).glyph()
+        anchos[clave] = (ancho, 0)
+
+    fb = FontBuilder(EME, isTTF=True)
+    fb.setupGlyphOrder(nombres)
+    fb.setupCharacterMap({PRIMERA_IMAGEN + i: clave for i, clave in enumerate(CLAVES_IMAGENES)})
+    fb.setupGlyf(glifos)
+    fb.setupHorizontalMetrics(anchos)
+    # Sin licencia escrita: la de las imágenes, sin decidir.
+    nombrar(fb, f"{FAMILIA} Imagenes", "ElNotasSimbolos-Imagenes", {})
+    medir(fb)
+    fb.setupPost()
+    estampa = Strike(ppem=ESTAMPA, resolution=72)
+    estampa.glyphs = {
+        clave: GlifoSbix(
+            glyphName=clave,
+            graphicType="png ",
+            imageData=pngs[clave],
+            originOffsetX=0,
+            originOffsetY=-round(BAJADA_IMAGEN * ESTAMPA),
+        )
+        for clave in CLAVES_IMAGENES
+    }
+    sbix = table__s_b_i_x()
+    sbix.strikes = {ESTAMPA: estampa}
+    fb.font["sbix"] = sbix
+    guardar(fb, SALIDA_IMAGENES)
+    return [PRIMERA_IMAGEN + i for i in range(len(CLAVES_IMAGENES))]
+
+
 def main():
     nombres = [".notdef", "uniFE0E"]
     glifos = {".notdef": TTGlyphPen(None).glyph(), "uniFE0E": TTGlyphPen(None).glyph()}
@@ -161,38 +276,21 @@ def main():
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glifos)
     fb.setupHorizontalMetrics(anchos)
-    fb.setupHorizontalHeader(ascent=ASCENSO, descent=DESCENSO)
-    fb.setupNameTable(
+    nombrar(
+        fb,
+        f"{FAMILIA} Regular",
+        "ElNotasSimbolos-Regular",
         {
-            "familyName": FAMILIA,
-            "styleName": "Regular",
-            "uniqueFontIdentifier": f"{FAMILIA} Regular",
-            "fullName": f"{FAMILIA} Regular",
-            "psName": "ElNotasSimbolos-Regular",
-            "version": "Version 1.000",
             "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
             "licenseInfoURL": "https://openfontlicense.org",
-        }
+        },
     )
-    fb.setupOS2(
-        sTypoAscender=ASCENSO,
-        sTypoDescender=DESCENSO,
-        sTypoLineGap=0,
-        usWinAscent=ASCENSO,
-        usWinDescent=-DESCENSO,
-        fsType=0,
-        fsSelection=0x40,
-    )
+    medir(fb)
     fb.setupPost()
-    # Fechas fijas: montar dos veces sin tocar los dibujos da el mismo fichero.
-    fb.font["head"].created = FECHA
-    fb.font["head"].modified = FECHA
-    fb.font.recalcTimestamp = False
-    fb.font.flavor = "woff2"
-    fb.save(SALIDA)
+    guardar(fb, SALIDA)
 
     with open(CODIGOS, "w", encoding="utf-8") as f:
-        f.write(json_como_prettier(sorted(cmap)))
+        f.write(json_como_prettier(sorted([*cmap, *montar_imagenes()])))
 
 
 def json_como_prettier(numeros, ancho=120):

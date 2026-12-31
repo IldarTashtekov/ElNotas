@@ -581,9 +581,10 @@ casilla suelta.
 Una nota con la línea `Disolver  con` (dos espacios en medio).
 
 - **X1.** Con el cursor entre los dos espacios, el **pentagrama** de la barra abre la hoja «Elige un
-  símbolo»: cuatro grupos con su nombre en versalitas («Planetas y metales», «Alquimia», «Zodiaco»,
-  «Mágicos») y en cada uno su rejilla, 12, 12, 12 y 10, dibujados todos con el mismo trazo anguloso.
-  Al pasar el ratón cada uno dice su nombre («Mercurio», «Azufre», «Aries»…).
+  símbolo»: cinco grupos con su nombre en versalitas («Imágenes», «Planetas y metales», «Alquimia»,
+  «Zodiaco», «Mágicos») y en cada uno su rejilla, 10, 12, 12, 12 y 10: las imágenes, en color; los
+  demás, dibujados todos con el mismo trazo anguloso. Al pasar el ratón cada uno dice su nombre
+  («Calavera», «Mercurio», «Azufre», «Aries»…).
 - **X2.** Tocar ☿ cierra la hoja y deja `Disolver ☿ con`, con **el cursor justo detrás** del ☿, y se
   sigue escribiendo ahí sin tocar nada.
 - **X3.** Con `con` seleccionado, elegir 🜍 lo **sustituye**: `Disolver ☿ 🜍`.
@@ -613,6 +614,12 @@ Una nota con la línea `Disolver  con` (dos espacios en medio).
 - **X8.** *(móvil, el usuario)* Con el teclado abierto, el pentagrama abre la hoja sin que el teclado
   la tape, y al elegir, el teclado vuelve con el cursor detrás del símbolo. ♈, ⚕ y 👁 salen con nuestra letra, en tinta, **no como emoji de
   colores**, en la PWA y en la app de Android.
+- **X9.** *(las imágenes)* En la línea, elegir la granada, la seta y el ángel del grupo «Imágenes»:
+  salen **en color**, algo más altas que la letra y centradas con ella, cada una con su ancho (el
+  ángel, ancho), y **la línea no crece**. Igual con la línea ya sin el cursor y, en el título de la
+  nota y en un nodo del lienzo, escritas desde su paleta. Un **retroceso** detrás de una la borra
+  entera, y la flecha la cruza de una vez. *(móvil, el usuario)* En color también en la PWA y en la
+  app de Android.
 
 ## Y. Sitio bajo la última línea *(Fase 13, retoques)*
 

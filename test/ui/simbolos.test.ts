@@ -1,6 +1,6 @@
 /**
- * Los 46 símbolos de la paleta: que estén todos, con su código y su selector
- * de texto, que la letra y su `unicode-range` lleven esos mismos y ninguno más,
+ * Los 56 símbolos de la paleta: que estén todos, con su código y su selector
+ * de texto, que las dos letras y sus `unicode-range` lleven esos mismos y ninguno más,
  * que tengan nombre en los dos idiomas, y cómo se escriben en la línea.
  */
 
@@ -20,22 +20,26 @@ const CON_SELECTOR: ReadonlyArray<number> = [
   0x2695, 0x2697, 0x2721, 0x1f441,
 ]
 
-/** Los códigos que tiene que llevar la letra: los 46 y el selector, ordenados. */
+/** Los códigos que tienen que llevar las dos letras: los 56 y el selector, ordenados. */
 const codigosDeLaLetra = (): ReadonlyArray<number> =>
   [...SIMBOLOS.map((s: Simbolo): number => s.codigo), 0xfe0e].sort((a: number, b: number): number => a - b)
 
-/** Los códigos que cubre el `unicode-range` del `@font-face` de la letra de los símbolos, ordenados. */
+/** Los códigos que cubren los `unicode-range` de los `@font-face` de la familia de los símbolos, ordenados. */
 const codigosDelRango = (css: string): ReadonlyArray<number> => {
   // Cada bloque, cortado en su llave de cierre: si no, el último se llevaría el resto del fichero.
-  const bloque: string | undefined = css
+  const bloques: ReadonlyArray<string> = css
     .split("@font-face")
     .slice(1)
     .map((b: string): string => b.slice(0, b.indexOf("}")))
-    .find((b: string): boolean => /font-family:\s*"ElNotas Simbolos";/.test(b))
-  assert.ok(bloque !== undefined, "no hay @font-face de ElNotas Simbolos")
-  const rango: RegExpMatchArray | null = /unicode-range:([^;]*);/.exec(bloque)
-  assert.ok(rango !== null, "el @font-face de ElNotas Simbolos no lleva unicode-range")
-  return rango[1]!
+    .filter((b: string): boolean => /font-family:\s*"ElNotas Simbolos";/.test(b))
+  assert.equal(bloques.length, 2, "la familia ElNotas Simbolos, en dos @font-face: los trazos y las imágenes")
+  return bloques
+    .map((bloque: string): string => {
+      const rango: RegExpMatchArray | null = /unicode-range:([^;]*);/.exec(bloque)
+      assert.ok(rango !== null, "un @font-face de ElNotas Simbolos no lleva unicode-range")
+      return rango[1]!
+    })
+    .join(",")
     .split(",")
     .flatMap((trozo: string): ReadonlyArray<number> => {
       const [desde, hasta]: ReadonlyArray<string> = trozo.trim().replace(/^U\+/i, "").split("-")
@@ -48,15 +52,16 @@ const codigosDelRango = (css: string): ReadonlyArray<number> => {
 
 /* ── El catálogo ── */
 
-test("son 46, sin claves ni códigos repetidos", (): void => {
-  assert.equal(SIMBOLOS.length, 46)
-  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): string => s.clave)).size, 46)
-  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): number => s.codigo)).size, 46)
+test("son 56, sin claves ni códigos repetidos", (): void => {
+  assert.equal(SIMBOLOS.length, 56)
+  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): string => s.clave)).size, 56)
+  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): number => s.codigo)).size, 56)
 })
 
-test("van por grupos, 12, 12, 12 y 10, en ese orden", (): void => {
+test("van por grupos, 10, 12, 12, 12 y 10, en ese orden", (): void => {
   const grupos: ReadonlyArray<GrupoSimbolos> = SIMBOLOS.map((s: Simbolo): GrupoSimbolos => s.grupo)
   const esperados: ReadonlyArray<GrupoSimbolos> = [
+    ...Array<GrupoSimbolos>(10).fill("imagenes"),
     ...Array<GrupoSimbolos>(12).fill("planetas"),
     ...Array<GrupoSimbolos>(12).fill("alquimia"),
     ...Array<GrupoSimbolos>(12).fill("zodiaco"),
@@ -70,6 +75,17 @@ test("el uroboros, sin código en Unicode, va en la zona de uso privado", (): vo
   assert.equal(uroboros?.codigo, 0xe000)
 })
 
+test("las imágenes van en la zona de uso privado, de E001 a E00A, sin selector", (): void => {
+  const imagenes: ReadonlyArray<Simbolo> = SIMBOLOS.filter((s: Simbolo): boolean => s.grupo === "imagenes")
+  assert.deepEqual(
+    imagenes.map((s: Simbolo): number => s.codigo),
+    Array.from({ length: 10 }, (_: unknown, i: number): number => 0xe001 + i),
+  )
+  for (const s of imagenes) {
+    assert.equal(s.texto, String.fromCodePoint(s.codigo), s.clave)
+  }
+})
+
 test("los que Android pintaría como emoji llevan el selector de texto detrás; los demás, no", (): void => {
   for (const s of SIMBOLOS) {
     const caracter: string = String.fromCodePoint(s.codigo)
@@ -81,13 +97,27 @@ test("los que Android pintaría como emoji llevan el selector de texto detrás; 
 
 /* ── La letra ── */
 
-test("la letra montada lleva exactamente los 46 y el selector", (): void => {
+test("las letras montadas llevan exactamente los 56 y el selector", (): void => {
   const json: string = readFileSync("tools/letra-simbolos/codigos.json", "utf-8")
   const enLaLetra: ReadonlyArray<number> = JSON.parse(json) as ReadonlyArray<number>
   assert.deepEqual(enLaLetra, codigosDeLaLetra())
 })
 
-test("el unicode-range de la letra cubre esos mismos códigos y ninguno más", (): void => {
+test("la letra de las imágenes lleva cada una en su código: desde E001, en el orden de claves de la paleta", (): void => {
+  const montar: string = readFileSync("tools/letra-simbolos/montar.py", "utf-8")
+  const lista: RegExpExecArray | null = /^CLAVES_IMAGENES = \[([^\]]*)\]/m.exec(montar)
+  assert.ok(lista !== null, "montar.py no lleva CLAVES_IMAGENES")
+  const enLaLetra: ReadonlyArray<string> = [...lista[1]!.matchAll(/"([^"]+)"/g)].map(
+    (m: RegExpExecArray): string => m[1]!,
+  )
+  const enLaPaleta: ReadonlyArray<string> = SIMBOLOS.filter((s: Simbolo): boolean => s.grupo === "imagenes").map(
+    (s: Simbolo): string => s.clave,
+  )
+  assert.deepEqual(enLaLetra, enLaPaleta)
+  assert.match(montar, /^PRIMERA_IMAGEN = 0xE001$/m)
+})
+
+test("los unicode-range de las letras cubren esos mismos códigos y ninguno más", (): void => {
   const css: string = readFileSync("src/ui/styles/base.css", "utf-8")
   assert.deepEqual(codigosDelRango(css), codigosDeLaLetra())
 })

@@ -35,7 +35,7 @@ de nota, en un título, en un nodo del lienzo, con su color.
   de la lista de arriba. Sin selector de texto: no son emoji para nadie.
 - **Una letra aparte, `assets/letras/ElNotasImagenes.woff2`**, con la misma familia
   («ElNotas Simbolos») y su propio `@font-face` con `unicode-range: U+E001-E00A` *(Claude)*: la letra
-  de los trazos no cambia, y la de las imágenes, unos 200 KB, sólo se descarga si alguna sale en
+  de los trazos no cambia, y la de las imágenes, unos 330 KB, sólo se descarga si alguna sale en
   pantalla. Las pilas de letras no cambian.
 - **La monta `tools/letra-simbolos/montar.py`**, la misma orden de siempre, desde las PNG de
   `tools/letra-simbolos/imagenes/` (reducidas a 156 px de alto). `codigos.json` lleva los códigos de
