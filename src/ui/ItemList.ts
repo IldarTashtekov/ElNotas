@@ -458,7 +458,7 @@ export const createItemList = ({
         fila.dataset["key"] = itemKey(item.ref)
         fila.tabIndex = 0
         fila.setAttribute("role", "option")
-        /* Una entrada de índice: la viñeta (la flor de una nota, el pez de un
+        /* Una entrada de índice: la viñeta (la flor naranja de una nota, la azul de un
            diagrama), el nombre, los puntos y el tipo. No cambian: la clave lleva dentro si es nota o diagrama. */
         const esDiagrama: boolean = item.ref.kind === "diagram"
         if (esDiagrama) fila.classList.add("diagrama")

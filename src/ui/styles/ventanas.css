@@ -299,7 +299,7 @@ input.titulo {
     outline: 2px solid var(--carmin);
     outline-offset: -2px;
   }
-  /* La viñeta, centrada en la fila (vacía, no tiene línea base): la flor naranja de una nota, el pez de un diagrama. */
+  /* La viñeta, centrada en la fila (vacía, no tiene línea base): la flor naranja de una nota, la azul de un diagrama. */
   & .vineta {
     align-self: center;
     background: url("../../../assets/iconos/vineta-nota.png") center / contain no-repeat;

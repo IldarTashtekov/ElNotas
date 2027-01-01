@@ -174,7 +174,7 @@ Con el General, el calendario y tres o cuatro contextos de ventana:
 Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
 
 - **E0.** La lista es **un índice**: cada fila, sin caja, con una **viñeta** delante (una imagen
-  pequeña: una **flor naranja** si es nota, un **pez** si es diagrama), el nombre, una **línea de puntos** y el tipo («nota», «diagrama») en
+  pequeña: una **flor naranja** si es nota, una **flor azul** si es diagrama), el nombre, una **línea de puntos** y el tipo («nota», «diagrama») en
   cursiva al final; un nombre largo se corta con «…» y el tipo sigue a la vista. Abajo a la
   derecha, en vez de dos «+», **dos pergaminos** de crear: hojas verticales entre dos rodillos, con
   la espiral de cada rodillo a la derecha; el de nota, **escrito con sigilos** tras una inicial
