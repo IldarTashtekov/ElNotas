@@ -581,8 +581,8 @@ casilla suelta.
 Una nota con la línea `Disolver  con` (dos espacios en medio).
 
 - **X1.** Con el cursor entre los dos espacios, el **pentagrama** de la barra abre la hoja «Elige un
-  símbolo»: cinco grupos con su nombre en versalitas («Imágenes», «Planetas y metales», «Alquimia»,
-  «Zodiaco», «Mágicos») y en cada uno su rejilla, 10, 12, 12, 12 y 10: las imágenes, en color; los
+  símbolo»: cinco grupos con su nombre en versalitas («Planetas y metales», «Alquimia», «Zodiaco»,
+  «Mágicos», «Imágenes») y en cada uno su rejilla, 12, 12, 12, 10 y 10: las imágenes, al final y en color; los
   demás, dibujados todos con el mismo trazo anguloso. Al pasar el ratón cada uno dice su nombre
   («Calavera», «Mercurio», «Azufre», «Aries»…).
 - **X2.** Tocar ☿ cierra la hoja y deja `Disolver ☿ con`, con **el cursor justo detrás** del ☿, y se

@@ -23,8 +23,8 @@ de nota, en un título, en un nodo del lienzo, con su color.
 
 ## Lo que se ve
 
-- **En la paleta**, un grupo nuevo, **«Imágenes» / «Images»**, **el primero**, delante de los
-  planetas, con las diez: calavera, granada, flor rosa, flor naranja, fresas y caracol, pez, ángel,
+- **En la paleta**, un grupo nuevo, **«Imágenes» / «Images»**, **el último** (hasta el 2027-01-01, el primero), detrás de los
+  mágicos, con las diez: calavera, granada, flor rosa, flor naranja, fresas y caracol, pez, ángel,
   seta, nabo y mandrágora. Cada botón dice su nombre al pasar el ratón, como los demás.
 - **En el texto**, cada imagen mide 2,5 veces el alto de la letra (al principio, 1,25; el usuario
   las pidió el doble), centrada con ella, y ocupa el ancho que pide su dibujo (el pez es estrecho;

@@ -1,6 +1,6 @@
 /**
- * La hoja de la paleta de los símbolos: por grupos (imágenes, planetas y
- * metales, alquimia, zodiaco, mágicos), una rejilla de botones con su carácter y su
+ * La hoja de la paleta de los símbolos: por grupos (planetas y metales,
+ * alquimia, zodiaco, mágicos, imágenes), una rejilla de botones con su carácter y su
  * nombre para los lectores de pantalla. Tocar uno cierra la hoja y lo entrega;
  * qué símbolos ofrece y dónde se escribe lo decide quien la abre.
  */

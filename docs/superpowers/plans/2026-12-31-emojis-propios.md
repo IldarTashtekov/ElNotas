@@ -20,7 +20,7 @@ tabla `sbix` en U+E001–U+E00A.
 
 - **Códigos y claves, en este orden:** `calavera` E001, `granada` E002, `florRosa` E003,
   `florNaranja` E004, `fresas` E005, `pez` E006, `angel` E007, `seta` E008, `nabo` E009,
-  `mandragora` E00A; grupo `imagenes`, el primero de `SIMBOLOS`.
+  `mandragora` E00A; grupo `imagenes`, el primero de `SIMBOLOS` (desde el 2027-01-01, el último).
 - **Las medidas de la prueba:** estampa de 128 ppem, imagen de 160 px de alto con 10 px de aire a
   cada lado, origen a −0,3 em; el ancho de cada letra, el de su imagen. Ascenso y descenso, los de
   IM Fell, como la otra letra.

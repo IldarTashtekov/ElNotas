@@ -59,24 +59,24 @@ test("son 56, sin claves ni códigos repetidos", (): void => {
   assert.equal(new Set(SIMBOLOS.map((s: Simbolo): number => s.codigo)).size, 56)
 })
 
-test("van por grupos, 10, 12, 12, 12 y 10, en ese orden", (): void => {
+test("van por grupos, 12, 12, 12, 10 y 10, con las imágenes al final", (): void => {
   const grupos: ReadonlyArray<GrupoSimbolos> = SIMBOLOS.map((s: Simbolo): GrupoSimbolos => s.grupo)
   const esperados: ReadonlyArray<GrupoSimbolos> = [
-    ...Array<GrupoSimbolos>(10).fill("imagenes"),
     ...Array<GrupoSimbolos>(12).fill("planetas"),
     ...Array<GrupoSimbolos>(12).fill("alquimia"),
     ...Array<GrupoSimbolos>(12).fill("zodiaco"),
     ...Array<GrupoSimbolos>(10).fill("magicos"),
+    ...Array<GrupoSimbolos>(10).fill("imagenes"),
   ]
   assert.deepEqual(grupos, esperados)
 })
 
 test("la paleta de los nombres lleva los 46 que no son imágenes, en el mismo orden", (): void => {
-  // Las imágenes son las diez primeras (lo fija la prueba de los grupos): los nombres llevan el resto.
+  // Las imágenes son las diez últimas (lo fija la prueba de los grupos): los nombres llevan el resto.
   assert.ok(SIMBOLOS_DE_NOMBRES.every((s: Simbolo): boolean => s.grupo !== "imagenes"))
   assert.deepEqual(
     SIMBOLOS_DE_NOMBRES.map((s: Simbolo): string => s.clave),
-    SIMBOLOS.slice(10).map((s: Simbolo): string => s.clave),
+    SIMBOLOS.slice(0, -10).map((s: Simbolo): string => s.clave),
   )
 })
 

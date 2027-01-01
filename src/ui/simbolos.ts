@@ -1,24 +1,14 @@
 /**
- * Los 56 símbolos del grimorio que se escriben desde la paleta: las imágenes
- * del usuario, en color, y los alquímicos, zodiacales, de los planetas y
- * mágicos, cada uno con su grupo, su punto de código y el texto que se escribe
+ * Los 56 símbolos del grimorio que se escriben desde la paleta: los de los
+ * planetas, alquímicos, zodiacales y mágicos, y las imágenes del usuario, en
+ * color, cada uno con su grupo, su punto de código y el texto que se escribe
  * en la línea. Los dibuja la familia propia «ElNotas Simbolos»; aquí sólo está
  * qué son y cómo se escriben.
  */
 
-export type GrupoSimbolos = "imagenes" | "planetas" | "alquimia" | "zodiaco" | "magicos"
+export type GrupoSimbolos = "planetas" | "alquimia" | "zodiaco" | "magicos" | "imagenes"
 
 export type ClaveSimbolo =
-  | "calavera"
-  | "granada"
-  | "florRosa"
-  | "florNaranja"
-  | "fresas"
-  | "pez"
-  | "angel"
-  | "seta"
-  | "nabo"
-  | "mandragora"
   | "sol"
   | "creciente"
   | "menguante"
@@ -65,6 +55,16 @@ export type ClaveSimbolo =
   | "ojo"
   | "esculapio"
   | "infinito"
+  | "calavera"
+  | "granada"
+  | "florRosa"
+  | "florNaranja"
+  | "fresas"
+  | "pez"
+  | "angel"
+  | "seta"
+  | "nabo"
+  | "mandragora"
 
 export interface Simbolo {
   readonly clave: ClaveSimbolo
@@ -93,17 +93,6 @@ const simbolo = (clave: ClaveSimbolo, grupo: GrupoSimbolos, codigo: number): Sim
 
 /** Los 56, en el orden en que salen en la paleta. */
 export const SIMBOLOS: ReadonlyArray<Simbolo> = [
-  // Las imágenes, sin código en Unicode: en la zona de uso privado, detrás del uroboros, y en color.
-  simbolo("calavera", "imagenes", 0xe001),
-  simbolo("granada", "imagenes", 0xe002),
-  simbolo("florRosa", "imagenes", 0xe003),
-  simbolo("florNaranja", "imagenes", 0xe004),
-  simbolo("fresas", "imagenes", 0xe005),
-  simbolo("pez", "imagenes", 0xe006),
-  simbolo("angel", "imagenes", 0xe007),
-  simbolo("seta", "imagenes", 0xe008),
-  simbolo("nabo", "imagenes", 0xe009),
-  simbolo("mandragora", "imagenes", 0xe00a),
   simbolo("sol", "planetas", 0x2609),
   simbolo("creciente", "planetas", 0x263d),
   simbolo("menguante", "planetas", 0x263e),
@@ -151,6 +140,17 @@ export const SIMBOLOS: ReadonlyArray<Simbolo> = [
   simbolo("ojo", "magicos", 0x1f441),
   simbolo("esculapio", "magicos", 0x2695),
   simbolo("infinito", "magicos", 0x221e),
+  // Las imágenes, al final: sin código en Unicode, en la zona de uso privado, detrás del uroboros, y en color.
+  simbolo("calavera", "imagenes", 0xe001),
+  simbolo("granada", "imagenes", 0xe002),
+  simbolo("florRosa", "imagenes", 0xe003),
+  simbolo("florNaranja", "imagenes", 0xe004),
+  simbolo("fresas", "imagenes", 0xe005),
+  simbolo("pez", "imagenes", 0xe006),
+  simbolo("angel", "imagenes", 0xe007),
+  simbolo("seta", "imagenes", 0xe008),
+  simbolo("nabo", "imagenes", 0xe009),
+  simbolo("mandragora", "imagenes", 0xe00a),
 ]
 
 /** Los de la paleta de los nombres (de una nota, un diagrama o un contexto): todos menos las imágenes. */
