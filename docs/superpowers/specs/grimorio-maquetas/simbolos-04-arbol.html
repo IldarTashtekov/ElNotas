@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El árbol de la vida, como símbolo</title>
+<style>
+  @font-face { font-family: "IM Fell English"; src: url("../../../../assets/letras/IMFellEnglish-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "IM Fell English SC"; src: url("../../../../assets/letras/IMFellEnglishSC-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "ElNotas Simbolos"; src: url("../../../../assets/letras/ElNotasSimbolos.woff2") format("woff2"); }
+  :root { --papel: #ecdcb4; --tinta: #2b1d0e; --tinta-suave: #5e4126; --carmin: #b0182a; --filete: #cdb07a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 19px/1.5 "IM Fell English", "ElNotas Simbolos", serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+  h1, h2 { font-family: "IM Fell English SC", serif; font-weight: normal; margin: 1.6rem 0 0.4rem; }
+  h1::first-letter, h2::first-letter { color: var(--carmin); }
+  p.nota { color: var(--tinta-suave); font-style: italic; margin: 0.2rem 0 1rem; max-width: 70ch; }
+  .sim { font-family: "ElNotas Simbolos"; }
+
+  /* Como un glifo de la letra: del alto de la letra, en la línea y del color del texto. */
+  svg.s { width: 1em; height: 1em; vertical-align: -0.14em; overflow: visible; }
+  svg.s * { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: butt; }
+  svg.s .fino { stroke-width: 0.7; }
+  svg.s .r { fill: currentColor; stroke: none; }
+  svg.s .h { fill: var(--papel); stroke-width: 0.8; }
+
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .ficha { border: 1px solid var(--filete); padding: 0.8rem; }
+  .ficha .t { font-family: "IM Fell English SC", serif; font-size: 1.05rem; }
+  .ficha .d { color: var(--tinta-suave); font-size: 0.9rem; font-style: italic; min-height: 3.2em; margin: 0 0 0.4rem; }
+  .ficha .g { display: flex; align-items: flex-end; gap: 1rem; }
+  .ficha .g .xl { font-size: 7rem; line-height: 1; }
+  .ficha .g .m { font-size: 2.6rem; line-height: 1; }
+  .ficha .g .x { font-size: 1.5rem; line-height: 1; }
+  .ficha .linea { border-top: 1px solid var(--filete); margin-top: 0.6rem; padding-top: 0.4rem; }
+
+  .movil { width: 360px; max-width: 100%; border: 1px solid var(--tinta); margin: 0.5rem 0; padding: 0.6rem 0.8rem 0.9rem; }
+  .movil .grupo { font-family: "IM Fell English SC", serif; color: var(--tinta-suave); font-size: 0.95rem; margin: 0.5rem 0 0.2rem; }
+  .movil .fila { display: flex; flex-wrap: wrap; }
+  .movil .fila span { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; font-size: 1.5rem; }
+  .movil .fila span.nuevo { outline: 1px solid var(--carmin); outline-offset: -3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>El árbol de la vida, entre los mágicos</h1>
+  <p class="nota">El árbol de la cábala, el mismo del pergamino de «Nuevo diagrama», como un símbolo más de la letra: sin
+    color, del tamaño de una letra y al final de los mágicos, detrás del ∞. Tres maneras: en grande, al doble, en la paleta
+    y escrito en una línea.</p>
+
+  <h2>1 · Tres maneras</h2>
+  <div class="rejilla" id="variantes"></div>
+
+  <h2>2 · En la paleta</h2>
+  <p class="nota">Los mágicos, con el árbol al final (en rojo, sólo para señalarlo), y las imágenes ya detrás.</p>
+  <div id="paletas" class="rejilla"></div>
+</main>
+<script>
+const NS = "http://www.w3.org/2000/svg"
+// Las sefirot: columna (0 izquierda, 1 centro, 2 derecha) y fila, como en el pergamino.
+const SEFIROT = { K: [1, 0], Ch: [2, 1], B: [0, 1], Che: [2, 3], G: [0, 3], T: [1, 4], N: [2, 6], H: [0, 6], Y: [1, 7], M: [1, 9] }
+const SENDEROS = [["K","Ch"],["K","B"],["K","T"],["Ch","B"],["Ch","T"],["Ch","Che"],["B","T"],["B","G"],["Che","G"],["Che","T"],["Che","N"],["G","T"],["G","H"],["T","N"],["T","H"],["T","Y"],["N","H"],["N","Y"],["N","M"],["H","Y"],["H","M"],["Y","M"]]
+// Sólo los pilares y los travesaños: sin diagonales.
+const RECTOS = SENDEROS.filter(([a, b]) => SEFIROT[a][0] === SEFIROT[b][0] || SEFIROT[a][1] === SEFIROT[b][1])
+const pos = (k) => [6.5 + SEFIROT[k][0] * 5.5, 2 + SEFIROT[k][1] * 2.22]
+
+const VARIANTES = [
+  { clave: "A", nombre: "Grabado", desc: "Los veintidós senderos finos y las diez sefirot huecas, como en un libro de cábala.",
+    senderos: SENDEROS, clase: "fino", r: 1.55, sefira: "h" },
+  { clave: "B", nombre: "Tinta", desc: "Los veintidós senderos finos y las sefirot rellenas de tinta: se lee mejor pequeño.",
+    senderos: SENDEROS, clase: "fino", r: 1.6, sefira: "r" },
+  { clave: "C", nombre: "Recio", desc: "Sin diagonales: los tres pilares y los travesaños, con el trazo de los demás símbolos, y las sefirot rellenas.",
+    senderos: RECTOS, clase: "", r: 1.7, sefira: "r" },
+]
+
+function arbol(v) {
+  const s = document.createElementNS(NS, "svg")
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "s"); s.setAttribute("aria-hidden", "true")
+  for (const [a, b] of v.senderos) {
+    const [x1, y1] = pos(a), [x2, y2] = pos(b)
+    const l = document.createElementNS(NS, "line")
+    Object.entries({ x1, y1, x2, y2, class: v.clase }).forEach(([k, val]) => l.setAttribute(k, val))
+    s.append(l)
+  }
+  for (const k of Object.keys(SEFIROT)) {
+    const [cx, cy] = pos(k)
+    const c = document.createElementNS(NS, "circle")
+    Object.entries({ cx, cy, r: v.r, class: v.sefira }).forEach(([key, val]) => c.setAttribute(key, val))
+    s.append(c)
+  }
+  return s
+}
+
+const rejilla = document.getElementById("variantes")
+for (const v of VARIANTES) {
+  const f = document.createElement("div")
+  f.className = "ficha"
+  f.innerHTML = `<div class="t">${v.clave} · ${v.nombre}</div><p class="d">${v.desc}</p>`
+  const g = document.createElement("div"); g.className = "g"
+  for (const t of ["xl", "m", "x"]) { const sp = document.createElement("span"); sp.className = t; sp.append(arbol(v)); g.append(sp) }
+  const linea = document.createElement("div"); linea.className = "linea"
+  linea.append("Bajo el ", arbol(v), " se ordenan las diez esferas ⛤ y ∞.")
+  f.append(g, linea)
+  rejilla.append(f)
+}
+
+const MAGICOS = ["⛤", "⬠", "✡︎", "☥", "☩", "⚸", "", "\u{1F441}︎", "⚕︎", "∞"]
+const paletas = document.getElementById("paletas")
+for (const v of VARIANTES) {
+  const m = document.createElement("div"); m.className = "movil"
+  m.innerHTML = `<div class="t" style="font-family:'IM Fell English SC'">${v.clave} · ${v.nombre}</div><div class="grupo">Mágicos</div>`
+  const fila = document.createElement("div"); fila.className = "fila"
+  for (const c of MAGICOS) { const sp = document.createElement("span"); sp.className = "sim"; sp.textContent = c; fila.append(sp) }
+  const nuevo = document.createElement("span"); nuevo.className = "nuevo"; nuevo.append(arbol(v)); fila.append(nuevo)
+  m.append(fila)
+  const g2 = document.createElement("div"); g2.className = "grupo"; g2.textContent = "Imágenes"; m.append(g2)
+  paletas.append(m)
+}
+</script>
+</body>
+</html>
