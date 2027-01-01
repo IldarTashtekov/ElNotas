@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bastos de grabado</title>
+<link rel="stylesheet" href="../../../../assets/letras/letras.css">
+<style>
+  :root {
+    --papel: #ecdcb4; --tinta: #2b1d0e; --negro: #140c05; --madera: #d39a4e; --madera-oscura: #4a2a10;
+    --filete: #8c6a3c; --cuero: #3b2416; --mesa: #1c130c; --carmin: #b0182a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mesa); color: #e9dcc0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 64px; }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 4px; border-top: 1px solid #4a3522; padding-top: 20px; }
+  .sub { color: #b9a582; max-width: 75ch; margin: 0 0 14px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
+  .rotulo { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .desc { color: #b9a582; font-size: 14px; margin: 0 0 8px; min-height: 64px; }
+  .caja { background: var(--papel); color: var(--tinta); padding: 14px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; justify-content: center; }
+  .grande svg { width: 150px; height: 150px; }
+  .media svg { width: 62px; height: 62px; }
+  .real svg { width: 31px; height: 31px; }
+  .barra { background: var(--papel); border-top: 1px solid var(--filete); display: flex; align-items: center; gap: 14px; padding: 6px 12px; color: var(--tinta); font-size: 21.6px; }
+  .barra .sim { width: 1.2em; text-align: center; }
+  .barra .salir { margin-left: auto; display: grid; }
+  .barra .salir svg { width: 1.45em; height: 1.45em; }
+  .cinta { width: 34px; height: 96px; background: #1f4a3a; clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+  .cinta svg { width: 16px; height: 16px; }
+  .contexto { display: flex; gap: 18px; align-items: flex-end; }
+  .movil { width: 375px; max-width: 100%; }
+  svg .madera { fill: var(--madera); stroke: var(--madera-oscura); stroke-width: 2.5; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Los bastos, como un grabado</h1>
+  <p class="sub">La misma aspa de dos bastos de madera lisa, con el rayado de los grabados en madera de los siglos XV
+    y XVI, como la imagen del artesano: líneas negras paralelas que hacen de sombra. Cada una, en grande, al doble
+    y a su tamaño real (31 px, el de los bastos de salir); abajo, en la barra de una nota y en la punta de una cinta.</p>
+
+  <h2>1 · Seis maneras</h2>
+  <div class="rejilla" id="variantes"></div>
+
+  <h2>2 · En su sitio, a tamaño real</h2>
+  <p class="sub">La barra de la nota, a 375 px, con los bastos a la derecha; y la punta de una cinta, donde miden
+    16 px y van del color del papel. A ese tamaño el rayado apenas se distingue: en la cinta, quizá mejor lisos.</p>
+  <div id="contextos"></div>
+</main>
+<script>
+const NS = "http://www.w3.org/2000/svg"
+let n = 0
+const el = (tag, attrs = {}, ...hijos) => {
+  const e = document.createElementNS(NS, tag)
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v)
+  e.append(...hijos)
+  return e
+}
+const VARA = "M46.8 6 L53.2 3 L54.4 94 L45.6 97 Z"
+const MUNONES = [[22, -1], [46, 1], [70, -1]].map(([y, lado]) => {
+  const x = 50 + lado * 3.4
+  return `M${x} ${y} L${x + lado * 8} ${y - 6} L${x + lado * 10} ${y - 3} L${x} ${y + 4} Z`
+})
+// La mitad en sombra de la vara: la de la derecha (la luz viene de la izquierda).
+const SOMBRA_VARA = "M50 4.6 L53.2 3 L54.4 94 L50 95.6 Z"
+
+/** Un basto: la vara y los muñones, con su relleno y contorno, y encima lo que pida la variante. */
+function basto(giro, v, defs) {
+  const g = el("g", { transform: `rotate(${giro} 50 50)` })
+  const formas = [VARA, ...MUNONES]
+  for (const d of formas) g.append(el("path", { d, fill: v.relleno, stroke: "none" }))
+  if (v.rayado) {
+    const id = `r${n++}`
+    // Rayas en el espacio del basto: perpendiculares a la vara si `cruzadas`, horizontales en pantalla si no.
+    const pat = el("pattern", { id, patternUnits: "userSpaceOnUse", width: 100, height: v.paso,
+      patternTransform: v.horizontal ? `rotate(${-giro} 50 50)` : "" },
+      el("rect", { width: 100, height: v.grosor, fill: v.tinta }))
+    const clip = el("clipPath", { id: `c${id}` })
+    const zona = v.soloSombra ? [SOMBRA_VARA, ...MUNONES.filter((_, i) => i === 1)] : formas
+    for (const d of zona) clip.append(el("path", { d }))
+    defs.append(pat, clip)
+    g.append(el("rect", { x: 0, y: 0, width: 100, height: 100, fill: `url(#${id})`, "clip-path": `url(#c${id})` }))
+  }
+  for (const d of formas) g.append(el("path", { d, fill: "none", stroke: v.contorno, "stroke-width": v.trazo, "stroke-linejoin": "round" }))
+  return g
+}
+
+function bastos(v) {
+  const defs = el("defs")
+  const s = el("svg", { viewBox: "0 0 100 100", "aria-hidden": "true" }, defs)
+  s.append(basto(-45, v, defs), basto(45, v, defs))
+  return s
+}
+
+const VARIANTES = [
+  { clave: "A", nombre: "Como ahora", desc: "La madera lisa con su contorno marrón, sin rayado: la de referencia.",
+    relleno: "var(--madera)", contorno: "var(--madera-oscura)", trazo: 2.5 },
+  { clave: "B", nombre: "Rayado horizontal", desc: "Rayas negras horizontales sobre toda la madera, como pediste, y el contorno en negro. Las rayas no siguen la vara: dan aire de estampa.",
+    relleno: "var(--madera)", contorno: "var(--negro)", trazo: 3, rayado: true, horizontal: true, paso: 6, grosor: 1.8, tinta: "var(--negro)" },
+  { clave: "C", nombre: "Sombra de grabado", desc: "Rayas negras sólo en la mitad en sombra de cada vara, cruzándola, como se modela en la xilografía; la mitad con luz, lisa.",
+    relleno: "var(--madera)", contorno: "var(--negro)", trazo: 3, rayado: true, soloSombra: true, paso: 5.5, grosor: 2, tinta: "var(--negro)" },
+  { clave: "D", nombre: "Xilografía en blanco y negro", desc: "Como la imagen del artesano: sin color, el papel por relleno, contorno grueso y la sombra rayada.",
+    relleno: "var(--papel)", contorno: "var(--negro)", trazo: 3.6, rayado: true, soloSombra: true, paso: 5.5, grosor: 2.2, tinta: "var(--negro)" },
+  { clave: "E", nombre: "Contorno marrón, sombra negra", desc: "La C con el contorno marrón de ahora: la sombra rayada en negro, el borde como siempre.",
+    relleno: "var(--madera)", contorno: "var(--madera-oscura)", trazo: 2.5, rayado: true, soloSombra: true, paso: 5.5, grosor: 2, tinta: "var(--negro)" },
+  { clave: "F", nombre: "Todo en marrón", desc: "La E con también la sombra en el marrón del contorno: más suave, todo de la misma tinta.",
+    relleno: "var(--madera)", contorno: "var(--madera-oscura)", trazo: 2.5, rayado: true, soloSombra: true, paso: 5.5, grosor: 2, tinta: "var(--madera-oscura)" },
+]
+
+const rejilla = document.getElementById("variantes")
+for (const v of VARIANTES) {
+  const d = document.createElement("div")
+  d.innerHTML = `<div class="rotulo">${v.clave} · ${v.nombre}</div><p class="desc">${v.desc}</p>`
+  const caja = document.createElement("div")
+  caja.className = "caja"
+  for (const t of ["grande", "media", "real"]) {
+    const s = document.createElement("span")
+    s.className = t
+    s.append(bastos(v))
+    caja.append(s)
+  }
+  d.append(caja)
+  rejilla.append(d)
+}
+
+const contextos = document.getElementById("contextos")
+for (const v of VARIANTES) {
+  const f = document.createElement("div")
+  f.innerHTML = `<div class="rotulo" style="margin-top:14px">${v.clave} · ${v.nombre}</div>`
+  const fila = document.createElement("div")
+  fila.className = "contexto"
+  const barra = document.createElement("div")
+  barra.className = "barra movil"
+  barra.innerHTML = `<span class="sim">☐</span><span class="sim">↳</span><span class="sim">⚯</span><span class="sim">☆</span><span class="sim">Ⅲ</span>`
+  const salir = document.createElement("span")
+  salir.className = "salir"
+  salir.append(bastos(v))
+  barra.append(salir)
+  const cinta = document.createElement("div")
+  cinta.className = "cinta"
+  cinta.append(bastos({ ...v, relleno: "var(--papel)", contorno: v.rayado ? "var(--papel)" : "none", tinta: "#1f4a3a", trazo: 0.01 }))
+  fila.append(barra, cinta)
+  f.append(fila)
+  contextos.append(f)
+}
+</script>
+</body>
+</html>
