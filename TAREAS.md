@@ -152,8 +152,9 @@ después el escritorio (Fase 14) y al final el manual (Fase 15). **Sin plantear.
       `docs/superpowers/specs/2026-12-29-marcadores-design.md` y plan en
       `docs/superpowers/plans/2026-12-29-marcadores.md`. **Se cierra cuando** la tarea 1 está
       comiteada en `fase-13` y el usuario lo ha visto en el móvil.
-- [ ] **Los iconos y las viñetas con imagen**, *pedidos por el usuario el 2026-12-31*: la cruz, los
-      bastos de salir, la manícula, la calavera y las viñetas de las filas, con sus imágenes; diseño en
+- [ ] **Los iconos y las viñetas con imagen**, *pedidos por el usuario el 2026-12-31*: la cruz, la
+      manícula, la calavera y las viñetas de las filas, con sus imágenes (los bastos de salir lo
+      fueron, y el 2027-01-01 volvieron a los dibujados); diseño en
       `docs/superpowers/specs/2026-12-31-iconos-imagen-design.md` y plan en
       `docs/superpowers/plans/2026-12-31-iconos-imagen.md`. **Se cierra cuando** la tarea 1 está
       comiteada en `fase-13` y el usuario lo ha visto en el móvil.

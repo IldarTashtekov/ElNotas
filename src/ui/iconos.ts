@@ -1,8 +1,8 @@
 /**
- * Los iconos de la app. Dibujados aquí, en SVG: los bastos de la punta de las cintas, el engranaje,
+ * Los iconos de la app. Dibujados aquí, en SVG: los bastos de cerrar y de salir, el engranaje,
  * el arco de la cinta del calendario, los pergaminos (los de crear, con sigilos y con el árbol de la vida, y el de plegar), el ojo, el ojo turco,
  * la casilla puesta, los romanos de «Ordenar», el pentagrama de los símbolos y lo del almanaque. Con las
- * imágenes que trajo el usuario (`assets/iconos/`): los bastos de salir, la cruz de añadir, la manícula, la calavera
+ * imágenes que trajo el usuario (`assets/iconos/`): la cruz de añadir, la manícula, la calavera
  * y la rueda del calendario.
  * Ninguno es un carácter, porque Android pinta muchos como emojis de colores.
  * Cada uno es un elemento nuevo, oculto a los lectores de pantalla (el nombre lo
@@ -49,9 +49,6 @@ const basto = (giro: number): SVGGElement => {
   return g
 }
 
-/** Cerrar, en la punta de las cintas: dos bastos en aspa, de madera lisa, que la hoja tiñe del color del papel. */
-export const bastosCinta = (): SVGSVGElement => lienzo("bastos-cinta", "0 0 100 100", basto(-45), basto(45))
-
 /** Un icono que es una imagen traída por el usuario: un `span` vacío; la imagen la pone la hoja, de fondo o de máscara. */
 const imagen = (nombre: string): HTMLSpanElement => {
   const el: HTMLSpanElement = elemento("span")
@@ -60,8 +57,8 @@ const imagen = (nombre: string): HTMLSpanElement => {
   return el
 }
 
-/** Cerrar: los bastos en aspa, con brotes. */
-export const bastos = (): HTMLSpanElement => imagen("bastos")
+/** Cerrar: dos bastos en aspa, de madera lisa; en la punta de las cintas, la hoja los tiñe del color del papel. */
+export const bastos = (): SVGSVGElement => lienzo("bastos", "0 0 100 100", basto(-45), basto(45))
 
 /** Añadir: la cruz trebolada, en el verde de añadir. */
 export const cruzTrebolada = (): HTMLSpanElement => imagen("cruz")

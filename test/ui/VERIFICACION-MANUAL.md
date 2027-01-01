@@ -185,8 +185,8 @@ Con dos o tres notas en Compra (el **pergamino grande** de abajo, varias veces):
 - **E0c.** Los iconos con las **imágenes del usuario**: la viñeta de E0, de algo más que la altura
   de la letra (1,7 em), centrada en la fila, que crece un poco, como en la maqueta B, sin descolocarse; la **cruz de añadir**, en
   **verde**, y desvaída con el carril apagado (durante la selección, E7); los **bastos de salir** de
-  la nota, el diagrama, el calendario y ⚙, la imagen de la madera con brotes, mientras los de la
-  **punta de la cinta** siguen siendo el dibujo liso del color del papel; la **manícula** de «Abrir»
+  la nota, el diagrama, el calendario y ⚙, **dibujados**, de madera lisa con su contorno (no una
+  imagen), y los de la **punta de la cinta**, el mismo dibujo del color del papel; la **manícula** de «Abrir»
   en la burbuja de un enlace y la del asa de la nota (U1), **hacia la derecha**, y la de «Volver al
   día» y la del asa de la fila (L1), **hacia la izquierda**; la **calavera** en «Borrar todo» de ⚙, algo mayor que la letra y centrada con el texto; junto a ⚙,
   la **rueda del calendario** (la imagen redonda con el sol), casi el doble que el engranaje, mientras la

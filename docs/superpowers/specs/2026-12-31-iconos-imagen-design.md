@@ -87,3 +87,9 @@ resolverla antes de juntar la rama con `main`, que es publicar.
 
 - Retocar los bastos: lo hará el usuario a mano.
 - El ángel, la seta, el nabo y la mandrágora. Los demás iconos (engranaje, arco, ojo, pergaminos…).
+
+## Después
+
+El 2027-01-01, el usuario prefirió los bastos dibujados de antes: los de salir vuelven a ser el
+dibujo SVG de madera lisa (el mismo de la punta de las cintas, que la hoja tiñe del color del
+papel), y `bastos.png` sale del repo.

@@ -83,7 +83,7 @@
     /* El azul de siempre de los enlaces. */
     --enlace: #0000ee;
     --verde: #2f6b3a;
-    /* La madera, con su contorno: el fondo de alrededor del papel. */
+    /* La madera, con su contorno: el fondo de alrededor del papel y los bastos. */
     --madera: #d39a4e;
     --madera-oscura: #4a2a10;
     /* Las cintas de las ventanas: el General granate, el calendario lapislázuli,
@@ -214,16 +214,18 @@
     height: 1.45em;
     width: 1.45em;
   }
+  .dibujo-bastos .madera {
+    fill: var(--madera);
+    stroke: var(--madera-oscura);
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
   /* Los iconos que son imágenes del usuario: la imagen, de fondo, entera y centrada en su caja. */
-  .dibujo-bastos,
   .dibujo-manicula,
   .dibujo-calavera,
   .dibujo-calendario {
     background: center / contain no-repeat;
     display: inline-block;
-  }
-  .dibujo-bastos {
-    background-image: url("../../../assets/iconos/bastos.png");
   }
   /* La rueda del calendario, bastante mayor que los demás iconos: su dibujo es menudo. */
   .dibujo-calendario {
