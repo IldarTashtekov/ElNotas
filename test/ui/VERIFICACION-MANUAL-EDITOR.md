@@ -582,8 +582,9 @@ Una nota con la línea `Disolver  con` (dos espacios en medio).
 
 - **X1.** Con el cursor entre los dos espacios, el **pentagrama** de la barra abre la hoja «Elige un
   símbolo»: cinco grupos con su nombre en versalitas («Planetas y metales», «Alquimia», «Zodiaco»,
-  «Mágicos», «Imágenes») y en cada uno su rejilla, 12, 12, 12, 10 y 10: las imágenes, al final y en color; los
-  demás, dibujados todos con el mismo trazo anguloso. Al pasar el ratón cada uno dice su nombre
+  «Mágicos», «Imágenes») y en cada uno su rejilla, 12, 12, 12, 11 y 10 (el último de los mágicos, el árbol de la vida): las imágenes, al final y en color; los
+  demás, dibujados todos con el mismo trazo anguloso (el árbol, diez discos con los senderos finos, entero y
+  sin cuadradito, también en la línea al elegirlo). Al pasar el ratón cada uno dice su nombre
   («Calavera», «Mercurio», «Azufre», «Aries»…).
 - **X2.** Tocar ☿ cierra la hoja y deja `Disolver ☿ con`, con **el cursor justo detrás** del ☿, y se
   sigue escribiendo ahí sin tocar nada.
@@ -610,7 +611,7 @@ Una nota con la línea `Disolver  con` (dos espacios en medio).
   vez, sin pararse en medio, y un **retroceso** detrás lo borra entero; no queda nada suelto
   (con `?depurar`, la línea guardada no lleva un `\uFE0E` solo).
 - **X7.** Copiar la línea con ☿ y ♈ y pegarla dentro de otra nota: salen iguales. Pegada en otra app
-  del sistema, ☿ y ♈ son los caracteres de siempre; el **uroboros**, un cuadradito (aceptado).
+  del sistema, ☿ y ♈ son los caracteres de siempre; el **uroboros** y el **árbol de la vida**, un cuadradito (aceptado).
 - **X8.** *(móvil, el usuario)* Con el teclado abierto, el pentagrama abre la hoja sin que el teclado
   la tape, y al elegir, el teclado vuelve con el cursor detrás del símbolo. ♈, ⚕ y 👁 salen con nuestra letra, en tinta, **no como emoji de
   colores**, en la PWA y en la app de Android.

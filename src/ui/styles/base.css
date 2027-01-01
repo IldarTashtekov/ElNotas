@@ -40,7 +40,7 @@
   font-weight: 400;
   src: url("../../../assets/letras/ElNotasSimbolos.woff2") format("woff2");
   unicode-range:
-    U+221E, U+2609, U+2625, U+2629, U+263D-2653, U+2695, U+2697, U+26B8, U+26E4, U+2721, U+2B20, U+E000, U+FE0E,
+    U+221E, U+2609, U+2625, U+2629, U+263D-2653, U+2695, U+2697, U+26B8, U+26E4, U+2721, U+2B20, U+E000, U+E00B, U+FE0E,
     U+1F441, U+1F701-1F704, U+1F70D, U+1F70F, U+1F714, U+1F71A, U+1F71B, U+1F71E, U+1F74A;
 }
 /* La misma familia, para las imágenes de la paleta: letras de color, como los emojis. Otro fichero, que

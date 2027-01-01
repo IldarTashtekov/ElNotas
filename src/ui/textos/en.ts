@@ -329,6 +329,7 @@ export const en: Textos = {
       ojo: "Eye",
       esculapio: "Rod of Asclepius",
       infinito: "Infinity",
+      arbolVida: "Tree of life",
     },
   },
 }

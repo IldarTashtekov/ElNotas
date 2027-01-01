@@ -1,5 +1,5 @@
 /**
- * Los 56 símbolos del grimorio que se escriben desde la paleta: los de los
+ * Los 57 símbolos del grimorio que se escriben desde la paleta: los de los
  * planetas, alquímicos, zodiacales y mágicos, y las imágenes del usuario, en
  * color, cada uno con su grupo, su punto de código y el texto que se escribe
  * en la línea. Los dibuja la familia propia «ElNotas Simbolos»; aquí sólo está
@@ -55,6 +55,7 @@ export type ClaveSimbolo =
   | "ojo"
   | "esculapio"
   | "infinito"
+  | "arbolVida"
   | "calavera"
   | "granada"
   | "florRosa"
@@ -91,7 +92,7 @@ const simbolo = (clave: ClaveSimbolo, grupo: GrupoSimbolos, codigo: number): Sim
   texto: String.fromCodePoint(codigo) + (COMO_EMOJI.has(codigo) ? SELECTOR_DE_TEXTO : ""),
 })
 
-/** Los 56, en el orden en que salen en la paleta. */
+/** Los 57, en el orden en que salen en la paleta. */
 export const SIMBOLOS: ReadonlyArray<Simbolo> = [
   simbolo("sol", "planetas", 0x2609),
   simbolo("creciente", "planetas", 0x263d),
@@ -140,6 +141,8 @@ export const SIMBOLOS: ReadonlyArray<Simbolo> = [
   simbolo("ojo", "magicos", 0x1f441),
   simbolo("esculapio", "magicos", 0x2695),
   simbolo("infinito", "magicos", 0x221e),
+  // Tampoco tiene código: detrás de las imágenes, en la letra de los trazos.
+  simbolo("arbolVida", "magicos", 0xe00b),
   // Las imágenes, al final: sin código en Unicode, en la zona de uso privado, detrás del uroboros, y en color.
   simbolo("calavera", "imagenes", 0xe001),
   simbolo("granada", "imagenes", 0xe002),

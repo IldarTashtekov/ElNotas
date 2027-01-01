@@ -323,6 +323,7 @@ export const es: Textos = {
       ojo: "Ojo",
       esculapio: "Vara de Esculapio",
       infinito: "Infinito",
+      arbolVida: "Árbol de la vida",
     },
   },
 }

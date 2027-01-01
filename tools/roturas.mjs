@@ -2686,7 +2686,7 @@ export const ROTURAS = [
     buscar: '  simbolo("vitriolo", "alquimia", 0x1f71e),\n',
     poner: "",
     caza: "pruebas",
-    prueba: "son 56, sin claves ni códigos repetidos",
+    prueba: "son 57, sin claves ni códigos repetidos",
   },
   {
     nombre: "símbolos: la paleta de los nombres lleva también las imágenes",
@@ -2694,7 +2694,7 @@ export const ROTURAS = [
     buscar: '(s: Simbolo): boolean => s.grupo !== "imagenes",',
     poner: "(s: Simbolo): boolean => s.grupo !== undefined,",
     caza: "pruebas",
-    prueba: "la paleta de los nombres lleva los 46 que no son imágenes, en el mismo orden",
+    prueba: "la paleta de los nombres lleva los 47 que no son imágenes, en el mismo orden",
   },
   {
     nombre: "símbolos: uno de los que Android pinta como emoji, sin su selector de texto",
@@ -2720,7 +2720,7 @@ export const ROTURAS = [
     poner: "\n",
     caza: "pruebas",
     pruebasEn: "test/ui/simbolos.test.ts",
-    prueba: "las letras montadas llevan exactamente los 56 y el selector",
+    prueba: "las letras montadas llevan exactamente los 57 y el selector",
   },
   {
     nombre: "símbolos: una imagen, fuera de su sitio en la zona de uso privado",
@@ -2729,6 +2729,23 @@ export const ROTURAS = [
     poner: 'simbolo("seta", "imagenes", 0xe00b)',
     caza: "pruebas",
     prueba: "las imágenes van en la zona de uso privado, de E001 a E00A, sin selector",
+  },
+  {
+    nombre: "símbolos: el árbol de la vida, fuera de su código",
+    fichero: "src/ui/simbolos.ts",
+    buscar: 'simbolo("arbolVida", "magicos", 0xe00b)',
+    poner: 'simbolo("arbolVida", "magicos", 0xe00c)',
+    caza: "pruebas",
+    prueba: "el uroboros y el árbol de la vida, sin código en Unicode, van en la zona de uso privado",
+  },
+  {
+    nombre: "símbolos: el árbol de la vida, pedido a la letra de las imágenes",
+    fichero: "src/ui/styles/base.css",
+    buscar: "unicode-range: U+E001-E00A;",
+    poner: "unicode-range: U+E001-E00B;",
+    caza: "pruebas",
+    pruebasEn: "test/ui/simbolos.test.ts",
+    prueba: "la letra de las imágenes cubre sólo las imágenes; el árbol de la vida va en la de los trazos",
   },
   {
     nombre: "símbolos: la letra monta dos imágenes en el código de la otra",

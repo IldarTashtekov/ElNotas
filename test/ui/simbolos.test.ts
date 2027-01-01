@@ -1,5 +1,5 @@
 /**
- * Los 56 símbolos de la paleta: que estén todos, con su código y su selector
+ * Los 57 símbolos de la paleta: que estén todos, con su código y su selector
  * de texto, que las dos letras y sus `unicode-range` lleven esos mismos y ninguno más,
  * que tengan nombre en los dos idiomas, que en los nombres no salgan las imágenes, y cómo se
  * escriben en la línea.
@@ -21,7 +21,7 @@ const CON_SELECTOR: ReadonlyArray<number> = [
   0x2695, 0x2697, 0x2721, 0x1f441,
 ]
 
-/** Los códigos que tienen que llevar las dos letras: los 56 y el selector, ordenados. */
+/** Los códigos que tienen que llevar las dos letras: los 57 y el selector, ordenados. */
 const codigosDeLaLetra = (): ReadonlyArray<number> =>
   [...SIMBOLOS.map((s: Simbolo): number => s.codigo), 0xfe0e].sort((a: number, b: number): number => a - b)
 
@@ -53,25 +53,25 @@ const codigosDelRango = (css: string): ReadonlyArray<number> => {
 
 /* ── El catálogo ── */
 
-test("son 56, sin claves ni códigos repetidos", (): void => {
-  assert.equal(SIMBOLOS.length, 56)
-  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): string => s.clave)).size, 56)
-  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): number => s.codigo)).size, 56)
+test("son 57, sin claves ni códigos repetidos", (): void => {
+  assert.equal(SIMBOLOS.length, 57)
+  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): string => s.clave)).size, 57)
+  assert.equal(new Set(SIMBOLOS.map((s: Simbolo): number => s.codigo)).size, 57)
 })
 
-test("van por grupos, 12, 12, 12, 10 y 10, con las imágenes al final", (): void => {
+test("van por grupos, 12, 12, 12, 11 y 10, con las imágenes al final", (): void => {
   const grupos: ReadonlyArray<GrupoSimbolos> = SIMBOLOS.map((s: Simbolo): GrupoSimbolos => s.grupo)
   const esperados: ReadonlyArray<GrupoSimbolos> = [
     ...Array<GrupoSimbolos>(12).fill("planetas"),
     ...Array<GrupoSimbolos>(12).fill("alquimia"),
     ...Array<GrupoSimbolos>(12).fill("zodiaco"),
-    ...Array<GrupoSimbolos>(10).fill("magicos"),
+    ...Array<GrupoSimbolos>(11).fill("magicos"),
     ...Array<GrupoSimbolos>(10).fill("imagenes"),
   ]
   assert.deepEqual(grupos, esperados)
 })
 
-test("la paleta de los nombres lleva los 46 que no son imágenes, en el mismo orden", (): void => {
+test("la paleta de los nombres lleva los 47 que no son imágenes, en el mismo orden", (): void => {
   // Las imágenes son las diez últimas (lo fija la prueba de los grupos): los nombres llevan el resto.
   assert.ok(SIMBOLOS_DE_NOMBRES.every((s: Simbolo): boolean => s.grupo !== "imagenes"))
   assert.deepEqual(
@@ -80,9 +80,12 @@ test("la paleta de los nombres lleva los 46 que no son imágenes, en el mismo or
   )
 })
 
-test("el uroboros, sin código en Unicode, va en la zona de uso privado", (): void => {
+test("el uroboros y el árbol de la vida, sin código en Unicode, van en la zona de uso privado", (): void => {
   const uroboros: Simbolo | undefined = SIMBOLOS.find((s: Simbolo): boolean => s.clave === "uroboros")
   assert.equal(uroboros?.codigo, 0xe000)
+  const arbol: Simbolo | undefined = SIMBOLOS.find((s: Simbolo): boolean => s.clave === "arbolVida")
+  assert.equal(arbol?.codigo, 0xe00b)
+  assert.equal(arbol?.grupo, "magicos")
 })
 
 test("las imágenes van en la zona de uso privado, de E001 a E00A, sin selector", (): void => {
@@ -107,7 +110,7 @@ test("los que Android pintaría como emoji llevan el selector de texto detrás; 
 
 /* ── La letra ── */
 
-test("las letras montadas llevan exactamente los 56 y el selector", (): void => {
+test("las letras montadas llevan exactamente los 57 y el selector", (): void => {
   const json: string = readFileSync("tools/letra-simbolos/codigos.json", "utf-8")
   const enLaLetra: ReadonlyArray<number> = JSON.parse(json) as ReadonlyArray<number>
   assert.deepEqual(enLaLetra, codigosDeLaLetra())
@@ -130,6 +133,14 @@ test("la letra de las imágenes lleva cada una en su código: desde E001, en el 
 test("los unicode-range de las letras cubren esos mismos códigos y ninguno más", (): void => {
   const css: string = readFileSync("src/ui/styles/base.css", "utf-8")
   assert.deepEqual(codigosDelRango(css), codigosDeLaLetra())
+})
+
+test("la letra de las imágenes cubre sólo las imágenes; el árbol de la vida va en la de los trazos", (): void => {
+  const css: string = readFileSync("src/ui/styles/base.css", "utf-8")
+  const imagenes: string = css.slice(css.indexOf("ElNotasImagenes.woff2"))
+  assert.match(imagenes, /^\s*unicode-range: U\+E001-E00A;/m)
+  const glifos: string = readFileSync("tools/letra-simbolos/glifos.py", "utf-8")
+  assert.match(glifos, /^\s*\(0xE00B, /m)
 })
 
 test("la letra de los símbolos va la primera en las dos pilas de letras", (): void => {

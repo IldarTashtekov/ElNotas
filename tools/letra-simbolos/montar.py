@@ -1,6 +1,6 @@
 """
 Monta la letra de los símbolos del grimorio, «ElNotas Simbolos», a partir de los
-dibujos de glifos.py: cada trazo, de grosor uniforme con las puntas rectas y las
+dibujos de glifos.py: cada trazo, de un grosor (o del fino) con las puntas rectas y las
 esquinas en ángulo (el estilo «Anguloso» de la maqueta); los rellenos y los huecos,
 unidos y restados en su orden hasta dejar una sola silueta por símbolo. Escribe assets/letras/ElNotasSimbolos.woff2 y, al lado de este
 programa, codigos.json con los códigos que llevan las dos letras.
@@ -45,7 +45,7 @@ FAMILIA = "ElNotas Simbolos"
 FECHA = timestampFromString("Wed Dec  2 00:00:00 2026")
 SELECTOR_DE_TEXTO = 0xFE0E
 
-# Los grosores de la maqueta: el de los trazos y de «r», y el fino de «m», «h» y «k».
+# Los grosores de la maqueta: el de los trazos y de «r», y el fino de «f», «m», «h» y «k».
 BORDE_GRUESO = 1.9
 BORDE_FINO = 0.7
 
@@ -120,6 +120,8 @@ def silueta(svg):
         p = camino(e)
         if clase is None:
             forma = unir(forma, trazado(p, BORDE_GRUESO))
+        elif clase == "f":
+            forma = unir(forma, trazado(p, BORDE_FINO))
         elif clase == "r":
             forma = unir(forma, unir(relleno(p), trazado(p, BORDE_GRUESO)))
         elif clase == "m":

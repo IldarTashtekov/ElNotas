@@ -1,9 +1,10 @@
 """
-Los dibujos de los 46 símbolos del grimorio, tal cual los fija la maqueta
-docs/superpowers/specs/grimorio-maquetas/simbolos-01-letras.html: cada uno, sus
+Los dibujos de los 47 símbolos del grimorio, tal cual los fija la maqueta
+docs/superpowers/specs/grimorio-maquetas/simbolos-01-letras.html (el árbol de la vida, la
+simbolos-04-arbol.html): cada uno, sus
 elementos SVG sobre una caja de 24 × 24, en el orden en que se pintan.
 
-Sin clase, un trazo de grosor uniforme. Con clase: «r» relleno con borde grueso, «m»
+Sin clase, un trazo de grosor uniforme; con «f», el mismo trazo, fino. Con otra clase: «r» relleno con borde grueso, «m»
 relleno con borde fino, «h» hueco con borde fino, «o» un agujero y «k» relleno
 separado de lo de detrás por un filo vacío.
 """
@@ -101,4 +102,6 @@ GLIFOS = [
     (0x2695, '<path d="M12 2V22M9.5 7C15 7.5 15.5 10.5 12 11.5C8.5 12.5 8.5 15.5 12 16.3C15 17 15 19.3 11.5 20.3"/><ellipse class="m" cx="8.6" cy="6.6" rx="1.6" ry="1.1"/>'),
     # Mágicos · Infinito
     (0x221E, '<path d="M12 12C14 9.3 19.5 9.3 19.5 12C19.5 14.7 14 14.7 12 12C10 9.3 4.5 9.3 4.5 12C4.5 14.7 10 14.7 12 12Z"/>'),
+    # Mágicos · Árbol de la vida: sin código en Unicode, detrás de las imágenes. Los senderos, finos.
+    (0xE00B, '<path class="f" d="M12 2L17.5 4.22M12 2L6.5 4.22M12 2L12 10.88M17.5 4.22L6.5 4.22M17.5 4.22L12 10.88M17.5 4.22L17.5 8.66M6.5 4.22L12 10.88M6.5 4.22L6.5 8.66M17.5 8.66L6.5 8.66M17.5 8.66L12 10.88M17.5 8.66L17.5 15.32M6.5 8.66L12 10.88M6.5 8.66L6.5 15.32M12 10.88L17.5 15.32M12 10.88L6.5 15.32M12 10.88L12 17.54M17.5 15.32L6.5 15.32M17.5 15.32L12 17.54M17.5 15.32L12 21.98M6.5 15.32L12 17.54M6.5 15.32L12 21.98M12 17.54L12 21.98"/><circle class="m" cx="12" cy="2" r="1.25"/><circle class="m" cx="17.5" cy="4.22" r="1.25"/><circle class="m" cx="6.5" cy="4.22" r="1.25"/><circle class="m" cx="17.5" cy="8.66" r="1.25"/><circle class="m" cx="6.5" cy="8.66" r="1.25"/><circle class="m" cx="12" cy="10.88" r="1.25"/><circle class="m" cx="17.5" cy="15.32" r="1.25"/><circle class="m" cx="6.5" cy="15.32" r="1.25"/><circle class="m" cx="12" cy="17.54" r="1.25"/><circle class="m" cx="12" cy="21.98" r="1.25"/>'),
 ]
