@@ -33,19 +33,80 @@ const lienzo = (nombre: string, vista: string, ...partes: ReadonlyArray<SVGEleme
   return el
 }
 
-/** Un basto del Tarot de Marsella: la vara recta, con los cabos en bisel y tres muñones alternos. */
+type Punto = readonly [number, number]
+
+/** Las rayas de un polígono convexo, de lado a lado y en horizontal, cada `paso` desde `primera`: como un camino. */
+const rayas = (poligono: ReadonlyArray<Punto>, primera: number, paso: number): string => {
+  const ys: ReadonlyArray<number> = poligono.map((p: Punto): number => p[1])
+  const arriba: number = Math.min(...ys)
+  const abajo: number = Math.max(...ys)
+  const cuantas: number = Math.floor((abajo - primera) / paso) + 1
+  return Array.from({ length: cuantas }, (_: unknown, i: number): number => primera + i * paso)
+    .filter((y: number): boolean => y > arriba && y < abajo)
+    .map((y: number): string => {
+      const xs: ReadonlyArray<number> = poligono
+        .map((a: Punto, i: number): readonly [Punto, Punto] => [a, poligono[(i + 1) % poligono.length] ?? a])
+        .filter(([a, b]: readonly [Punto, Punto]): boolean => a[1] !== b[1] && (a[1] - y) * (b[1] - y) <= 0)
+        .map(([a, b]: readonly [Punto, Punto]): number => a[0] + ((y - a[1]) * (b[0] - a[0])) / (b[1] - a[1]))
+      return `M${Math.min(...xs).toFixed(2)} ${y}H${Math.max(...xs).toFixed(2)}`
+    })
+    .join("")
+}
+
+/** Los muñones de un basto: dónde salen de la vara y a qué lado. */
+const MUNONES: ReadonlyArray<readonly [number, -1 | 1]> = [
+  [22, -1],
+  [46, 1],
+  [70, -1],
+]
+
+/** La vara, con los cabos en bisel. */
+const VARA: ReadonlyArray<Punto> = [
+  [46.8, 6],
+  [53.2, 3],
+  [54.4, 94],
+  [45.6, 97],
+]
+/** Su mitad derecha, la que queda en sombra: la vara cortada por su eje, x = 50. */
+const SOMBRA_VARA: ReadonlyArray<Punto> = [
+  [50, 4.5],
+  [53.2, 3],
+  [54.4, 94],
+  [50, 95.5],
+]
+
+/** Un muñón, en bisel, saliendo de la vara. */
+const munon = (y: number, lado: -1 | 1): ReadonlyArray<Punto> => {
+  const x: number = 50 + lado * 3.4
+  return [
+    [x, y],
+    [x + lado * 8, y - 6],
+    [x + lado * 10, y - 3],
+    [x, y + 4],
+  ]
+}
+
+const camino = (poligono: ReadonlyArray<Punto>): string =>
+  `M${poligono.map((p: Punto): string => `${p[0]} ${p[1]}`).join(" L")} Z`
+
+/**
+ * Un basto del Tarot de Marsella: la vara recta, con los cabos en bisel y tres muñones alternos; y,
+ * como en un grabado, la mitad en sombra de la vara (la de la derecha) y su muñón, rayados.
+ */
 const basto = (giro: number): SVGGElement => {
   const g: SVGGElement = svg("g")
   g.setAttribute("transform", `rotate(${giro} 50 50)`)
-  g.append(trazo("M46.8 6 L53.2 3 L54.4 94 L45.6 97 Z", "madera"))
-  for (const [y, lado] of [
-    [22, -1],
-    [46, 1],
-    [70, -1],
-  ] as const) {
-    const x: number = 50 + lado * 3.4
-    g.append(trazo(`M${x} ${y} L${x + lado * 8} ${y - 6} L${x + lado * 10} ${y - 3} L${x} ${y + 4} Z`, "madera"))
-  }
+  g.append(trazo(camino(VARA), "madera"))
+  g.append(
+    ...MUNONES.map(([y, lado]: readonly [number, -1 | 1]): SVGPathElement => trazo(camino(munon(y, lado)), "madera")),
+  )
+  const sombra: ReadonlyArray<ReadonlyArray<Punto>> = [
+    SOMBRA_VARA,
+    ...MUNONES.filter(([, lado]: readonly [number, -1 | 1]): boolean => lado === 1).map(
+      ([y, lado]: readonly [number, -1 | 1]): ReadonlyArray<Punto> => munon(y, lado),
+    ),
+  ]
+  g.append(trazo(sombra.map((p: ReadonlyArray<Punto>): string => rayas(p, 1, 5.5)).join(""), "sombra"))
   return g
 }
 
@@ -57,7 +118,7 @@ const imagen = (nombre: string): HTMLSpanElement => {
   return el
 }
 
-/** Cerrar: dos bastos en aspa, de madera lisa; en la punta de las cintas, la hoja los tiñe del color del papel. */
+/** Cerrar: dos bastos en aspa, de madera con la sombra rayada; en la punta de las cintas, lisos y del color del papel. */
 export const bastos = (): SVGSVGElement => lienzo("bastos", "0 0 100 100", basto(-45), basto(45))
 
 /** Añadir: la cruz trebolada, en el verde de añadir. */

@@ -127,6 +127,10 @@
       fill: var(--papel);
       stroke: none;
     }
+    /* A este tamaño las rayas no se distinguen: lisos. */
+    & .sombra {
+      stroke: none;
+    }
   }
   /* Sobre la tela oscura, el foco en oro. */
   & :focus-visible {

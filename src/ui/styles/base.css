@@ -220,6 +220,12 @@
     stroke-linejoin: round;
     stroke-width: 2.5;
   }
+  /* La sombra rayada, como en un grabado: en el marrón del contorno. */
+  .dibujo-bastos .sombra {
+    fill: none;
+    stroke: var(--madera-oscura);
+    stroke-width: 2;
+  }
   /* Los iconos que son imágenes del usuario: la imagen, de fondo, entera y centrada en su caja. */
   .dibujo-manicula,
   .dibujo-calavera,
