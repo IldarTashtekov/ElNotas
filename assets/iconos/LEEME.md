@@ -18,4 +18,6 @@ Lo que se les hizo aquí, además de reducirlas a 128 px por su lado mayor:
   papel del borde. El CSS la pinta del verde de añadir, así que la imagen no lleva color.
 - **`manicula.png`**: más clara y saturada que la original (brillo ×1,3, color ×1,5, contraste
   ×1,05). Señala a la izquierda; la que apunta a la derecha es la misma, volteada por el CSS.
+- **`vineta-diagrama.png`**: el azul de la flor, de puro a uno de azurita apagada (tono 212°,
+  saturación ~0,42), sacando las vetas de los pétalos de lo que variaba el tono de la original.
 - Las demás, tal cual, con sus colores.
